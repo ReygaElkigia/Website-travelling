@@ -10,7 +10,8 @@ fs.readdirSync(path.join(__dirname, '../js/data')).filter((f) => f.endsWith('.js
 const { AREAS, REGIONS, CATEGORIES, STYLES, DESTINATIONS } = T;
 
 const SCENE_TYPES = ['pantai', 'karst', 'gunung', 'candi', 'danau', 'kawah', 'kota', 'rumah', 'sawah', 'granit', 'laut',
-  'wat', 'skyline', 'angkor', 'pagoda', 'himalaya', 'balon', 'hutan'];
+  'wat', 'skyline', 'angkor', 'pagoda', 'himalaya', 'balon',
+  'kanal', 'alpen', 'toskana', 'lisbon', 'santorini', 'aurora', 'fjord', 'hutan'];
 const areaIds = AREAS.map((a) => a.id);
 const regionIds = REGIONS.map((r) => r.id);
 const categoryIds = CATEGORIES.map((c) => c.id);

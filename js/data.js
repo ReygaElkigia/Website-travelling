@@ -23,7 +23,11 @@
     { id: 'asia-tenggara', area: 'asia', name: 'Asia Tenggara' },
     { id: 'asia-timur', area: 'asia', name: 'Asia Timur' },
     { id: 'asia-selatan', area: 'asia', name: 'Asia Selatan' },
-    { id: 'asia-barat', area: 'asia', name: 'Asia Barat' }
+    { id: 'asia-barat', area: 'asia', name: 'Asia Barat' },
+    { id: 'eropa-barat', area: 'eropa', name: 'Eropa Barat' },
+    { id: 'eropa-selatan', area: 'eropa', name: 'Eropa Selatan' },
+    { id: 'eropa-tengah-timur', area: 'eropa', name: 'Eropa Tengah & Timur' },
+    { id: 'eropa-utara', area: 'eropa', name: 'Eropa Utara' }
   ];
 
   var CATEGORIES = [
