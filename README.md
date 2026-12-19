@@ -10,7 +10,7 @@ Dibuat dengan HTML, CSS, dan JavaScript biasa — tanpa framework dan tanpa pros
 
 ## Fitur
 
-- 140 destinasi: masing-masing 28 di Indonesia, Asia, Eropa, dan Amerika, serta 14 di Afrika dan Oseania
+- 154 destinasi: masing-masing 28 di Indonesia, Asia, Eropa, Amerika, dan Afrika, serta 14 di Oseania
 - Foto destinasi dari Wikimedia Commons, hanya yang berlisensi CC0 atau domain publik, lengkap dengan kredit pemotret.
   Jika foto gagal dimuat, halaman memakai ilustrasi lanskap SVG sebagai gantinya
 - Pencarian (nama tempat, negara, kegiatan) serta filter wilayah, daerah, dan jenis wisata
