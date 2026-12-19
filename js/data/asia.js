@@ -80,45 +80,6 @@
       scene: { type: 'skyline', palette: ['#8fb8de', '#dbe8f2', '#fff3da', '#a7b4c6', '#4d5d74', '#2f3c52', '#6d8aa6'], sun: [320, 60], landmark: 'petronas' }
     },
     {
-      id: 'hanoi-halong',
-      name: 'Hanoi & Teluk Ha Long',
-      place: 'Vietnam utara',
-      country: 'Vietnam',
-      region: 'asia-tenggara',
-      categories: ['budaya', 'kota', 'pantai'],
-      tagline: 'Kota tua yang riuh dan ribuan pulau kapur di teluk berkabut.',
-      summary: 'Hanoi adalah ibu kota Vietnam dengan Kota Tua yang padat motor, kopi telur, dan danau di tengah kota. Beberapa jam ke timur, Teluk Ha Long menyuguhkan ribuan pulau kapur yang menjulang dari air hijau zamrud.',
-      bestTime: 'Oktober–Desember, Maret–April',
-      bestTimeNote: 'Cuaca sejuk dan cerah. Juli–September musim badai di teluk.',
-      days: [4, 5],
-      gateway: 'Bandara Noi Bai, Hanoi (HAN)',
-      access: 'Dari bandara ke Kota Tua sekitar 45 menit dengan taksi atau bus. Ke Ha Long sekitar 2,5–3 jam lewat jalan tol, biasanya sudah termasuk paket kapal.',
-      visa: 'Bebas visa untuk kunjungan wisata singkat (kesepakatan ASEAN).',
-      currency: 'Dong Vietnam (VND)',
-      flight: 'Sekitar 4–5 jam, sering dengan transit',
-      cost: { hemat: 450000, sedang: 1000000, nyaman: 2600000 },
-      highlights: [
-        { title: 'Kota Tua Hanoi', text: 'Jalan-jalan yang dinamai sesuai barang dagangan sejak zaman dulu.' },
-        { title: 'Danau Hoan Kiem', text: 'Danau di jantung kota dengan kuil di pulau kecil.' },
-        { title: 'Pelayaran Ha Long', text: 'Menginap semalam di kapal, kayak di antara tebing, dan masuk gua.' },
-        { title: 'Kuliner Hanoi', text: 'Pho, bun cha, dan kopi telur di kedai-kedai kecil.' }
-      ],
-      itinerary: [
-        'Tiba, sore keliling Kota Tua dan Hoan Kiem.',
-        'Mausoleum Ho Chi Minh, Kuil Sastra, pertunjukan wayang air.',
-        'Berangkat ke Ha Long, naik kapal, kayak dan menginap di kapal.',
-        'Fajar di teluk, kembali ke Hanoi.',
-        'Pulang.'
-      ],
-      tips: [
-        'Menyeberang jalan dengan langkah tenang dan konsisten; motor akan menghindar.',
-        'Bandingkan ulasan kapal Ha Long; kualitas dan keamanannya sangat beragam.',
-        'Siapkan uang tunai dalam pecahan kecil; nominal dong besar dan mudah tertukar.'
-      ],
-      photo: { path: 'c/c5/Halong_Bay%2C_H%E1%BA%A1_Long_Bay%2C_Vietnam_%28Unsplash%29.jpg', w: 4608, by: 'Fré Sonneveld', license: 'CC0' },
-      scene: { type: 'karst', palette: ['#c3d6d3', '#eef1ea', '#fbf3df', '#9fb7a9', '#6d8f7c', '#3f604f', '#5f9a8c'], sun: [300, 60] }
-    },
-    {
       id: 'siem-reap',
       name: 'Siem Reap & Angkor',
       place: 'Kamboja',
@@ -698,44 +659,6 @@
       ],
       photo: { path: 'a/a3/Luang_Prabang_bridge_%28Unsplash%29.jpg', w: 5472, by: 'Peter Hershey', license: 'CC0' },
       scene: { type: 'wat', palette: ['#f6b98a', '#fde4c8', '#fff2d6', '#8f9a7a', '#a06a3c', '#6a4226', '#6f8a80'], sun: [310, 80], river: true }
-    },
-    {
-      id: 'hoi-an',
-      name: 'Hoi An & Da Nang',
-      place: 'Vietnam tengah',
-      country: 'Vietnam',
-      region: 'asia-tenggara',
-      categories: ['budaya', 'pantai'],
-      tagline: 'Kota tua berlentera, penjahit kilat, dan pantai panjang.',
-      summary: 'Hoi An adalah kota pelabuhan tua yang terpelihara, dengan rumah dagang bercat kuning, jembatan beratap, dan lentera warna-warni yang menyala setiap malam. Tetangganya, Da Nang, punya pantai panjang, Pegunungan Marmer, dan Bukit Ba Na dengan jembatan yang ditopang tangan raksasa.',
-      bestTime: 'Februari–April',
-      bestTimeNote: 'Sejuk dan kering. Mei–Agustus panas; September–Desember musim hujan dan kota tua bisa banjir.',
-      days: [3, 4],
-      gateway: 'Bandara Internasional Da Nang (DAD)',
-      access: 'Hoi An sekitar 45 menit dari bandara Da Nang dengan taksi daring atau mobil jemputan. Di Hoi An, jalan kaki dan sepeda cukup untuk kota tua.',
-      visa: 'Bebas visa untuk kunjungan wisata singkat (kesepakatan ASEAN).',
-      currency: 'Dong Vietnam (VND)',
-      flight: 'Transit via Ho Chi Minh City, Kuala Lumpur, atau Singapura, total sekitar 5–7 jam',
-      cost: { hemat: 400000, sedang: 900000, nyaman: 2200000 },
-      highlights: [
-        { title: 'Kota tua Hoi An', text: 'Rumah dagang, aula perkumpulan, dan Jembatan Jepang beratap.' },
-        { title: 'Malam berlentera', text: 'Lentera menyala di sepanjang Sungai Thu Bon, dengan lampion yang dihanyutkan.' },
-        { title: 'Bukit Ba Na', text: 'Kereta gantung ke puncak dan Jembatan Emas yang ditopang tangan batu.' },
-        { title: 'Pegunungan Marmer', text: 'Bukit kapur dengan gua dan pagoda di dalamnya, di antara Da Nang dan Hoi An.' }
-      ],
-      itinerary: [
-        'Tiba di Da Nang, ke Hoi An, malam di kota tua berlentera.',
-        'Kota tua pagi, pesan pakaian di penjahit, sore bersepeda ke sawah dan Pantai An Bang.',
-        'Bukit Ba Na atau Situs My Son.',
-        'Pegunungan Marmer dan Pantai My Khe, lalu pulang dari Da Nang.'
-      ],
-      tips: [
-        'Tiket kota tua Hoi An dibeli di loket dan berlaku untuk beberapa bangunan bersejarah.',
-        'Penjahit butuh satu sampai dua hari dan satu kali fitting; pesan di hari pertama.',
-        'Cari restoran halal di Da Nang bila perlu; di Hoi An pilihannya lebih sedikit.'
-      ],
-      photo: { path: 'e/e3/H%E1%BB%99i_An%2C_Vietnam_%28Unsplash_rem9J638fPs%29.jpg', w: 2700, by: 'Kate Ferguson', license: 'CC0' },
-      scene: { type: 'kota', palette: ['#f6c08a', '#fde6c8', '#fff3d8', '#d9b46a', '#b08a3c', '#6a4a26', '#5f8a80'], sun: [310, 80], calm: true }
     }
   ]);
 })(typeof module !== 'undefined' && module.exports ? require('../data.js') : this.TRAVEL);
