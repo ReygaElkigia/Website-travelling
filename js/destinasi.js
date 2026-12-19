@@ -37,17 +37,18 @@
       return '<label class="seg-option"><input type="radio" name="style" value="' + s.id + '"' + (s.id === style ? ' checked' : '') + '>' +
         '<span>' + s.name + '</span></label>';
     }).join('');
-    return '<section class="calc" aria-labelledby="calc-title">' +
+    return '<section class="calc" aria-labelledby="calc-title"><div class="calc-form">' +
       '<h2 id="calc-title">Perkiraan biaya</h2>' +
       stepper('calc-days', 'Lama perjalanan', d.days[0], 1, 21, 'hari') +
       stepper('calc-people', 'Jumlah orang', 1, 1, 20, 'orang') +
       '<fieldset class="field"><legend>Gaya perjalanan</legend><div class="seg">' + styles + '</div>' +
-      '<p class="style-note" id="style-note"></p></fieldset>' +
-      '<div class="calc-result" aria-live="polite">' +
+      '<p class="style-note" id="style-note"></p></fieldset></div>' +
+      '<div class="ticket" aria-live="polite">' +
+        '<p class="ticket-head"><span>Total sekitar</span>' + App.route(d) + '</p>' +
         '<p class="calc-total" id="calc-total"></p>' +
         '<p class="calc-breakdown" id="calc-breakdown"></p>' +
+        '<p class="calc-note">Mencakup penginapan, makan, transport lokal, dan tiket masuk. Di luar tiket pesawat atau kapal ke ' + esc(d.gateway.split(',')[0]) + '. Angka ini perkiraan kasar dan bisa berubah.</p>' +
       '</div>' +
-      '<p class="calc-note">Mencakup penginapan, makan, transport lokal, dan tiket masuk. Di luar tiket pesawat atau kapal ke ' + esc(d.gateway.split(',')[0]) + '. Angka ini perkiraan kasar dan bisa berubah.</p>' +
     '</section>';
   }
 
@@ -67,7 +68,7 @@
     function compute() {
       var style = document.querySelector('input[name="style"]:checked').value;
       var perDay = d.cost[style], nd = clamp(days), np = clamp(people);
-      total.innerHTML = '<span class="calc-label">Total sekitar</span> ' + App.rupiah(perDay * nd * np);
+      total.textContent = App.rupiah(perDay * nd * np);
       breakdown.textContent = App.rupiah(perDay) + ' per orang per hari × ' + nd + ' hari' + (np > 1 ? ' × ' + np + ' orang' : '');
       note.textContent = App.byId(T.STYLES, style).note;
     }
@@ -118,23 +119,28 @@
 
     var more = related(d).map(function (x) {
       return '<li class="mini"><a href="destinasi.html?id=' + x.id + '">' +
-        '<span class="mini-media">' + Scene.render(x) + '</span>' +
+        '<span class="mini-media photo">' + App.photo(x, { alt: '', widths: [500, 960], sizes: '(min-width: 720px) 380px, 100vw' }) + '</span>' +
         '<span class="mini-text"><span class="mini-name">' + esc(x.name) + '</span>' +
         '<span class="mini-place">' + esc(x.place) + '</span></span></a></li>';
     }).join('');
 
+    var credit = d.photo ? '<p class="photo-credit">Foto: <a href="' + App.photoPage(d) + '">' + esc(d.photo.by || 'Wikimedia Commons') + '</a> · ' + esc(d.photo.license) + '</p>' : '';
     main.innerHTML =
-      '<nav class="crumbs" aria-label="Navigasi"><a href="index.html">← Semua destinasi</a></nav>' +
-      '<div class="hero-media">' + Scene.render(d, 'Ilustrasi lanskap ' + d.name) + '</div>' +
-      '<header class="dest-head">' +
-        '<div>' +
-          '<p class="dest-place">' + esc(d.place) + ' · ' + esc(region.name) + '</p>' +
+      '<nav class="crumbs" aria-label="Navigasi"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Semua destinasi</a></nav>' +
+      '<header class="dest-hero">' +
+        '<div class="photo">' + App.photo(d, { alt: 'Foto ' + d.name, widths: [960, 1280, 1920], sizes: '(min-width: 1240px) 1180px, 100vw', eager: true }) + '</div>' +
+        App.route(d, 'tag') +
+        '<div class="dest-hero-text">' +
+          '<p class="dest-place">' + esc(d.place) + (d.place.indexOf(region.name) === -1 ? ' · ' + esc(region.name) : '') + '</p>' +
           '<h1>' + esc(d.name) + '</h1>' +
           '<p class="lede">' + esc(d.tagline) + '</p>' +
-          '<ul class="tags" aria-label="Jenis wisata">' + cats + '</ul>' +
         '</div>' +
-        '<button type="button" class="btn btn-save" id="save" aria-pressed="' + isSaved + '">' + saveLabel(isSaved) + '</button>' +
+        credit +
       '</header>' +
+      '<div class="dest-actions">' +
+        '<ul class="tags" aria-label="Jenis wisata">' + cats + '</ul>' +
+        '<button type="button" class="btn btn-save" id="save" aria-pressed="' + isSaved + '">' + saveLabel(isSaved) + '</button>' +
+      '</div>' +
       '<dl class="facts">' +
         '<div><dt>Waktu terbaik</dt><dd>' + esc(d.bestTime) + '<span>' + esc(d.bestTimeNote) + '</span></dd></div>' +
         '<div><dt>Durasi ideal</dt><dd>' + App.daysLabel(d.days) + '</dd></div>' +
@@ -143,7 +149,7 @@
       '</dl>' +
       '<div class="dest-layout">' +
         '<div class="dest-main">' +
-          '<section><h2>Tentang ' + esc(d.name) + '</h2><p>' + esc(d.summary) + '</p></section>' +
+          '<section><h2>Tentang ' + esc(d.name) + '</h2><p class="summary">' + esc(d.summary) + '</p></section>' +
           '<section><h2>Yang jangan dilewatkan</h2><ul class="highlights">' +
             d.highlights.map(function (h) { return '<li><h3>' + esc(h.title) + '</h3><p>' + esc(h.text) + '</p></li>'; }).join('') +
           '</ul></section>' +

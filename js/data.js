@@ -34,7 +34,10 @@
     { id: 'afrika-utara', area: 'afrika', name: 'Afrika Utara' },
     { id: 'afrika-timur', area: 'afrika', name: 'Afrika Timur' },
     { id: 'afrika-selatan', area: 'afrika', name: 'Afrika Selatan' },
-    { id: 'samudra-hindia', area: 'afrika', name: 'Kepulauan Samudra Hindia' }
+    { id: 'samudra-hindia', area: 'afrika', name: 'Kepulauan Samudra Hindia' },
+    { id: 'australia', area: 'oseania', name: 'Australia' },
+    { id: 'selandia-baru', area: 'oseania', name: 'Selandia Baru' },
+    { id: 'kepulauan-pasifik', area: 'oseania', name: 'Kepulauan Pasifik' }
   ];
 
   var CATEGORIES = [

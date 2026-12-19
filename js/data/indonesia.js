@@ -36,6 +36,7 @@
         'Bawa uang tunai secukupnya; ATM hanya ada di Waisai dan sinyal di pulau terbatas.',
         'Gunakan tabir surya yang ramah terumbu dan jangan menginjak karang.'
       ],
+      photo: { path: '5/5e/Piaynemo%2C_Raja_Ampat_%2839660320633%29.jpg', w: 4032, by: 'peter harris', license: 'CC0' },
       scene: { type: 'karst', palette: ['#7cc6e4', '#d9f1f4', '#fff6d6', '#2f8f7f', '#1f6f60', '#164f45', '#1595a8'], sun: [300, 60] }
     },
     {
@@ -69,6 +70,7 @@
         'Jaga jarak dan ikuti arahan ranger: komodo adalah predator.',
         'Pendakian Padar terik dan berdebu; mulai sebelum fajar dan bawa air minum.'
       ],
+      photo: { path: 'e/e3/Padar_Island_%28Unsplash%29.jpg', w: 2800, by: 'Vinh Pham', license: 'CC0' },
       scene: { type: 'pantai', palette: ['#f5b77a', '#fde3c0', '#fff1d0', '#b98a5e', '#8c6544', '#5f4430', '#2a8ca0'], sun: [90, 120] }
     },
     {
@@ -100,6 +102,7 @@
         'Gunakan masker atau buff untuk debu pasir.',
         'Cek status aktivitas gunung sebelum berangkat; akses ke kawah bisa ditutup.'
       ],
+      photo: { path: 'a/a9/Mt._Bromo%2C_Indonesia.jpg', w: 2037, by: 'BentheCM', license: 'CC0' },
       scene: { type: 'gunung', palette: ['#f4a877', '#fbe0c4', '#fff3d9', '#8d7f8f', '#5f566a', '#3c3646', '#d8c3a5'], sun: [70, 70] }
     },
     {
@@ -131,6 +134,7 @@
         'Datang pagi untuk menghindari terik dan keramaian.',
         'Kenakan pakaian sopan; jangan duduk di atas stupa atau menyentuh relief.'
       ],
+      photo: { path: 'a/a5/Borobudur_temple_from_the_west%2C_September_2026.jpg', w: 4032, by: 'Mcbobgorge', license: 'CC0' },
       scene: { type: 'candi', palette: ['#e9b27f', '#f8dcc0', '#fff0d6', '#9aa58a', '#6e7c62', '#3f4d39', '#c9c3b0'], sun: [110, 105] }
     },
     {
@@ -163,6 +167,7 @@
         'Tawar harga becak dan andong sebelum naik.',
         'Kereta antarkota sering penuh saat libur; pesan tiket lebih awal.'
       ],
+      photo: { path: '2/2e/Prambanan_Temple_Yogyakarta.jpg', w: 4272, by: 'manggaliretno368', license: 'CC0' },
       scene: { type: 'kota', palette: ['#f0c08c', '#fbe6c8', '#fff4dc', '#a3907c', '#7a6655', '#4b3c30', '#c8b49a'], sun: [80, 90] }
     },
     {
@@ -196,6 +201,7 @@
         'Jadwal feri terakhir biasanya sore; cek sebelum menyeberang.',
         'Cicipi ikan arsik, masakan khas Batak.'
       ],
+      photo: { path: 'd/d4/Lake_Toba%2C_Indonesia_%28Unsplash%29.jpg', w: 4357, by: 'Dio Nando Hasibuan', license: 'CC0' },
       scene: { type: 'danau', palette: ['#9ccbe0', '#e2f0f2', '#fff6dd', '#6f9e88', '#4c7c66', '#2f5644', '#4f8fa8'], sun: [290, 70] }
     },
     {
@@ -227,6 +233,7 @@
         'Jalur bisa ditutup jika gas berbahaya. Cek informasi pengelola sebelum berangkat.',
         'Bawa senter kepala, jaket hangat, dan sepatu bersol bagus.'
       ],
+      photo: { path: '2/28/Kawah_Ijen_Acid_Lake_3.jpg', w: 4096, by: 'Aditya Suseno', license: 'CC0' },
       scene: { type: 'kawah', palette: ['#1b2440', '#3b4a72', '#e8ecff', '#3a3f52', '#2a2e3d', '#1a1d27', '#3fc2b5'], sun: [320, 55] }
     },
     {
@@ -261,6 +268,7 @@
         'Jalanan sempit dan macet; berangkat pagi untuk tempat populer.',
         'Simpan barang di Monkey Forest; kera suka merebut kacamata dan ponsel.'
       ],
+      photo: { path: '7/72/Ubud%2C_Indonesia_%28Unsplash_vBm6PhJVLz4%29.jpg', w: 5200, by: 'Marvin Meyer', license: 'CC0' },
       scene: { type: 'sawah', palette: ['#a8d4e6', '#e8f4ee', '#fff5d8', '#8fbf6a', '#5f9a46', '#3d6f2e', '#7fb0a0'], sun: [80, 70] }
     },
     {
@@ -295,6 +303,7 @@
         'Bawa uang tunai; ATM di Gili Meno dan Gili Air terbatas.',
         'Hormati adat setempat di luar kawasan wisata; berpakaian sopan di desa.'
       ],
+      photo: { path: '0/07/Rinjani_massif_seen_from_Gili_Trawangan.jpg', w: 2816, by: 'HannoSEA', license: 'CC0' },
       scene: { type: 'pantai', palette: ['#7fd0e4', '#dcf4f4', '#fff6d6', '#79a86b', '#4f8048', '#2f5a2e', '#18a2b8'], sun: [310, 60] }
     },
     {
@@ -360,6 +369,7 @@
         'Jika diundang ke upacara, bawa buah tangan seperti gula atau rokok, sesuai saran pemandu.',
         'Minta izin sebelum memotret orang dan makam.'
       ],
+      photo: { path: 'd/d3/Tongkonan_traditionnal_Toraja_house.jpg', w: 5184, by: 'Benoît Vicart', license: 'CC0' },
       scene: { type: 'rumah', palette: ['#b9d6df', '#eef2e8', '#fff5dc', '#7c9a6a', '#5a7a4d', '#33452c', '#a7b88c'], sun: [300, 80] }
     },
     {
@@ -457,6 +467,7 @@
         'Jaga jarak dari orangutan dan jangan membawa makanan ke jalur.',
         'Bawa lotion anti nyamuk, pakaian lengan panjang, dan sepatu jalan.'
       ],
+      photo: { path: '9/98/Orangutan_head_%28Unsplash%29.jpg', w: 4928, by: 'Albert Augustin', license: 'CC0' },
       scene: { type: 'hutan', palette: ['#c9dcc8', '#eef3e6', '#fff4d8', '#5f7f4f', '#3f6236', '#253f22', '#6f7a55'], sun: [300, 70] }
     }
   ]);

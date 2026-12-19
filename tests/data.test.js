@@ -76,3 +76,15 @@ test('halaman memuat semua berkas data dengan versi yang sama', () => {
     dataFiles.forEach((f) => assert.ok(html.includes(`js/data/${f}?v=`), `${page} belum memuat js/data/${f}`));
   });
 });
+
+test('foto destinasi berasal dari Wikimedia Commons dengan lisensi bebas (CC0 atau domain publik)', () => {
+  DESTINATIONS.filter((d) => d.photo).forEach((d) => {
+    assert.match(d.photo.path, /^[0-9a-f]\/[0-9a-f]{2}\/[^/]+\.(jpe?g|png|webp)$/i, `${d.id}: path foto tidak sesuai format Commons`);
+    assert.match(d.photo.license, /^(CC0|Domain publik)$/, `${d.id}: lisensi foto harus CC0 atau domain publik`);
+    assert.ok(typeof d.photo.by === 'string' && d.photo.by.length > 0, `${d.id}: kredit foto kosong`);
+  });
+});
+
+test('setiap destinasi punya kode bandara gerbang untuk label rute', () => {
+  DESTINATIONS.forEach((d) => assert.match(d.gateway, /\([A-Z]{3}\)/, d.id));
+});

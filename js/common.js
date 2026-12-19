@@ -85,6 +85,53 @@
   /* Ikon simpan (bookmark) dipakai di kartu dan halaman detail. */
   var SAVE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.5L5 21V4.5a1 1 0 0 1 1-1z"/></svg>';
 
+  /* ---- Foto ----
+   * Foto berasal dari Wikimedia Commons dengan lisensi CC0 atau domain publik.
+   * d.photo = { path: '9/9e/Nama_berkas.jpg', w: 4032, by: 'Pemotret', license: 'CC0' }  (w = lebar asli dalam piksel)
+   * Ukuran thumbnail memakai lebar standar Wikimedia agar cepat dimuat dari cache mereka. */
+  var COMMONS = 'https://upload.wikimedia.org/wikipedia/commons/';
+  function photoUrl(d, w) {
+    if (!d.photo) return '';
+    var path = d.photo.path, file = path.split('/').pop();
+    return COMMONS + 'thumb/' + path + '/' + w + 'px-' + file;
+  }
+  function photoPage(d) {
+    return d.photo ? 'https://commons.wikimedia.org/wiki/File:' + d.photo.path.split('/').pop() : '';
+  }
+  /* Gambar destinasi. Jika foto tidak ada atau gagal dimuat, ilustrasi SVG dipakai sebagai cadangan. */
+  function photo(d, opts) {
+    opts = opts || {};
+    var alt = opts.alt != null ? opts.alt : 'Foto ' + d.name;
+    if (!d.photo || !global.Scene) return global.Scene ? Scene.render(d, opts.alt === '' ? undefined : alt) : '';
+    // Wikimedia tidak membuat thumbnail yang lebih lebar dari aslinya, jadi lebar di atas ukuran asli dibuang.
+    var max = d.photo.w || 1280;
+    var widths = (opts.widths || [500, 960]).filter(function (w) { return w < max; });
+    if (!widths.length) widths = [500];
+    var srcset = widths.map(function (w) { return photoUrl(d, w) + ' ' + w + 'w'; }).join(', ');
+    return '<img src="' + photoUrl(d, widths[widths.length - 1]) + '" srcset="' + srcset + '" sizes="' + (opts.sizes || '100vw') + '"' +
+      ' alt="' + esc(alt) + '" data-fallback="' + d.id + '"' +
+      (opts.eager ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async">';
+  }
+  document.addEventListener('error', function (e) {
+    var img = e.target;
+    if (!img || img.tagName !== 'IMG' || !img.hasAttribute('data-fallback') || !global.TRAVEL) return;
+    var d = byId(global.TRAVEL.DESTINATIONS, img.getAttribute('data-fallback'));
+    if (d && global.Scene) img.outerHTML = Scene.render(d, img.alt);
+  }, true);
+
+  /* Label rute dari Jakarta ke bandara gerbang, mis. CGK → SOQ. */
+  var PLANE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  function airport(d) {
+    var m = /\(([A-Z]{3})\)/.exec(d.gateway || '');
+    return m ? m[1] : '';
+  }
+  function route(d, cls) {
+    var code = airport(d);
+    if (!code) return '';
+    return '<span class="route ' + (cls || '') + '" title="Penerbangan dari Jakarta (CGK) ke ' + esc(d.gateway.split(',')[0]) + '">' +
+      '<span class="visually-hidden">Rute penerbangan: </span>CGK' + PLANE + code + '</span>';
+  }
+
   function initShell() {
     var year = document.querySelector('[data-year]');
     if (year) year.textContent = new Date().getFullYear();
@@ -119,7 +166,8 @@
 
   global.App = {
     store: store, saved: saved, rupiah: rupiah, rupiahShort: rupiahShort, daysLabel: daysLabel,
-    esc: esc, normalize: normalize, byId: byId, SAVE_ICON: SAVE_ICON
+    esc: esc, normalize: normalize, byId: byId, SAVE_ICON: SAVE_ICON,
+    photo: photo, photoUrl: photoUrl, photoPage: photoPage, route: route, airport: airport
   };
   document.addEventListener('DOMContentLoaded', initShell);
 })(this);
