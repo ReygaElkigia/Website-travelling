@@ -556,6 +556,552 @@
         'Berpakaian sopan di luar area pantai, terutama saat melewati desa.'
       ],
       scene: { type: 'pantai', palette: ['#8fd3ea', '#e6f6f4', '#fff6da', '#3f7a52', '#2f6a46', '#1f4f34', '#2bb6c0'], sun: [80, 52] }
+    },
+    {
+      id: 'perth',
+      name: 'Perth & Rottnest',
+      place: 'Australia Barat',
+      country: 'Australia',
+      region: 'australia',
+      categories: ['kota', 'pantai', 'satwa'],
+      tagline: 'Kota tepi sungai yang cerah, pantai Samudra Hindia, dan quokka.',
+      summary: 'Perth adalah kota besar Australia yang paling dekat dengan Indonesia, cerah hampir sepanjang tahun dan berdiri di tepi Sungai Swan. Pantai-pantainya menghadap Samudra Hindia, Fremantle punya pelabuhan tua dan pasar, dan setengah jam dengan feri, Pulau Rottnest dihuni quokka, marsupial kecil yang tampak selalu tersenyum.',
+      bestTime: 'September–November, Maret–Mei',
+      bestTimeNote: 'Hangat tanpa terik musim panas. Desember–Februari panas dan kering; Juni–Agustus sejuk dan lebih sering hujan.',
+      days: [4, 5],
+      gateway: 'Bandara Perth (PER)',
+      access: 'Kereta dari bandara ke pusat kota sekitar 20 menit. Feri ke Rottnest dari Fremantle sekitar 30 menit. Pinnacles di Taman Nasional Nambung sekitar 2,5 jam ke utara dengan mobil.',
+      visa: AUS,
+      currency: 'Dolar Australia (AUD)',
+      flight: 'Penerbangan langsung sekitar 4,5–5 jam',
+      cost: { hemat: 1600000, sedang: 3200000, nyaman: 7000000 },
+      highlights: [
+        { title: 'Pulau Rottnest', text: 'Bersepeda keliling pulau, snorkeling di teluk jernih, dan bertemu quokka.' },
+        { title: 'Kings Park', text: 'Taman luas di bukit dengan jembatan kanopi dan pemandangan kota serta sungai.' },
+        { title: 'Fremantle', text: 'Kota pelabuhan dengan pasar akhir pekan, penjara tua, dan kedai di tepi laut.' },
+        { title: 'Pinnacles', text: 'Ribuan pilar batu kapur di tengah gurun pasir kuning.' }
+      ],
+      itinerary: [
+        'Tiba, sore di Kings Park.',
+        'Feri ke Rottnest, bersepeda keliling pulau.',
+        'Fremantle dan pantai Cottesloe saat senja.',
+        'Perjalanan sehari ke Pinnacles dan bukit pasir Lancelin.',
+        'Swan Valley atau Elizabeth Quay, lalu pulang.'
+      ],
+      tips: [
+        'Jangan menyentuh atau memberi makan quokka; satwa ini dilindungi dan ada dendanya.',
+        'Matahari Australia sangat terik; pakai tabir surya dan topi, bahkan saat berawan.',
+        'Pesan feri dan sewa sepeda Rottnest sekaligus agar lebih hemat.'
+      ],
+      photo: { path: '4/4e/Swanbourne_Beach%2C_Perth%2C_Australia_%28Unsplash%29.jpg', w: 5184, by: 'Josh Jones', license: 'CC0' },
+      scene: { type: 'skyline', palette: ['#8ec3e6', '#e4f0f5', '#fff4da', '#b8c0c8', '#6a7686', '#3e4858', '#2f8fb8'], sun: [300, 56], water: true }
+    },
+    {
+      id: 'gold-coast',
+      name: 'Gold Coast & Brisbane',
+      place: 'Queensland, Australia',
+      country: 'Australia',
+      region: 'australia',
+      categories: ['pantai', 'kota', 'satwa'],
+      tagline: 'Pantai selancar, taman hiburan, dan koala di negara bagian yang cerah.',
+      summary: 'Gold Coast adalah barisan pantai selancar sepanjang puluhan kilometer dengan gedung tinggi Surfers Paradise di belakangnya, ditambah taman-taman hiburan besar. Satu jam ke utara, Brisbane adalah kota sungai yang santai dengan South Bank dan suaka koala, sementara di pedalaman ada hutan hujan Lamington dan Springbrook.',
+      bestTime: 'April–Oktober',
+      bestTimeNote: 'Hangat, cerah, dan tidak terlalu lembap. Desember–Februari panas, lembap, dan sering hujan badai sore.',
+      days: [4, 6],
+      gateway: 'Bandara Gold Coast (OOL) atau Brisbane (BNE)',
+      access: 'Kereta dari Bandara Brisbane ke Gold Coast sekitar 1,5 jam; trem G:link melayani sepanjang pantai Gold Coast. Hutan hujan di pedalaman paling mudah dengan mobil atau tur.',
+      visa: AUS,
+      currency: 'Dolar Australia (AUD)',
+      flight: 'Transit (mis. lewat Bali atau Sydney), total sekitar 8–11 jam',
+      cost: { hemat: 1700000, sedang: 3300000, nyaman: 7500000 },
+      highlights: [
+        { title: 'Surfers Paradise dan Burleigh Heads', text: 'Pantai selancar dengan jalur jalan kaki di tanjung berhutan.' },
+        { title: 'Taman hiburan', text: 'Movie World, Sea World, dan Dreamworld berdekatan di utara Gold Coast.' },
+        { title: 'Lone Pine Koala Sanctuary', text: 'Suaka koala tertua di dunia di pinggir Brisbane, dengan kanguru yang bisa diberi makan.' },
+        { title: 'Springbrook', text: 'Hutan hujan purba dengan air terjun dan gua cacing bercahaya.' }
+      ],
+      itinerary: [
+        'Tiba di Brisbane, South Bank dan tepi sungai.',
+        'Lone Pine Koala Sanctuary, lanjut ke Gold Coast.',
+        'Pantai Surfers Paradise dan dek observasi SkyPoint.',
+        'Taman hiburan seharian.',
+        'Springbrook dan Natural Bridge, malam melihat cacing bercahaya.',
+        'Burleigh Heads pagi, lalu pulang.'
+      ],
+      tips: [
+        'Berenanglah di antara bendera merah-kuning yang dijaga penjaga pantai.',
+        'Tiket terusan beberapa taman hiburan jauh lebih hemat daripada tiket satuan.',
+        'Pantai Australia punya arus balik kuat; jangan berenang sendirian di pantai tak dijaga.'
+      ],
+      photo: { path: 'a/aa/Gold_Coast_skyline_%28Unsplash%29.jpg', w: 5000, by: 'Jordan Gellie', license: 'CC0' },
+      scene: { type: 'skyline', palette: ['#8fd0ea', '#e2f4f6', '#fff6da', '#d6d2c8', '#9a9a94', '#6a6a66', '#2fb0c4'], sun: [80, 56], water: true }
+    },
+    {
+      id: 'kangaroo-island',
+      name: 'Adelaide & Kangaroo Island',
+      place: 'Australia Selatan',
+      country: 'Australia',
+      region: 'australia',
+      categories: ['satwa', 'pantai'],
+      tagline: 'Pulau satwa liar, batu ajaib di tebing, dan kebun anggur di dekat kota.',
+      summary: 'Kangaroo Island adalah pulau besar di lepas pantai Australia Selatan yang sepertiganya taman nasional. Kanguru, koala, singa laut, dan echidna hidup bebas di sini, dan di tebing selatannya berdiri Remarkable Rocks, batu granit yang dipahat angin. Adelaide, kota taman yang tenang, menjadi titik berangkatnya.',
+      bestTime: 'Oktober–April',
+      bestTimeNote: 'Hangat dan kering. Musim dingin sejuk dan berangin, tetapi satwa tetap mudah dilihat.',
+      days: [4, 5],
+      gateway: 'Bandara Adelaide (ADL)',
+      access: 'Dari Adelaide ke Cape Jervis sekitar 2 jam dengan mobil, lalu feri 45 menit ke Penneshaw. Pulau ini luas; perlu mobil atau ikut tur. Ada juga penerbangan singkat ke Kingscote.',
+      visa: AUS,
+      currency: 'Dolar Australia (AUD)',
+      flight: 'Transit, total sekitar 9–12 jam',
+      cost: { hemat: 1800000, sedang: 3500000, nyaman: 8000000 },
+      highlights: [
+        { title: 'Seal Bay', text: 'Berjalan di pantai di antara koloni singa laut Australia dengan pemandu.' },
+        { title: 'Remarkable Rocks', text: 'Batu granit raksasa berbentuk aneh di atas tebing laut.' },
+        { title: 'Admirals Arch', text: 'Lengkungan batu di tepi laut tempat anjing laut berbulu berjemur.' },
+        { title: 'Kawasan anggur Barossa', text: 'Lembah kebun anggur dan restoran sekitar satu jam dari Adelaide.' }
+      ],
+      itinerary: [
+        'Tiba di Adelaide, Central Market dan Glenelg.',
+        'Ke Kangaroo Island lewat feri, sore di Penneshaw.',
+        'Seal Bay dan Little Sahara.',
+        'Flinders Chase: Remarkable Rocks dan Admirals Arch.',
+        'Kembali ke Adelaide dan pulang.'
+      ],
+      tips: [
+        'Hindari mengemudi saat senja dan malam; banyak kanguru menyeberang jalan.',
+        'Pesan feri dan penginapan pulau lebih dulu, terutama di libur sekolah Australia.',
+        'Isi bensin di kota; pom bensin di pulau sedikit dan berjauhan.'
+      ],
+      photo: { path: '5/50/Cute_Kangaroo_1_%28Unsplash%29.jpg', w: 3840, by: 'Mark Galer', license: 'CC0' },
+      scene: { type: 'granit', palette: ['#8ec3e6', '#e4f0f5', '#fff4da', '#d98a4a', '#b8683a', '#e9dcc0', '#2f8fb0'], sun: [300, 56] }
+    },
+    {
+      id: 'kakadu',
+      name: 'Darwin & Kakadu',
+      place: 'Northern Territory, Australia',
+      country: 'Australia',
+      region: 'australia',
+      categories: ['satwa', 'budaya', 'gunung'],
+      tagline: 'Lukisan batu Aborigin, buaya muara, dan air terjun di tebing batu.',
+      summary: 'Kakadu adalah taman nasional terbesar di Australia dan Situs Warisan Dunia untuk alam sekaligus budaya. Tebing batu pasirnya menyimpan lukisan Aborigin berusia ribuan tahun, rawa-rawanya dihuni buaya muara dan burung, dan di musim kering air terjun Jim Jim dan Twin Falls bisa dicapai. Darwin, kota tropis terdekat dengan Indonesia, menjadi gerbangnya.',
+      bestTime: 'Mei–September',
+      bestTimeNote: 'Musim kering, jalan dan air terjun dibuka. November–April musim hujan; banyak jalan ditutup, tetapi air terjun paling deras dilihat dari udara.',
+      days: [4, 5],
+      gateway: 'Bandara Darwin (DRW)',
+      access: 'Darwin–Kakadu sekitar 3 jam dengan mobil. Jalan ke beberapa air terjun hanya bisa dilalui mobil 4x4 atau tur. Taman Nasional Litchfield sekitar 1,5 jam dari Darwin.',
+      visa: AUS,
+      currency: 'Dolar Australia (AUD)',
+      flight: 'Transit lewat Bali atau Singapura, total sekitar 5–8 jam',
+      cost: { hemat: 1800000, sedang: 3600000, nyaman: 8500000 },
+      highlights: [
+        { title: 'Ubirr dan Nourlangie', text: 'Galeri lukisan batu Aborigin dan pemandangan dataran banjir saat senja.' },
+        { title: 'Kapal Yellow Water', text: 'Menyusuri rawa bersama buaya muara dan ratusan burung.' },
+        { title: 'Jim Jim dan Twin Falls', text: 'Air terjun di dinding tebing batu pasir yang dicapai dengan 4x4.' },
+        { title: 'Litchfield', text: 'Kolam renang alami di kaki air terjun dan gundukan sarang rayap raksasa.' }
+      ],
+      itinerary: [
+        'Tiba di Darwin, senja di Mindil Beach Market.',
+        'Litchfield: Wangi Falls dan Florence Falls.',
+        'Ke Kakadu, senja di Ubirr.',
+        'Kapal Yellow Water pagi, Nourlangie siang.',
+        'Kembali ke Darwin dan pulang.'
+      ],
+      tips: [
+        'Jangan berenang di sungai atau rawa kecuali di tempat yang ditandai aman; buaya muara ada di mana-mana.',
+        'Taman Kakadu memungut tiket masuk; beli daring sebelum datang.',
+        'Hormati situs budaya Aborigin dan aturan larangan memotret di tempat tertentu.'
+      ],
+      photo: { path: 'f/ff/Nourlangie_Rock_Art_1.jpg', w: 1600, by: 'Saint', license: 'CC0' },
+      scene: { type: 'airterjun', palette: ['#9cc8e6', '#eaf0e6', '#fff4d6', '#b9764a', '#9a5a32', '#6a3e22', '#5f8a7a'], sun: [80, 56], kota: false }
+    },
+    {
+      id: 'whitsundays',
+      name: 'Whitsundays',
+      place: 'Queensland, Australia',
+      country: 'Australia',
+      region: 'australia',
+      categories: ['pantai', 'laut'],
+      tagline: 'Pasir silika putih bersih dan laguna yang berpusar di Whitehaven.',
+      summary: 'Kepulauan Whitsunday adalah 74 pulau di tengah Great Barrier Reef. Whitehaven Beach terkenal dengan pasir silika yang sangat putih dan halus, dan dari titik pandang Hill Inlet, pasir dan air pasang membentuk pusaran warna toska. Hari-hari di sini diisi berlayar, snorkeling, dan penerbangan wisata di atas Heart Reef.',
+      bestTime: 'Juni–Oktober',
+      bestTimeNote: 'Kering dan hangat dengan laut tenang. November–Mei musim ubur-ubur, sehingga perlu baju renang pelindung; Januari–Maret ada risiko siklon.',
+      days: [3, 5],
+      gateway: 'Bandara Whitsunday Coast, Proserpine (PPP) atau Hamilton Island (HTI)',
+      access: 'Dari Proserpine ke Airlie Beach sekitar 40 menit. Kapal ke pulau dan Whitehaven berangkat dari Airlie Beach; Hamilton Island punya bandara dan resor sendiri.',
+      visa: AUS,
+      currency: 'Dolar Australia (AUD)',
+      flight: 'Transit, total sekitar 11–14 jam',
+      cost: { hemat: 2000000, sedang: 4000000, nyaman: 10000000 },
+      highlights: [
+        { title: 'Whitehaven Beach', text: 'Pantai pasir silika putih sepanjang tujuh kilometer.' },
+        { title: 'Hill Inlet', text: 'Titik pandang di atas pusaran pasir dan air toska saat air surut.' },
+        { title: 'Heart Reef', text: 'Terumbu berbentuk hati yang hanya bisa dilihat dari pesawat atau helikopter.' },
+        { title: 'Berlayar semalam', text: 'Tidur di kapal layar dan snorkeling di teluk-teluk sepi.' }
+      ],
+      itinerary: [
+        'Tiba di Airlie Beach, sore di laguna kota.',
+        'Kapal ke Whitehaven dan Hill Inlet.',
+        'Snorkeling di terumbu luar atau penerbangan wisata ke Heart Reef.',
+        'Bersantai di Airlie atau berlayar semalam.',
+        'Pulang.'
+      ],
+      tips: [
+        'Pakai stinger suit saat snorkeling di musim ubur-ubur; operator tur biasanya menyediakannya.',
+        'Datang ke Hill Inlet saat air surut untuk pola pusaran terbaik; tanyakan jadwalnya ke operator.',
+        'Pakai tabir surya ramah terumbu karang.'
+      ],
+      photo: { path: '5/52/Plage_Whitesunday_island.jpg', w: 5882, by: 'Grizzy Kret', license: 'Domain publik' },
+      scene: { type: 'lagun', palette: ['#8fd3ee', '#e2f6f6', '#fff6da', '#4f8a5a', '#45c3c9', '#fbf8f0', '#1fb0c8'], sun: [300, 52] }
+    },
+    {
+      id: 'auckland',
+      name: 'Auckland & Waiheke',
+      place: 'Pulau Utara, Selandia Baru',
+      country: 'Selandia Baru',
+      region: 'selandia-baru',
+      categories: ['kota', 'pantai'],
+      tagline: 'Kota layar di antara dua pelabuhan dan bukit-bukit gunung api.',
+      summary: 'Auckland adalah kota terbesar Selandia Baru, dibangun di atas puluhan bukit bekas gunung api di antara dua pelabuhan. Sky Tower menjulang di atas dermaga penuh kapal layar, Mount Eden memberi pemandangan seluruh kota, dan 40 menit dengan feri, Pulau Waiheke menawarkan pantai, kebun anggur, dan jalur kaki di pesisir.',
+      bestTime: 'November–April',
+      bestTimeNote: 'Musim panas yang hangat. Musim dingin sejuk dan lembap, tetapi jarang sangat dingin.',
+      days: [3, 4],
+      gateway: 'Bandara Auckland (AKL)',
+      access: 'Bus SkyDrive dari bandara ke pusat kota sekitar 45 menit. Feri ke Waiheke dan Devonport berangkat dari dermaga pusat kota.',
+      visa: NZ,
+      currency: 'Dolar Selandia Baru (NZD)',
+      flight: 'Transit, total sekitar 12–15 jam',
+      cost: { hemat: 1700000, sedang: 3300000, nyaman: 7500000 },
+      highlights: [
+        { title: 'Sky Tower', text: 'Menara setinggi 328 meter dengan dek pandang di atas pelabuhan.' },
+        { title: 'Mount Eden', text: 'Kawah gunung api di tengah kota dengan pemandangan 360 derajat.' },
+        { title: 'Pulau Waiheke', text: 'Pantai, kebun anggur, dan jalur pesisir 40 menit dengan feri.' },
+        { title: 'Pantai Piha', text: 'Pantai pasir hitam dan ombak besar di pesisir barat.' }
+      ],
+      itinerary: [
+        'Tiba, Viaduct Harbour dan Sky Tower.',
+        'Mount Eden dan Museum Auckland dengan koleksi Māori.',
+        'Feri ke Waiheke seharian.',
+        'Pantai Piha atau Devonport, lalu lanjut ke Rotorua atau pulang.'
+      ],
+      tips: [
+        'Cuaca Auckland bisa berganti beberapa kali sehari; bawa jaket ringan.',
+        'Kartu AT HOP lebih hemat untuk bus, kereta, dan feri.',
+        'Selandia Baru ketat soal karantina; laporkan makanan di kartu kedatangan.'
+      ],
+      photo: { path: '3/37/New_Zealand%2C_Auckland_%28Unsplash%29.jpg', w: 3264, by: 'Henry McIntosh', license: 'CC0' },
+      scene: { type: 'skyline', palette: ['#9cc4e2', '#e4eff6', '#fff5dc', '#a8b4be', '#5f6f7a', '#3a4650', '#3f8fb0'], sun: [80, 56], water: true }
+    },
+    {
+      id: 'wellington',
+      name: 'Wellington',
+      place: 'Pulau Utara, Selandia Baru',
+      country: 'Selandia Baru',
+      region: 'selandia-baru',
+      categories: ['kota', 'budaya'],
+      tagline: 'Ibu kota kecil yang berangin, kereta gantung merah, dan museum nasional.',
+      summary: 'Wellington adalah ibu kota Selandia Baru yang padat dan mudah dijelajahi dengan berjalan kaki, terselip di antara bukit dan pelabuhan. Kereta gantung merah naik ke kebun raya, Te Papa memamerkan sejarah dan budaya Māori, dan studio efek film di Miramar membuat kota ini terkenal di kalangan penggemar film.',
+      bestTime: 'Desember–Maret',
+      bestTimeNote: 'Musim panas yang paling cerah. Kota ini terkenal berangin sepanjang tahun.',
+      days: [2, 3],
+      gateway: 'Bandara Wellington (WLG)',
+      access: 'Bus Airport Express ke pusat kota sekitar 25 menit. Kereta Northern Explorer dari Auckland sekitar 11 jam; feri Interislander ke Picton di Pulau Selatan sekitar 3,5 jam.',
+      visa: NZ,
+      currency: 'Dolar Selandia Baru (NZD)',
+      flight: 'Transit, total sekitar 14–17 jam',
+      cost: { hemat: 1600000, sedang: 3200000, nyaman: 7000000 },
+      highlights: [
+        { title: 'Te Papa Tongarewa', text: 'Museum nasional dengan koleksi Māori, alam, dan sejarah; masuknya gratis.' },
+        { title: 'Kereta gantung Wellington', text: 'Kereta merah ke kebun raya dan observatorium dengan pemandangan kota.' },
+        { title: 'Mount Victoria', text: 'Bukit di tepi kota dengan pemandangan pelabuhan.' },
+        { title: 'Weta Workshop', text: 'Tur studio efek dan properti film di Miramar.' }
+      ],
+      itinerary: [
+        'Tiba, tepi pelabuhan dan Te Papa.',
+        'Kereta gantung, kebun raya, dan Cuba Street.',
+        'Weta Workshop dan Mount Victoria, lalu lanjut atau pulang.'
+      ],
+      tips: [
+        'Bawa jaket tahan angin; Wellington adalah salah satu kota paling berangin di dunia.',
+        'Kota ini kecil; sebagian besar tempat bisa dicapai dengan berjalan kaki.',
+        'Feri Interislander menyusuri Marlborough Sounds dan cocok untuk lanjut ke Pulau Selatan.'
+      ],
+      photo: { path: '1/1c/Wellington%2C_New_Zealand_%28Unsplash%29.jpg', w: 3021, by: 'Pat Ho', license: 'CC0' },
+      scene: { type: 'lisbon', palette: ['#9cc4e2', '#e4eff6', '#fff5dc', '#e8dcc8', '#c9604a', '#8a4a32', '#3f8fb0'], sun: [300, 56], bridge: false }
+    },
+    {
+      id: 'tongariro',
+      name: 'Tongariro',
+      place: 'Pulau Utara, Selandia Baru',
+      country: 'Selandia Baru',
+      region: 'selandia-baru',
+      categories: ['gunung', 'danau'],
+      tagline: 'Pendakian satu hari melintasi kawah dan danau zamrud.',
+      summary: 'Taman Nasional Tongariro adalah taman nasional tertua di Selandia Baru, dengan tiga gunung api aktif yang dianggap suci oleh suku Māori. Tongariro Alpine Crossing, pendakian sekitar 19 km dalam satu hari, melewati kawah merah, padang lava, dan Danau Emerald yang berwarna hijau toska. Danau Taupō yang luas ada di dekatnya.',
+      bestTime: 'Desember–April',
+      bestTimeNote: 'Jalur bebas salju. Di luar musim panas, pendakian butuh perlengkapan dan pemandu musim dingin.',
+      days: [2, 3],
+      gateway: 'Bandara Taupō (TUO) atau Auckland (AKL)',
+      access: 'Auckland–Tongariro sekitar 4,5 jam dengan mobil. Jalur Alpine Crossing satu arah, jadi pesan shuttle dari Taupō, Turangi, atau National Park Village.',
+      visa: NZ,
+      currency: 'Dolar Selandia Baru (NZD)',
+      flight: 'Transit, total sekitar 13–16 jam',
+      cost: { hemat: 1500000, sedang: 3000000, nyaman: 6500000 },
+      highlights: [
+        { title: 'Tongariro Alpine Crossing', text: 'Pendakian 7–8 jam melintasi Kawah Merah dan Danau Emerald.' },
+        { title: 'Gunung Ngauruhoe', text: 'Kerucut gunung api sempurna yang menjulang di samping jalur.' },
+        { title: 'Danau Taupō', text: 'Danau terbesar Selandia Baru, dengan ukiran Māori di tebing Mine Bay.' },
+        { title: 'Air Terjun Huka', text: 'Air sungai biru toska yang menyembur dari celah sempit dekat Taupō.' }
+      ],
+      itinerary: [
+        'Tiba di Taupō, Air Terjun Huka dan tepi danau.',
+        'Tongariro Alpine Crossing seharian.',
+        'Kapal ke ukiran Mine Bay, lalu lanjut ke Rotorua atau Wellington.'
+      ],
+      tips: [
+        'Cek cuaca pagi hari; pendakian sering dibatalkan saat angin kencang atau berkabut.',
+        'Bawa air yang cukup, jaket hangat, dan tahan air; cuaca di gunung cepat berubah.',
+        'Hormati gunung yang dianggap suci: jangan mendaki ke puncak Ngauruhoe.'
+      ],
+      photo: { path: '0/05/Opening_in_the_Spring_%28Unsplash%29.jpg', w: 5472, by: 'Daniel Chen', license: 'CC0' },
+      scene: { type: 'gunung', palette: ['#9cc4e2', '#e4eff6', '#fff5dc', '#8a7f78', '#6a5f5a', '#4a4240', '#2fb8a8'], sun: [80, 56] }
+    },
+    {
+      id: 'abel-tasman',
+      name: 'Abel Tasman',
+      place: 'Pulau Selatan, Selandia Baru',
+      country: 'Selandia Baru',
+      region: 'selandia-baru',
+      categories: ['pantai', 'satwa'],
+      tagline: 'Pantai pasir keemasan, kayak di teluk jernih, dan jalur hutan pesisir.',
+      summary: 'Taman Nasional Abel Tasman adalah taman nasional terkecil di Selandia Baru, tetapi juga salah satu yang paling cerah. Jalur pesisirnya melewati teluk-teluk berpasir keemasan dan air toska, dan bisa digabung dengan naik kayak dan water taxi. Anjing laut berbulu sering berjemur di batu-batu di sekitar Tonga Island.',
+      bestTime: 'Desember–Maret',
+      bestTimeNote: 'Musim panas yang hangat untuk berenang dan kayak. Musim semi dan gugur lebih sepi dan tetap nyaman untuk mendaki.',
+      days: [3, 4],
+      gateway: 'Bandara Nelson (NSN)',
+      access: 'Nelson–Kaiteriteri atau Marahau sekitar 1 jam dengan mobil. Water taxi mengantar ke berbagai teluk, jadi kamu bisa berjalan satu arah lalu dijemput.',
+      visa: NZ,
+      currency: 'Dolar Selandia Baru (NZD)',
+      flight: 'Transit dua kali, total sekitar 15–18 jam',
+      cost: { hemat: 1600000, sedang: 3200000, nyaman: 7000000 },
+      highlights: [
+        { title: 'Jalur Pesisir Abel Tasman', text: 'Salah satu Great Walks Selandia Baru, bisa dijalani sebagian dalam sehari.' },
+        { title: 'Kayak laut', text: 'Mendayung di teluk jernih dan melihat anjing laut berbulu.' },
+        { title: 'Split Apple Rock', text: 'Batu granit bulat yang terbelah rapi di tengah laut.' },
+        { title: 'Nelson', text: 'Kota cerah dengan pasar seni akhir pekan dan kebun anggur di sekitarnya.' }
+      ],
+      itinerary: [
+        'Tiba di Nelson, ke Kaiteriteri.',
+        'Water taxi ke Bark Bay, berjalan kembali lewat Anchorage.',
+        'Kayak setengah hari di sekitar Tonga Island.',
+        'Kembali ke Nelson dan pulang atau lanjut.'
+      ],
+      tips: [
+        'Pesan pondok dan perkemahan di jalur lewat situs resmi DOC jauh hari untuk musim panas.',
+        'Beberapa penyeberangan di jalur hanya bisa dilalui saat air surut; cek tabel pasang.',
+        'Bawa obat nyamuk untuk sandfly di pantai.'
+      ],
+      photo: { path: 'b/be/Abel_Tasman%2C_najmanji_nacionalni_park_Aotearoe.jpg', w: 5152, by: 'August Dominus', license: 'CC0' },
+      scene: { type: 'pantai', palette: ['#8fd0ea', '#e2f4f6', '#fff6da', '#e8cf98', '#4f7a4a', '#2f5a2e', '#2fb0b8'], sun: [300, 56], palms: false }
+    },
+    {
+      id: 'bay-of-islands',
+      name: 'Bay of Islands',
+      place: 'Northland, Selandia Baru',
+      country: 'Selandia Baru',
+      region: 'selandia-baru',
+      categories: ['pantai', 'laut', 'budaya'],
+      tagline: 'Teluk dengan 144 pulau, lumba-lumba, dan tempat lahirnya Selandia Baru modern.',
+      summary: 'Bay of Islands adalah teluk subtropis berisi 144 pulau di ujung utara Selandia Baru. Kapal membawa pengunjung ke Hole in the Rock dan melihat lumba-lumba, sementara kota kecil Paihia dan Russell punya suasana pesisir yang santai. Di Waitangi, Perjanjian Waitangi antara suku Māori dan Inggris ditandatangani pada 1840.',
+      bestTime: 'Desember–April',
+      bestTimeNote: 'Hangat dan cerah untuk berlayar. Musim dingin sejuk dan lebih sepi.',
+      days: [3, 4],
+      gateway: 'Bandara Kerikeri (KKE) atau Auckland (AKL)',
+      access: 'Auckland–Paihia sekitar 3,5 jam dengan mobil atau bus. Feri kecil menghubungkan Paihia dan Russell dalam 15 menit.',
+      visa: NZ,
+      currency: 'Dolar Selandia Baru (NZD)',
+      flight: 'Transit, total sekitar 13–16 jam',
+      cost: { hemat: 1500000, sedang: 3000000, nyaman: 7000000 },
+      highlights: [
+        { title: 'Hole in the Rock', text: 'Kapal menembus lubang di pulau karang di mulut teluk.' },
+        { title: 'Waitangi Treaty Grounds', text: 'Situs Perjanjian Waitangi dengan rumah pertemuan Māori dan waka perang raksasa.' },
+        { title: 'Russell', text: 'Kota tepi laut bersejarah dengan gereja dan bangunan kayu tua.' },
+        { title: 'Lumba-lumba', text: 'Lumba-lumba hidung botol sering terlihat di teluk sepanjang tahun.' }
+      ],
+      itinerary: [
+        'Tiba di Paihia, sore di pantai.',
+        'Kapal ke Hole in the Rock dan melihat lumba-lumba.',
+        'Waitangi Treaty Grounds, sore feri ke Russell.',
+        'Kembali ke Auckland dan pulang.'
+      ],
+      tips: [
+        'Tiket Waitangi termasuk tur berpemandu dan pertunjukan budaya; luangkan setengah hari.',
+        'Berenang bersama lumba-lumba diatur ketat untuk melindunginya; ikuti aturan operator.',
+        'Kunjungan ke Cape Reinga di ujung utara bisa ditambah lewat tur sehari.'
+      ],
+      photo: { path: 'b/b1/Paihia_from_the_water.jpg', w: 4896, by: 'Pseudopanax at English Wikipedia', license: 'Domain publik' },
+      scene: { type: 'lagun', palette: ['#8ec3e6', '#e4f0f5', '#fff4da', '#4f7a5a', '#3fa8b4', '#e9e0c8', '#1f8fb0'], sun: [80, 52], peak: true, palms: false }
+    },
+    {
+      id: 'moorea',
+      name: 'Tahiti & Moorea',
+      place: 'Polinesia Prancis',
+      country: 'Polinesia Prancis',
+      region: 'kepulauan-pasifik',
+      categories: ['pantai', 'laut', 'gunung'],
+      tagline: 'Puncak gunung bergerigi di atas laguna toska.',
+      summary: 'Tahiti adalah pulau utama Polinesia Prancis, dengan pasar Papeete dan pantai pasir hitam. Setengah jam dengan feri, Moorea punya puncak-puncak vulkanik bergerigi yang menjulang di atas laguna toska, teluk Cook dan Ōpūnohu yang dalam, serta kebun nanas di lembahnya. Moorea sering menjadi pilihan yang lebih terjangkau daripada Bora Bora.',
+      bestTime: 'Mei–Oktober',
+      bestTimeNote: 'Musim kering dan sejuk. Juli–Oktober musim paus bungkuk. November–April lembap dan hujan.',
+      days: [5, 7],
+      gateway: 'Bandara Faa’a, Papeete (PPT)',
+      access: 'Feri Papeete–Moorea sekitar 30–45 menit. Di Moorea, sewa mobil atau skuter untuk keliling pulau sekitar 60 km.',
+      visa: 'Polinesia Prancis memiliki aturan masuk sendiri yang berbeda dari Schengen. ' + ask('Prancis'),
+      currency: 'Franc CFP (XPF)',
+      flight: 'Transit dua kali atau lebih, total sekitar 22–28 jam',
+      cost: { hemat: 3000000, sedang: 6000000, nyaman: 18000000 },
+      highlights: [
+        { title: 'Belvedere Lookout', text: 'Titik pandang di atas Teluk Cook dan Ōpūnohu di antara puncak gunung.' },
+        { title: 'Snorkeling di laguna', text: 'Berenang bersama pari dan hiu karang di laguna dangkal.' },
+        { title: 'Musim paus', text: 'Melihat paus bungkuk dan anaknya di luar terumbu pada Juli–Oktober.' },
+        { title: 'Pasar Papeete', text: 'Pasar tertutup dengan buah tropis, mutiara hitam, dan kerajinan.' }
+      ],
+      itinerary: [
+        'Tiba di Papeete, pasar dan tepi pelabuhan.',
+        'Feri ke Moorea, sore di pantai.',
+        'Keliling pulau dan Belvedere Lookout.',
+        'Snorkeling laguna bersama pari.',
+        'Mendaki ke Magic Mountain atau bersantai.',
+        'Kembali ke Tahiti, pantai Teahupo’o atau air terjun.',
+        'Pulang.'
+      ],
+      tips: [
+        'Harga di Polinesia Prancis mahal; belanja di supermarket dan roulotte (warung truk) untuk berhemat.',
+        'Menginap di pension keluarga jauh lebih terjangkau daripada resor bungalo di atas air.',
+        'Pakai sepatu air di laguna karena karang dan bulu babi.'
+      ],
+      photo: { path: '3/37/RB_20180123_Moorea-5.jpg', w: 5077, by: 'Monster4711', license: 'CC0' },
+      scene: { type: 'lagun', palette: ['#8ed0ee', '#e4f5f6', '#fff6dc', '#2f5a3a', '#45c3c9', '#f6eed8', '#1aa3c4'], sun: [300, 50], peak: true }
+    },
+    {
+      id: 'kaledonia-baru',
+      name: 'Kaledonia Baru',
+      place: 'Nouméa dan Pulau Pines',
+      country: 'Kaledonia Baru',
+      region: 'kepulauan-pasifik',
+      categories: ['laut', 'pantai', 'budaya'],
+      tagline: 'Laguna terbesar di dunia, rasa Prancis, dan budaya Kanak.',
+      summary: 'Kaledonia Baru dikelilingi salah satu laguna terbesar di dunia, Situs Warisan Dunia dengan terumbu karang yang sangat beragam. Nouméa memadukan kafe ala Prancis dengan pantai kota, Pusat Budaya Tjibaou memperkenalkan budaya Kanak, dan Pulau Pines punya kolam alami dan pohon pinus kolom di tepi pantai pasir putih.',
+      bestTime: 'September–Desember',
+      bestTimeNote: 'Kering dan hangat. Januari–Maret musim siklon; Juni–Agustus sejuk dan musim paus di selatan.',
+      days: [5, 6],
+      gateway: 'Bandara La Tontouta, Nouméa (NOU)',
+      access: 'Bandara sekitar 45 menit dari Nouméa. Ke Pulau Pines dengan pesawat domestik sekitar 25 menit atau kapal sekitar 2,5 jam.',
+      visa: 'Kaledonia Baru memiliki aturan masuk sendiri yang berbeda dari Schengen. ' + ask('Prancis'),
+      currency: 'Franc CFP (XPF)',
+      flight: 'Transit (mis. lewat Sydney atau Brisbane), total sekitar 12–16 jam',
+      cost: { hemat: 2000000, sedang: 4000000, nyaman: 10000000 },
+      highlights: [
+        { title: 'Pusat Budaya Tjibaou', text: 'Bangunan rancangan Renzo Piano yang terinspirasi rumah adat Kanak.' },
+        { title: 'Kolam alami Oro', text: 'Kolam air laut jernih terlindung di Pulau Pines untuk snorkeling.' },
+        { title: 'Amédée', text: 'Pulau mercusuar di tengah laguna, satu jam dengan kapal dari Nouméa.' },
+        { title: 'Anse Vata', text: 'Pantai kota Nouméa dengan kafe dan olahraga angin.' }
+      ],
+      itinerary: [
+        'Tiba di Nouméa, sore di Anse Vata.',
+        'Pusat Budaya Tjibaou dan pasar Port Moselle.',
+        'Kapal ke Pulau Amédée.',
+        'Terbang ke Pulau Pines, Teluk Kuto.',
+        'Kolam alami Oro.',
+        'Kembali ke Nouméa dan pulang.'
+      ],
+      tips: [
+        'Bahasa Prancis dipakai sehari-hari; beberapa kata dasar sangat membantu.',
+        'Harga cukup mahal; supermarket dan snack lokal lebih hemat daripada restoran.',
+        'Banyak toko tutup siang hari dan pada hari Minggu.'
+      ],
+      photo: { path: '2/2e/New_Caledonia_%28Isle_of_pines%29_%28Unsplash%29.jpg', w: 2048, by: 'Sébastien Jermer', license: 'CC0' },
+      scene: { type: 'laut', palette: ['#8fd0e6', '#e2f4f4', '#fff6da', '#5f8a6a', '#2f8a9a', '#0f5a7a', '#1fb0c8'], sun: [80, 40], turtle: true }
+    },
+    {
+      id: 'tonga',
+      name: 'Tonga',
+      place: 'Tongatapu dan Vava’u',
+      country: 'Tonga',
+      region: 'kepulauan-pasifik',
+      categories: ['laut', 'pantai', 'budaya'],
+      tagline: 'Berenang bersama paus bungkuk di kerajaan Polinesia terakhir.',
+      summary: 'Tonga adalah satu-satunya kerajaan di Pasifik yang tidak pernah dijajah, dengan budaya Polinesia yang masih kuat dan gereja-gereja yang penuh nyanyian di hari Minggu. Dari Juli sampai Oktober, paus bungkuk datang ke perairan Vava’u untuk melahirkan, dan Tonga termasuk sedikit tempat di dunia di mana kamu boleh berenang bersama mereka.',
+      bestTime: 'Juli–Oktober',
+      bestTimeNote: 'Musim paus bungkuk dan cuaca kering yang sejuk. November–April panas, lembap, dan musim siklon.',
+      days: [5, 7],
+      gateway: 'Bandara Fua’amotu, Tongatapu (TBU)',
+      access: 'Terbang lewat Auckland, Sydney, atau Fiji. Tongatapu–Vava’u sekitar 1 jam dengan pesawat domestik. Di Tongatapu, sewa mobil atau ikut tur keliling pulau.',
+      visa: ask('Tonga'),
+      currency: 'Pa’anga Tonga (TOP)',
+      flight: 'Transit dua kali atau lebih, total sekitar 16–22 jam',
+      cost: { hemat: 1800000, sedang: 3500000, nyaman: 8000000 },
+      highlights: [
+        { title: 'Berenang bersama paus', text: 'Bersama operator berizin di Vava’u, dalam kelompok kecil dan aturan ketat.' },
+        { title: 'Lubang semburan Mapu’a ’a Vaea', text: 'Ratusan semburan air laut dari karang di pesisir Tongatapu.' },
+        { title: 'Ha’amonga ’a Maui', text: 'Gerbang batu raksasa yang dibangun sekitar abad ke-13.' },
+        { title: 'Gua Swallows', text: 'Gua laut di Vava’u yang bisa dimasuki dengan kayak atau snorkeling.' }
+      ],
+      itinerary: [
+        'Tiba di Tongatapu.',
+        'Keliling pulau: lubang semburan dan Ha’amonga ’a Maui.',
+        'Terbang ke Vava’u.',
+        'Tur berenang bersama paus.',
+        'Tur paus kedua atau kayak ke Gua Swallows.',
+        'Pulau-pulau kecil di sekitar Vava’u.',
+        'Kembali ke Tongatapu dan pulang.'
+      ],
+      tips: [
+        'Hari Minggu sangat dihormati: hampir semua toko dan aktivitas tutup.',
+        'Pesan tur paus berbulan-bulan sebelumnya; jumlah perenang per paus dibatasi.',
+        'Berpakaian sopan, menutup bahu dan lutut, saat di desa dan kota.'
+      ],
+      scene: { type: 'pantai', palette: ['#8fd3ea', '#e6f6f4', '#fff6da', '#ece2c4', '#3f7a52', '#1f4f34', '#2bb6c0'], sun: [300, 52] }
+    },
+    {
+      id: 'kepulauan-cook',
+      name: 'Kepulauan Cook',
+      place: 'Rarotonga dan Aitutaki',
+      country: 'Kepulauan Cook',
+      region: 'kepulauan-pasifik',
+      categories: ['pantai', 'laut', 'gunung'],
+      tagline: 'Pulau gunung yang ramah dan salah satu laguna terindah di dunia.',
+      summary: 'Kepulauan Cook adalah negara kecil yang berasosiasi bebas dengan Selandia Baru. Rarotonga adalah pulau gunung hijau yang bisa dikelilingi dengan bus dalam waktu kurang dari satu jam, dengan pasar Punanga Nui dan jalur pendakian ke Te Rua Manga. Lima puluh menit terbang ke utara, laguna Aitutaki yang toska dengan pulau-pulau berpasir putih sering disebut salah satu yang terindah di dunia.',
+      bestTime: 'Mei–Oktober',
+      bestTimeNote: 'Musim kering yang sejuk. November–April lebih panas, lembap, dan musim siklon.',
+      days: [5, 7],
+      gateway: 'Bandara Internasional Rarotonga (RAR)',
+      access: 'Penerbangan internasional umumnya lewat Auckland. Di Rarotonga, bus keliling pulau berangkat searah dan berlawanan arah jarum jam. Aitutaki sekitar 50 menit dengan pesawat domestik.',
+      visa: 'Kepulauan Cook umumnya memberikan izin kunjungan saat tiba untuk turis dengan tiket pulang. Karena penerbangan biasanya lewat Auckland, cek juga ketentuan transit Selandia Baru.',
+      currency: 'Dolar Selandia Baru (NZD); ada juga koin dan uang kertas Kepulauan Cook',
+      flight: 'Transit dua kali atau lebih, total sekitar 16–22 jam',
+      cost: { hemat: 2000000, sedang: 4000000, nyaman: 10000000 },
+      highlights: [
+        { title: 'Laguna Aitutaki', text: 'Kapal laguna ke One Foot Island dan gosong pasir di air toska.' },
+        { title: 'Snorkeling Muri', text: 'Laguna dangkal dan tenang di sisi tenggara Rarotonga.' },
+        { title: 'Cross-Island Track', text: 'Pendakian melintasi pulau lewat batu Te Rua Manga.' },
+        { title: 'Pasar Punanga Nui', text: 'Pasar Sabtu pagi dengan makanan, musik, dan kerajinan lokal.' }
+      ],
+      itinerary: [
+        'Tiba di Rarotonga, sore di pantai Muri.',
+        'Bus keliling pulau dan snorkeling.',
+        'Cross-Island Track.',
+        'Terbang ke Aitutaki.',
+        'Kapal laguna dan One Foot Island.',
+        'Bersantai di Aitutaki.',
+        'Kembali ke Rarotonga dan pulang.'
+      ],
+      tips: [
+        'Datang ke gereja hari Minggu untuk mendengar nyanyian himne, berpakaian sopan.',
+        'Sewa skuter perlu SIM yang berlaku; beberapa jenis harus mengikuti tes setempat.',
+        'Bawa uang tunai NZD untuk pasar dan warung kecil.'
+      ],
+      photo: { path: 'c/c7/ISS021-E-17726_-_View_of_Aitutaki%2C_Cook_Islands.jpg', w: 4288, by: 'NASA, Stasiun Antariksa Internasional', license: 'Domain publik' },
+      scene: { type: 'lagun', palette: ['#8fd3ee', '#e2f6f6', '#fff6da', '#3f7a52', '#45c3c9', '#f6eed8', '#1fb0c8'], sun: [80, 52] }
     }
   ]);
 })(typeof module !== 'undefined' && module.exports ? require('../data.js') : this.TRAVEL);
