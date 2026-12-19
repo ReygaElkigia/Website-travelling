@@ -104,12 +104,14 @@
         mushroom(230, 172, 56, 40, p[4]) + mushroom(110, 178, 46, 34, p[4]) + mushroom(368, 176, 50, 38, p[4]) +
         mushroom(40, 232, 120, 88, p[5]) + mushroom(300, 240, 96, 70, p[5]);
     },
-    gunung: function (p, s, r, id) {
+    // sc.calm: gunung tanpa asap, untuk gunung yang tidak aktif.
+    gunung: function (p, s, r, id, sc) {
+      var puff = sc && sc.calm ? function () { return ''; } : smoke;
       return sun(p, s) +
-        '<path d="M250 150 L332 58 Q340 52 348 58 L430 150 Z" fill="' + p[3] + '" opacity=".8"/>' + smoke(344, 50, 0.7) +
+        '<path d="M250 150 L332 58 Q340 52 348 58 L430 150 Z" fill="' + p[3] + '" opacity=".8"/>' + puff(344, 50, 0.7) +
         ridge(r, 148, 22, 50, p[3]) +
         '<path d="M96 182 L170 118 Q200 128 230 118 L304 182 Z" fill="' + p[4] + '"/>' +
-        '<path d="M170 118 Q200 134 230 118 Q200 124 170 118Z" fill="' + p[5] + '"/>' + smoke(198, 112, 1) +
+        '<path d="M170 118 Q200 134 230 118 Q200 124 170 118Z" fill="' + p[5] + '"/>' + puff(198, 112, 1) +
         '<rect y="176" width="' + W + '" height="64" fill="' + p[6] + '"/>' +
         '<path d="M0 196 Q120 188 220 200 T400 194" stroke="#fff" stroke-opacity=".25" fill="none" stroke-width="2"/>' +
         '<path d="M0 214 Q140 206 260 218 T400 210" stroke="#fff" stroke-opacity=".2" fill="none" stroke-width="2"/>' +
@@ -157,9 +159,9 @@
       out += smoke(168, 150, 0.8).replace(/opacity=".5"/g, 'opacity=".18"');
       return out;
     },
-    kota: function (p, s, r, id) {
+    kota: function (p, s, r, id, sc) {
       return sun(p, s) +
-        '<path d="M190 150 L282 62 Q292 56 302 62 L410 150 Z" fill="' + p[3] + '"/>' + smoke(296, 54, 0.7) +
+        '<path d="M190 150 L282 62 Q292 56 302 62 L410 150 Z" fill="' + p[3] + '"/>' + (sc && sc.calm ? '' : smoke(296, 54, 0.7)) +
         ridge(r, 156, 14, 30, p[4]) +
         '<path d="M96 178 L150 146 L168 122 L232 122 L250 146 L304 178 Z" fill="' + p[5] + '"/>' +
         '<rect x="168" y="118" width="64" height="5" fill="' + p[5] + '"/>' +
@@ -400,7 +402,7 @@
         '<rect y="172" width="' + W + '" height="3" fill="' + p[5] + '"/>' +
         palm(30, 176, 84, p[5], 8) + palm(372, 176, 76, p[5], -8);
     },
-    pagoda: function (p, s, r, id) {
+    pagoda: function (p, s, r, id, sc) {
       var c = p[5], out = sun(p, s) + ridge(r, 130, 30, 70, p[3]) + ridge(r, 170, 14, 50, p[4]);
       var x = 250, b = 196;
       out += '<rect x="' + (x - 3) + '" y="' + (b - 148) + '" width="6" height="30" fill="' + c + '"/>';
@@ -410,8 +412,8 @@
         out += '<path d="M' + (x - w - 8) + ' ' + (y - 2) + ' Q' + x + ' ' + (y - 10) + ' ' + (x + w + 8) + ' ' + (y - 2) + ' L' + n(x + w * 0.6) + ' ' + (y - 12) + ' L' + n(x - w * 0.6) + ' ' + (y - 12) + 'Z" fill="' + c + '"/>';
       }
       out += '<rect y="' + b + '" width="' + W + '" height="' + (H - b) + '" fill="' + p[4] + '"/>';
-      // torii
-      out += '<g fill="#d2462f"><rect x="72" y="150" width="7" height="60"/><rect x="117" y="150" width="7" height="60"/>' +
+      // torii (khas Jepang; matikan dengan torii: false)
+      if (!sc || sc.torii !== false) out += '<g fill="#d2462f"><rect x="72" y="150" width="7" height="60"/><rect x="117" y="150" width="7" height="60"/>' +
         '<rect x="66" y="160" width="64" height="5"/><path d="M58 146 Q98 140 138 146 L136 152 Q98 147 60 152Z"/></g>';
       // pohon sakura
       [[20, 176, 30], [48, 190, 22], [350, 172, 32], [384, 188, 26], [320, 194, 18]].forEach(function (t) {
