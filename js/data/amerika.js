@@ -50,6 +50,7 @@
         'Di restoran, tip 18–20% sudah lazim dan tidak termasuk di harga menu.',
         'Pesan tiket Broadway lewat loket TKTS untuk diskon hari yang sama.'
       ],
+      photo: { path: 'a/af/Manhattan_Bridge_sunset._%28Unsplash%29.jpg', w: 5577, by: 'Luca Bravo', license: 'CC0' },
       scene: { type: 'skyline', palette: ['#9ec0e0', '#e3edf5', '#fff2da', '#a6b0be', '#4d586b', '#2e3648', '#5f7d9a'], sun: [70, 60], landmark: 'nyc', water: true }
     },
     {
@@ -87,6 +88,7 @@
         'Bawa jaket berlapis; cuaca bisa berubah dari cerah ke berkabut dalam satu jam.',
         'Jangan tinggalkan barang terlihat di dalam mobil; pembobolan mobil sering terjadi.'
       ],
+      photo: { path: 'd/d0/Golden_Gate_Purple_Sunset._%28Unsplash%29.jpg', w: 5332, by: 'Umer Sayyam', license: 'CC0' },
       scene: { type: 'goldengate', palette: ['#b9d3e6', '#eef3f5', '#fff4e0', '#8fa59a', '#5f7a6c', '#c0392b', '#4f7f9c'], sun: [320, 60] }
     },
     {
@@ -123,6 +125,7 @@
         'Bawa air lebih banyak dari perkiraan; udaranya sangat kering.',
         'Tur Antelope Canyon wajib bersama pemandu Navajo; pesan lebih dulu.'
       ],
+      photo: { path: '4/4b/Colorful_Grand_Canyon_%28Unsplash%29.jpg', w: 4272, by: 'Quinn Nietfeld', license: 'CC0' },
       scene: { type: 'canyon', palette: ['#8fbde0', '#e4eef4', '#fff3dc', '#c98b5e', '#a8643f', '#7a4128', '#5f8f7a'], sun: [80, 55] }
     },
     {
@@ -161,6 +164,7 @@
         'Simpan makanan di mobil atau tempat tertutup, dan bawa semprotan beruang untuk pendakian.',
         'Pesan shuttle Danau Moraine dan Danau Louise jauh hari untuk musim panas.'
       ],
+      photo: { path: '7/7d/Moraine_Lake_%28Unsplash_xr5whzQaers%29.jpg', w: 2500, by: 'Justine Milton', license: 'CC0' },
       scene: { type: 'alpen', palette: ['#8ec3ea', '#e1f0f8', '#fff6df', '#e9eef3', '#3f6e4a', '#264a32', '#2bb6c0'], sun: [320, 50], chalet: false }
     },
     {
@@ -198,6 +202,7 @@
         'Menyeberang ke sisi Amerika memerlukan visa AS.',
         'Harga di Kanada belum termasuk pajak; total di kasir akan lebih tinggi dari label.'
       ],
+      photo: { path: '7/72/Niagara_Falls%2C_United_States_%28Unsplash%29.jpg', w: 5326, by: 'Kalen Emsley', license: 'CC0' },
       scene: { type: 'airterjun', palette: ['#a9cbe6', '#e8f1f6', '#fff4de', '#8f9c8e', '#5f6f5c', '#3f4c3c', '#4f8fb0'], sun: [320, 55] }
     },
     {
@@ -236,6 +241,7 @@
         'Minum air kemasan, bukan air keran.',
         'Rumah Frida Kahlo harus dipesan daring jauh hari.'
       ],
+      photo: { path: 'c/ce/La_Madero_%28Unsplash%29.jpg', w: 3830, by: 'Jezar', license: 'CC0' },
       scene: { type: 'piramida', palette: ['#9ec7e4', '#e6f0f2', '#fff3d8', '#b8a88f', '#9a7f5f', '#6f5a40', '#c9b48a'], sun: [320, 55] }
     },
     {
@@ -275,6 +281,7 @@
         'Di cenote, biasanya wajib mandi dulu dan dilarang memakai tabir surya biasa.',
         'Rumput laut sargassum kadang menumpuk di pantai; cek laporan terbaru.'
       ],
+      photo: { path: '6/6f/Ancient_pyramid_%28Unsplash%29.jpg', w: 5184, by: 'Jezar', license: 'CC0' },
       scene: { type: 'piramida', palette: ['#8fd3e6', '#e2f5f4', '#fff6da', '#9db07a', '#a49a86', '#6e6656', '#3f7f4a'], sun: [80, 55], temple: true }
     },
     {
@@ -312,6 +319,7 @@
         'Bawa obat-obatan pribadi; persediaan di Kuba terbatas.',
         'Sepakati harga taksi dan tur sebelum berangkat.'
       ],
+      photo: { path: 'b/bb/Vintage_car_driving_in_Centro_Havana_%28Unsplash%29.jpg', w: 3000, by: 'Eva Blue', license: 'CC0' },
       scene: { type: 'havana', palette: ['#8fcde8', '#e4f4f6', '#fff4d8', '#f2b6a0', '#7fc4c0', '#e8d27a', '#3f8fb5'], sun: [320, 55] }
     },
     {
@@ -352,6 +360,7 @@
         'Jalan ke Monteverde berkelok dan sebagian berbatu; pilih mobil yang tinggi.',
         'Taman Nasional Manuel Antonio tutup satu hari dalam seminggu; cek jadwalnya.'
       ],
+      photo: { path: 'e/ea/Monteverde_Lush_%28Unsplash%29.jpg', w: 8100, by: 'Isabella Jusková', license: 'CC0' },
       scene: { type: 'gunung', palette: ['#a9d2e2', '#e8f3ee', '#fff4da', '#7fa58a', '#4f7a5a', '#2c4f36', '#5f9a5a'], sun: [320, 60] }
     },
     {
@@ -391,6 +400,7 @@
         'Tiket Machu Picchu memakai jam masuk dan sirkuit tertentu; pesan jauh hari, apalagi untuk Huayna Picchu.',
         'Inca Trail empat hari wajib lewat operator berizin dan dipesan berbulan-bulan sebelumnya.'
       ],
+      photo: { path: 'a/a2/Nad_Hemnani_2015_%28Unsplash%29.jpg', w: 3888, by: 'Nad Hemnani', license: 'CC0' },
       scene: { type: 'machupicchu', palette: ['#b6cfe0', '#eef2ee', '#fff4dc', '#7d9a7c', '#4f6f4f', '#3a4f3a', '#b8b09a'], sun: [320, 50] }
     },
     {
@@ -429,6 +439,7 @@
         'Naik ke Corcovado pada hari cerah dan pagi hari; puncaknya sering tertutup awan.',
         'Gunakan taksi resmi atau aplikasi, terutama di malam hari.'
       ],
+      photo: { path: '6/63/Rio_de_Janeiro._Unsplash_7F65HDP0-E0.jpg', w: 6000, by: 'Agustin Diaz Gargiulo', license: 'CC0' },
       scene: { type: 'rio', palette: ['#8ec6e8', '#e2f1f6', '#fff3d6', '#7aa27e', '#4f7a58', '#2f5a3e', '#2f8fb8'], sun: [180, 56] }
     },
     {
@@ -468,6 +479,7 @@
         'Bawa jaket tahan angin dan air; cuaca bisa berganti empat musim dalam sehari.',
         'Jangan menyalakan api di luar area yang diizinkan; kebakaran besar pernah terjadi.'
       ],
+      photo: { path: '6/64/Torres_del_Paine_National_Park%2C_Chile_%28Unsplash%29.jpg', w: 4000, by: 'Olga Stalska', license: 'CC0' },
       scene: { type: 'patagonia', palette: ['#9cc7e6', '#e6f1f6', '#fff5dc', '#8a8f99', '#5f6470', '#6b7f4f', '#4fb3c4'], sun: [80, 50] }
     },
     {
@@ -508,6 +520,7 @@
         'Banyak lokasi hanya boleh dikunjungi bersama pemandu taman nasional berlisensi.',
         'Bawa uang tunai; ATM terbatas di pulau-pulau kecil.'
       ],
+      photo: { path: 'f/f0/Islas_Gal%C3%A1pagos%2C_Ecuador_%28Unsplash%29.jpg', w: 5184, by: 'Andrés Medina', license: 'CC0' },
       scene: { type: 'laut', palette: ['#8fd0e6', '#e2f4f4', '#fff6da', '#5f6a5c', '#3d5a6a', '#123c52', '#1f8fb0'], sun: [320, 40], turtle: true }
     },
     {
@@ -544,6 +557,7 @@
         'Bawa kacamata hitam dan tabir surya; pantulan cahaya di garam sangat menyilaukan.',
         'Pilih operator tur dengan ulasan keselamatan baik dan sopir yang tidak minum alkohol.'
       ],
+      photo: { path: '6/6c/Uyuni%2C_Bol%C3%ADvia.jpeg', w: 4512, by: 'Cindy Torres', license: 'CC0' },
       scene: { type: 'cermin', palette: ['#6fa9dc', '#d7e8f5', '#fff6e0', '#a49aa8', '#6f6a7a', '#f4f2ee', '#ffffff'], sun: [300, 55] }
     }
   ]);

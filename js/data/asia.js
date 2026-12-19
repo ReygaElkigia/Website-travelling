@@ -40,6 +40,7 @@
         'Waspadai orang yang bilang tempat wisata "sedang tutup" lalu menawarkan tur; itu modus penipuan klasik.',
         'Pakai aplikasi taksi daring atau minta argo dinyalakan.'
       ],
+      photo: { path: '2/25/Grand_Palace_Bangkok_%28Unsplash%29.jpg', w: 4896, by: 'Hanny Naibaho', license: 'CC0' },
       scene: { type: 'wat', palette: ['#f6b98a', '#fde4c8', '#fff2d6', '#c99a6b', '#8a5a3c', '#5a3826', '#6f8a80'], sun: [310, 80], river: true }
     },
     {
@@ -77,6 +78,7 @@
         'Sewa skuter hanya jika punya SIM internasional dan terbiasa; jalan gunung berkelok.',
         'Jika datang Maret–April, cek kualitas udara dan bawa masker.'
       ],
+      photo: { path: '8/88/Chiang_Mai%2C_Thailand_%28Unsplash_74yB8FhZyWc%29.jpg', w: 4896, by: 'Jesse Schoff', license: 'CC0' },
       scene: { type: 'wat', palette: ['#b9d9e2', '#eef4ec', '#fff5da', '#7f9c84', '#9b5b36', '#5c3622', '#5f8a62'], sun: [80, 70] }
     },
     {
@@ -113,6 +115,7 @@
         'Air keran aman diminum. Bawa botol sendiri.',
         'Makan di hawker jauh lebih hemat dibanding restoran.'
       ],
+      photo: { path: '0/0a/Marina_Bay_Sands%2C_Singapore_%28Unsplash%29.jpg', w: 5760, by: 'Lily Lvnatikk', license: 'CC0' },
       scene: { type: 'skyline', palette: ['#f2a98a', '#fbd8c4', '#fff0dc', '#9aa3b8', '#3c4a66', '#26324a', '#4b6a8c'], sun: [80, 70], landmark: 'mbs', water: true }
     },
     {
@@ -149,6 +152,7 @@
         'Di Batu Caves, kenakan pakaian yang menutup lutut (kain bisa disewa).',
         'Grab adalah cara termudah berkeliling di luar jalur kereta.'
       ],
+      photo: { path: '7/74/Menara_Berkembar_Petronas%2C_Kuala_Lumpur%2C_Malaysia_%28Unsplash%29.jpg', w: 4792, by: 'Vlad Shapochnikov', license: 'CC0' },
       scene: { type: 'skyline', palette: ['#8fb8de', '#dbe8f2', '#fff3da', '#a7b4c6', '#4d5d74', '#2f3c52', '#6d8aa6'], sun: [320, 60], landmark: 'petronas' }
     },
     {
@@ -187,6 +191,7 @@
         'Bandingkan ulasan kapal Ha Long; kualitas dan keamanannya sangat beragam.',
         'Siapkan uang tunai dalam pecahan kecil; nominal dong besar dan mudah tertukar.'
       ],
+      photo: { path: 'c/c5/Halong_Bay%2C_H%E1%BA%A1_Long_Bay%2C_Vietnam_%28Unsplash%29.jpg', w: 4608, by: 'Fré Sonneveld', license: 'CC0' },
       scene: { type: 'karst', palette: ['#c3d6d3', '#eef1ea', '#fbf3df', '#9fb7a9', '#6d8f7c', '#3f604f', '#5f9a8c'], sun: [300, 60] }
     },
     {
@@ -223,6 +228,7 @@
         'Pakaian harus menutup bahu dan lutut untuk masuk area suci.',
         'Bawa banyak air dan topi; area candi luas dan terik.'
       ],
+      photo: { path: 'd/da/Cristian_Moscoso_2014_%28Unsplash%29.jpg', w: 4608, by: 'Cristian Moscoso', license: 'CC0' },
       scene: { type: 'angkor', palette: ['#f3a37c', '#fbd7b8', '#fff0d2', '#a58a74', '#5f4a3d', '#3a2c24', '#c9876a'], sun: [200, 95] }
     },
     {
@@ -261,6 +267,7 @@
         'Kuota kayak di laguna terbatas; pesan tur sehari sebelumnya.',
         'Listrik dan sinyal kadang terputus; bawa power bank.'
       ],
+      photo: { path: '2/25/El_Nido_%28Unsplash%29.jpg', w: 5170, by: 'MC Guisona', license: 'CC0' },
       scene: { type: 'karst', palette: ['#86d0e8', '#e0f5f4', '#fff6d6', '#4f6f66', '#35504a', '#1f3530', '#15b3b0'], sun: [90, 60] }
     },
     {
@@ -299,6 +306,7 @@
         'Jangan bicara keras atau menelepon di dalam kereta.',
         'Minimarket buka 24 jam dan menjual makanan siap saji yang enak dan murah.'
       ],
+      photo: { path: '8/85/Urban_Tokyo_panorama_%28Unsplash%29.jpg', w: 5184, by: 'Joe Lewandowski', license: 'CC0' },
       scene: { type: 'skyline', palette: ['#f4b3a2', '#fde0d2', '#fff4e4', '#b4aebf', '#545a73', '#343a50', '#7a7f99'], sun: [90, 75], landmark: 'tokyo', fuji: true }
     },
     {
@@ -336,6 +344,7 @@
         'Jangan memotret atau menghalangi geiko dan maiko di Gion; beberapa gang melarang foto.',
         'Bus kota sering penuh; kombinasikan dengan kereta dan jalan kaki.'
       ],
+      photo: { path: '7/79/Orange_hallway_leading_to_Kyoto_Prefecture_%28Unsplash%29.jpg', w: 5184, by: 'Peter Gabas', license: 'CC0' },
       scene: { type: 'pagoda', palette: ['#f6c2b5', '#fde6dc', '#fff4e6', '#a9b39d', '#6f7d63', '#3e2f2f', '#e8a3b4'], sun: [310, 70] }
     },
     {
@@ -374,6 +383,7 @@
         'Tur DMZ harus lewat operator resmi dan membawa paspor.',
         'Banyak restoran menyajikan minimal dua porsi untuk menu barbeku.'
       ],
+      photo: { path: 'f/fb/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%2C_Seoul%2C_South_Korea_%28Unsplash%29.jpg', w: 3264, by: 'Jenny Kim', license: 'CC0' },
       scene: { type: 'skyline', palette: ['#9fc3e6', '#e3eef6', '#fff3dc', '#8fa59a', '#52627a', '#323e54', '#6d8aa6'], sun: [80, 60], landmark: 'namsan' }
     },
     {
@@ -411,6 +421,7 @@
         'Sinyal Topan 8 ke atas membuat banyak tempat tutup; pantau cuaca.',
         'Restoran kecil sering hanya menerima uang tunai atau Octopus.'
       ],
+      photo: { path: 'd/d5/%ED%99%8D%EC%BD%A9%2C_Hong_Kong_%28Unsplash%29.jpg', w: 5184, by: 'Chan Young Lee', license: 'CC0' },
       scene: { type: 'skyline', palette: ['#7f9fd0', '#c9d6ee', '#ffe9c9', '#5d7a6a', '#3a4762', '#222c40', '#2f5a85'], sun: [320, 70], landmark: 'harbour', water: true }
     },
     {
@@ -449,6 +460,7 @@
         'Berjalan searah jarum jam saat mengelilingi stupa.',
         'Pemadaman listrik bisa terjadi; bawa senter dan power bank.'
       ],
+      photo: { path: '7/7a/Hiking_to_Mount_Annapurna%2CNepal_2017_%28Unsplash%29.jpg', w: 6000, by: 'Aaron Benson', license: 'CC0' },
       scene: { type: 'himalaya', palette: ['#8ebde6', '#dcecf6', '#fff6df', '#e9eef4', '#7a8fa6', '#4a5a6e', '#6fa0b8'], sun: [80, 55] }
     },
     {
@@ -485,6 +497,7 @@
         'Pesan balon lewat operator berlisensi dan cek ulasan keselamatan.',
         'Menginap di hotel gua adalah pengalaman khas Cappadocia.'
       ],
+      photo: { path: '1/1a/Cappadocia%2C_Turkey%2C_2015-06-09_%28Unsplash%29.jpg', w: 5760, by: 'Daniela Cuevas', license: 'CC0' },
       scene: { type: 'balon', palette: ['#f5ab83', '#fcdcc2', '#fff2d9', '#d9a982', '#b77f5c', '#7d523a', '#e0b48d'], sun: [90, 90] }
     },
     {
@@ -522,6 +535,7 @@
         'Jumat adalah hari libur akhir pekan; jam buka sebagian tempat berubah.',
         'Pesan tiket Burj Khalifa jauh hari untuk slot senja.'
       ],
+      photo: { path: '8/8f/Dubai%2C_United_Arab_Emirates_%28Unsplash_suv4vuJsH6g%29.jpg', w: 4288, by: 'Caleb Whiting', license: 'CC0' },
       scene: { type: 'skyline', palette: ['#f3b27e', '#fde2c2', '#fff3d8', '#c9b49a', '#6f6a74', '#45424e', '#e2b984'], sun: [320, 85], landmark: 'burj', dunes: true }
     }
   ]);

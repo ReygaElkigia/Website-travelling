@@ -10,7 +10,9 @@ Dibuat dengan HTML, CSS, dan JavaScript biasa — tanpa framework dan tanpa pros
 
 ## Fitur
 
-- 14 destinasi Indonesia, 14 Asia, 14 Eropa, 14 Amerika, dan 14 Afrika, masing-masing dengan ilustrasi lanskap yang digambar dengan SVG
+- 84 destinasi: masing-masing 14 di Indonesia, Asia, Eropa, Amerika, Afrika, dan Oseania
+- Foto destinasi dari Wikimedia Commons, hanya yang berlisensi CC0 atau domain publik, lengkap dengan kredit pemotret.
+  Jika foto gagal dimuat, halaman memakai ilustrasi lanskap SVG sebagai gantinya
 - Pencarian (nama tempat, negara, kegiatan) serta filter wilayah, daerah, dan jenis wisata
 - Urutkan menurut pilihan, nama, biaya termurah, atau durasi tersingkat
 - Filter dan pencarian tersimpan di alamat halaman, jadi hasilnya bisa dibagikan
@@ -41,7 +43,7 @@ Tambahkan satu objek baru ke daftar `TRAVEL.add([...])` di berkas wilayahnya:
   name: 'Nama Tempat',
   place: 'Kabupaten, Provinsi',
   region: 'jawa',                  // lihat REGIONS di js/data.js, mis. jawa, asia-tenggara, asia-timur
-  categories: ['pantai', 'laut'],  // pantai, laut, gunung, danau, budaya, kota, satwa
+  categories: ['pantai', 'laut'],  // pantai, laut, gunung, danau, gurun, budaya, kota, satwa
   tagline: 'Satu kalimat pendek.',
   summary: 'Satu paragraf tentang tempat ini.',
   bestTime: 'Mei–September',
@@ -58,6 +60,9 @@ Tambahkan satu objek baru ke daftar `TRAVEL.add([...])` di berkas wilayahnya:
   visa: 'Ketentuan visa untuk paspor Indonesia.',
   currency: 'Yen Jepang (JPY)',
   flight: 'Sekitar 7 jam penerbangan langsung',
+  // Foto dari Wikimedia Commons, hanya CC0 atau domain publik. path = bagian alamat setelah /wikipedia/commons/
+  photo: { path: '9/9e/Nama_berkas.jpg', w: 4032, by: 'Nama pemotret', license: 'CC0' }, // w = lebar asli foto
+  // Ilustrasi cadangan bila foto gagal dimuat:
   scene: {
     type: 'pantai',  // pantai, karst, gunung, candi, danau, kawah, kota, rumah, sawah, granit, laut, hutan,
                      // wat, skyline, angkor, pagoda, himalaya, balon, kanal, alpen, toskana,
@@ -70,8 +75,8 @@ Tambahkan satu objek baru ke daftar `TRAVEL.add([...])` di berkas wilayahnya:
 }
 ```
 
-Wilayah baru (misalnya Oseania): tambahkan daerahnya ke `REGIONS` di [`js/data.js`](js/data.js), buat `js/data/oseania.js`,
-lalu tambahkan `<script src="js/data/oseania.js?v=…"></script>` di `index.html` dan `destinasi.html`.
+Wilayah baru: tambahkan wilayahnya ke `AREAS` dan daerahnya ke `REGIONS` di [`js/data.js`](js/data.js), buat berkas baru di `js/data/`,
+lalu tambahkan `<script src="js/data/namaberkas.js?v=…"></script>` di `index.html` dan `destinasi.html`.
 Wilayah otomatis muncul di filter begitu punya destinasi.
 
 Setiap kali mengubah berkas CSS atau JS, naikkan nomor `?v=` di kedua halaman (semua berkas memakai nomor yang sama).

@@ -44,6 +44,7 @@
         'Louvre tutup setiap Selasa; banyak museum lain tutup Senin.',
         'Waspadai pencopet di metro dan area wisata ramai.'
       ],
+      photo: { path: 'e/e4/Eiffel_Tower%2C_Paris%2C_France_%28Unsplash_PM4VZZn-YyM%29.jpg', w: 4096, by: 'JOHN TOWNER', license: 'CC0' },
       scene: { type: 'skyline', palette: ['#a9c4e2', '#e9eef4', '#fff2dc', '#c3c7d0', '#7d7f8c', '#4a4c58', '#7c96b0'], sun: [320, 70], landmark: 'eiffel', water: true }
     },
     {
@@ -82,6 +83,7 @@
         'Berdiri di sisi kanan eskalator Tube.',
         'Selalu bawa payung lipat atau jaket tahan air.'
       ],
+      photo: { path: '7/7f/Parliament_and_Big_Ben_%28Unsplash%29.jpg', w: 5009, by: 'Marcin Nowak', license: 'CC0' },
       scene: { type: 'skyline', palette: ['#b7c3cf', '#e6e9ec', '#fff3de', '#a7acb4', '#6b6f7a', '#3f434d', '#6f8394'], sun: [80, 70], landmark: 'bigben', water: true }
     },
     {
@@ -119,6 +121,7 @@
         'Jangan berjalan di jalur sepeda yang berwarna merah; pesepeda melaju cepat.',
         'Banyak toko lebih suka kartu daripada uang tunai.'
       ],
+      photo: { path: '9/9d/Amsterdam_Canal_Houses_%28Unsplash%29.jpg', w: 5814, by: 'Kaci Baum', license: 'CC0' },
       scene: { type: 'kanal', palette: ['#a8c8e4', '#e8f0f4', '#fff3dc', '#8d5b45', '#3f5a6e', '#2a3a48', '#5d7f96'], sun: [320, 55] }
     },
     {
@@ -157,6 +160,7 @@
         'Makan di restoran sangat mahal; supermarket seperti Coop dan Migros jauh lebih hemat.',
         'Bawa jaket tebal meski musim panas; suhu di puncak bisa di bawah nol.'
       ],
+      photo: { path: '6/63/Jungfraujoch%2C_Lauterbrunnen%2C_Switzerland_%28Unsplash_d3pTF3r_hwY%29.jpg', w: 5472, by: 'Erol Ahmed', license: 'CC0' },
       scene: { type: 'alpen', palette: ['#8ec3ea', '#e1f0f8', '#fff6df', '#f2f5f8', '#6fa055', '#3f7a3a', '#3fb0b5'], sun: [90, 50] }
     },
     {
@@ -194,6 +198,7 @@
         'Bahu dan lutut harus tertutup untuk masuk Basilika Santo Petrus.',
         'Air dari keran umum (nasone) aman diminum; bawa botol sendiri.'
       ],
+      photo: { path: 'a/a9/The_majestic_Colosseum_in_Rome._%28Unsplash%29.jpg', w: 3257, by: 'Dennis van den Worm', license: 'CC0' },
       scene: { type: 'skyline', palette: ['#f2b98e', '#fce2c6', '#fff3da', '#d7b48f', '#b0865f', '#7a5a3e', '#c89f74'], sun: [320, 85], landmark: 'colosseum' }
     },
     {
@@ -232,6 +237,7 @@
         'Pusat kota Florence adalah zona terbatas (ZTL); mobil sewaan yang masuk tanpa izin akan didenda.',
         'Bistecca alla fiorentina dijual per berat; tanyakan harganya sebelum memesan.'
       ],
+      photo: { path: 'e/ec/Florence%2C_Italy_%28Unsplash_pRU-VnBVJMQ%29.jpg', w: 5059, by: 'Jonathan Körner', license: 'CC0' },
       scene: { type: 'toskana', palette: ['#f4c58f', '#fde8c8', '#fff4dc', '#b8a76a', '#8f9a4e', '#5f6e34', '#c56b3e'], sun: [90, 80] }
     },
     {
@@ -269,6 +275,7 @@
         'Las Ramblas dan metro terkenal rawan pencopet.',
         'Orang lokal makan malam sekitar pukul 21.00; banyak restoran baru ramai setelahnya.'
       ],
+      photo: { path: '3/3e/La_Sagrada_Familia_%28Unsplash%29.jpg', w: 7370, by: 'Rishabh Varshney', license: 'CC0' },
       scene: { type: 'skyline', palette: ['#8ec5e8', '#e0f0f6', '#fff3d8', '#d6c2a2', '#a3856a', '#6e5845', '#3e9cc4'], sun: [90, 65], landmark: 'sagrada', water: true }
     },
     {
@@ -306,6 +313,7 @@
         'Trem 28 sering penuh dan rawan pencopet; naik dari halte awal atau pagi hari.',
         'Datang ke Sintra pagi pada hari kerja untuk menghindari antrean.'
       ],
+      photo: { path: 'c/c5/Lisbon_alley_staircase_%28Unsplash%29.jpg', w: 4912, by: 'Lili Popper', license: 'CC0' },
       scene: { type: 'lisbon', palette: ['#9fd0ec', '#e6f4f8', '#fff4d8', '#d9b48a', '#e7b14a', '#a6473a', '#6aa6c4'], sun: [320, 55] }
     },
     {
@@ -343,6 +351,7 @@
         'Banyak tangga curam di desa tebing; pertimbangkan saat memilih hotel jika membawa koper besar.',
         'Air keran di Santorini tidak disarankan untuk diminum; beli air kemasan.'
       ],
+      photo: { path: '9/95/Blue_and_white_Greek_rooftops_%28Unsplash%29.jpg', w: 3920, by: 'Alan Bicknell', license: 'CC0' },
       scene: { type: 'santorini', palette: ['#7fb9e6', '#dceef8', '#fff6dc', '#c9b19a', '#9c8068', '#2f63b0', '#1f5fa0'], sun: [90, 60] }
     },
     {
@@ -379,6 +388,7 @@
         'Datang ke Jembatan Charles saat fajar untuk foto tanpa keramaian.',
         'Tiket transportasi harus divalidasi sebelum naik trem atau metro.'
       ],
+      photo: { path: 'c/c7/Bed%C5%99ich_Smetana_Museum_and_the_Vltava_River_-_view_from_the_Charles_Bridge.jpg', w: 1920, by: 'Rodrigo Ardilha', license: 'CC0' },
       scene: { type: 'skyline', palette: ['#f0b99a', '#fbe0cf', '#fff1de', '#b8a6a2', '#6e5e5f', '#453a3c', '#8b8fa8'], sun: [320, 75], landmark: 'praha', water: true }
     },
     {
@@ -415,6 +425,7 @@
         'Saat membayar dengan kartu, pilih ditagih dalam forint, bukan rupiah atau euro, agar kurs lebih baik.',
         'Tur Parlemen sering habis; pesan daring.'
       ],
+      photo: { path: '6/6c/Hungarian_Parliament_Building_%28Unsplash_C_4sByaxyn4%29.jpg', w: 7360, by: 'Daniel Olah', license: 'CC0' },
       scene: { type: 'skyline', palette: ['#6f86c0', '#c4cde8', '#ffe2b8', '#8f8ea8', '#4c4a62', '#2e2c40', '#3f5a8a'], sun: [80, 65], landmark: 'parlemen', water: true }
     },
     {
@@ -452,6 +463,7 @@
         'Masjid tertutup bagi wisatawan saat waktu salat.',
         'Tawar harga di bazar, dan sepakati tarif taksi atau pakai argo.'
       ],
+      photo: { path: '1/14/Hagia_Sophia_Istanbul_Old_City%2C_Turkey_%28Unsplash%29.jpg', w: 5616, by: 'emre ergen emree', license: 'CC0' },
       scene: { type: 'skyline', palette: ['#f2a98a', '#fbd6c0', '#fff0dc', '#a8a0a8', '#5e5865', '#3a3542', '#4e6f94'], sun: [300, 80], landmark: 'masjid', water: true }
     },
     {
@@ -491,6 +503,7 @@
         'Cek cuaca dan kondisi jalan setiap hari, terutama di musim dingin.',
         'Kartu bank diterima hampir di semua tempat; uang tunai jarang diperlukan.'
       ],
+      photo: { path: '6/6b/Rainbow_under_Sk%C3%B3gafoss_waterfall_%28Unsplash%29.jpg', w: 6938, by: 'Jeremy Goldberg', license: 'CC0' },
       scene: { type: 'aurora', palette: ['#0f1a33', '#23355c', '#e6ecff', '#2b3347', '#1c2233', '#e9eef5', '#5fe0a8'], sun: [320, 50] }
     },
     {
@@ -529,6 +542,7 @@
         'Harga makanan tinggi; supermarket dan roti isi jauh lebih hemat.',
         'Pesan Flåmsbana dan kapal fjord lebih awal untuk musim panas.'
       ],
+      photo: { path: '6/67/Geirangerfjord%2C_Norway_%28Unsplash%29.jpg', w: 6016, by: 'Cosmic Timetraveler', license: 'CC0' },
       scene: { type: 'fjord', palette: ['#9cc4e2', '#e4eff6', '#fff5dc', '#e8eef2', '#3f6a4c', '#24442f', '#3d6f8c'], sun: [200, 50] }
     }
   ]);

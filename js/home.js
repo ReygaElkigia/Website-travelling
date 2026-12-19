@@ -36,16 +36,21 @@
     history.replaceState(null, '', qs ? '?' + qs : location.pathname);
   }
 
-  function chipsHtml(items, allLabel) {
-    var html = '<button type="button" class="chip" data-value="">' + allLabel + '</button>';
+  function countIn(areaId) {
+    return T.DESTINATIONS.filter(function (d) { return !areaId || T.areaOf(d) === areaId; }).length;
+  }
+
+  function chipsHtml(items, allLabel, withCount) {
+    function c(id) { return withCount ? '<span class="count" aria-hidden="true">' + countIn(id) + '</span>' : ''; }
+    var html = '<button type="button" class="chip" data-value="">' + allLabel + c('') + '</button>';
     items.forEach(function (it) {
-      html += '<button type="button" class="chip" data-value="' + it.id + '">' + App.esc(it.name) + '</button>';
+      html += '<button type="button" class="chip" data-value="' + it.id + '">' + App.esc(it.name) + c(it.id) + '</button>';
     });
     return html;
   }
 
-  function chips(container, items, key, allLabel) {
-    container.innerHTML = chipsHtml(items, allLabel);
+  function chips(container, items, key, allLabel, withCount) {
+    container.innerHTML = chipsHtml(items, allLabel, withCount);
     container.addEventListener('click', function (e) {
       var b = e.target.closest('.chip');
       if (!b) return;
@@ -100,19 +105,38 @@
   function card(d) {
     var isSaved = App.saved.has(d.id);
     return '<article class="card">' +
-      '<div class="card-media">' + Scene.render(d) + '</div>' +
+      '<div class="card-media photo">' + App.photo(d, { alt: '', widths: [500, 960], sizes: '(min-width: 1040px) 400px, (min-width: 640px) 50vw, 100vw' }) + App.route(d, 'tag') + '</div>' +
       '<button type="button" class="save-btn" data-id="' + d.id + '" aria-pressed="' + isSaved + '" aria-label="Simpan ' + App.esc(d.name) + '" title="' + (isSaved ? 'Hapus dari tersimpan' : 'Simpan') + '">' + App.SAVE_ICON + '</button>' +
       '<div class="card-body">' +
         '<p class="card-place">' + App.esc(d.place) + '</p>' +
         '<h2 class="card-title"><a href="destinasi.html?id=' + d.id + '">' + App.esc(d.name) + '</a></h2>' +
         '<p class="card-tagline">' + App.esc(d.tagline) + '</p>' +
         '<ul class="card-meta">' +
-          '<li><span class="visually-hidden">Waktu terbaik: </span>' + App.esc(d.bestTime) + '</li>' +
-          '<li>' + App.daysLabel(d.days) + '</li>' +
-          '<li>mulai ' + App.rupiahShort(d.cost.hemat) + '/hari</li>' +
+          '<li><span class="visually-hidden">Durasi ideal: </span>' + App.daysLabel(d.days) + '</li>' +
+          '<li class="cost"><span class="visually-hidden">Biaya: </span>dari ' + App.rupiahShort(d.cost.hemat) + '/hari</li>' +
+          '<li><span class="visually-hidden">Waktu terbaik: </span>' + App.esc(d.bestTime.split(',')[0]) + '</li>' +
         '</ul>' +
       '</div>' +
     '</article>';
+  }
+
+  // Satu destinasi berfoto ditampilkan besar di hero, berganti setiap hari.
+  function renderFeature() {
+    var withPhoto = T.DESTINATIONS.filter(function (d) { return d.photo; });
+    var feature = document.getElementById('feature');
+    var facts = document.getElementById('hero-facts');
+    var countries = {};
+    T.DESTINATIONS.forEach(function (d) { countries[d.country || 'Indonesia'] = 1; });
+    facts.innerHTML = '<span class="num">' + T.DESTINATIONS.length + ' destinasi</span><span class="num">' + Object.keys(countries).length + ' negara</span><span>' + AREAS.length + ' wilayah</span>';
+    if (!withPhoto.length) { feature.hidden = true; return; }
+    var day = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 864e5);
+    var d = withPhoto[day % withPhoto.length];
+    feature.href = 'destinasi.html?id=' + d.id;
+    feature.setAttribute('aria-label', d.name + ', ' + d.place + '. Buka panduan');
+    feature.innerHTML = '<span class="photo">' + App.photo(d, { alt: '', widths: [960, 1280], sizes: '(min-width: 960px) 58vw, 100vw', eager: true }) + '</span>' +
+      App.route(d, 'tag') +
+      '<span class="feature-text"><span class="feature-place">' + App.esc(d.place) + '</span>' +
+      '<span class="feature-name">' + App.esc(d.name) + '</span></span>';
   }
 
   function activeFilters() {
@@ -168,7 +192,8 @@
     els.regionRow = document.getElementById('region-row');
 
     readUrl();
-    chips(els.areas, AREAS, 'wilayah', 'Semua');
+    chips(els.areas, AREAS, 'wilayah', 'Semua', true);
+    renderFeature();
     chips(els.regions, [], 'daerah', '');
     renderRegions();
     chips(els.cats, T.CATEGORIES, 'jenis', 'Semua jenis');

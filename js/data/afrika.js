@@ -47,6 +47,7 @@
         'Tolak dengan sopan orang yang menawarkan jadi penunjuk jalan tanpa diminta.',
         'Masjid di Maroko umumnya tertutup bagi pengunjung non-Muslim; Masjid Hassan II di Casablanca pengecualiannya.'
       ],
+      photo: { path: 'f/f8/Marrakesh%2C_Morocco_%28Unsplash_bnXUaEq9xYQ%29.jpg', w: 4256, by: 'Florian Bernhardt', license: 'CC0' },
       scene: { type: 'medina', palette: ['#9cc6e6', '#f2e6d4', '#fff2d6', '#e9eef4', '#c9764f', '#9a4f33', '#5f7f4a'], sun: [320, 54] }
     },
     {
@@ -83,6 +84,7 @@
         'Pilih tur kecil dengan perkemahan yang jelas fasilitasnya (kamar mandi, listrik).',
         'Bungkus kamera dan ponsel dari pasir halus.'
       ],
+      photo: { path: '8/80/This_is_not_a_Windows_desktop-_%28Unsplash%29.jpg', w: 3872, by: 'Rubén Bagüés', license: 'CC0' },
       scene: { type: 'gurun', palette: ['#8fbfe6', '#f6e4c8', '#fff0d0', '#e7a462', '#d98a46', '#b8682f', '#6f4a2e'], sun: [80, 60], camel: true }
     },
     {
@@ -120,6 +122,7 @@
         'Siapkan uang kecil untuk tip (bakshish); ini bagian dari budaya sehari-hari.',
         'Kenakan pakaian yang menutup bahu dan lutut, terutama saat masuk masjid.'
       ],
+      photo: { path: 'e/e3/Les_Anderson_2016-11-26_%28Unsplash%29.jpg', w: 8234, by: 'Les Anderson', license: 'CC0' },
       scene: { type: 'giza', palette: ['#a9cde6', '#f4e7cf', '#fff3d6', '#d9b98a', '#c89a62', '#a8783f', '#e5cf9e'], sun: [80, 56] }
     },
     {
@@ -197,6 +200,7 @@
         'Tanyakan ke dokter soal vaksin demam kuning dan obat malaria sebelum berangkat.',
         'Pakai pakaian berwarna netral; warna biru tua dan hitam menarik lalat tsetse.'
       ],
+      photo: { path: '7/71/Serengeti%2C_Tanzania_%28Unsplash_HZrraBFLS20%29.jpg', w: 6000, by: 'Ryan Al Bishri', license: 'CC0' },
       scene: { type: 'sabana', palette: ['#f5c38a', '#fbe8c8', '#fff0cc', '#b9a36e', '#c9a560', '#7f6a3a', '#5f7a3a'], sun: [300, 70] }
     },
     {
@@ -239,6 +243,7 @@
         'Jalan pelan (pole pole) dan minum 3–4 liter air sehari untuk mencegah penyakit ketinggian.',
         'Anggarkan tip untuk pemandu dan porter; ini bagian penting dari penghasilan mereka.'
       ],
+      photo: { path: 'b/bd/Monte_Kilimanjaro%2C_Tanz%C3%A2nia.jpeg', w: 2000, by: 'Antônio Soletti', license: 'CC0' },
       scene: { type: 'sabana', palette: ['#9cc8e8', '#e8f0ea', '#fff4d6', '#7f93a6', '#b9a36e', '#6f6a3a', '#5f7a3a'], sun: [80, 54], kili: true }
     },
     {
@@ -277,6 +282,7 @@
         'Di pantai timur, air surut sangat jauh; cek jadwal pasang sebelum memilih penginapan.',
         'Sebagian penginapan mewajibkan asuransi perjalanan; simpan polisnya.'
       ],
+      photo: { path: 'b/b6/Nungwi_Beach%2C_Zanzibar%2C_Tanzania_%28south_view_from_Z_Hotel%29.jpg', w: 4032, by: 'Paul W', license: 'CC0' },
       scene: { type: 'lagun', palette: ['#8fd3ea', '#e6f6f4', '#fff6dc', '#7fbf9a', '#3fb7c4', '#f4ead2', '#1f9fb6'], sun: [80, 52], dhow: true }
     },
     {
@@ -352,6 +358,7 @@
         'Hindari berjalan sendirian di area sepi pada malam hari, dan gunakan taksi daring.',
         'Tiket feri ke Pulau Robben sering habis; pesan beberapa hari sebelumnya.'
       ],
+      photo: { path: '3/35/Table_Mountain_%28Unsplash%29.jpg', w: 4912, by: 'Bruno Wolff', license: 'CC0' },
       scene: { type: 'tafel', palette: ['#8ec3e6', '#e4f0f5', '#fff4da', '#7f8f8a', '#5f6f66', '#3f4a52', '#2f7fa8'], sun: [330, 50] }
     },
     {
@@ -390,6 +397,7 @@
         'Jangan keluar dari mobil kecuali di tempat yang ditandai.',
         'Tanyakan ke dokter soal obat malaria, terutama untuk musim hujan.'
       ],
+      photo: { path: '9/9e/Kruger_National_Park%2C_South_Africa_%28Unsplash_iBO2m_ZWpeo%29.jpg', w: 3456, by: 'Rachel Fortner', license: 'CC0' },
       scene: { type: 'sabana', palette: ['#e8a070', '#f8d8b8', '#ffe8c4', '#9c8a5a', '#b39a5a', '#6a5a32', '#4f6a32'], sun: [100, 76], elephant: true }
     },
     {
@@ -404,7 +412,7 @@
       bestTime: 'Februari–Mei, Agustus–Desember',
       bestTimeNote: 'Februari–Mei debit air paling deras; Agustus–Desember lebih kering, pemandangan jelas, dan Devil’s Pool dibuka.',
       days: [3, 4],
-      gateway: 'Bandara Livingstone (LVI, Zambia) atau Victoria Falls (VFA, Zimbabwe)',
+      gateway: 'Bandara Livingstone, Zambia (LVI) atau Victoria Falls, Zimbabwe (VFA)',
       access: 'Terbang lewat Johannesburg atau Addis Ababa. Kedua kota kecil di sisi air terjun hanya sekitar 10–20 menit dari situs.',
       visa: 'Perlu visa untuk masing-masing negara yang dimasuki, kecuali bisa mendapat KAZA UniVisa untuk Zambia dan Zimbabwe sekaligus. ' + ask('Zambia dan Zimbabwe'),
       currency: 'Kwacha Zambia (ZMW) dan dolar AS; dolar AS dipakai luas di Zimbabwe',
@@ -427,6 +435,7 @@
         'Hanya ikut ke Devil’s Pool bersama operator resmi.',
         'Siapkan uang tunai dolar AS dalam pecahan kecil.'
       ],
+      photo: { path: '5/5d/Zambia_victoria_falls_footbridge.jpg', w: 1600, by: 'Inas66', license: 'CC0' },
       scene: { type: 'airterjun', palette: ['#a9cfe2', '#eef4ee', '#fff4da', '#8f9c7a', '#6f7f52', '#4a5a36', '#5f8f8a'], sun: [80, 56], kota: false, rainbow: true }
     },
     {
@@ -463,6 +472,7 @@
         'Bawa air minimal 3 liter per orang; tidak ada toko di area bukit pasir.',
         'Mobil 2x4 tidak boleh melewati 5 km terakhir yang berpasir; gunakan shuttle dari parkiran.'
       ],
+      photo: { path: '7/7f/Deadvlei%2C_Sossusvlei_%28Unsplash%29.jpg', w: 3872, by: 'Marcelo Novais', license: 'CC0' },
       scene: { type: 'gurun', palette: ['#5f9fd6', '#d8e8f2', '#fff2d8', '#d9663a', '#c4532e', '#9a3f22', '#efe6d6'], sun: [330, 50], deadvlei: true }
     },
     {
@@ -503,6 +513,7 @@
         'Berenang dengan lumba-lumba ramai dan bisa mengganggu satwa; pilih operator yang menjaga jarak.',
         'Bawa sandal air; ada karang dan bulu babi di sebagian laguna.'
       ],
+      photo: { path: '4/4c/Le_Morne%2C_Mauritius_%28Unsplash%29.jpg', w: 4928, by: 'Xavier Coiffic', license: 'CC0' },
       scene: { type: 'lagun', palette: ['#8ed0ee', '#e4f5f6', '#fff6dc', '#4f7a5a', '#45c3c9', '#f6eed8', '#1aa3c4'], sun: [330, 50], peak: true }
     },
     {
