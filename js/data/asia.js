@@ -43,43 +43,6 @@
       scene: { type: 'skyline', palette: ['#f2a98a', '#fbd8c4', '#fff0dc', '#9aa3b8', '#3c4a66', '#26324a', '#4b6a8c'], sun: [80, 70], landmark: 'mbs', water: true }
     },
     {
-      id: 'kuala-lumpur',
-      name: 'Kuala Lumpur',
-      place: 'Malaysia',
-      country: 'Malaysia',
-      region: 'asia-tenggara',
-      categories: ['kota', 'budaya'],
-      tagline: 'Menara kembar, gua kapur berkuil, dan kuliner yang akrab di lidah.',
-      summary: 'Kuala Lumpur mudah dinikmati wisatawan Indonesia: bahasanya mirip, makanannya cocok, dan penerbangannya singkat. Gedung pencakar langit modern berdiri tak jauh dari bangunan kolonial dan pasar tradisional.',
-      bestTime: 'Sepanjang tahun',
-      bestTimeNote: 'Hujan bisa turun kapan saja, biasanya sore hari. Juni–Agustus sedikit lebih kering.',
-      days: [2, 3],
-      gateway: 'Kuala Lumpur International Airport (KUL)',
-      access: 'Kereta KLIA Ekspres dari bandara ke KL Sentral sekitar 30 menit. Di kota, gunakan LRT, MRT, dan monorel.',
-      visa: 'Bebas visa untuk kunjungan wisata singkat. Wajib mengisi Malaysia Digital Arrival Card (MDAC) sebelum tiba.',
-      currency: 'Ringgit Malaysia (MYR)',
-      flight: 'Sekitar 2 jam penerbangan langsung',
-      cost: { hemat: 500000, sedang: 1000000, nyaman: 2500000 },
-      highlights: [
-        { title: 'Menara Kembar Petronas', text: 'Naik ke jembatan penghubung dan dek observasi, atau nikmati dari taman KLCC.' },
-        { title: 'Batu Caves', text: 'Tangga warna-warni menuju gua kapur dengan kuil Hindu di dalamnya.' },
-        { title: 'Dataran Merdeka', text: 'Lapangan bersejarah yang dikelilingi bangunan kolonial bergaya Moor.' },
-        { title: 'Jalan Alor', text: 'Jalan kuliner malam yang ramai dengan seafood dan sate.' }
-      ],
-      itinerary: [
-        'Tiba, KLCC dan Menara Petronas, malam di Jalan Alor.',
-        'Batu Caves pagi, siang Dataran Merdeka dan Pasar Seni.',
-        'Belanja di Bukit Bintang, lalu pulang.'
-      ],
-      tips: [
-        'Tiket dek observasi Petronas cepat habis; pesan daring.',
-        'Di Batu Caves, kenakan pakaian yang menutup lutut (kain bisa disewa).',
-        'Grab adalah cara termudah berkeliling di luar jalur kereta.'
-      ],
-      photo: { path: '7/74/Menara_Berkembar_Petronas%2C_Kuala_Lumpur%2C_Malaysia_%28Unsplash%29.jpg', w: 4792, by: 'Vlad Shapochnikov', license: 'CC0' },
-      scene: { type: 'skyline', palette: ['#8fb8de', '#dbe8f2', '#fff3da', '#a7b4c6', '#4d5d74', '#2f3c52', '#6d8aa6'], sun: [320, 60], landmark: 'petronas' }
-    },
-    {
       id: 'siem-reap',
       name: 'Siem Reap & Angkor',
       place: 'Kamboja',
