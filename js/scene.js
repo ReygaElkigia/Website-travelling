@@ -91,12 +91,12 @@
   }
 
   var scenes = {
-    pantai: function (p, s, r, id) {
+    pantai: function (p, s, r, id, sc) {
       return sun(p, s) + ridge(r, 150, 10, 60, p[3]) + sea(id, 150) + glints(s, 150) +
         '<path d="M290 152 Q330 108 372 124 Q410 132 440 152 Z" fill="' + p[4] + '"/>' +
         '<path d="M-10 240 L-10 196 Q110 182 230 240 Z" fill="#f4e6c8"/>' +
         '<path d="M-10 240 L-10 208 Q90 198 180 240 Z" fill="#ecd9b3"/>' +
-        palm(58, 222, 98, p[5], 26) + palm(104, 230, 72, p[5], -18);
+        (sc && sc.palms === false ? '' : palm(58, 222, 98, p[5], 26) + palm(104, 230, 72, p[5], -18));
     },
     karst: function (p, s, r, id) {
       return sun(p, s) + sea(id, 148) + glints(s, 150) +
@@ -505,10 +505,12 @@
       });
       return out;
     },
-    lisbon: function (p, s, r, id) {
+    lisbon: function (p, s, r, id, sc) {
       var out = sun(p, s) + '<rect y="106" width="' + W + '" height="40" fill="' + p[6] + '"/>' + ridge(r, 104, 10, 80, '#b9c7c9');
-      out += '<rect x="60" y="78" width="6" height="40" fill="#b8432f"/><rect x="200" y="78" width="6" height="40" fill="#b8432f"/><rect x="-10" y="114" width="300" height="3" fill="#b8432f"/>' +
-        '<path d="M-10 92 Q30 112 63 80 Q133 118 203 80 Q246 112 290 96" stroke="#b8432f" stroke-width="1.5" fill="none"/>';
+      if (!sc || sc.bridge !== false) {
+        out += '<rect x="60" y="78" width="6" height="40" fill="#b8432f"/><rect x="200" y="78" width="6" height="40" fill="#b8432f"/><rect x="-10" y="114" width="300" height="3" fill="#b8432f"/>' +
+          '<path d="M-10 92 Q30 112 63 80 Q133 118 203 80 Q246 112 290 96" stroke="#b8432f" stroke-width="1.5" fill="none"/>';
+      }
       var cols = ['#e7b14a', '#f1e4cc', '#d98b5f', '#7fb1c9', '#e9d7a8', '#c96f5a', '#f4d27a'];
       for (var k = 0; k < 4; k++) {
         var y = 152 + k * 22, x = -10 + k * 7, i = k;
@@ -864,6 +866,7 @@
       if (sc.dhow) out += dhow(140, 172, 1) + dhow(270, 158, 0.6);
       out += '<path d="M-10 240 L-10 200 Q160 186 300 204 Q360 212 410 206 L410 240Z" fill="' + p[5] + '"/>';
       out += '<path d="M-10 202 Q160 188 300 206 Q360 214 410 208" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/>';
+      if (sc.palms === false) return out;
       return out + palm(330, 222, 76, '#2f4f36', -14) + palm(358, 224, 60, '#2f4f36', -4) + palm(40, 222, 52, '#2f4f36', 10);
     },
     baobab: function (p, s, r, id) {
