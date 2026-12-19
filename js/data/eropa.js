@@ -9,45 +9,6 @@
 
   TRAVEL.add([
     {
-      id: 'paris',
-      name: 'Paris',
-      place: 'Prancis',
-      country: 'Prancis',
-      region: 'eropa-barat',
-      categories: ['kota', 'budaya'],
-      tagline: 'Menara Eiffel, museum kelas dunia, dan kafe di setiap sudut.',
-      summary: 'Paris adalah kota yang paling banyak dikunjungi di dunia karena alasan yang jelas: bulevar yang anggun, Sungai Seine, dan koleksi seni yang luar biasa. Kota ini paling nikmat dijelajahi dengan berjalan kaki dan metro, berhenti sesering mungkin untuk kopi dan roti.',
-      bestTime: 'April–Juni, September–Oktober',
-      bestTimeNote: 'Cuaca sejuk dan lebih sepi dibanding puncak musim panas.',
-      days: [4, 5],
-      gateway: 'Bandara Charles de Gaulle (CDG)',
-      access: 'Kereta RER B dari bandara ke pusat kota sekitar 35–50 menit. Di kota, metro menjangkau hampir semua tempat.',
-      visa: SCHENGEN,
-      currency: 'Euro (EUR)',
-      flight: TRANSIT,
-      cost: { hemat: 1800000, sedang: 3500000, nyaman: 8000000 },
-      highlights: [
-        { title: 'Menara Eiffel', text: 'Naik ke puncak, atau piknik di Champ de Mars saat lampunya berkelip di malam hari.' },
-        { title: 'Museum Louvre', text: 'Rumah Mona Lisa dan ribuan karya seni lain; pilih beberapa sayap saja.' },
-        { title: 'Montmartre', text: 'Bukit para seniman dengan Basilika Sacré-Cœur dan pemandangan kota.' },
-        { title: 'Istana Versailles', text: 'Istana dan taman kerajaan yang megah, sekitar 40 menit dari pusat kota.' }
-      ],
-      itinerary: [
-        'Tiba, jalan di tepi Seine, Notre-Dame dari luar, Île de la Cité.',
-        'Louvre pagi, Tuileries, Champs-Élysées, Arc de Triomphe.',
-        'Menara Eiffel dan pelayaran Sungai Seine saat senja.',
-        'Perjalanan setengah hari ke Versailles.',
-        'Montmartre dan Sacré-Cœur, lalu pulang.'
-      ],
-      tips: [
-        'Pesan tiket Louvre dan Menara Eiffel secara daring; antrean di tempat bisa berjam-jam.',
-        'Louvre tutup setiap Selasa; banyak museum lain tutup Senin.',
-        'Waspadai pencopet di metro dan area wisata ramai.'
-      ],
-      photo: { path: 'e/e4/Eiffel_Tower%2C_Paris%2C_France_%28Unsplash_PM4VZZn-YyM%29.jpg', w: 4096, by: 'JOHN TOWNER', license: 'CC0' },
-      scene: { type: 'skyline', palette: ['#a9c4e2', '#e9eef4', '#fff2dc', '#c3c7d0', '#7d7f8c', '#4a4c58', '#7c96b0'], sun: [320, 70], landmark: 'eiffel', water: true }
-    },
-    {
       id: 'london',
       name: 'London',
       place: 'Inggris',
