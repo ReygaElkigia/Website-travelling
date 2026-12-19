@@ -68,8 +68,11 @@ Tambahkan satu objek baru ke daftar `TRAVEL.add([...])` di berkas wilayahnya:
 ```
 
 Wilayah baru (misalnya Eropa): tambahkan daerahnya ke `REGIONS` di [`js/data.js`](js/data.js), buat `js/data/eropa.js`,
-lalu tambahkan `<script src="js/data/eropa.js"></script>` di `index.html` dan `destinasi.html`.
+lalu tambahkan `<script src="js/data/eropa.js?v=…"></script>` di `index.html` dan `destinasi.html`.
 Wilayah otomatis muncul di filter begitu punya destinasi.
+
+Setiap kali mengubah berkas CSS atau JS, naikkan nomor `?v=` di kedua halaman (semua berkas memakai nomor yang sama).
+Ini memaksa browser pengunjung mengambil versi terbaru, bukan salinan lama dari cache.
 
 Setelah menambah atau mengubah data, jalankan pemeriksaan:
 

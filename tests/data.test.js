@@ -61,3 +61,15 @@ test('setiap daerah dan jenis wisata punya minimal satu destinasi', () => {
   regionIds.forEach((r) => assert.ok(DESTINATIONS.some((d) => d.region === r), r));
   categoryIds.forEach((c) => assert.ok(DESTINATIONS.some((d) => d.categories.includes(c)), c));
 });
+
+test('halaman memuat semua berkas data dengan versi yang sama', () => {
+  const dataFiles = fs.readdirSync(path.join(__dirname, '../js/data')).filter((f) => f.endsWith('.js'));
+  ['index.html', 'destinasi.html'].forEach((page) => {
+    const html = fs.readFileSync(path.join(__dirname, '..', page), 'utf8');
+    const refs = [...html.matchAll(/(?:src|href)="((?:js|css)\/[^"?]+)\?v=(\d+)"/g)];
+    assert.ok(refs.length > 0, `${page} tanpa nomor versi`);
+    assert.strictEqual(new Set(refs.map((m) => m[2])).size, 1, `${page}: nomor versi berbeda-beda`);
+    refs.forEach((m) => assert.ok(fs.existsSync(path.join(__dirname, '..', m[1])), `${page}: ${m[1]} tidak ada`));
+    dataFiles.forEach((f) => assert.ok(html.includes(`js/data/${f}?v=`), `${page} belum memuat js/data/${f}`));
+  });
+});
