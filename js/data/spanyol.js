@@ -124,6 +124,7 @@
         'Prado gratis di dua jam terakhir setiap hari; antrean panjang.',
         'Jamón ada di mana-mana; banyak tapas berbahan ikan dan sayur.'
       ],
+      photo: { path: '9/9b/Skyline-town-palace-city-cityscape-panorama-798119.jpg', w: 4000, by: 'Pemotret tidak diketahui', license: 'CC0' },
       scene: { type: 'skyline', palette: ['#f2b98e', '#fce2c6', '#fff3da', '#d7c0a0', '#a3856a', '#6e5845', '#c89f74'], sun: [300, 70] }
     },
     {

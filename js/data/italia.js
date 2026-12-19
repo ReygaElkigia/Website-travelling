@@ -236,6 +236,7 @@
         'Beli tiket feri harian bila berpindah-pindah desa.',
         'Danau Como bisa dikunjungi sehari dari Milan.'
       ],
+      photo: { path: 'a/a2/Bellagio_-_DSC02562.JPG', w: 4320, by: 'Daderot', license: 'Domain publik' },
       scene: { type: 'danau', palette: ['#9fc3e2', '#e2eef4', '#fff3dc', '#7f9a8a', '#5f7a5a', '#3a5236', '#3f8fb0'], sun: [300, 56] }
     },
     {
@@ -273,6 +274,7 @@
         'Beberapa ruas jalur ditutup karena longsor; cek status terbaru.',
         'Menginap di La Spezia lebih murah dan tetap dekat.'
       ],
+      photo: { path: '4/4e/Manarola_seen_from_Corniglia.jpg', w: 2816, by: 'Tangopaso', license: 'Domain publik' },
       scene: { type: 'lisbon', palette: ['#8ec5e8', '#e0f0f6', '#fff3d8', '#6f8a5a', '#3f6a8a', '#8a5a3a', '#2f7fb8'], sun: [300, 60], bridge: false, tram: false }
     },
     {
@@ -313,6 +315,7 @@
         'Tirol Selatan berbahasa Jerman dan Italia; nama tempat sering ada dua versi.',
         'Cuaca berubah cepat; bawa jaket hujan meski cerah.'
       ],
+      photo: { path: 'c/c1/Dolomites%2C_Monte_Piana%2C_Italy_%28Unsplash%29.jpg', w: 4288, by: 'Michal Kmeť', license: 'CC0' },
       scene: { type: 'alpen', palette: ['#8ec3ea', '#e1f0f8', '#fff6df', '#d9c8b8', '#6f8a6a', '#3f5a42', '#9fc3d6'], sun: [300, 56], chalet: true }
     },
     {
@@ -350,6 +353,7 @@
         'Bawa air dan topi di Pompeii; situsnya luas dan minim teduh.',
         'Napoli adalah gerbang ke Pantai Amalfi dan Capri.'
       ],
+      photo: { path: 'f/f6/Naples_and_Vesuvius_%2825251728626%29.jpg', w: 5152, by: 'Carlo Raso', license: 'Domain publik' },
       scene: { type: 'gunung', palette: ['#a9c4e2', '#e9eef4', '#fff2dc', '#9a8a7a', '#6a5a4a', '#e8b48a', '#3f8fb0'], sun: [300, 64] }
     },
     {
@@ -391,6 +395,7 @@
         'Kunjungan ke kawah puncak Etna wajib bersama pemandu resmi.',
         'Jalan di desa-desa sempit; pilih mobil kecil.'
       ],
+      photo: { path: '1/1a/Spiaggia_Mazzar%C3%B2_Taormina.jpg', w: 4032, by: 'Davidemara', license: 'CC0' },
       scene: { type: 'toskana', palette: ['#f2b98e', '#fce2c6', '#fff3da', '#d7b48f', '#b0865f', '#7a8a4a', '#c89f74'], sun: [300, 70], village: false }
     },
     {
@@ -432,6 +437,7 @@
         'Mengambil pasir dari pantai Sardinia dilarang dan didenda.',
         'Jarak antar wilayah cukup jauh; jangan terlalu banyak berpindah.'
       ],
+      photo: { path: '0/0b/Fiume2.jpg', w: 1656, by: 'Marcozampini', license: 'Domain publik' },
       scene: { type: 'lagun', palette: ['#8fd3ee', '#e2f6f6', '#fff6da', '#9a8a6a', '#45c3c9', '#fbf8f0', '#1fb0c8'], sun: [300, 52], peak: true, palms: false, dhow: false }
     },
     {
@@ -471,6 +477,7 @@
         'Coba orecchiette dengan sayur lobak dan burrata.',
         'Banyak toko tutup di siang hari untuk istirahat.'
       ],
+      photo: { path: '0/0a/Alba_Di_Polignano.jpg', w: 7952, by: 'Gianluca972', license: 'CC0' },
       scene: { type: 'santorini', palette: ['#8ec5e8', '#e0f0f6', '#fff3d8', '#f6f2ea', '#c8c0b0', '#8a9a7a', '#2f8fc4'], sun: [300, 64] }
     },
     {
@@ -509,6 +516,7 @@
         'Rumah Juliet sangat padat; datang pagi atau lihat saja dari halaman.',
         'Verona terletak di antara Milan dan Venesia, mudah disinggahi.'
       ],
+      photo: { path: 'c/c5/Aceras_de_Sirmione_05.jpg', w: 5184, by: 'Álvaro de la Paz Franco', license: 'CC0' },
       scene: { type: 'danau', palette: ['#9fc3e2', '#e2eef4', '#fff3dc', '#a89a7a', '#6f7a5a', '#4a5236', '#3f8fb0'], sun: [300, 60] }
     },
     {
@@ -546,6 +554,7 @@
         'Bologna adalah basis hemat untuk menjelajahi Italia utara karena letaknya di simpul kereta.',
         'Menara Asinelli wajib pesan slot naik.'
       ],
+      photo: { path: 'e/e9/March_2009_Bologna_4.jpg', w: 3072, by: 'Syced', license: 'CC0' },
       scene: { type: 'toskana', palette: ['#f2b98e', '#fce2c6', '#fff3da', '#c8865a', '#a0603a', '#7a8a4a', '#c89f74'], sun: [80, 70] }
     },
     {
@@ -618,6 +627,7 @@
         'Menginap semalam untuk melihat Sassi berlampu.',
         'Matera mudah digabung dengan perjalanan ke Puglia.'
       ],
+      photo: { path: 'd/de/Church_of_Saint_Peter_%27Barisano%27_Matera_Italy.jpg', w: 1617, by: 'Hollowayvideo', license: 'CC0' },
       scene: { type: 'lisbon', palette: ['#f2c9a0', '#fbe6d0', '#fff3dc', '#b8a27e', '#8a7a5e', '#9a8466', '#c8b08a'], sun: [80, 64], bridge: false, tram: false, houses: ['#d8c4a0', '#c9b28a', '#e3d2b2', '#bfa57e', '#d1bb94', '#b49a72', '#e8dac0'] }
     }
   ]);
