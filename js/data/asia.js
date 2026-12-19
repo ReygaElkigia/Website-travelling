@@ -493,7 +493,7 @@
       place: 'Uni Emirat Arab',
       country: 'Uni Emirat Arab',
       region: 'asia-barat',
-      categories: ['kota'],
+      categories: ['kota', 'gurun'],
       tagline: 'Gedung tertinggi di dunia di tepi gurun pasir.',
       summary: 'Dubai berkembang dari desa nelayan dan pedagang mutiara menjadi kota futuristik dalam beberapa dekade. Selain gedung dan mal raksasa, ada pasar emas dan rempah di distrik lama serta safari gurun saat senja.',
       bestTime: 'November–Maret',

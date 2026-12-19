@@ -30,7 +30,11 @@
     { id: 'eropa-utara', area: 'eropa', name: 'Eropa Utara' },
     { id: 'amerika-utara', area: 'amerika', name: 'Amerika Utara' },
     { id: 'amerika-tengah', area: 'amerika', name: 'Amerika Tengah & Karibia' },
-    { id: 'amerika-selatan', area: 'amerika', name: 'Amerika Selatan' }
+    { id: 'amerika-selatan', area: 'amerika', name: 'Amerika Selatan' },
+    { id: 'afrika-utara', area: 'afrika', name: 'Afrika Utara' },
+    { id: 'afrika-timur', area: 'afrika', name: 'Afrika Timur' },
+    { id: 'afrika-selatan', area: 'afrika', name: 'Afrika Selatan' },
+    { id: 'samudra-hindia', area: 'afrika', name: 'Kepulauan Samudra Hindia' }
   ];
 
   var CATEGORIES = [
@@ -38,6 +42,7 @@
     { id: 'laut', name: 'Snorkeling & selam' },
     { id: 'gunung', name: 'Gunung' },
     { id: 'danau', name: 'Danau' },
+    { id: 'gurun', name: 'Gurun' },
     { id: 'budaya', name: 'Budaya' },
     { id: 'kota', name: 'Kota' },
     { id: 'satwa', name: 'Satwa liar' }

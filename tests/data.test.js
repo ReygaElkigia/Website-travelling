@@ -12,7 +12,8 @@ const { AREAS, REGIONS, CATEGORIES, STYLES, DESTINATIONS } = T;
 const SCENE_TYPES = ['pantai', 'karst', 'gunung', 'candi', 'danau', 'kawah', 'kota', 'rumah', 'sawah', 'granit', 'laut',
   'wat', 'skyline', 'angkor', 'pagoda', 'himalaya', 'balon',
   'kanal', 'alpen', 'toskana', 'lisbon', 'santorini', 'aurora', 'fjord',
-  'goldengate', 'canyon', 'airterjun', 'piramida', 'havana', 'machupicchu', 'rio', 'patagonia', 'cermin', 'hutan'];
+  'goldengate', 'canyon', 'airterjun', 'piramida', 'havana', 'machupicchu', 'rio', 'patagonia', 'cermin',
+  'medina', 'gurun', 'giza', 'luxor', 'sabana', 'virunga', 'tafel', 'lagun', 'baobab', 'hutan'];
 const areaIds = AREAS.map((a) => a.id);
 const regionIds = REGIONS.map((r) => r.id);
 const categoryIds = CATEGORIES.map((c) => c.id);
