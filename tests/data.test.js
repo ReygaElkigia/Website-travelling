@@ -1,0 +1,46 @@
+/* Pemeriksaan data destinasi. Jalankan: node --test tests/ */
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert');
+const { REGIONS, CATEGORIES, STYLES, DESTINATIONS } = require('../js/data.js');
+
+const SCENE_TYPES = ['pantai', 'karst', 'gunung', 'candi', 'danau', 'kawah', 'kota', 'rumah', 'sawah', 'granit', 'laut', 'hutan'];
+const regionIds = REGIONS.map((r) => r.id);
+const categoryIds = CATEGORIES.map((c) => c.id);
+
+test('id destinasi unik dan aman untuk alamat', () => {
+  const ids = DESTINATIONS.map((d) => d.id);
+  assert.strictEqual(new Set(ids).size, ids.length);
+  ids.forEach((id) => assert.match(id, /^[a-z0-9]+(-[a-z0-9]+)*$/, id));
+});
+
+for (const d of DESTINATIONS) {
+  test(`data lengkap: ${d.id}`, () => {
+    ['name', 'place', 'tagline', 'summary', 'bestTime', 'bestTimeNote', 'gateway', 'access'].forEach((k) => {
+      assert.ok(typeof d[k] === 'string' && d[k].trim(), `${k} kosong`);
+    });
+    assert.ok(regionIds.includes(d.region), `pulau tidak dikenal: ${d.region}`);
+    assert.ok(d.categories.length > 0);
+    d.categories.forEach((c) => assert.ok(categoryIds.includes(c), `jenis tidak dikenal: ${c}`));
+
+    assert.strictEqual(d.days.length, 2);
+    assert.ok(d.days[0] >= 1 && d.days[0] <= d.days[1], 'durasi tidak masuk akal');
+
+    STYLES.forEach((s) => assert.ok(d.cost[s.id] > 0, `biaya ${s.id} kosong`));
+    assert.ok(d.cost.hemat < d.cost.sedang && d.cost.sedang < d.cost.nyaman, 'biaya harus naik dari hemat ke nyaman');
+
+    assert.ok(d.highlights.length >= 3);
+    d.highlights.forEach((h) => assert.ok(h.title && h.text));
+    assert.ok(d.itinerary.length >= 1);
+    assert.ok(d.tips.length >= 2);
+
+    assert.ok(SCENE_TYPES.includes(d.scene.type), `jenis ilustrasi tidak dikenal: ${d.scene.type}`);
+    assert.strictEqual(d.scene.palette.length, 7);
+    d.scene.palette.forEach((c) => assert.match(c, /^#[0-9a-f]{6}$/i));
+  });
+}
+
+test('setiap pulau dan jenis wisata punya minimal satu destinasi', () => {
+  regionIds.forEach((r) => assert.ok(DESTINATIONS.some((d) => d.region === r), r));
+  categoryIds.forEach((c) => assert.ok(DESTINATIONS.some((d) => d.categories.includes(c)), c));
+});
