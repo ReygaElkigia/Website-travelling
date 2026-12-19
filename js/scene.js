@@ -628,7 +628,7 @@
       out += '<rect y="' + base + '" width="' + W + '" height="' + (H - base) + '" fill="' + p[6] + '"/>';
       return out + (sc.temple ? trees(r, 236, 14, 14, 22, p[3]) : '');
     },
-    havana: function (p, s, r, id) {
+    havana: function (p, s, r, id, sc) {
       var cols = [p[3], p[4], p[5], '#f4efe6', '#c7d9a4', '#e9a87c'], out = sun(p, s), x = -10, i = 0, base = 194;
       while (x < W) {
         var w = 52 + r() * 18, h = 74 + r() * 26, c = cols[i % cols.length];
@@ -643,6 +643,7 @@
         x += w + 1; i++;
       }
       out += '<rect y="' + base + '" width="' + W + '" height="' + (H - base) + '" fill="#9a958c"/>';
+      if (sc && sc.car === false) return out;
       return out + '<path d="M140 214 L144 202 Q160 198 176 198 L188 188 L220 188 L232 198 Q252 200 258 206 L258 214Z" fill="#d9534f"/>' +
         '<path d="M192 191 L218 191 L226 198 L186 198Z" fill="#e8f1f4"/><rect x="138" y="212" width="122" height="3" fill="#dfe3e6"/>' +
         '<circle cx="164" cy="216" r="7" fill="#2e2e2e"/><circle cx="236" cy="216" r="7" fill="#2e2e2e"/><circle cx="164" cy="216" r="3" fill="#cfd4d8"/><circle cx="236" cy="216" r="3" fill="#cfd4d8"/>';
