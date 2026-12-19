@@ -9,45 +9,6 @@
 
   TRAVEL.add([
     {
-      id: 'london',
-      name: 'London',
-      place: 'Inggris',
-      country: 'Inggris',
-      region: 'eropa-barat',
-      categories: ['kota', 'budaya'],
-      tagline: 'Istana, museum gratis, dan pasar di sepanjang Sungai Thames.',
-      summary: 'London memadukan sejarah kerajaan berabad-abad dengan kota multikultural yang modern. Banyak museum nasionalnya gratis, taman-tamannya luas, dan setiap distrik punya pasar serta kuliner dari seluruh dunia.',
-      bestTime: 'Mei–September',
-      bestTimeNote: 'Hari panjang dan relatif hangat. Hujan bisa turun kapan saja.',
-      days: [4, 5],
-      gateway: 'Bandara Heathrow (LHR)',
-      access: 'Elizabeth line atau Piccadilly line dari Heathrow ke pusat kota. Kartu bank contactless bisa langsung dipakai untuk Tube dan bus.',
-      visa: 'Perlu visa kunjungan Inggris (Standard Visitor) yang diajukan sebelum berangkat. Inggris tidak termasuk Schengen.',
-      currency: 'Pound sterling (GBP)',
-      flight: TRANSIT,
-      cost: { hemat: 2000000, sedang: 3800000, nyaman: 8500000 },
-      highlights: [
-        { title: 'Westminster', text: 'Big Ben, Gedung Parlemen, dan Westminster Abbey di tepi Thames.' },
-        { title: 'British Museum', text: 'Koleksi sejarah dunia, masuk gratis.' },
-        { title: 'Tower of London', text: 'Benteng berusia hampir seribu tahun tempat permata mahkota disimpan.' },
-        { title: 'Borough Market', text: 'Pasar makanan tertua di London, dekat Tower Bridge.' }
-      ],
-      itinerary: [
-        'Tiba, jalan di South Bank dari London Eye ke Tower Bridge.',
-        'Westminster, Buckingham Palace, St James’s Park.',
-        'British Museum, Covent Garden, malam teater di West End.',
-        'Tower of London dan Borough Market.',
-        'Camden atau Notting Hill, lalu pulang.'
-      ],
-      tips: [
-        'Museum nasional seperti British Museum, National Gallery, dan Natural History Museum gratis.',
-        'Berdiri di sisi kanan eskalator Tube.',
-        'Selalu bawa payung lipat atau jaket tahan air.'
-      ],
-      photo: { path: '7/7f/Parliament_and_Big_Ben_%28Unsplash%29.jpg', w: 5009, by: 'Marcin Nowak', license: 'CC0' },
-      scene: { type: 'skyline', palette: ['#b7c3cf', '#e6e9ec', '#fff3de', '#a7acb4', '#6b6f7a', '#3f434d', '#6f8394'], sun: [80, 70], landmark: 'bigben', water: true }
-    },
-    {
       id: 'amsterdam',
       name: 'Amsterdam',
       place: 'Belanda',
@@ -546,46 +507,6 @@
       ],
       photo: { path: '3/39/Dubrovnik%2C_Croatia_%28Unsplash%29.jpg', w: 5364, by: 'Jonathan Smith', license: 'CC0' },
       scene: { type: 'santorini', palette: ['#8ec5e8', '#e0f0f6', '#fff3d8', '#d6c2a2', '#c9744a', '#8a4a2e', '#2f8fbf'], sun: [90, 60] }
-    },
-    {
-      id: 'skotlandia',
-      name: 'Edinburgh & Highlands',
-      place: 'Skotlandia, Britania Raya',
-      country: 'Inggris',
-      region: 'eropa-barat',
-      categories: ['kota', 'gunung', 'danau'],
-      tagline: 'Kastel di atas batu vulkanik, lembah berkabut, dan danau panjang.',
-      summary: 'Edinburgh dibangun di sekitar kastel di atas batu vulkanik, dengan kota tua abad pertengahan di satu sisi dan kota baru Georgia di sisi lain. Ke utara, Dataran Tinggi Skotlandia menawarkan lembah sunyi seperti Glencoe, Loch Ness, dan Pulau Skye.',
-      bestTime: 'Mei–September',
-      bestTimeNote: 'Hari panjang dan relatif hangat. Agustus ada festival Edinburgh, sehingga hotel penuh dan mahal.',
-      days: [5, 6],
-      gateway: 'Bandara Edinburgh (EDI)',
-      access: 'Trem dari bandara ke pusat kota sekitar 30 menit. Ke Highlands, ikut tur beberapa hari atau sewa mobil (setir kanan, lajur kiri). Kereta Edinburgh–Inverness sekitar 3,5 jam.',
-      visa: 'Perlu visa kunjungan Inggris (Standard Visitor) yang diajukan sebelum berangkat. Inggris tidak termasuk Schengen.',
-      currency: 'Pound sterling (GBP)',
-      flight: TRANSIT,
-      cost: { hemat: 1800000, sedang: 3500000, nyaman: 7500000 },
-      highlights: [
-        { title: 'Kastel Edinburgh dan Royal Mile', text: 'Kastel di puncak batu dan jalan tua yang menurun ke Istana Holyrood.' },
-        { title: 'Arthur\'s Seat', text: 'Bukit bekas gunung api di tengah kota, didaki dalam satu jam.' },
-        { title: 'Glencoe', text: 'Lembah dramatis yang diapit pegunungan di Highlands barat.' },
-        { title: 'Pulau Skye', text: 'Tebing, air terjun, dan formasi batu seperti Old Man of Storr.' }
-      ],
-      itinerary: [
-        'Tiba, Royal Mile dan Kastel Edinburgh.',
-        'Arthur\'s Seat pagi, kota baru dan Calton Hill sore.',
-        'Ke Highlands lewat Glencoe, menginap di Fort William.',
-        'Viaduk Glenfinnan, lanjut ke Pulau Skye.',
-        'Skye seharian.',
-        'Lewat Loch Ness kembali ke Edinburgh atau Inverness.'
-      ],
-      tips: [
-        'Cuaca berubah cepat; bawa jaket tahan air dan lapisan hangat bahkan di musim panas.',
-        'Di Highlands musim panas ada serangga kecil penggigit (midges); bawa obat nyamuk.',
-        'Jalan di Highlands sering satu lajur dengan tempat menepi; mengemudi pelan dan sabar.'
-      ],
-      photo: { path: '2/23/Eilean_Donan.jpg', w: 2272, by: 'Bigar', license: 'Domain publik' },
-      scene: { type: 'danau', palette: ['#b7c3cf', '#e6e9ec', '#fff3de', '#7f8f7a', '#55684f', '#35463a', '#6f8394'], sun: [80, 70] }
     },
     {
       id: 'krakow',
