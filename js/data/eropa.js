@@ -125,44 +125,6 @@
       scene: { type: 'alpen', palette: ['#8ec3ea', '#e1f0f8', '#fff6df', '#f2f5f8', '#6fa055', '#3f7a3a', '#3fb0b5'], sun: [90, 50] }
     },
     {
-      id: 'barcelona',
-      name: 'Barcelona',
-      place: 'Spanyol',
-      country: 'Spanyol',
-      region: 'eropa-selatan',
-      categories: ['kota', 'budaya', 'pantai'],
-      tagline: 'Karya Gaudí, lorong Gotik, dan pantai di tengah kota.',
-      summary: 'Barcelona adalah ibu kota Katalonia yang penuh warna. Bangunan Gaudí yang ajaib, kawasan Gotik yang berliku, pasar makanan, dan pantai kota membuatnya cocok bagi pencinta arsitektur sekaligus yang ingin bersantai.',
-      bestTime: 'Mei–Juni, September–Oktober',
-      bestTimeNote: 'Hangat, cocok untuk pantai, tanpa puncak keramaian Agustus.',
-      days: [3, 4],
-      gateway: 'Bandara El Prat (BCN)',
-      access: 'Aerobus atau metro L9 dari bandara ke pusat kota sekitar 35 menit. Di kota, metro dan berjalan kaki sudah cukup.',
-      visa: SCHENGEN,
-      currency: 'Euro (EUR)',
-      flight: TRANSIT,
-      cost: { hemat: 1400000, sedang: 2800000, nyaman: 6500000 },
-      highlights: [
-        { title: 'Sagrada Família', text: 'Basilika karya Gaudí yang masih dibangun sejak 1882; cahaya kacanya memukau.' },
-        { title: 'Park Güell', text: 'Taman mosaik warna-warni di atas bukit.' },
-        { title: 'Barri Gòtic', text: 'Lorong-lorong abad pertengahan di sekitar katedral.' },
-        { title: 'La Boqueria', text: 'Pasar makanan legendaris di dekat Las Ramblas.' }
-      ],
-      itinerary: [
-        'Tiba, Las Ramblas, La Boqueria, Barri Gòtic.',
-        'Sagrada Família pagi, Casa Batlló dan Casa Milà di Passeig de Gràcia.',
-        'Park Güell, siang di pantai Barceloneta.',
-        'Montjuïc dan pertunjukan flamenco, lalu pulang.'
-      ],
-      tips: [
-        'Pesan tiket Sagrada Família dan Park Güell secara daring dengan slot waktu.',
-        'Las Ramblas dan metro terkenal rawan pencopet.',
-        'Orang lokal makan malam sekitar pukul 21.00; banyak restoran baru ramai setelahnya.'
-      ],
-      photo: { path: '3/3e/La_Sagrada_Familia_%28Unsplash%29.jpg', w: 7370, by: 'Rishabh Varshney', license: 'CC0' },
-      scene: { type: 'skyline', palette: ['#8ec5e8', '#e0f0f6', '#fff3d8', '#d6c2a2', '#a3856a', '#6e5845', '#3e9cc4'], sun: [90, 65], landmark: 'sagrada', water: true }
-    },
-    {
       id: 'lisbon',
       name: 'Lisbon & Sintra',
       place: 'Portugal',
@@ -662,46 +624,6 @@
       ],
       photo: { path: '1/1d/02024_0143_Main_Market_Square_in_Krak%C3%B3w.jpg', w: 4928, by: 'Silar', license: 'CC0' },
       scene: { type: 'skyline', palette: ['#f0b99a', '#fbe0cf', '#fff1de', '#b8a6a2', '#6e5e5f', '#453a3c', '#8b8fa8'], sun: [320, 75], water: true }
-    },
-    {
-      id: 'andalusia',
-      name: 'Andalusia',
-      place: 'Sevilla, Granada, dan Córdoba, Spanyol',
-      country: 'Spanyol',
-      region: 'eropa-selatan',
-      categories: ['budaya', 'kota'],
-      tagline: 'Jejak Al-Andalus: Alhambra, Mezquita, dan istana Alcázar.',
-      summary: 'Selama hampir delapan abad, Spanyol selatan menjadi bagian dari dunia Islam, dan jejaknya masih megah di tiga kota Andalusia. Granada punya Alhambra di bukit, Córdoba punya Mezquita dengan hutan lengkungnya, dan Sevilla punya Real Alcázar, katedral raksasa, serta pertunjukan flamenco.',
-      bestTime: 'Maret–Mei, Oktober–November',
-      bestTimeNote: 'Hangat dan nyaman. Juli–Agustus bisa di atas 40°C.',
-      days: [5, 6],
-      gateway: 'Bandara Sevilla (SVQ) atau Málaga (AGP)',
-      access: 'Sevilla–Córdoba sekitar 45 menit dengan kereta cepat, Córdoba–Granada sekitar 1,5 jam. Dari Madrid ke Sevilla sekitar 2,5 jam dengan kereta cepat.',
-      visa: SCHENGEN,
-      currency: 'Euro (EUR)',
-      flight: TRANSIT,
-      cost: { hemat: 1300000, sedang: 2600000, nyaman: 6000000 },
-      highlights: [
-        { title: 'Alhambra', text: 'Istana dan benteng Nasrid dengan ukiran halus, kolam, dan taman Generalife.' },
-        { title: 'Mezquita Córdoba', text: 'Bekas masjid agung dengan ratusan lengkung bergaris merah putih.' },
-        { title: 'Real Alcázar Sevilla', text: 'Istana bergaya Mudéjar dengan taman-taman berair mancur.' },
-        { title: 'Plaza de España', text: 'Lapangan setengah lingkaran berhias ubin keramik di Sevilla.' }
-      ],
-      itinerary: [
-        'Tiba di Sevilla, kota tua dan Katedral.',
-        'Real Alcázar dan Plaza de España, malam flamenco.',
-        'Ke Córdoba, Mezquita dan kawasan Judería.',
-        'Ke Granada, sore di Albaicín menghadap Alhambra.',
-        'Alhambra seharian.',
-        'Pulang dari Granada atau lewat Málaga.'
-      ],
-      tips: [
-        'Tiket Alhambra sering habis berminggu-minggu sebelumnya; pesan daring di situs resmi sejak awal.',
-        'Albaicín di Granada punya beberapa restoran halal dan masjid.',
-        'Banyak tempat tutup siang hari saat panas; atur kegiatan pagi dan sore.'
-      ],
-      photo: { path: '8/89/Alhambra%2C_Spain_%28Unsplash%29.jpg', w: 4592, by: 'Victoriano Izquierdo', license: 'CC0' },
-      scene: { type: 'medina', palette: ['#f2b98e', '#fce2c6', '#fff3da', '#e0c49a', '#c99a6a', '#8a6040', '#c89f74'], sun: [320, 80] }
     },
     {
       id: 'bruges-brussel',
