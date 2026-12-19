@@ -88,3 +88,24 @@ test('foto destinasi berasal dari Wikimedia Commons dengan lisensi bebas (CC0 at
 test('setiap destinasi punya kode bandara gerbang untuk label rute', () => {
   DESTINATIONS.forEach((d) => assert.match(d.gateway, /\([A-Z]{3}\)/, d.id));
 });
+
+test('setiap destinasi punya koordinat yang sah untuk peta', () => {
+  DESTINATIONS.forEach((d) => {
+    assert.ok(Array.isArray(d.coords) && d.coords.length === 2, `${d.id}: coords harus [lintang, bujur]`);
+    const [lat, lng] = d.coords;
+    assert.ok(Number.isFinite(lat) && lat >= -90 && lat <= 90, `${d.id}: lintang ${lat}`);
+    assert.ok(Number.isFinite(lng) && lng >= -180 && lng <= 180, `${d.id}: bujur ${lng}`);
+    if (d.zoom !== undefined) assert.ok(Number.isInteger(d.zoom) && d.zoom >= 3 && d.zoom <= 18, `${d.id}: zoom ${d.zoom}`);
+  });
+});
+
+test('koordinat Indonesia berada di wilayah Indonesia', () => {
+  // Kotak kasar Nusantara: menangkap lintang/bujur yang tertukar atau salah tanda.
+  const indo = REGIONS.filter((r) => r.area === 'indonesia').map((r) => r.id);
+  const list = DESTINATIONS.filter((d) => indo.includes(d.region));
+  assert.ok(list.length >= 28);
+  list.forEach((d) => {
+    const [lat, lng] = d.coords;
+    assert.ok(lat > -11.5 && lat < 6.5 && lng > 94.5 && lng < 141.5, `${d.id}: ${lat}, ${lng}`);
+  });
+});

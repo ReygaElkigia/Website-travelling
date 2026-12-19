@@ -157,6 +157,7 @@
             d.itinerary.map(function (t, i) { return '<li><span class="day">Hari ' + (i + 1) + '</span><p>' + esc(t) + '</p></li>'; }).join('') +
           '</ol></section>' +
           '<section><h2>Cara ke sana</h2><p>' + esc(d.access) + '</p></section>' +
+          (window.Peta && d.coords ? Peta.section() : '') +
           prep(d) +
           '<section><h2>Tips</h2><ul class="tips">' +
             d.tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') +
@@ -165,6 +166,8 @@
         '<aside class="dest-aside">' + calculator(d) + '</aside>' +
       '</div>' +
       (more ? '<section class="more"><h2>Destinasi lain yang mirip</h2><ul class="mini-list">' + more + '</ul></section>' : '');
+
+    if (window.Peta && d.coords) Peta.mount(d);
 
     var save = document.getElementById('save');
     save.addEventListener('click', function () {

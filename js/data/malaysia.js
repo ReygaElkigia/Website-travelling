@@ -13,6 +13,7 @@
       place: 'Malaysia',
       country: 'Malaysia',
       region: 'asia-tenggara',
+      coords: [3.1579, 101.7116],
       categories: ['kota', 'budaya'],
       tagline: 'Menara kembar, gua kapur berkuil, dan kuliner yang akrab di lidah.',
       summary: 'Kuala Lumpur mudah dinikmati wisatawan Indonesia: bahasanya mirip, makanannya cocok, dan penerbangannya singkat. Gedung pencakar langit modern berdiri tak jauh dari bangunan kolonial dan pasar tradisional.',

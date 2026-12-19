@@ -403,7 +403,7 @@ button, input, select { font: inherit; color: inherit; }
   .dest-layout { grid-template-columns: minmax(0, 1fr) 360px; gap: 72px; align-items: start; }
   .dest-aside { position: sticky; top: 24px; }
 }
-.dest-main { display: grid; gap: 48px; max-width: 700px; }
+.dest-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; max-width: 700px; min-width: 0; }
 .dest-main h2 { font-size: 1.75rem; margin-bottom: 16px; }
 .dest-main p { font-size: 1.0625rem; color: var(--ink); }
 .dest-main .summary { font-size: 1.1875rem; line-height: 1.65; }
@@ -512,3 +512,51 @@ button, input, select { font: inherit; color: inherit; }
   .dest-layout { display: block; }
   body { background: #fff; color: #000; }
 }
+
+/* ============ Peta dan fasilitas terdekat ============ */
+.dest-main .peta-intro { font-size: .9375rem; color: var(--ink-2); margin-bottom: 16px; }
+.peta-chips { margin-bottom: 12px; }
+.peta-chip[aria-pressed="true"] .peta-dot { box-shadow: 0 0 0 2px var(--bg); }
+.peta-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.peta-frame { position: relative; border-radius: var(--r-card); overflow: hidden; border: 1px solid var(--line); background: var(--photo-bg); }
+.peta-map { height: 420px; z-index: 0; }
+@media (max-width: 599px) { .peta-map { height: 340px; } }
+.peta-placeholder { height: 100%; display: grid; place-items: center; padding: 24px; text-align: center; font-size: .9375rem; color: var(--ink-2); margin: 0; }
+.peta-tools { position: absolute; z-index: 500; left: 56px; right: 12px; top: 12px; display: flex; justify-content: space-between; gap: 8px; pointer-events: none; }
+.peta-btn {
+  pointer-events: auto; display: inline-flex; align-items: center; gap: 6px; margin-left: auto;
+  height: 40px; padding: 0 14px; border-radius: var(--r); border: 1px solid rgba(31, 27, 22, .14);
+  background: #fdfbf7; color: #1f1b16; font: 500 .875rem var(--font); cursor: pointer;
+  box-shadow: 0 2px 8px rgba(31, 27, 22, .12);
+  transition: background-color .15s var(--ease), transform .12s var(--ease);
+}
+.peta-btn:hover { background: #efe9df; }
+.peta-btn:active { transform: scale(.98); }
+.peta-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.peta-btn-main { margin-left: 0; background: #0f6e5f; border-color: #0f6e5f; color: #fff; }
+.peta-btn-main:hover { background: #0b5a4d; }
+.peta-btn[hidden] { display: none; }
+.dest-main .peta-status { margin-top: 12px; font-size: .875rem; color: var(--ink-2); min-height: 1.5em; }
+.peta-status[data-kind="error"] { color: #b3261e; }
+:root[data-theme="dark"] .peta-status[data-kind="error"] { color: #f2b8b5; }
+.peta-status[data-kind="loading"]::before {
+  content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 8px; vertical-align: -1px;
+  border: 2px solid var(--line-strong); border-top-color: var(--accent); border-radius: 50%; animation: peta-spin .8s linear infinite;
+}
+@keyframes peta-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .peta-status[data-kind="loading"]::before { animation: none; } }
+.peta-list { list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.peta-list:empty { display: none; }
+.peta-list li { border-bottom: 1px solid var(--line); }
+.peta-list button {
+  width: 100%; display: grid; grid-template-columns: 10px 1fr auto; align-items: center; gap: 12px;
+  padding: 10px 4px; border: 0; background: none; color: var(--ink); text-align: left; cursor: pointer; font: inherit;
+}
+.peta-list button:hover { background: var(--raised); }
+.peta-name { font-size: .9375rem; font-weight: 500; line-height: 1.35; min-width: 0; overflow-wrap: anywhere; }
+.peta-name small { display: block; font-size: .8125rem; font-weight: 400; color: var(--muted); }
+.peta-dist { font-size: .875rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.peta .leaflet-container { font: .875rem var(--font); }
+.peta .leaflet-popup-content { margin: 12px 14px; line-height: 1.5; }
+.peta .leaflet-popup-content a { color: #0f6e5f; font-weight: 500; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .peta-status[data-kind="error"] { color: #f2b8b5; } }
