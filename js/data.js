@@ -27,7 +27,10 @@
     { id: 'eropa-barat', area: 'eropa', name: 'Eropa Barat' },
     { id: 'eropa-selatan', area: 'eropa', name: 'Eropa Selatan' },
     { id: 'eropa-tengah-timur', area: 'eropa', name: 'Eropa Tengah & Timur' },
-    { id: 'eropa-utara', area: 'eropa', name: 'Eropa Utara' }
+    { id: 'eropa-utara', area: 'eropa', name: 'Eropa Utara' },
+    { id: 'amerika-utara', area: 'amerika', name: 'Amerika Utara' },
+    { id: 'amerika-tengah', area: 'amerika', name: 'Amerika Tengah & Karibia' },
+    { id: 'amerika-selatan', area: 'amerika', name: 'Amerika Selatan' }
   ];
 
   var CATEGORIES = [
