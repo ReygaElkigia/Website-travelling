@@ -558,6 +558,562 @@
         'Tanyakan ke dokter soal obat malaria sebelum berangkat.'
       ],
       scene: { type: 'baobab', palette: ['#f2a76a', '#fbd9a8', '#ffe2b0', '#c98a5a', '#a8643a', '#4a2f22', '#d9a066'], sun: [200, 120] }
+    },
+    {
+      id: 'fes-chefchaouen',
+      name: 'Fes & Chefchaouen',
+      place: 'Maroko',
+      country: 'Maroko',
+      region: 'afrika-utara',
+      categories: ['budaya', 'gunung'],
+      tagline: 'Medina abad pertengahan dan kota biru di Pegunungan Rif.',
+      summary: 'Fes el-Bali adalah salah satu medina abad pertengahan terbesar yang masih dihuni, dengan ribuan gang sempit, madrasah berukir, dan penyamakan kulit Chouara yang berwarna-warni. Beberapa jam ke utara, Chefchaouen adalah kota kecil di lereng Pegunungan Rif yang dinding dan tangganya dicat biru.',
+      bestTime: 'Maret–Mei, September–November',
+      bestTimeNote: 'Hangat dan nyaman. Juli–Agustus panas di Fes; musim dingin di Chefchaouen dingin dan basah.',
+      days: [4, 5],
+      gateway: 'Bandara Fes–Saïss (FEZ)',
+      access: 'Taksi dari bandara ke medina Fes sekitar 25 menit. Fes–Chefchaouen sekitar 4 jam dengan bus CTM atau mobil sewaan. Dari Casablanca atau Marrakech, ada kereta ke Fes.',
+      visa: ask('Maroko'),
+      currency: 'Dirham Maroko (MAD)',
+      flight: 'Transit, total sekitar 18–22 jam',
+      cost: { hemat: 600000, sedang: 1300000, nyaman: 3500000 },
+      highlights: [
+        { title: 'Medina Fes el-Bali', text: 'Labirin gang abad pertengahan dengan pasar, bengkel, dan gerbang Bab Bou Jeloud.' },
+        { title: 'Penyamakan Chouara', text: 'Kolam-kolam pewarna kulit yang dilihat dari teras toko di sekitarnya.' },
+        { title: 'Madrasah Al-Attarine dan Bou Inania', text: 'Madrasah dengan ukiran kayu, zellige, dan stuko yang halus.' },
+        { title: 'Chefchaouen', text: 'Kota biru di lereng gunung, dengan pemandangan senja dari Masjid Spanyol.' }
+      ],
+      itinerary: [
+        'Tiba di Fes, sore di sekitar Bab Bou Jeloud.',
+        'Medina dengan pemandu lokal: madrasah, penyamakan, dan pasar.',
+        'Ke Chefchaouen, senja di Masjid Spanyol.',
+        'Jalan-jalan di kota biru atau mendaki ke air terjun Akchour.',
+        'Kembali ke Fes dan pulang.'
+      ],
+      tips: [
+        'Sewa pemandu resmi untuk hari pertama di medina Fes; gangnya sangat mudah membuat tersesat.',
+        'Tolak dengan sopan tawaran "pemandu" tak resmi di jalan.',
+        'Universitas dan Masjid Al-Qarawiyyin termasuk yang tertua di dunia; non-Muslim hanya bisa melihat dari pintu.'
+      ],
+      photo: { path: '9/95/Chefchaouen%2C_Morocco_%28Unsplash%29.jpg', w: 3447, by: 'Azer Koçulu', license: 'CC0' },
+      scene: { type: 'medina', palette: ['#9cc6e6', '#e6eef4', '#fff2d6', '#e9eef4', '#5f8fc4', '#3f6a9a', '#5f7f4a'], sun: [80, 54] }
+    },
+    {
+      id: 'tunisia',
+      name: 'Tunis & Sidi Bou Said',
+      place: 'Tunisia',
+      country: 'Tunisia',
+      region: 'afrika-utara',
+      categories: ['budaya', 'pantai'],
+      tagline: 'Desa putih-biru di atas teluk dan reruntuhan Kartago.',
+      summary: 'Tunisia memadukan medina Arab, peninggalan Romawi, dan pantai Mediterania dalam jarak yang dekat. Di luar Tunis, Sidi Bou Said adalah desa bertembok putih dan berpintu biru di atas teluk, tak jauh dari reruntuhan Kartago. Ke selatan, amfiteater El Djem termasuk yang terbesar peninggalan Romawi.',
+      bestTime: 'April–Juni, September–Oktober',
+      bestTimeNote: 'Hangat dan cerah. Juli–Agustus panas dan pantai ramai.',
+      days: [4, 5],
+      gateway: 'Bandara Tunis–Carthage (TUN)',
+      access: 'Taksi dari bandara ke pusat Tunis sekitar 20 menit. Kereta TGM menghubungkan Tunis dengan Kartago dan Sidi Bou Said. El Djem sekitar 3 jam dengan kereta atau louage (taksi bersama).',
+      visa: ask('Tunisia'),
+      currency: 'Dinar Tunisia (TND); dinar tidak boleh dibawa keluar negeri',
+      flight: 'Transit, total sekitar 16–20 jam',
+      cost: { hemat: 600000, sedang: 1300000, nyaman: 3500000 },
+      highlights: [
+        { title: 'Sidi Bou Said', text: 'Desa putih-biru dengan kafe teras menghadap Teluk Tunis.' },
+        { title: 'Kartago', text: 'Reruntuhan kota Fenisia dan Romawi, termasuk Pemandian Antoninus.' },
+        { title: 'Museum Bardo', text: 'Salah satu koleksi mosaik Romawi terbesar di dunia.' },
+        { title: 'El Djem', text: 'Amfiteater Romawi raksasa yang masih utuh di tengah kota kecil.' }
+      ],
+      itinerary: [
+        'Tiba, medina Tunis dan Masjid Zitouna.',
+        'Museum Bardo, sore ke Kartago.',
+        'Sidi Bou Said sepanjang hari, senja di Café des Délices.',
+        'Perjalanan sehari ke El Djem.',
+        'Pulang.'
+      ],
+      tips: [
+        'Tukar uang secukupnya; dinar sisa sulit ditukar kembali dan tidak boleh dibawa keluar.',
+        'Tawar harga di pasar medina dengan santai.',
+        'Berpakaian sopan saat masuk masjid dan medina.'
+      ],
+      photo: { path: '7/78/Terrasses_de_la_m%C3%A9dina_de_Tunis.jpg', w: 2032, by: 'Raspail', license: 'Domain publik' },
+      scene: { type: 'santorini', palette: ['#8ec5e8', '#e0f0f6', '#fff3d8', '#e8e2d4', '#2f6fb0', '#1f4f8a', '#2f8fbf'], sun: [300, 60] }
+    },
+    {
+      id: 'laut-merah',
+      name: 'Laut Merah: Sharm el-Sheikh & Dahab',
+      place: 'Sinai Selatan, Mesir',
+      country: 'Mesir',
+      region: 'afrika-utara',
+      categories: ['laut', 'pantai', 'gunung'],
+      tagline: 'Terumbu karang di tepi gurun dan matahari terbit di Gunung Sinai.',
+      summary: 'Pesisir Sinai Selatan adalah tempat gurun cokelat bertemu Laut Merah yang jernih dan penuh terumbu karang. Sharm el-Sheikh punya resor dan Taman Nasional Ras Mohammed, sementara Dahab lebih santai, dengan Blue Hole dan snorkeling langsung dari pantai. Malamnya, kamu bisa mendaki Gunung Sinai untuk melihat matahari terbit.',
+      bestTime: 'Maret–Mei, September–November',
+      bestTimeNote: 'Laut hangat dan udara tidak terlalu panas. Juni–Agustus sangat panas; musim dingin malamnya dingin.',
+      days: [4, 6],
+      gateway: 'Bandara Sharm el-Sheikh (SSH)',
+      access: 'Taksi atau antar-jemput hotel dari bandara. Sharm–Dahab sekitar 1,5 jam. Gunung Sinai dan Biara St. Catherine sekitar 2,5 jam dari Sharm, biasanya lewat tur malam.',
+      visa: EGYPT,
+      currency: 'Pound Mesir (EGP); dolar AS dan euro diterima di kawasan wisata',
+      flight: 'Transit, total sekitar 14–18 jam',
+      cost: { hemat: 700000, sedang: 1500000, nyaman: 4500000 },
+      highlights: [
+        { title: 'Ras Mohammed', text: 'Taman nasional laut dengan dinding karang dan ikan yang melimpah.' },
+        { title: 'Blue Hole Dahab', text: 'Lubang biru di karang yang bisa di-snorkel dari tepi pantai.' },
+        { title: 'Gunung Sinai', text: 'Pendakian malam untuk melihat matahari terbit dari puncak.' },
+        { title: 'Biara St. Catherine', text: 'Salah satu biara Kristen tertua di dunia di kaki Gunung Sinai.' }
+      ],
+      itinerary: [
+        'Tiba di Sharm el-Sheikh, sore di pantai.',
+        'Kapal snorkeling atau selam ke Ras Mohammed.',
+        'Ke Dahab, sore snorkeling di Lighthouse Reef.',
+        'Blue Hole dan Canyon, malam berangkat ke Gunung Sinai.',
+        'Matahari terbit di Sinai dan Biara St. Catherine, kembali untuk istirahat.',
+        'Pulang dari Sharm el-Sheikh.'
+      ],
+      tips: [
+        'Jangan menginjak atau menyentuh karang; pakai sepatu air dan masuk lewat jalur yang ditandai.',
+        'Bawa jaket hangat untuk pendakian Gunung Sinai; puncaknya dingin sebelum subuh.',
+        'Cek ketentuan visa untuk Sinai; aturan untuk kunjungan yang hanya ke Sinai bisa berbeda.'
+      ],
+      photo: { path: '6/6d/Dahab_shoreline.jpg', w: 1632, by: 'SailorInTO', license: 'Domain publik' },
+      scene: { type: 'laut', palette: ['#8fd0e6', '#e2f4f4', '#fff6da', '#c9a67a', '#2f7a8a', '#0f4a6a', '#1fb0c8'], sun: [80, 40] }
+    },
+    {
+      id: 'dakar',
+      name: 'Dakar & Pulau Gorée',
+      place: 'Senegal',
+      country: 'Senegal',
+      region: 'afrika-barat',
+      categories: ['budaya', 'kota', 'pantai'],
+      tagline: 'Kota musik di ujung barat Afrika dan pulau saksi sejarah perbudakan.',
+      summary: 'Dakar adalah kota pesisir yang hidup di ujung paling barat daratan Afrika, dikenal dengan musik, pasar, dan pantai selancar. Di depannya, Pulau Gorée dengan rumah-rumah kolonial berwarna menyimpan Maison des Esclaves, pengingat perdagangan budak lintas Atlantik. Danau Retba yang berwarna merah muda bisa dikunjungi dalam sehari.',
+      bestTime: 'November–Mei',
+      bestTimeNote: 'Musim kering dan sejuk berangin. Juli–Oktober musim hujan, panas dan lembap.',
+      days: [3, 4],
+      gateway: 'Bandara Blaise Diagne, Dakar (DSS)',
+      access: 'Bandara sekitar 45–60 menit dari kota dengan kereta TER, bus, atau taksi. Feri ke Pulau Gorée sekitar 20 menit dari pelabuhan Dakar.',
+      visa: ask('Senegal'),
+      currency: 'Franc CFA Afrika Barat (XOF)',
+      flight: 'Transit, total sekitar 20–26 jam',
+      cost: { hemat: 700000, sedang: 1500000, nyaman: 4000000 },
+      highlights: [
+        { title: 'Pulau Gorée', text: 'Pulau tanpa mobil dengan Maison des Esclaves dan jalan berbunga bugenvil.' },
+        { title: 'Danau Retba', text: 'Danau garam yang airnya tampak merah muda, tempat warga memanen garam.' },
+        { title: 'Monumen Kebangkitan Afrika', text: 'Patung perunggu raksasa di atas bukit dengan pemandangan kota.' },
+        { title: 'Masjid Ouakam dan Pantai Ngor', text: 'Masjid di tepi laut dan pulau kecil Ngor untuk berenang.' }
+      ],
+      itinerary: [
+        'Tiba, sore di Corniche dan Monumen Kebangkitan Afrika.',
+        'Feri ke Pulau Gorée.',
+        'Danau Retba dan pasar Sandaga atau Soumbédioune.',
+        'Pantai Ngor, lalu pulang.'
+      ],
+      tips: [
+        'Siapkan sertifikat vaksin demam kuning; dokumen ini sering diperiksa di Afrika Barat.',
+        'Bahasa Prancis dan Wolof dipakai sehari-hari; sapaan "Salaam aleekum" disambut hangat.',
+        'Sepakati tarif taksi sebelum naik.'
+      ],
+      photo: { path: 'd/db/%C3%8Ele_de_Gor%C3%A9e_vue_du_large.jpg', w: 5184, by: 'Zythème', license: 'CC0' },
+      scene: { type: 'skyline', palette: ['#9fd0ea', '#e4f2f4', '#fff3d6', '#d6c4a2', '#a88a6a', '#6a5a4a', '#2f9fbf'], sun: [300, 60], landmark: 'masjid', water: true }
+    },
+    {
+      id: 'ghana',
+      name: 'Accra & Cape Coast',
+      place: 'Ghana',
+      country: 'Ghana',
+      region: 'afrika-barat',
+      categories: ['budaya', 'pantai', 'satwa'],
+      tagline: 'Benteng pesisir, hutan hujan dari jembatan gantung, dan kota yang ramah.',
+      summary: 'Ghana sering disebut pintu masuk yang ramah ke Afrika Barat. Accra adalah ibu kota yang hidup dengan pasar, pantai, dan galeri seni. Pesisir ke arah barat dijajari benteng-benteng kolonial, termasuk Kastel Cape Coast dan Elmina yang menjadi saksi perdagangan budak, dan di pedalaman, jembatan gantung Kakum melintas di atas kanopi hutan.',
+      bestTime: 'November–Maret',
+      bestTimeNote: 'Musim kering. Desember–Februari angin harmattan membawa debu dan langit berkabut.',
+      days: [4, 5],
+      gateway: 'Bandara Kotoka, Accra (ACC)',
+      access: 'Taksi atau taksi daring di Accra. Accra–Cape Coast sekitar 3 jam dengan bus atau mobil sewaan berpengemudi.',
+      visa: ask('Ghana'),
+      currency: 'Cedi Ghana (GHS)',
+      flight: 'Transit, total sekitar 20–26 jam',
+      cost: { hemat: 800000, sedang: 1700000, nyaman: 4000000 },
+      highlights: [
+        { title: 'Kastel Cape Coast dan Elmina', text: 'Benteng putih di tepi laut, situs UNESCO tentang perdagangan budak.' },
+        { title: 'Taman Nasional Kakum', text: 'Jembatan gantung setinggi sekitar 40 meter di atas kanopi hutan hujan.' },
+        { title: 'Jamestown dan Makola', text: 'Kawasan tua Accra dengan mercusuar, dan pasar terbesar di kota.' },
+        { title: 'Monumen Kwame Nkrumah', text: 'Taman peringatan presiden pertama Ghana.' }
+      ],
+      itinerary: [
+        'Tiba di Accra, Jamestown dan pantai Labadi.',
+        'Monumen Nkrumah dan pasar Makola.',
+        'Ke Cape Coast, kastel Cape Coast sore hari.',
+        'Kakum pagi, Elmina sore.',
+        'Kembali ke Accra dan pulang.'
+      ],
+      tips: [
+        'Ghana mewajibkan sertifikat vaksin demam kuning saat masuk.',
+        'Tur di kastel menyentuh sejarah yang berat; ikuti dengan hormat dan tanpa berfoto berpose.',
+        'Lalu lintas Accra padat; berangkat pagi untuk perjalanan antarkota.'
+      ],
+      photo: { path: '0/02/Blick_auf_Cape_Coast_Castle_2025.jpg', w: 4032, by: 'Afus199620', license: 'CC0' },
+      scene: { type: 'pantai', palette: ['#9fd0ea', '#e4f2f4', '#fff3d6', '#e9d8b0', '#5f8a4a', '#2f5a2e', '#2f9fb8'], sun: [300, 56] }
+    },
+    {
+      id: 'kap-verde',
+      name: 'Tanjung Verde',
+      place: 'Cabo Verde',
+      country: 'Tanjung Verde',
+      region: 'afrika-barat',
+      categories: ['pantai', 'gunung'],
+      tagline: 'Pulau vulkanik di Atlantik, pantai berangin, dan lembah hijau.',
+      summary: 'Tanjung Verde adalah kepulauan vulkanik di lepas pantai Senegal dengan budaya Kreol campuran Afrika dan Portugis. Pulau Sal dan Boa Vista punya pantai pasir putih yang panjang dan angin untuk kitesurf, Santo Antão menawarkan jalur pendakian di lembah curam, dan Fogo punya gunung api aktif yang bisa didaki.',
+      bestTime: 'November–Juni',
+      bestTimeNote: 'Kering dan hangat sepanjang tahun. Agustus–Oktober musim hujan pendek; Desember–Maret paling berangin.',
+      days: [5, 7],
+      gateway: 'Bandara Amílcar Cabral, Pulau Sal (SID)',
+      access: 'Pesawat domestik dan feri menghubungkan pulau-pulau, tetapi jadwalnya terbatas; susun rute lebih dulu. Ke Santo Antão lewat feri dari Mindelo di São Vicente.',
+      visa: ask('Tanjung Verde'),
+      currency: 'Escudo Tanjung Verde (CVE); euro sering diterima',
+      flight: 'Transit dua kali atau lebih, total sekitar 22–28 jam',
+      cost: { hemat: 900000, sedang: 1900000, nyaman: 4500000 },
+      highlights: [
+        { title: 'Pantai Santa Maria, Sal', text: 'Pantai pasir putih panjang dengan dermaga nelayan dan kitesurf.' },
+        { title: 'Lembah Santo Antão', text: 'Jalur kaki di punggung gunung hijau dan desa di lembah terjal.' },
+        { title: 'Mindelo', text: 'Kota pelabuhan di São Vicente, pusat musik morna.' },
+        { title: 'Gunung Fogo', text: 'Mendaki gunung api aktif dan menginap di desa di dalam kalderanya.' }
+      ],
+      itinerary: [
+        'Tiba di Sal, sore di Santa Maria.',
+        'Pantai dan kolam garam Pedra de Lume.',
+        'Terbang ke São Vicente, malam musik di Mindelo.',
+        'Feri ke Santo Antão, mendaki lembah Paul.',
+        'Pendakian di Santo Antão.',
+        'Kembali ke Mindelo.',
+        'Terbang ke Sal dan pulang.'
+      ],
+      tips: [
+        'Penerbangan antarpulau bisa berubah jadwal; sisakan satu hari cadangan sebelum pulang.',
+        'Laut di beberapa pantai berarus kuat; berenanglah di area yang dijaga.',
+        'Pengunjung biasanya perlu mendaftar daring dan membayar biaya keamanan bandara sebelum tiba; cek aturan terbaru.'
+      ],
+      photo: { path: '4/4e/20240101_123825_beach_near_Santa_Maria%2C_Sal%2C_Cabo_Verde.jpg', w: 5184, by: 'Tbo47', license: 'CC0' },
+      scene: { type: 'gunung', palette: ['#9fd0ea', '#e4f2f4', '#fff3d6', '#8a7f70', '#5f5a50', '#3a3632', '#2f8fbf'], sun: [80, 56] }
+    },
+    {
+      id: 'masai-mara',
+      name: 'Masai Mara',
+      place: 'Kenya',
+      country: 'Kenya',
+      region: 'afrika-timur',
+      categories: ['satwa'],
+      tagline: 'Sabana tanpa batas, migrasi besar, dan desa suku Maasai.',
+      summary: 'Masai Mara adalah kelanjutan ekosistem Serengeti di sisi Kenya, padang rumput terbuka yang dihuni singa, macan tutul, gajah, dan jerapah. Juli sampai Oktober, jutaan wildebeest dan zebra datang dalam migrasi besar dan menyeberangi Sungai Mara yang penuh buaya. Nairobi, titik berangkatnya, punya taman nasional di pinggir kota.',
+      bestTime: 'Juli–Oktober',
+      bestTimeNote: 'Musim migrasi dan musim kering. Januari–Februari juga kering dan lebih sepi; April–Mei hujan lebat.',
+      days: [4, 5],
+      gateway: 'Bandara Jomo Kenyatta, Nairobi (NBO)',
+      access: 'Dari Nairobi ke Mara sekitar 5–6 jam lewat jalan darat dengan mobil safari, atau sekitar 45 menit dengan pesawat kecil dari Bandara Wilson.',
+      visa: 'Kenya mewajibkan Electronic Travel Authorization (eTA) yang diajukan daring sebelum berangkat untuk hampir semua pengunjung. Cek aturan terbaru.',
+      currency: 'Shilling Kenya (KES); dolar AS diterima untuk safari',
+      flight: 'Transit (mis. di Timur Tengah), total sekitar 12–16 jam',
+      cost: { hemat: 3000000, sedang: 6000000, nyaman: 15000000 },
+      highlights: [
+        { title: 'Game drive', text: 'Safari pagi dan sore mencari singa, macan tutul, gajah, dan cheetah.' },
+        { title: 'Penyeberangan Sungai Mara', text: 'Ribuan wildebeest menyeberangi sungai saat musim migrasi.' },
+        { title: 'Balon udara', text: 'Terbang di atas sabana saat matahari terbit, lalu sarapan di padang.' },
+        { title: 'Pusat Gajah Sheldrick', text: 'Panti asuhan anak gajah di Nairobi, dilanjutkan Giraffe Centre.' }
+      ],
+      itinerary: [
+        'Tiba di Nairobi, sore di Giraffe Centre.',
+        'Ke Masai Mara, game drive sore.',
+        'Game drive seharian, atau balon udara pagi.',
+        'Game drive pagi, berkunjung ke desa Maasai.',
+        'Kembali ke Nairobi dan pulang.'
+      ],
+      tips: [
+        'Pesan safari dan penginapan musim migrasi berbulan-bulan sebelumnya.',
+        'Kenya melarang kantong plastik sekali pakai; jangan membawanya di koper.',
+        'Pakai baju warna netral; warna biru tua dan hitam menarik lalat tsetse.'
+      ],
+      photo: { path: '6/64/African_bush_elephant_%28Loxodonta_africana%29%2C_Masai_Mara.jpg', w: 5068, by: 'Hobbyfotowiki', license: 'CC0' },
+      scene: { type: 'sabana', palette: ['#f5c38a', '#fbe8c8', '#fff0cc', '#b9a36e', '#d0ae6a', '#8a7040', '#6a7a3a'], sun: [80, 70] }
+    },
+    {
+      id: 'lalibela',
+      name: 'Lalibela & Simien',
+      place: 'Ethiopia',
+      country: 'Ethiopia',
+      region: 'afrika-timur',
+      categories: ['budaya', 'gunung'],
+      tagline: 'Gereja dipahat dari batu dan tebing dataran tinggi Afrika.',
+      summary: 'Ethiopia adalah negara dataran tinggi dengan sejarah dan tradisi Kristen Ortodoks yang sangat tua. Di Lalibela, sebelas gereja abad ke-12 dipahat langsung ke dalam batuan, dan masih dipakai beribadah. Di utara, Pegunungan Simien menawarkan tebing dramatis dan kawanan babun gelada yang hanya ada di Ethiopia.',
+      bestTime: 'Oktober–Maret',
+      bestTimeNote: 'Musim kering dan hijau setelah hujan. Januari ada perayaan Timkat; Juni–September musim hujan di dataran tinggi.',
+      days: [5, 7],
+      gateway: 'Bandara Bole, Addis Ababa (ADD), lalu Lalibela (LLI)',
+      access: 'Terbang Addis Ababa–Lalibela sekitar 1 jam. Ke Simien, terbang ke Gondar lalu sekitar 2,5 jam dengan mobil ke Debark, pintu masuk taman.',
+      visa: 'Bisa mengajukan e-Visa turis lewat portal resmi pemerintah Ethiopia sebelum berangkat. Cek aturan terbaru dan situasi keamanan setempat.',
+      currency: 'Birr Ethiopia (ETB)',
+      flight: 'Transit, total sekitar 12–16 jam, lalu penerbangan domestik',
+      cost: { hemat: 1000000, sedang: 2200000, nyaman: 5500000 },
+      highlights: [
+        { title: 'Gereja batu Lalibela', text: 'Sebelas gereja monolit, termasuk Bete Giyorgis yang berbentuk salib.' },
+        { title: 'Pegunungan Simien', text: 'Pendakian di tepi tebing dengan pemandangan lembah sedalam ratusan meter.' },
+        { title: 'Babun gelada', text: 'Kawanan primata endemik yang merumput di padang tinggi Simien.' },
+        { title: 'Gondar', text: 'Kastel kerajaan abad ke-17 dan pemandian Fasilides.' }
+      ],
+      itinerary: [
+        'Tiba di Addis Ababa, Museum Nasional dan kopi Ethiopia.',
+        'Terbang ke Lalibela, kelompok gereja utara.',
+        'Gereja selatan dan Bete Giyorgis.',
+        'Terbang ke Gondar, kastel kerajaan.',
+        'Ke Simien, pendakian dan babun gelada.',
+        'Pendakian kedua di Simien.',
+        'Kembali ke Gondar dan Addis Ababa, lalu pulang.'
+      ],
+      tips: [
+        'Cek situasi keamanan terbaru sebelum berangkat; kondisi di beberapa wilayah bisa berubah.',
+        'Lepas alas kaki di dalam gereja dan bawa kaus kaki.',
+        'Addis Ababa di ketinggian sekitar 2.400 meter; beri waktu tubuh menyesuaikan diri.'
+      ],
+      photo: { path: 'c/cd/Bete_Giyorgis_06.jpg', w: 3153, by: 'Bernard Gagnon', license: 'Domain publik' },
+      scene: { type: 'canyon', palette: ['#9cc4e2', '#e4eff6', '#fff5dc', '#a88a6a', '#8a6a4a', '#5a4a32', '#6f8a4a'], sun: [80, 55] }
+    },
+    {
+      id: 'uganda',
+      name: 'Bwindi & Murchison Falls',
+      place: 'Uganda',
+      country: 'Uganda',
+      region: 'afrika-timur',
+      categories: ['satwa', 'danau'],
+      tagline: 'Gorila gunung di hutan lebat dan Sungai Nil yang menyembur dari celah batu.',
+      summary: 'Uganda adalah negara hijau di sumber Sungai Nil. Di barat daya, Hutan Bwindi menjadi rumah bagi hampir separuh gorila gunung yang tersisa di dunia. Di utara, Sungai Nil memaksa diri melewati celah selebar tujuh meter di Murchison Falls, dengan kuda nil, buaya, dan gajah di tepiannya.',
+      bestTime: 'Juni–September, Desember–Februari',
+      bestTimeNote: 'Musim kering, jalur hutan tidak terlalu licin. Maret–Mei dan Oktober–November lebih basah.',
+      days: [6, 8],
+      gateway: 'Bandara Internasional Entebbe (EBB)',
+      access: 'Perjalanan darat panjang: Entebbe–Bwindi sekitar 9–10 jam, Kampala–Murchison sekitar 5 jam. Pesawat kecil domestik memangkas waktu tempuh.',
+      visa: 'Perlu visa Uganda; ajukan e-Visa lewat portal resmi imigrasi Uganda sebelum berangkat. Cek aturan terbaru.',
+      currency: 'Shilling Uganda (UGX); dolar AS dipakai untuk izin dan safari',
+      flight: 'Transit, total sekitar 14–18 jam',
+      cost: { hemat: 3500000, sedang: 6500000, nyaman: 15000000 },
+      highlights: [
+        { title: 'Trekking gorila Bwindi', text: 'Satu jam bersama keluarga gorila gunung setelah mendaki di hutan.' },
+        { title: 'Puncak Murchison Falls', text: 'Berdiri di atas celah tempat Sungai Nil menyembur dengan dahsyat.' },
+        { title: 'Kapal di Sungai Nil', text: 'Menyusuri sungai ke kaki air terjun melewati kuda nil dan buaya.' },
+        { title: 'Simpanse Kibale', text: 'Trekking simpanse di hutan hujan di antara dua taman.' }
+      ],
+      itinerary: [
+        'Tiba di Entebbe.',
+        'Ke Murchison Falls, puncak air terjun sore hari.',
+        'Game drive pagi, kapal di Sungai Nil sore.',
+        'Perjalanan ke Kibale.',
+        'Trekking simpanse, lanjut ke Bwindi.',
+        'Trekking gorila di Bwindi.',
+        'Desa Batwa atau Danau Bunyonyi.',
+        'Kembali ke Entebbe dan pulang.'
+      ],
+      tips: [
+        'Izin trekking gorila terbatas dan mahal; pesan berbulan-bulan sebelumnya lewat Uganda Wildlife Authority atau operator resmi.',
+        'Uganda mewajibkan sertifikat vaksin demam kuning saat masuk.',
+        'Pakai sepatu mendaki, celana panjang, dan sarung tangan kebun untuk jalur hutan yang berduri.'
+      ],
+      photo: { path: '6/6e/Murchison_Falls_from_above.jpg', w: 1760, by: 'Oliver Sedlacek', license: 'Domain publik' },
+      scene: { type: 'airterjun', palette: ['#a9d2e2', '#e8f3ee', '#fff4da', '#7f9a6a', '#5f7a4a', '#3a5a2e', '#8a7a5a'], sun: [80, 56], kota: false }
+    },
+    {
+      id: 'garden-route',
+      name: 'Garden Route',
+      place: 'Western Cape, Afrika Selatan',
+      country: 'Afrika Selatan',
+      region: 'afrika-selatan',
+      categories: ['pantai', 'gunung', 'satwa'],
+      tagline: 'Jalan pesisir berhutan, laguna, dan paus dari tebing.',
+      summary: 'Garden Route adalah jalan pesisir sepanjang sekitar 300 km di selatan Afrika Selatan, antara Mossel Bay dan Storms River. Jalurnya melewati laguna Knysna, pantai Plettenberg Bay, dan hutan Tsitsikamma dengan jembatan gantung di muara sungai. Banyak pelancong menggabungkannya dengan Cape Town dan kawasan anggur Winelands.',
+      bestTime: 'Oktober–April',
+      bestTimeNote: 'Hangat untuk pantai. Juni–November musim paus di Hermanus dan Plettenberg Bay.',
+      days: [4, 6],
+      gateway: 'Bandara George (GRJ) atau Cape Town (CPT)',
+      access: 'Paling enak dengan mobil sewaan (setir kanan, lajur kiri). Cape Town–Knysna sekitar 6 jam lewat jalan N2; bisa disinggahi bertahap.',
+      visa: ask('Afrika Selatan'),
+      currency: 'Rand Afrika Selatan (ZAR)',
+      flight: 'Transit, total sekitar 16–20 jam',
+      cost: { hemat: 1200000, sedang: 2500000, nyaman: 6000000 },
+      highlights: [
+        { title: 'Tsitsikamma', text: 'Jembatan gantung Storms River di atas muara, dan jalur hutan pantai.' },
+        { title: 'Knysna', text: 'Laguna besar yang diapit tebing The Heads.' },
+        { title: 'Plettenberg Bay', text: 'Pantai, lumba-lumba, dan musim paus.' },
+        { title: 'Oudtshoorn', text: 'Gua Cango dan peternakan burung unta di balik pegunungan.' }
+      ],
+      itinerary: [
+        'Tiba di George, ke Wilderness.',
+        'Oudtshoorn dan Gua Cango.',
+        'Knysna: The Heads dan kapal di laguna.',
+        'Plettenberg Bay, kapal lihat lumba-lumba atau paus.',
+        'Tsitsikamma dan jembatan gantung.',
+        'Kembali ke George atau lanjut ke Cape Town.'
+      ],
+      tips: [
+        'Mengemudilah siang hari dan jangan tinggalkan barang terlihat di mobil.',
+        'Air laut di sini dingin bahkan di musim panas.',
+        'Sebagian taman nasional memungut biaya harian; Wild Card lebih hemat untuk banyak taman.'
+      ],
+      photo: { path: '5/58/South_Africa_The_Garden_Route.JPG', w: 1280, by: 'Dekokerd', license: 'Domain publik' },
+      scene: { type: 'lagun', palette: ['#8ec3e6', '#e4f0f5', '#fff4da', '#4f7a5a', '#3fa8b4', '#e9e0c8', '#1f8fb0'], sun: [300, 52], peak: true }
+    },
+    {
+      id: 'okavango',
+      name: 'Delta Okavango',
+      place: 'Botswana',
+      country: 'Botswana',
+      region: 'afrika-selatan',
+      categories: ['satwa', 'danau'],
+      tagline: 'Delta di tengah gurun, perahu mokoro, dan gajah di antara pulau.',
+      summary: 'Delta Okavango adalah delta pedalaman yang tidak mengalir ke laut, membanjiri Gurun Kalahari dan membentuk labirin kanal, laguna, dan pulau. Pengunjung menyusurinya dengan mokoro, perahu kano tradisional, dan safari dari kamp terpencil. Di dekatnya, Taman Nasional Chobe dikenal dengan kawanan gajah terbesar di Afrika.',
+      bestTime: 'Juni–Oktober',
+      bestTimeNote: 'Air banjir tiba saat musim kering, dan satwa berkumpul di sekitarnya. November–Maret hijau, hujan, dan musim burung.',
+      days: [4, 6],
+      gateway: 'Bandara Maun (MUB)',
+      access: 'Maun adalah gerbang delta. Kamp di dalam delta dicapai dengan pesawat kecil; alternatif hemat adalah tur mokoro sehari atau berkemah dari Maun.',
+      visa: ask('Botswana'),
+      currency: 'Pula Botswana (BWP); dolar AS diterima di kamp safari',
+      flight: 'Transit dua kali, total sekitar 20–24 jam',
+      cost: { hemat: 3000000, sedang: 7000000, nyaman: 20000000 },
+      highlights: [
+        { title: 'Mokoro', text: 'Meluncur pelan di kanal di antara bunga lili air dan papirus.' },
+        { title: 'Safari di pulau', text: 'Berjalan kaki atau game drive mencari gajah, singa, dan kuda nil.' },
+        { title: 'Penerbangan panorama', text: 'Pesawat kecil atau helikopter di atas labirin air delta.' },
+        { title: 'Chobe', text: 'Kapal di Sungai Chobe bersama ratusan gajah yang datang minum.' }
+      ],
+      itinerary: [
+        'Tiba di Maun, penerbangan panorama sore.',
+        'Terbang ke kamp di delta, mokoro sore.',
+        'Safari jalan kaki dan game drive.',
+        'Kembali ke Maun, lanjut ke Kasane.',
+        'Kapal di Sungai Chobe.',
+        'Ke Victoria Falls, lalu pulang.'
+      ],
+      tips: [
+        'Kamp di delta mahal tetapi biasanya sudah termasuk makan dan aktivitas; bandingkan dengan tur dari Maun.',
+        'Pesawat kecil membatasi bagasi sekitar 20 kg dalam tas lunak.',
+        'Delta mudah digabung dengan Victoria Falls dan Chobe dalam satu perjalanan.'
+      ],
+      photo: { path: 'c/c0/Okavango-delta-sunrise-april-2025.jpg', w: 5184, by: 'Richardk85', license: 'CC0' },
+      scene: { type: 'sabana', palette: ['#f5c38a', '#fbe8c8', '#fff0cc', '#a8a36e', '#9ab06a', '#5a7040', '#3f8fa0'], sun: [300, 70], elephant: true }
+    },
+    {
+      id: 'mozambik',
+      name: 'Kepulauan Bazaruto',
+      place: 'Mozambik',
+      country: 'Mozambik',
+      region: 'afrika-selatan',
+      categories: ['pantai', 'laut'],
+      tagline: 'Bukit pasir, laut toska, dan perahu dhow di Samudra Hindia.',
+      summary: 'Pesisir Mozambik adalah salah satu yang paling sepi dan indah di Afrika. Kepulauan Bazaruto adalah taman nasional laut dengan bukit pasir putih, terumbu karang, dan dugong. Kota pantai Vilankulo menjadi pangkalannya, dengan perahu dhow tradisional yang berlayar ke pulau-pulau. Lebih ke selatan, Tofo terkenal dengan hiu paus dan pari manta.',
+      bestTime: 'Mei–November',
+      bestTimeNote: 'Kering dan sejuk. Desember–Maret panas dan hujan, dengan risiko siklon.',
+      days: [4, 6],
+      gateway: 'Bandara Vilankulo (VNX) atau Maputo (MPM)',
+      access: 'Terbang dari Johannesburg atau Maputo ke Vilankulo. Pulau-pulau dicapai dengan kapal atau dhow sekitar 1 jam. Tofo sekitar 7 jam dengan mobil dari Maputo.',
+      visa: ask('Mozambik'),
+      currency: 'Metical Mozambik (MZN); rand dan dolar AS sering diterima',
+      flight: 'Transit dua kali, total sekitar 20–24 jam',
+      cost: { hemat: 1500000, sedang: 3500000, nyaman: 12000000 },
+      highlights: [
+        { title: 'Pulau Bazaruto', text: 'Bukit pasir raksasa dengan pemandangan laguna toska.' },
+        { title: 'Snorkeling Two Mile Reef', text: 'Terumbu karang dengan ikan tropis, penyu, dan kadang lumba-lumba.' },
+        { title: 'Pelayaran dhow', text: 'Berlayar dengan perahu kayu tradisional ke pulau-pulau.' },
+        { title: 'Hiu paus di Tofo', text: 'Berenang bersama hiu paus dan menyelam dengan pari manta.' }
+      ],
+      itinerary: [
+        'Tiba di Vilankulo, sore di pantai.',
+        'Dhow ke Pulau Bazaruto dan bukit pasirnya.',
+        'Snorkeling di Two Mile Reef.',
+        'Bersantai atau lanjut ke Tofo.',
+        'Pulang lewat Maputo atau Johannesburg.'
+      ],
+      tips: [
+        'Minum obat atau ikuti saran dokter tentang pencegahan malaria sebelum berangkat.',
+        'Bawa uang tunai; ATM jarang di luar kota besar.',
+        'Biaya taman nasional laut Bazaruto biasanya dibayar terpisah dari tur.'
+      ],
+      photo: { path: 'a/a3/View_east_towards_a_Bazaruto_Archipelago_island.JPG', w: 1296, by: 'Brian Dell', license: 'Domain publik' },
+      scene: { type: 'lagun', palette: ['#8fd3ea', '#e6f6f4', '#fff6dc', '#e9dcb8', '#3fb7c4', '#f4ead2', '#1f9fb6'], sun: [300, 52], dhow: true }
+    },
+    {
+      id: 'etosha',
+      name: 'Etosha',
+      place: 'Namibia',
+      country: 'Namibia',
+      region: 'afrika-selatan',
+      categories: ['satwa', 'gurun'],
+      tagline: 'Padang garam putih dan satwa yang berkumpul di sumber air.',
+      summary: 'Taman Nasional Etosha berpusat pada padang garam putih yang luas, bekas danau yang mengering. Di musim kering, gajah, jerapah, zebra, singa, dan badak hitam berkumpul di sumber-sumber air di tepiannya, sehingga mudah dilihat bahkan dari mobil sendiri. Sumber air yang diterangi lampu di kamp memungkinkan pengamatan satwa sampai malam.',
+      bestTime: 'Mei–Oktober',
+      bestTimeNote: 'Musim kering, satwa berkumpul di sumber air. Desember–Maret hijau, panas, dan satwa lebih tersebar.',
+      days: [3, 4],
+      gateway: 'Bandara Internasional Hosea Kutako, Windhoek (WDH)',
+      access: 'Windhoek–Etosha sekitar 4,5–5 jam dengan mobil. Jalan di dalam taman berupa kerikil yang bisa dilalui mobil biasa; banyak pelancong menyetir sendiri.',
+      visa: ask('Namibia'),
+      currency: 'Dolar Namibia (NAD); rand Afrika Selatan juga berlaku',
+      flight: 'Transit dua kali, total sekitar 20–24 jam',
+      cost: { hemat: 1500000, sedang: 3000000, nyaman: 8000000 },
+      highlights: [
+        { title: 'Padang garam Etosha', text: 'Hamparan putih yang begitu luas sampai terlihat dari antariksa.' },
+        { title: 'Sumber air Okaukuejo', text: 'Sumber air berlampu di kamp, tempat badak dan gajah datang malam hari.' },
+        { title: 'Safari menyetir sendiri', text: 'Berpindah dari satu sumber air ke yang lain dengan peta taman.' },
+        { title: 'Badak hitam', text: 'Salah satu tempat terbaik di Afrika untuk melihat badak hitam.' }
+      ],
+      itinerary: [
+        'Tiba di Windhoek, menginap semalam.',
+        'Ke Etosha, sore di sumber air Okaukuejo.',
+        'Menyetir ke timur lewat Halali, menginap di Namutoni.',
+        'Game drive pagi, kembali ke Windhoek atau lanjut ke Sossusvlei.'
+      ],
+      tips: [
+        'Pesan penginapan di dalam taman jauh hari; kamp sering penuh di musim kering.',
+        'Patuhi jam buka gerbang; mobil wajib berada di kamp sebelum matahari terbenam.',
+        'Jangan turun dari mobil di luar area yang diizinkan.'
+      ],
+      photo: { path: '4/47/Waterhole_Okaukuejo_Camp_in_Etosha_National_Park.jpg', w: 4032, by: 'Hka1987', license: 'CC0' },
+      scene: { type: 'sabana', palette: ['#9cc8e8', '#eef0e6', '#fff4d6', '#e8e4d8', '#c9b48a', '#8a7a52', '#6a6a3a'], sun: [80, 54] }
+    },
+    {
+      id: 'seychelles',
+      name: 'Seychelles',
+      place: 'Mahé, Praslin, dan La Digue',
+      country: 'Seychelles',
+      region: 'samudra-hindia',
+      categories: ['pantai', 'laut'],
+      tagline: 'Batu granit raksasa di pantai pasir putih dan laut jernih.',
+      summary: 'Seychelles adalah kepulauan granit di Samudra Hindia, dengan pantai yang dibingkai batu-batu besar berwarna merah muda keabuan, mirip pantai Belitung. Di Praslin ada hutan Vallée de Mai dengan palem coco de mer yang buahnya terbesar di dunia, dan di La Digue orang berkeliling dengan sepeda ke Anse Source d’Argent.',
+      bestTime: 'April–Mei, Oktober–November',
+      bestTimeNote: 'Peralihan musim: laut tenang dan jernih. Hangat sepanjang tahun; Desember–Februari lebih lembap dan sering hujan.',
+      days: [5, 7],
+      gateway: 'Bandara Internasional Seychelles, Mahé (SEZ)',
+      access: 'Mahé–Praslin sekitar 1 jam dengan feri cepat atau 15 menit dengan pesawat kecil. Praslin–La Digue sekitar 15 menit dengan feri. Di La Digue, sewa sepeda.',
+      visa: 'Seychelles tidak mewajibkan visa untuk semua kewarganegaraan; izin kunjungan diberikan saat tiba, tetapi wajib mengajukan Travel Authorization daring sebelum berangkat. Cek aturan terbaru.',
+      currency: 'Rupee Seychelles (SCR)',
+      flight: 'Transit (mis. di Timur Tengah), total sekitar 11–15 jam',
+      cost: { hemat: 2000000, sedang: 4000000, nyaman: 12000000 },
+      highlights: [
+        { title: 'Anse Source d’Argent', text: 'Pantai La Digue dengan batu granit raksasa dan laut dangkal.' },
+        { title: 'Vallée de Mai', text: 'Hutan palem coco de mer dan burung kakatua hitam di Praslin.' },
+        { title: 'Anse Lazio', text: 'Pantai pasir putih di Praslin yang sering masuk daftar terbaik dunia.' },
+        { title: 'Morne Seychellois', text: 'Jalur pendakian di hutan pegunungan Mahé dengan pemandangan pantai.' }
+      ],
+      itinerary: [
+        'Tiba di Mahé, sore di Beau Vallon.',
+        'Victoria dan pendakian Morne Blanc.',
+        'Feri ke Praslin, sore di Anse Lazio.',
+        'Vallée de Mai dan snorkeling di Pulau Curieuse.',
+        'Feri ke La Digue, bersepeda ke Anse Source d’Argent.',
+        'Grand Anse dan pantai lain di La Digue.',
+        'Kembali ke Mahé dan pulang.'
+      ],
+      tips: [
+        'Harga makan di resor mahal; warung takeaway Kreol jauh lebih hemat.',
+        'Beberapa pantai berarus kuat di musim angin; perhatikan bendera peringatan.',
+        'Anse Source d’Argent berada di dalam perkebunan L’Union yang memungut biaya masuk.'
+      ],
+      photo: { path: '6/6a/Heavenly_Seychelles_%28Unsplash%29.jpg', w: 2592, by: 'Yannick Bakker', license: 'CC0' },
+      scene: { type: 'granit', palette: ['#8fd0ea', '#e2f4f6', '#fff6da', '#c9a69a', '#9a7a72', '#f4ead2', '#1fb0c4'], sun: [80, 52] }
     }
   ]);
 })(typeof module !== 'undefined' && module.exports ? require('../data.js') : this.TRAVEL);

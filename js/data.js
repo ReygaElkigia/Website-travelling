@@ -33,6 +33,7 @@
     { id: 'amerika-tengah', area: 'amerika', name: 'Amerika Tengah & Karibia' },
     { id: 'amerika-selatan', area: 'amerika', name: 'Amerika Selatan' },
     { id: 'afrika-utara', area: 'afrika', name: 'Afrika Utara' },
+    { id: 'afrika-barat', area: 'afrika', name: 'Afrika Barat' },
     { id: 'afrika-timur', area: 'afrika', name: 'Afrika Timur' },
     { id: 'afrika-selatan', area: 'afrika', name: 'Afrika Selatan' },
     { id: 'samudra-hindia', area: 'afrika', name: 'Kepulauan Samudra Hindia' },

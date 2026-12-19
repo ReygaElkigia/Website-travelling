@@ -10,17 +10,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://upload.wikimedia.org">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=10">
-  <script src="js/data.js?v=10"></script>
-  <script src="js/data/indonesia.js?v=10"></script>
-  <script src="js/data/asia.js?v=10"></script>
-  <script src="js/data/eropa.js?v=10"></script>
-  <script src="js/data/amerika.js?v=10"></script>
-  <script src="js/data/afrika.js?v=10"></script>
-  <script src="js/data/oseania.js?v=10"></script>
-  <script src="js/common.js?v=10"></script>
-  <script src="js/scene.js?v=10"></script>
-  <script src="js/home.js?v=10"></script>
+  <link rel="stylesheet" href="css/style.css?v=11">
+  <script src="js/data.js?v=11"></script>
+  <script src="js/data/indonesia.js?v=11"></script>
+  <script src="js/data/asia.js?v=11"></script>
+  <script src="js/data/eropa.js?v=11"></script>
+  <script src="js/data/amerika.js?v=11"></script>
+  <script src="js/data/afrika.js?v=11"></script>
+  <script src="js/data/oseania.js?v=11"></script>
+  <script src="js/common.js?v=11"></script>
+  <script src="js/scene.js?v=11"></script>
+  <script src="js/home.js?v=11"></script>
 </head>
 <body>
   <a class="skip" href="#daftar">Langsung ke daftar destinasi</a>
@@ -46,12 +46,13 @@
       <div class="hero-text">
         <h1>Kapan berangkat, cara ke sana, habis berapa</h1>
         <p class="lede">Panduan ringkas destinasi di Indonesia dan luar negeri untuk pelancong dari Indonesia: musim terbaik, visa, rencana per hari, dan perkiraan biaya dalam rupiah.</p>
-        <form class="search" role="search" onsubmit="return false">
+        <form class="search" id="search-form" role="search">
           <label class="visually-hidden" for="q">Cari destinasi</label>
           <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <input id="q" type="search" placeholder="Cari tempat atau negara" autocomplete="off" spellcheck="false">
         </form>
         <p class="hero-facts" id="hero-facts"></p>
+        <p class="search-status" id="search-status" aria-live="polite" hidden></p>
       </div>
       <a class="feature" id="feature" href="#daftar" aria-label="Destinasi pilihan"></a>
     </section>

@@ -82,19 +82,31 @@
     ].join(' '));
   }
 
+  function queryWords() {
+    return App.normalize(state.q).split(/\s+/).filter(Boolean);
+  }
+
+  function matchesQuery(d, words) {
+    if (!words.length) return true;
+    var h = haystack(d);
+    return words.every(function (w) { return h.indexOf(w) !== -1; });
+  }
+
+  // Destinasi yang cocok dengan kata kunci saja, tanpa filter wilayah, jenis, atau tersimpan.
+  function queryMatches() {
+    var words = queryWords();
+    return words.length ? T.DESTINATIONS.filter(function (d) { return matchesQuery(d, words); }) : [];
+  }
+
   function filtered() {
-    var words = App.normalize(state.q).split(/\s+/).filter(Boolean);
+    var words = queryWords();
     var savedIds = App.saved.list();
     var list = T.DESTINATIONS.filter(function (d) {
       if (state.wilayah && T.areaOf(d) !== state.wilayah) return false;
       if (state.daerah && d.region !== state.daerah) return false;
       if (state.jenis && d.categories.indexOf(state.jenis) === -1) return false;
       if (state.simpan && savedIds.indexOf(d.id) === -1) return false;
-      if (words.length) {
-        var h = haystack(d);
-        return words.every(function (w) { return h.indexOf(w) !== -1; });
-      }
-      return true;
+      return matchesQuery(d, words);
     });
     if (state.urut === 'nama') list.sort(function (a, b) { return a.name.localeCompare(b.name, 'id'); });
     if (state.urut === 'biaya') list.sort(function (a, b) { return a.cost.hemat - b.cost.hemat; });
@@ -143,8 +155,48 @@
     return !!(state.q.trim() || state.wilayah || state.jenis || state.simpan);
   }
 
+  function joinNames(names) {
+    return names.length < 2 ? names.join('') : names.slice(0, -1).join(', ') + ' dan ' + names[names.length - 1];
+  }
+
+  // "di Asia" bila hanya wilayah yang membatasi, selain itu "dengan filter ini".
+  function filterLabel() {
+    var area = App.byId(AREAS, state.wilayah), region = App.byId(REGIONS, state.daerah);
+    if ((area || region) && !state.jenis && !state.simpan) return 'di ' + (region || area).name;
+    return 'dengan filter ini';
+  }
+
+  function areaNames(list) {
+    var seen = [];
+    list.forEach(function (d) {
+      var a = App.byId(AREAS, T.areaOf(d));
+      if (a && seen.indexOf(a.name) === -1) seen.push(a.name);
+    });
+    return joinNames(seen);
+  }
+
+  // Ringkasan hasil tepat di bawah kotak pencarian, karena daftar kartu ada jauh di bawah.
+  function renderSearchStatus(list, wider) {
+    var searching = !!queryWords().length;
+    els.facts.hidden = searching;
+    els.status.hidden = !searching;
+    if (!searching) { els.status.innerHTML = ''; return; }
+    var html;
+    if (list.length) {
+      html = '<span>' + list.length + ' destinasi cocok</span>' +
+        '<button type="button" class="link-btn" data-action="show">Lihat hasil</button>';
+    } else if (wider.length) {
+      html = '<span>Tidak ada ' + filterLabel() + '. Ada ' + wider.length + ' di ' + App.esc(areaNames(wider)) + '.</span>' +
+        '<button type="button" class="link-btn" data-action="widen">Tampilkan</button>';
+    } else {
+      html = '<span>Tidak ada yang cocok. Coba nama tempat, negara, atau jenis wisata lain.</span>';
+    }
+    els.status.innerHTML = html;
+  }
+
   function render() {
     var list = filtered();
+    var wider = list.length ? [] : queryMatches();
     els.grid.innerHTML = list.map(card).join('');
     els.grid.hidden = list.length === 0;
 
@@ -155,13 +207,30 @@
 
     if (list.length === 0) {
       var savedEmpty = state.simpan && App.saved.list().length === 0;
-      els.emptyTitle.textContent = savedEmpty ? 'Belum ada destinasi tersimpan' : 'Tidak ada destinasi yang cocok';
+      var widen = !savedEmpty && wider.length > 0;
+      els.emptyTitle.textContent = savedEmpty ? 'Belum ada destinasi tersimpan' :
+        widen ? 'Tidak ada ' + filterLabel() : 'Tidak ada destinasi yang cocok';
       els.emptyText.textContent = savedEmpty ?
         'Tekan ikon simpan di kartu destinasi untuk mengumpulkan tempat yang ingin kamu kunjungi.' :
+        widen ? 'Ada ' + wider.length + ' destinasi yang cocok dengan “' + state.q.trim() + '” di ' + areaNames(wider) + '.' :
         'Coba kata lain, atau longgarkan filter wilayah dan jenis wisata.';
-      els.emptyBtn.textContent = savedEmpty ? 'Lihat semua destinasi' : 'Hapus semua filter';
+      els.emptyBtn.textContent = savedEmpty ? 'Lihat semua destinasi' :
+        widen ? 'Tampilkan ' + wider.length + ' hasil' : 'Hapus semua filter';
+      els.emptyBtn.setAttribute('data-action', widen ? 'widen' : 'clear');
     }
     els.empty.hidden = list.length !== 0;
+    renderSearchStatus(list, wider);
+  }
+
+  function showResults() {
+    els.list.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // Lepas filter wilayah, jenis, dan tersimpan, tetapi pertahankan kata kunci.
+  function widenSearch() {
+    state.wilayah = ''; state.daerah = ''; state.jenis = ''; state.simpan = false;
+    renderRegions();
+    update();
   }
 
   function update() {
@@ -190,6 +259,9 @@
     els.emptyText = els.empty.querySelector('p');
     els.emptyBtn = els.empty.querySelector('button');
     els.regionRow = document.getElementById('region-row');
+    els.facts = document.getElementById('hero-facts');
+    els.status = document.getElementById('search-status');
+    els.list = document.getElementById('daftar');
 
     readUrl();
     chips(els.areas, AREAS, 'wilayah', 'Semua', true);
@@ -202,7 +274,25 @@
     els.sort.addEventListener('change', function () { state.urut = els.sort.value; update(); });
     els.savedOnly.addEventListener('click', function () { state.simpan = !state.simpan; update(); });
     els.reset.addEventListener('click', clearAll);
-    els.emptyBtn.addEventListener('click', clearAll);
+    els.emptyBtn.addEventListener('click', function () {
+      if (els.emptyBtn.getAttribute('data-action') === 'widen') widenSearch();
+      else clearAll();
+    });
+
+    // Enter di kotak pencarian membawa ke hasil; bila kosong karena filter, lepas filternya dulu.
+    document.getElementById('search-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!queryWords().length) return;
+      if (!filtered().length && queryMatches().length) widenSearch();
+      els.q.blur();
+      showResults();
+    });
+    els.status.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-action]');
+      if (!b) return;
+      if (b.getAttribute('data-action') === 'widen') widenSearch();
+      showResults();
+    });
 
     els.grid.addEventListener('click', function (e) {
       var b = e.target.closest('.save-btn');

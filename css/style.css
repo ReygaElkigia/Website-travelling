@@ -195,6 +195,11 @@ button, input, select { font: inherit; color: inherit; }
 .search input:hover { border-color: color-mix(in srgb, var(--ink) 35%, transparent); }
 .search input:focus-visible { outline-offset: 0; border-color: var(--focus); }
 .hero-facts { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 20px; color: var(--muted); font-size: .875rem; }
+.search-status {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;
+  margin-top: 16px; color: var(--ink-2); font-size: .9375rem; font-variant-numeric: tabular-nums;
+}
+.search-status .link-btn { margin-left: -8px; }
 
 .feature {
   position: relative; display: block; aspect-ratio: 5 / 4; border-radius: var(--r-lg);
@@ -323,6 +328,7 @@ button, input, select { font: inherit; color: inherit; }
 .empty h2 { font-size: 1.75rem; }
 .empty p { color: var(--ink-2); max-width: 420px; }
 .empty .btn { margin-top: 8px; }
+.empty .link-btn { margin: 0; }
 .empty-page { margin-top: 64px; }
 .empty-page h1 { font-size: 2.25rem; }
 
