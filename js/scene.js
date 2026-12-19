@@ -589,16 +589,27 @@
       for (i = 0; i < 5; i++) out += '<rect y="' + (196 + i * 9) + '" width="' + W + '" height="2" fill="#000" opacity=".08"/>';
       return out + '<path d="M150 240 Q180 222 168 210 Q156 200 196 196 Q230 192 214 204 Q200 216 236 240Z" fill="' + p[6] + '"/>';
     },
-    airterjun: function (p, s, r, id) {
-      var out = sun(p, s);
-      for (var x = 250; x < 410; x += 18) { var h = 14 + r() * 30; out += '<rect x="' + x + '" y="' + n(112 - h) + '" width="14" height="' + n(h) + '" fill="' + p[3] + '"/>'; }
-      out += '<rect x="296" y="56" width="3" height="56" fill="' + p[3] + '"/><ellipse cx="297.5" cy="58" rx="8" ry="4" fill="' + p[3] + '"/>';
+    airterjun: function (p, s, r, id, sc) {
+      var out = sun(p, s), city = sc.kota !== false;
+      if (city) {
+        for (var x = 250; x < 410; x += 18) { var h = 14 + r() * 30; out += '<rect x="' + x + '" y="' + n(112 - h) + '" width="14" height="' + n(h) + '" fill="' + p[3] + '"/>'; }
+        out += '<rect x="296" y="56" width="3" height="56" fill="' + p[3] + '"/><ellipse cx="297.5" cy="58" rx="8" ry="4" fill="' + p[3] + '"/>';
+      } else {
+        out += trees(r, 112, 26, 7, 14, p[3]);
+      }
       out += '<rect y="110" width="' + W + '" height="14" fill="' + p[4] + '"/><path d="M30 126 Q200 146 370 126 L370 124 L30 124Z" fill="' + p[6] + '"/>';
       out += '<path d="M30 126 Q200 146 370 126 L370 186 Q200 208 30 186Z" fill="#f2f7fa"/>';
       for (var i = 0; i < 22; i++) { var fx = 40 + i * 15; out += '<rect x="' + fx + '" y="' + n(132 + Math.sin(i / 3) * 3) + '" width="2" height="' + n(40 + r() * 14) + '" fill="#bcd6e6" opacity=".7"/>'; }
       out += '<rect y="186" width="' + W + '" height="54" fill="' + p[6] + '"/>';
       for (i = 0; i < 14; i++) out += '<circle cx="' + n(30 + i * 26 + r() * 10) + '" cy="' + n(188 + r() * 8) + '" r="' + n(12 + r() * 10) + '" fill="#fff" opacity=".55"/>';
+      if (sc.rainbow) {
+        ['#e74c3c', '#f39c12', '#f1c40f', '#2ecc71', '#3498db', '#8e44ad'].forEach(function (c, k) {
+          var rr = 124 - k * 3;
+          out += '<path d="M' + (200 - rr) + ' 230 A' + rr + ' ' + rr + ' 0 0 1 ' + (200 + rr) + ' 230" stroke="' + c + '" stroke-width="3" fill="none" opacity=".35"/>';
+        });
+      }
       out += '<path d="M-10 240 L-10 110 L40 112 Q30 160 50 240Z" fill="' + p[5] + '"/><path d="M410 240 L410 110 L360 112 Q372 170 350 240Z" fill="' + p[5] + '"/>';
+      if (!city) return out;
       return out + '<path d="M170 214 L230 214 L224 222 L176 222Z" fill="#2f5d8c"/><rect x="182" y="206" width="36" height="8" fill="#e9eef2"/>';
     },
     piramida: function (p, s, r, id, sc) {
@@ -678,6 +689,184 @@
         '<path d="M120 ' + hz + ' L122 ' + (hz - 10) + ' L144 ' + (hz - 10) + ' L150 ' + (hz - 5) + ' L150 ' + hz + 'Z" fill="' + p[4] + '"/>';
       return out + top + '<g transform="translate(0 ' + (hz * 2) + ') scale(1 -1)" opacity=".55">' + top + '</g>' +
         '<rect y="' + hz + '" width="' + W + '" height="1.5" fill="' + p[6] + '" opacity=".8"/>';
+    },
+    medina: function (p, s, r, id) {
+      var out = sun(p, s), x, i;
+      var peaks = [[40, 108], [130, 90], [230, 98], [340, 100]];
+      out += '<path d="M-10 140 L40 108 L80 122 L130 90 L180 116 L230 98 L290 122 L340 100 L410 128 L410 160 L-10 160Z" fill="#b8a5a0"/>';
+      peaks.forEach(function (k) { out += '<path d="M' + k[0] + ' ' + k[1] + ' L' + (k[0] + 13) + ' ' + (k[1] + 7) + ' L' + (k[0] + 6) + ' ' + (k[1] + 5) + ' L' + k[0] + ' ' + (k[1] + 9) + ' L' + (k[0] - 6) + ' ' + (k[1] + 5) + ' L' + (k[0] - 13) + ' ' + (k[1] + 7) + 'Z" fill="' + p[3] + '"/>'; });
+      for (x = -10; x < W; x += 0) {
+        var w = 18 + r() * 22, h = 14 + r() * 22;
+        out += '<rect x="' + n(x) + '" y="' + n(176 - h) + '" width="' + n(w) + '" height="' + n(h + 10) + '" fill="' + p[4] + '"/>';
+        x += w;
+      }
+      out += '<rect x="240" y="80" width="24" height="110" fill="' + p[4] + '"/><rect x="246" y="66" width="12" height="15" fill="' + p[4] + '"/>' +
+        '<path d="M247 66 Q252 58 257 66Z" fill="' + p[4] + '"/><rect x="251.5" y="50" width="1" height="10" fill="#d9a441"/>' +
+        '<circle cx="252" cy="58" r="1.6" fill="#d9a441"/><circle cx="252" cy="54.5" r="1.3" fill="#d9a441"/><circle cx="252" cy="51.5" r="1" fill="#d9a441"/>';
+      for (i = 0; i < 5; i++) out += '<rect x="' + (240 + i * 5) + '" y="76" width="3" height="4" fill="' + p[4] + '"/>';
+      out += '<path d="M246 100 L246 92 Q252 86 258 92 L258 100Z M246 124 L246 116 Q252 110 258 116 L258 124Z" fill="' + p[5] + '" opacity=".6"/>' +
+        '<rect x="242" y="84" width="20" height="2" fill="#4f8f7a" opacity=".7"/>';
+      out += '<rect y="174" width="' + W + '" height="30" fill="' + p[5] + '"/>';
+      for (x = -6; x < W; x += 12) out += '<rect x="' + x + '" y="168" width="7" height="7" fill="' + p[5] + '"/>';
+      out += '<path d="M180 204 L180 188 Q192 176 204 188 L204 204Z" fill="#5a2f1f"/>';
+      out += '<rect y="200" width="' + W + '" height="40" fill="#d9b58a"/>';
+      return out + palm(60, 206, 64, p[6], -8) + palm(84, 208, 50, p[6], 6) + palm(350, 206, 58, p[6], 8);
+    },
+    gurun: function (p, s, r, id, sc) {
+      function dune(cx, top, w, base, color) {
+        return '<path d="M' + (cx - w) + ' ' + base + ' Q' + n(cx - w * 0.3) + ' ' + top + ' ' + cx + ' ' + top + ' Q' + n(cx + w * 0.4) + ' ' + n(top + (base - top) * 0.3) + ' ' + (cx + w) + ' ' + base + 'Z" fill="' + color + '"/>' +
+          '<path d="M' + cx + ' ' + top + ' Q' + n(cx + w * 0.4) + ' ' + n(top + (base - top) * 0.3) + ' ' + (cx + w) + ' ' + base + ' L' + n(cx + w * 0.15) + ' ' + base + ' Q' + n(cx + w * 0.05) + ' ' + n((top + base) / 2) + ' ' + cx + ' ' + top + 'Z" fill="#000" opacity=".14"/>';
+      }
+      function camel(x, y) {
+        var c = p[6];
+        return '<ellipse cx="' + (x + 8) + '" cy="' + (y - 10) + '" rx="8" ry="4" fill="' + c + '"/><ellipse cx="' + (x + 8) + '" cy="' + (y - 13.5) + '" rx="4" ry="3" fill="' + c + '"/>' +
+          '<path d="M' + (x + 14) + ' ' + (y - 12) + ' L' + (x + 19) + ' ' + (y - 19) + ' L' + (x + 21) + ' ' + (y - 18) + ' L' + (x + 16) + ' ' + (y - 9) + 'Z" fill="' + c + '"/><ellipse cx="' + (x + 21) + '" cy="' + (y - 19) + '" rx="2.8" ry="1.6" fill="' + c + '"/>' +
+          [2, 5, 11, 14].map(function (lx) { return '<rect x="' + (x + lx) + '" y="' + (y - 8) + '" width="1.3" height="8" fill="' + c + '"/>'; }).join('');
+      }
+      function dead(x, y, h) {
+        var c = '#2a1d16';
+        return '<path d="M' + x + ' ' + y + ' L' + (x + 2) + ' ' + (y - h) + '" stroke="' + c + '" stroke-width="3" stroke-linecap="round"/>' +
+          '<path d="M' + (x + 1) + ' ' + n(y - h * 0.55) + ' L' + (x - 10) + ' ' + n(y - h * 0.9) + ' M' + (x + 1.5) + ' ' + n(y - h * 0.7) + ' L' + (x + 13) + ' ' + n(y - h * 1.02) + ' M' + (x + 2) + ' ' + (y - h) + ' L' + (x - 4) + ' ' + (y - h - 7) +
+          ' M' + (x + 2) + ' ' + n(y - h * 0.85) + ' L' + (x + 9) + ' ' + n(y - h * 1.18) + ' M' + (x - 5) + ' ' + n(y - h * 0.72) + ' L' + (x - 12) + ' ' + n(y - h * 0.7) + '" stroke="' + c + '" stroke-width="1.6" stroke-linecap="round" fill="none"/>';
+      }
+      var out = sun(p, s) + '<rect y="150" width="' + W + '" height="90" fill="' + p[3] + '"/>';
+      out += dune(80, 104, 140, 160, p[3]) + dune(250, 92, 170, 160, p[3]) + dune(390, 110, 120, 160, p[3]);
+      out += dune(140, 124, 170, 200, p[4]) + dune(330, 130, 150, 200, p[4]);
+      if (sc.deadvlei) {
+        out += '<path d="M-10 240 L-10 176 Q120 164 240 174 Q330 182 410 170 L410 240Z" fill="' + p[5] + '"/>' +
+          '<path d="M-10 240 L-10 186 Q200 172 410 188 L410 240Z" fill="' + p[6] + '"/>';
+        return out + dead(80, 196, 34) + dead(196, 186, 26) + dead(304, 198, 38) + dead(360, 186, 18);
+      }
+      out += '<path d="M-10 240 L-10 186 Q100 170 220 188 Q320 200 410 182 L410 240Z" fill="' + p[5] + '"/>';
+      if (sc.camel) out += camel(222, 190) + camel(248, 192) + camel(274, 193) + '<rect x="225" y="170" width="3" height="5" fill="' + p[6] + '"/>';
+      return out;
+    },
+    giza: function (p, s, r, id) {
+      function pyr(cx, apex, half, base, cap) {
+        return '<path d="M' + (cx - half) + ' ' + base + ' L' + cx + ' ' + apex + ' L' + (cx + half) + ' ' + base + 'Z" fill="' + p[4] + '"/>' +
+          '<path d="M' + cx + ' ' + apex + ' L' + (cx + half) + ' ' + base + ' L' + n(cx + half * 0.12) + ' ' + base + 'Z" fill="' + p[5] + '"/>' +
+          (cap ? '<path d="M' + cx + ' ' + apex + ' L' + n(cx + half * 0.16) + ' ' + n(apex + (base - apex) * 0.16) + ' L' + n(cx - half * 0.16) + ' ' + n(apex + (base - apex) * 0.16) + 'Z" fill="' + p[3] + '"/>' : '');
+      }
+      var out = sun(p, s) + '<rect y="182" width="' + W + '" height="58" fill="' + p[6] + '"/>';
+      out += pyr(372, 146, 38, 190) + pyr(290, 82, 90, 192, true) + pyr(168, 74, 104, 194);
+      out += '<path d="M-10 240 L-10 196 Q120 186 260 198 Q340 204 410 192 L410 240Z" fill="' + p[3] + '"/>';
+      out += '<path d="M40 200 L40 190 Q42 184 56 184 L92 184 L96 174 Q98 164 108 164 Q118 164 118 176 L118 200Z" fill="' + p[5] + '"/>' +
+        '<path d="M100 172 L98 184 L118 184 L116 172Z" fill="' + p[4] + '" opacity=".6"/>';
+      return out;
+    },
+    luxor: function (p, s, r, id) {
+      var out = sun(p, s), i;
+      out += '<path d="M220 76 Q220 62 230 62 Q240 62 240 76 Q236 86 230 88 Q224 86 220 76Z" fill="#c0392b"/><rect x="227" y="90" width="6" height="4" fill="#5a3a24"/>' +
+        '<path d="M344 98 Q344 89 350 89 Q356 89 356 98 Q354 104 350 105 Q346 104 344 98Z" fill="#e8b04a"/><rect x="348" y="106" width="4" height="3" fill="#5a3a24"/>';
+      out += ridge(r, 150, 26, 40, p[3]);
+      out += '<rect y="164" width="' + W + '" height="30" fill="' + p[4] + '"/>';
+      out += '<rect x="22" y="114" width="150" height="8" fill="' + p[5] + '"/>';
+      for (i = 0; i < 8; i++) {
+        var x = 28 + i * 18;
+        out += '<rect x="' + (x - 3) + '" y="122" width="16" height="7" fill="' + p[5] + '"/><rect x="' + x + '" y="128" width="10" height="62" fill="' + p[5] + '"/>' +
+          '<rect x="' + (x + 6) + '" y="128" width="4" height="62" fill="#000" opacity=".12"/>';
+      }
+      out += '<path d="M190 190 L192 98 L196 90 L200 98 L202 190Z" fill="' + p[5] + '"/><path d="M196 90 L200 98 L202 190 L197 190Z" fill="#000" opacity=".12"/>';
+      [[250, 60, -6], [280, 52, 5], [320, 58, -4], [362, 48, 7], [392, 56, -5]].forEach(function (t) { out += palm(t[0], 190, t[1], '#3f5a32', t[2]); });
+      out += sea(id, 188) + glints(s, 190);
+      return out + '<path d="M268 200 L330 200 L320 208 L276 208Z" fill="#5a3a24"/><path d="M300 200 L304 128" stroke="#5a3a24" stroke-width="1.5"/>' +
+        '<path d="M304 128 Q336 158 332 196 L282 196 Q300 164 304 128Z" fill="#f6efe2"/>';
+    },
+    sabana: function (p, s, r, id, sc) {
+      function acacia(x, y, h, w) {
+        var c = p[5];
+        return '<path d="M' + x + ' ' + y + ' L' + x + ' ' + n(y - h * 0.55) + ' L' + n(x - w * 0.28) + ' ' + (y - h) + ' M' + x + ' ' + n(y - h * 0.55) + ' L' + n(x + w * 0.25) + ' ' + (y - h) + '" stroke="' + c + '" stroke-width="' + n(Math.max(1.5, h * 0.05)) + '" fill="none" stroke-linecap="round"/>' +
+          '<ellipse cx="' + x + '" cy="' + (y - h) + '" rx="' + n(w / 2) + '" ry="' + n(h * 0.11) + '" fill="' + c + '"/>' +
+          '<ellipse cx="' + n(x - w * 0.18) + '" cy="' + n(y - h * 1.06) + '" rx="' + n(w * 0.22) + '" ry="' + n(h * 0.08) + '" fill="' + c + '"/>';
+      }
+      function giraffe(x, y, k) {
+        var c = p[5];
+        return [-8, -4, 5, 9].map(function (lx) { return '<rect x="' + n(x + lx * k) + '" y="' + n(y - 26 * k) + '" width="' + n(1.6 * k) + '" height="' + n(26 * k) + '" fill="' + c + '"/>'; }).join('') +
+          '<ellipse cx="' + x + '" cy="' + n(y - 29 * k) + '" rx="' + n(11 * k) + '" ry="' + n(5.5 * k) + '" fill="' + c + '"/>' +
+          '<path d="M' + n(x + 6 * k) + ' ' + n(y - 33 * k) + ' L' + n(x + 15 * k) + ' ' + n(y - 62 * k) + ' L' + n(x + 19 * k) + ' ' + n(y - 61 * k) + ' L' + n(x + 11 * k) + ' ' + n(y - 28 * k) + 'Z" fill="' + c + '"/>' +
+          '<ellipse cx="' + n(x + 20 * k) + '" cy="' + n(y - 62 * k) + '" rx="' + n(5 * k) + '" ry="' + n(2.4 * k) + '" fill="' + c + '"/>' +
+          '<rect x="' + n(x + 16 * k) + '" y="' + n(y - 67 * k) + '" width="' + n(1 * k) + '" height="' + n(4 * k) + '" fill="' + c + '"/>';
+      }
+      function elephant(x, y, k) {
+        var c = p[5];
+        return [-12, -5, 4, 10].map(function (lx) { return '<rect x="' + n(x + lx * k) + '" y="' + n(y - 13 * k) + '" width="' + n(5 * k) + '" height="' + n(13 * k) + '" fill="' + c + '"/>'; }).join('') +
+          '<ellipse cx="' + x + '" cy="' + n(y - 17 * k) + '" rx="' + n(16 * k) + '" ry="' + n(11 * k) + '" fill="' + c + '"/>' +
+          '<circle cx="' + n(x + 15 * k) + '" cy="' + n(y - 21 * k) + '" r="' + n(8 * k) + '" fill="' + c + '"/>' +
+          '<path d="M' + n(x + 21 * k) + ' ' + n(y - 19 * k) + ' Q' + n(x + 27 * k) + ' ' + n(y - 8 * k) + ' ' + n(x + 24 * k) + ' ' + n(y - 1 * k) + '" stroke="' + c + '" stroke-width="' + n(3.2 * k) + '" fill="none" stroke-linecap="round"/>' +
+          '<ellipse cx="' + n(x + 10 * k) + '" cy="' + n(y - 21 * k) + '" rx="' + n(6 * k) + '" ry="' + n(8.5 * k) + '" fill="#000" opacity=".12"/>';
+      }
+      var out = sun(p, s, sc.kili ? 20 : 30);
+      if (sc.kili) {
+        out += '<path d="M-10 172 Q90 152 150 98 Q170 82 200 80 Q240 80 262 98 Q320 150 410 168 L410 180 L-10 180Z" fill="' + p[3] + '"/>' +
+          '<path d="M164 92 Q178 82 200 80 Q234 80 256 94 L244 99 L232 92 L218 101 L204 93 L190 101 L178 94Z" fill="#f4f6f8"/>';
+      } else {
+        out += ridge(r, 168, 10, 70, p[3]);
+      }
+      out += '<rect y="172" width="' + W + '" height="68" fill="' + p[4] + '"/>';
+      for (var i = 0; i < 40; i++) out += '<rect x="' + n(r() * W) + '" y="' + n(176 + r() * 40) + '" width="6" height="1.2" fill="' + p[5] + '" opacity=".25"/>';
+      out += acacia(386, 180, 22, 40) + acacia(70, 200, 54, 92) + acacia(300, 204, 40, 70);
+      out += '<path d="M-10 240 L-10 214 Q200 200 410 216 L410 240Z" fill="' + p[6] + '"/>';
+      if (sc.elephant) out += elephant(180, 204, 1) + elephant(222, 206, 0.9) + elephant(250, 207, 0.55);
+      else out += giraffe(170, 200, sc.kili ? 0.8 : 1) + giraffe(206, 202, sc.kili ? 0.65 : 0.85);
+      return out;
+    },
+    virunga: function (p, s, r, id) {
+      function cone(cx, top, w, base, c) {
+        return '<path d="M' + (cx - w) + ' ' + base + ' Q' + n(cx - w * 0.25) + ' ' + n(top + (base - top) * 0.25) + ' ' + (cx - 8) + ' ' + top + ' L' + (cx + 8) + ' ' + top + ' Q' + n(cx + w * 0.25) + ' ' + n(top + (base - top) * 0.25) + ' ' + (cx + w) + ' ' + base + 'Z" fill="' + c + '"/>';
+      }
+      var out = sun(p, s) + cone(110, 72, 130, 170, p[3]) + cone(270, 56, 150, 170, p[3]) + cone(380, 92, 90, 170, p[3]);
+      out += '<ellipse cx="90" cy="118" rx="110" ry="9" fill="#fff" opacity=".55"/><ellipse cx="300" cy="104" rx="120" ry="8" fill="#fff" opacity=".5"/>';
+      out += ridge(r, 162, 14, 50, p[4]) + trees(r, 170, 30, 7, 14, p[4]);
+      out += '<rect y="168" width="' + W + '" height="72" fill="' + p[4] + '"/><ellipse cx="200" cy="168" rx="240" ry="8" fill="#fff" opacity=".35"/>';
+      out += '<path d="M-10 240 L-10 196 Q80 178 170 196 Q260 214 410 190 L410 240Z" fill="' + p[5] + '"/>';
+      for (var i = 0; i < 5; i++) out += '<path d="M-10 ' + (206 + i * 8) + ' Q80 ' + (190 + i * 8) + ' 170 ' + (208 + i * 8) + ' Q260 ' + (226 + i * 8) + ' 410 ' + (202 + i * 8) + '" stroke="' + p[6] + '" stroke-width="2.5" fill="none" opacity=".7"/>';
+      return out;
+    },
+    tafel: function (p, s, r, id) {
+      var out = sun(p, s), x, i;
+      out += '<path d="M-10 182 L-10 120 L30 84 L44 70 L58 84 L70 78 L82 66 L262 64 L274 74 L298 112 L318 122 L340 98 L354 76 L366 72 L378 82 L394 116 L410 128 L410 182Z" fill="' + p[4] + '"/>';
+      for (x = 92; x < 260; x += 9) out += '<rect x="' + x + '" y="' + (68 + (x % 3)) + '" width="1.5" height="' + (22 + (x % 5) * 2) + '" fill="' + p[5] + '" opacity=".5"/>';
+      out += '<path d="M78 70 Q110 54 160 60 Q210 50 268 68 L264 76 Q240 72 220 80 Q200 72 170 78 Q140 72 120 80 Q100 72 80 78Z" fill="#fff" opacity=".85"/>';
+      out += '<path d="M-10 190 L-10 150 Q60 140 140 160 Q240 176 410 150 L410 190Z" fill="' + p[3] + '"/>';
+      var cols = ['#ece6da', '#d6dde0', '#f2efe8', '#c9d3d6', '#e3d8c6'];
+      for (x = 30, i = 0; x < 330; i++) {
+        var w = 8 + r() * 12, h = 6 + r() * (x > 140 && x < 220 ? 30 : 14);
+        out += '<rect x="' + n(x) + '" y="' + n(192 - h) + '" width="' + n(w) + '" height="' + n(h) + '" fill="' + cols[i % cols.length] + '"/>';
+        x += w + 1;
+      }
+      out += sea(id, 190) + glints(s, 194);
+      return out + '<path d="M300 214 L340 214 L334 220 L306 220Z" fill="#f4f4f2"/><rect x="314" y="206" width="12" height="8" fill="#f4f4f2"/>';
+    },
+    lagun: function (p, s, r, id, sc) {
+      function dhow(x, y, k) {
+        return '<path d="M' + (x - 18 * k) + ' ' + y + ' Q' + x + ' ' + (y + 7 * k) + ' ' + (x + 20 * k) + ' ' + (y - 3 * k) + ' L' + (x + 14 * k) + ' ' + y + 'Z" fill="#6b4a2e"/>' +
+          '<path d="M' + (x - 2 * k) + ' ' + (y + 1) + ' L' + (x + 2 * k) + ' ' + (y - 34 * k) + '" stroke="#6b4a2e" stroke-width="' + n(1.4 * k) + '"/>' +
+          '<path d="M' + (x - 16 * k) + ' ' + (y - 20 * k) + ' L' + (x + 4 * k) + ' ' + (y - 40 * k) + ' L' + (x + 4 * k) + ' ' + (y - 3 * k) + 'Z" fill="#f6efe2"/>';
+      }
+      var out = sun(p, s) + sea(id, 126);
+      if (sc.peak) out += '<path d="M230 140 L262 104 Q282 72 304 72 L326 72 Q346 82 362 112 L404 140Z" fill="' + p[3] + '"/><path d="M304 72 L326 72 Q346 82 362 112 L404 140 L330 140 Q326 100 304 72Z" fill="#000" opacity=".15"/>';
+      out += '<rect y="138" width="' + W + '" height="4" fill="#fff" opacity=".7"/>';
+      out += '<rect y="141" width="' + W + '" height="60" fill="' + p[4] + '"/><rect y="141" width="' + W + '" height="20" fill="#fff" opacity=".12"/>';
+      out += glints(s, 150);
+      if (sc.dhow) out += dhow(140, 172, 1) + dhow(270, 158, 0.6);
+      out += '<path d="M-10 240 L-10 200 Q160 186 300 204 Q360 212 410 206 L410 240Z" fill="' + p[5] + '"/>';
+      out += '<path d="M-10 202 Q160 188 300 206 Q360 214 410 208" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/>';
+      return out + palm(330, 222, 76, '#2f4f36', -14) + palm(358, 224, 60, '#2f4f36', -4) + palm(40, 222, 52, '#2f4f36', 10);
+    },
+    baobab: function (p, s, r, id) {
+      function tree(x, y, h) {
+        var w = h * 0.2, c = p[5], top = y - h, sw = n(Math.max(1.2, h * 0.035));
+        var out = '<path d="M' + n(x - w / 2) + ' ' + y + ' Q' + n(x - w * 0.62) + ' ' + n(y - h * 0.5) + ' ' + n(x - w * 0.34) + ' ' + n(top) + ' L' + n(x + w * 0.34) + ' ' + n(top) + ' Q' + n(x + w * 0.62) + ' ' + n(y - h * 0.5) + ' ' + n(x + w / 2) + ' ' + y + 'Z" fill="' + c + '"/>';
+        [[-0.9, 0.12], [-0.35, 0.18], [0.3, 0.16], [0.95, 0.1]].forEach(function (b) {
+          var bx = x + w * b[0], by = top - h * b[1];
+          out += '<path d="M' + x + ' ' + n(top + 2) + ' L' + n(bx) + ' ' + n(by) + '" stroke="' + c + '" stroke-width="' + sw + '" stroke-linecap="round"/><ellipse cx="' + n(bx) + '" cy="' + n(by) + '" rx="' + n(h * 0.05) + '" ry="' + n(h * 0.025) + '" fill="' + c + '"/>';
+        });
+        return out;
+      }
+      var out = sun(p, s, 26) + ridge(r, 152, 6, 30, p[3]) + '<rect y="150" width="' + W + '" height="90" fill="' + p[4] + '"/>';
+      out += '<path d="M196 150 L204 150 L290 240 L110 240Z" fill="' + p[6] + '"/>';
+      [[180, 158, 28], [218, 158, 30], [160, 170, 56], [238, 170, 52], [120, 194, 96], [272, 192, 92], [56, 236, 150], [334, 234, 142]].forEach(function (t) { out += tree(t[0], t[1], t[2]); });
+      return out;
     },
     hutan: function (p, s, r, id) {
       var out = sun(p, s, 18);
