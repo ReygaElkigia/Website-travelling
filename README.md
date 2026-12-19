@@ -10,7 +10,7 @@ Dibuat dengan HTML, CSS, dan JavaScript biasa — tanpa framework dan tanpa pros
 
 ## Fitur
 
-- 14 destinasi Indonesia dan 14 destinasi Asia, masing-masing dengan ilustrasi lanskap yang digambar dengan SVG
+- 14 destinasi Indonesia, 14 Asia, dan 14 Eropa, masing-masing dengan ilustrasi lanskap yang digambar dengan SVG
 - Pencarian (nama tempat, negara, kegiatan) serta filter wilayah, daerah, dan jenis wisata
 - Urutkan menurut pilihan, nama, biaya termurah, atau durasi tersingkat
 - Filter dan pencarian tersimpan di alamat halaman, jadi hasilnya bisa dibagikan
@@ -32,7 +32,7 @@ Lalu buka http://localhost:5174
 
 ## Menambah destinasi
 
-Destinasi dikelompokkan per wilayah di folder [`js/data/`](js/data/): `indonesia.js`, `asia.js`, dan seterusnya.
+Destinasi dikelompokkan per wilayah di folder [`js/data/`](js/data/): `indonesia.js`, `asia.js`, `eropa.js`, dan seterusnya.
 Tambahkan satu objek baru ke daftar `TRAVEL.add([...])` di berkas wilayahnya:
 
 ```js
@@ -60,15 +60,16 @@ Tambahkan satu objek baru ke daftar `TRAVEL.add([...])` di berkas wilayahnya:
   flight: 'Sekitar 7 jam penerbangan langsung',
   scene: {
     type: 'pantai',  // pantai, karst, gunung, candi, danau, kawah, kota, rumah, sawah, granit, laut, hutan,
-                     // wat, skyline, angkor, pagoda, himalaya, balon
+                     // wat, skyline, angkor, pagoda, himalaya, balon, kanal, alpen, toskana,
+                     // lisbon, santorini, aurora, fjord
     palette: ['#langitAtas', '#langitBawah', '#matahari', '#jauh', '#tengah', '#dekat', '#air'],
     sun: [300, 60]   // posisi matahari dalam kanvas 400 × 240
   }
 }
 ```
 
-Wilayah baru (misalnya Eropa): tambahkan daerahnya ke `REGIONS` di [`js/data.js`](js/data.js), buat `js/data/eropa.js`,
-lalu tambahkan `<script src="js/data/eropa.js?v=…"></script>` di `index.html` dan `destinasi.html`.
+Wilayah baru (misalnya Amerika): tambahkan daerahnya ke `REGIONS` di [`js/data.js`](js/data.js), buat `js/data/amerika.js`,
+lalu tambahkan `<script src="js/data/amerika.js?v=…"></script>` di `index.html` dan `destinasi.html`.
 Wilayah otomatis muncul di filter begitu punya destinasi.
 
 Setiap kali mengubah berkas CSS atau JS, naikkan nomor `?v=` di kedua halaman (semua berkas memakai nomor yang sama).
