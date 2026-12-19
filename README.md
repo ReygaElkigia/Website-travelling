@@ -10,7 +10,7 @@ Dibuat dengan HTML, CSS, dan JavaScript biasa — tanpa framework dan tanpa pros
 
 ## Fitur
 
-- 168 destinasi: masing-masing 28 di Indonesia, Asia, Eropa, Amerika, Afrika, dan Oseania
+- 182 destinasi di 89 negara: 28 di Indonesia, 42 di Asia (16 di antaranya di Jepang), dan masing-masing 28 di Eropa, Amerika, Afrika, dan Oseania
 - Foto destinasi dari Wikimedia Commons, hanya yang berlisensi CC0 atau domain publik, lengkap dengan kredit pemotret.
   Jika foto gagal dimuat, halaman memakai ilustrasi lanskap SVG sebagai gantinya
 - Pencarian (nama tempat, negara, kegiatan) serta filter wilayah, daerah, dan jenis wisata
@@ -35,7 +35,8 @@ Lalu buka http://localhost:5174
 ## Menambah destinasi
 
 Destinasi dikelompokkan per wilayah di folder [`js/data/`](js/data/): `indonesia.js`, `asia.js`, `eropa.js`, dan seterusnya.
-Tambahkan satu objek baru ke daftar `TRAVEL.add([...])` di berkas wilayahnya:
+Negara yang destinasinya banyak punya berkas sendiri, misalnya `jepang.js`.
+Tambahkan satu objek baru ke daftar `TRAVEL.add([...])` di berkas wilayah atau negaranya:
 
 ```js
 {
@@ -95,7 +96,7 @@ node --test tests/
 | `index.html`, `js/home.js` | Halaman depan: daftar, pencarian, filter |
 | `destinasi.html`, `js/destinasi.js` | Halaman detail dan kalkulator biaya |
 | `js/data.js` | Daftar wilayah, daerah, jenis wisata, gaya perjalanan |
-| `js/data/*.js` | Destinasi per wilayah |
+| `js/data/*.js` | Destinasi per wilayah, atau per negara untuk negara yang destinasinya banyak |
 | `js/scene.js` | Ilustrasi lanskap SVG |
 | `js/common.js` | Tema, penyimpanan di browser, format rupiah |
 | `css/style.css` | Semua gaya tampilan |
