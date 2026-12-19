@@ -10,7 +10,7 @@ Dibuat dengan HTML, CSS, dan JavaScript biasa — tanpa framework dan tanpa pros
 
 ## Fitur
 
-- 260 destinasi di 89 negara: 28 di Indonesia, 108 di Asia, 40 di Eropa, dan masing-masing 28 di Amerika, Afrika, dan Oseania. Negara dengan destinasi terbanyak: Jepang, Korea Selatan, Tiongkok, dan Thailand (masing-masing 16), Vietnam dan Malaysia (masing-masing 14), serta Prancis (13)
+- 272 destinasi di 89 negara: 28 di Indonesia, 108 di Asia, 52 di Eropa, dan masing-masing 28 di Amerika, Afrika, dan Oseania. Negara dengan destinasi terbanyak: Jepang, Korea Selatan, Tiongkok, Thailand, dan Italia (masing-masing 16), Vietnam dan Malaysia (masing-masing 14), serta Prancis (13)
 - Foto destinasi dari Wikimedia Commons, hanya yang berlisensi CC0 atau domain publik, lengkap dengan kredit pemotret.
   Jika foto gagal dimuat, halaman memakai ilustrasi lanskap SVG sebagai gantinya
 - Pencarian (nama tempat, negara, kegiatan) serta filter wilayah, daerah, dan jenis wisata
@@ -35,7 +35,7 @@ Lalu buka http://localhost:5174
 ## Menambah destinasi
 
 Destinasi dikelompokkan per wilayah di folder [`js/data/`](js/data/): `indonesia.js`, `asia.js`, `eropa.js`, dan seterusnya.
-Negara yang destinasinya banyak punya berkas sendiri, misalnya `jepang.js`, `korea.js`, `tiongkok.js`, `thailand.js`, `vietnam.js`, `malaysia.js`, dan `prancis.js`.
+Negara yang destinasinya banyak punya berkas sendiri, misalnya `jepang.js`, `korea.js`, `tiongkok.js`, `thailand.js`, `vietnam.js`, `malaysia.js`, `prancis.js`, dan `italia.js`.
 Tambahkan satu objek baru ke daftar `TRAVEL.add([...])` di berkas wilayah atau negaranya:
 
 ```js

@@ -514,7 +514,8 @@
         out += '<rect x="60" y="78" width="6" height="40" fill="#b8432f"/><rect x="200" y="78" width="6" height="40" fill="#b8432f"/><rect x="-10" y="114" width="300" height="3" fill="#b8432f"/>' +
           '<path d="M-10 92 Q30 112 63 80 Q133 118 203 80 Q246 112 290 96" stroke="#b8432f" stroke-width="1.5" fill="none"/>';
       }
-      var cols = ['#e7b14a', '#f1e4cc', '#d98b5f', '#7fb1c9', '#e9d7a8', '#c96f5a', '#f4d27a'];
+      // sc.houses: warna rumah sendiri (mis. batu untuk Matera); sc.tram: false untuk kota tanpa trem.
+      var cols = (sc && sc.houses) || ['#e7b14a', '#f1e4cc', '#d98b5f', '#7fb1c9', '#e9d7a8', '#c96f5a', '#f4d27a'];
       for (var k = 0; k < 4; k++) {
         var y = 152 + k * 22, x = -10 + k * 7, i = k;
         while (x < W) {
@@ -526,6 +527,7 @@
         }
       }
       out += '<rect y="214" width="' + W + '" height="26" fill="#8d8a84"/><rect y="226" width="' + W + '" height="2" fill="#5f5c57"/>';
+      if (sc && sc.tram === false) return out;
       out += '<rect x="214" y="176" width="1.5" height="16" fill="#3a3a3a"/><rect x="176" y="190" width="76" height="30" rx="5" fill="' + p[4] + '"/><rect x="176" y="190" width="76" height="5" rx="2" fill="#f1e4cc"/>';
       for (var t = 0; t < 5; t++) out += '<rect x="' + (182 + t * 14) + '" y="198" width="10" height="9" fill="#e8f1f4"/>';
       return out + '<circle cx="192" cy="222" r="3.5" fill="#2e2e2e"/><circle cx="236" cy="222" r="3.5" fill="#2e2e2e"/>';
