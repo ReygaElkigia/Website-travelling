@@ -795,6 +795,15 @@
           '<path d="M' + n(x + 21 * k) + ' ' + n(y - 19 * k) + ' Q' + n(x + 27 * k) + ' ' + n(y - 8 * k) + ' ' + n(x + 24 * k) + ' ' + n(y - 1 * k) + '" stroke="' + c + '" stroke-width="' + n(3.2 * k) + '" fill="none" stroke-linecap="round"/>' +
           '<ellipse cx="' + n(x + 10 * k) + '" cy="' + n(y - 21 * k) + '" rx="' + n(6 * k) + '" ry="' + n(8.5 * k) + '" fill="#000" opacity=".12"/>';
       }
+      // Kuda lepas di padang, untuk sabana Sumba.
+      function horse(x, y, k) {
+        var c = p[5];
+        return [-10, -6, 7, 11].map(function (lx) { return '<rect x="' + n(x + lx * k) + '" y="' + n(y - 15 * k) + '" width="' + n(1.8 * k) + '" height="' + n(15 * k) + '" fill="' + c + '"/>'; }).join('') +
+          '<ellipse cx="' + x + '" cy="' + n(y - 18 * k) + '" rx="' + n(13 * k) + '" ry="' + n(5.5 * k) + '" fill="' + c + '"/>' +
+          '<path d="M' + n(x + 8 * k) + ' ' + n(y - 21 * k) + ' L' + n(x + 15 * k) + ' ' + n(y - 33 * k) + ' L' + n(x + 19 * k) + ' ' + n(y - 31 * k) + ' L' + n(x + 13 * k) + ' ' + n(y - 16 * k) + 'Z" fill="' + c + '"/>' +
+          '<path d="M' + n(x + 14 * k) + ' ' + n(y - 34 * k) + ' L' + n(x + 24 * k) + ' ' + n(y - 28 * k) + ' L' + n(x + 22 * k) + ' ' + n(y - 25 * k) + ' L' + n(x + 15 * k) + ' ' + n(y - 29 * k) + 'Z" fill="' + c + '"/>' +
+          '<path d="M' + n(x - 12 * k) + ' ' + n(y - 20 * k) + ' Q' + n(x - 18 * k) + ' ' + n(y - 14 * k) + ' ' + n(x - 16 * k) + ' ' + n(y - 6 * k) + '" stroke="' + c + '" stroke-width="' + n(2 * k) + '" fill="none" stroke-linecap="round"/>';
+      }
       var out = sun(p, s, sc.kili ? 20 : 30);
       if (sc.kili) {
         out += '<path d="M-10 172 Q90 152 150 98 Q170 82 200 80 Q240 80 262 98 Q320 150 410 168 L410 180 L-10 180Z" fill="' + p[3] + '"/>' +
@@ -807,6 +816,7 @@
       out += acacia(386, 180, 22, 40) + acacia(70, 200, 54, 92) + acacia(300, 204, 40, 70);
       out += '<path d="M-10 240 L-10 214 Q200 200 410 216 L410 240Z" fill="' + p[6] + '"/>';
       if (sc.elephant) out += elephant(180, 204, 1) + elephant(222, 206, 0.9) + elephant(250, 207, 0.55);
+      else if (sc.horse) out += horse(170, 204, 1) + horse(214, 206, 0.85) + horse(262, 207, 0.6);
       else out += giraffe(170, 200, sc.kili ? 0.8 : 1) + giraffe(206, 202, sc.kili ? 0.65 : 0.85);
       return out;
     },

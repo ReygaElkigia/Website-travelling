@@ -469,6 +469,473 @@
       ],
       photo: { path: '9/98/Orangutan_head_%28Unsplash%29.jpg', w: 4928, by: 'Albert Augustin', license: 'CC0' },
       scene: { type: 'hutan', palette: ['#c9dcc8', '#eef3e6', '#fff4d8', '#5f7f4f', '#3f6236', '#253f22', '#6f7a55'], sun: [300, 70] }
+    },
+    {
+      id: 'jakarta',
+      name: 'Jakarta',
+      place: 'DKI Jakarta',
+      region: 'jawa',
+      categories: ['kota', 'budaya'],
+      tagline: 'Kota Tua, museum, dan kuliner dari seluruh Nusantara dalam satu kota.',
+      summary: 'Ibu kota lama ini sering hanya jadi tempat transit, padahal sehari dua hari di sini cukup untuk menyusuri jejak Batavia di Kota Tua, melihat koleksi Museum Nasional, dan mencicipi masakan dari hampir semua daerah. MRT dan TransJakarta membuat banyak tempat mudah dijangkau tanpa terjebak macet.',
+      bestTime: 'Juni–September',
+      bestTimeNote: 'Musim kemarau. Januari–Februari hujan deras dan sebagian kota rawan banjir.',
+      days: [2, 3],
+      gateway: 'Bandara Soekarno-Hatta (CGK) atau Halim Perdanakusuma (HLP)',
+      access: 'Kereta bandara menghubungkan Soekarno-Hatta dengan pusat kota. Di dalam kota, MRT, LRT, KRL, dan TransJakarta menjangkau sebagian besar tempat wisata; kartu uang elektronik berlaku di semuanya.',
+      cost: { hemat: 300000, sedang: 800000, nyaman: 2000000 },
+      highlights: [
+        { title: 'Kota Tua', text: 'Alun-alun Fatahillah, gedung-gedung era Batavia, dan Pelabuhan Sunda Kelapa dengan kapal pinisi.' },
+        { title: 'Monas dan Museum Nasional', text: 'Tugu di tengah Medan Merdeka dan museum dengan koleksi arca serta etnografi dari seluruh Indonesia.' },
+        { title: 'Istiqlal dan Katedral', text: 'Masjid terbesar di Asia Tenggara berdiri berhadapan dengan Gereja Katedral bergaya neogotik.' },
+        { title: 'Glodok', text: 'Pecinan tua dengan kelenteng, gang sempit, dan jajanan legendaris.' }
+      ],
+      itinerary: [
+        'Monas, Museum Nasional, lalu Istiqlal dan Katedral; malam ke kawasan kuliner di Blok M atau Sabang.',
+        'Kota Tua dan Sunda Kelapa pagi hari, siang ke Glodok.',
+        'Hari santai: Taman Mini, atau kapal ke salah satu pulau di Kepulauan Seribu.'
+      ],
+      tips: [
+        'Hindari jam sibuk pukul 07.00–09.00 dan 17.00–19.00 bila harus naik mobil.',
+        'Kota Tua paling nyaman dikunjungi pagi sebelum panas terik.',
+        'Banyak museum tutup pada hari Senin; cek jadwal sebelum datang.'
+      ],
+      photo: { path: '5/5b/City_activity_Jakarta_%28Unsplash%29.jpg', w: 5976, by: 'Bagus Ghufron', license: 'CC0' },
+      scene: { type: 'skyline', palette: ['#f2b48c', '#fbe0c8', '#fff2dc', '#b0a8b0', '#5a5a6e', '#363848', '#7f8aa0'], sun: [80, 70] }
+    },
+    {
+      id: 'bandung',
+      name: 'Bandung',
+      place: 'Jawa Barat',
+      region: 'jawa',
+      categories: ['kota', 'gunung'],
+      tagline: 'Udara sejuk, kawah berwarna toska, dan bangunan art deco.',
+      summary: 'Bandung dikelilingi pegunungan, jadi dalam sehari kamu bisa sarapan di Jalan Braga lalu berdiri di tepi kawah. Kota ini juga punya deretan gedung art deco peninggalan 1920-an, kebun teh di selatan, dan pusat kuliner yang tak pernah sepi.',
+      bestTime: 'Juni–September',
+      bestTimeNote: 'Lebih kering dan cerah. Di musim hujan kabut sering turun di kawah sejak siang.',
+      days: [2, 3],
+      gateway: 'Bandara Kertajati, Majalengka (KJT), atau kereta cepat dari Jakarta',
+      access: 'Dari Jakarta, cara tercepat adalah kereta cepat Whoosh dari Halim ke Tegalluar atau Padalarang (sekitar 45 menit), lalu kereta pengumpan atau taksi ke pusat kota. Kereta biasa dari Gambir juga tersedia. Penerbangan dari luar Jawa umumnya mendarat di Kertajati, sekitar 1,5 jam berkendara.',
+      cost: { hemat: 300000, sedang: 700000, nyaman: 1600000 },
+      highlights: [
+        { title: 'Kawah Putih', text: 'Danau kawah berwarna putih kehijauan di ketinggian Ciwidey, dikelilingi pohon kering.' },
+        { title: 'Tangkuban Parahu', text: 'Kawah Ratu yang bisa didatangi dengan kendaraan sampai ke bibirnya.' },
+        { title: 'Braga dan Gedung Sate', text: 'Jalan tua dengan bangunan art deco, kafe, dan galeri lukisan.' },
+        { title: 'Saung Angklung Udjo', text: 'Pertunjukan angklung sore hari; penonton ikut memainkan alatnya.' }
+      ],
+      itinerary: [
+        'Tiba, jalan kaki di Braga dan Asia Afrika, malam kuliner di Dago.',
+        'Ke selatan: Kawah Putih, kebun teh Rancabali, dan pemandian air panas.',
+        'Ke utara: Tangkuban Parahu dan Lembang, sore pertunjukan angklung.'
+      ],
+      tips: [
+        'Akhir pekan dan libur panjang jalan ke Lembang dan Ciwidey sangat padat; berangkat pagi atau datang di hari kerja.',
+        'Bawa jaket; suhu di kawah bisa sekitar 10°C.',
+        'Di kawah, jangan berlama-lama bila bau belerang menyengat, dan ikuti larangan petugas.'
+      ],
+      photo: { path: '0/06/Tangkuban_Parahu.jpg', w: 2592, by: 'CHJL', license: 'Domain publik' },
+      scene: { type: 'danau', palette: ['#b9d0dc', '#eaf0ee', '#fff4dc', '#8a9a8a', '#5c6e5a', '#3a4a3a', '#8fd0c4'], sun: [300, 60] }
+    },
+    {
+      id: 'malang-batu',
+      name: 'Malang & Batu',
+      place: 'Jawa Timur',
+      region: 'jawa',
+      categories: ['kota', 'gunung'],
+      tagline: 'Kota sejuk di kaki gunung, kebun apel, dan air terjun di hutan pinus.',
+      summary: 'Malang adalah kota pelajar dengan bangunan kolonial dan kuliner murah, sedangkan Batu di sebelahnya penuh kebun apel, taman rekreasi, dan jalan menanjak ke air terjun. Keduanya juga jadi pangkalan yang nyaman sebelum atau sesudah ke Bromo.',
+      bestTime: 'April–Oktober',
+      bestTimeNote: 'Musim kemarau; pagi cerah dan malam dingin.',
+      days: [2, 3],
+      gateway: 'Bandara Abdulrachman Saleh, Malang (MLG) atau Juanda, Surabaya (SUB)',
+      access: 'Ada penerbangan langsung dari Jakarta ke Malang. Dari Surabaya, perjalanan sekitar 2 jam lewat tol, atau naik kereta. Batu berjarak sekitar 40 menit dari pusat Malang.',
+      cost: { hemat: 250000, sedang: 600000, nyaman: 1400000 },
+      highlights: [
+        { title: 'Kayutangan Heritage', text: 'Kampung dan jalan utama berisi rumah-rumah era kolonial yang kini jadi kafe dan galeri.' },
+        { title: 'Kampung Warna-Warni Jodipan', text: 'Permukiman tepi Sungai Brantas yang dicat penuh warna.' },
+        { title: 'Coban Rondo', text: 'Air terjun setinggi sekitar 80 meter di tengah hutan pinus lereng Panderman.' },
+        { title: 'Petik apel di Batu', text: 'Memetik apel langsung dari kebun dengan latar gunung Arjuno dan Panderman.' }
+      ],
+      itinerary: [
+        'Keliling kota Malang: Kayutangan, Jodipan, Alun-alun Tugu, kuliner bakso dan rawon.',
+        'Ke Batu: petik apel, Coban Rondo, malam di alun-alun Batu.',
+        'Opsional: tur jip Bromo dari Tumpang sebelum fajar.'
+      ],
+      tips: [
+        'Jalan Malang–Batu macet di akhir pekan; berangkat pagi.',
+        'Malam di Batu bisa dingin, bawa jaket.',
+        'Bila ingin ke Bromo, pesan tur jip dengan jemputan dari Malang.'
+      ],
+      scene: { type: 'airterjun', palette: ['#b4cfe0', '#eaf2ee', '#fff4da', '#8f9c7a', '#5e7048', '#3c4c30', '#6f9c94'], sun: [80, 56], kota: false }
+    },
+    {
+      id: 'bukittinggi',
+      name: 'Bukittinggi & Ngarai Sianok',
+      place: 'Sumatera Barat',
+      region: 'sumatra',
+      categories: ['budaya', 'danau', 'gunung'],
+      tagline: 'Jam Gadang, ngarai hijau, dan rumah gadang beratap gonjong.',
+      summary: 'Bukittinggi duduk di dataran tinggi Minangkabau, diapit Gunung Marapi dan Singgalang. Di tepi kota, Ngarai Sianok membelah lembah dengan tebing curam, dan satu jam ke barat, jalan berkelok 44 tikungan turun ke Danau Maninjau. Jangan pulang sebelum mencicipi nasi kapau.',
+      bestTime: 'Juni–Agustus',
+      bestTimeNote: 'Bulan-bulan paling kering. Sumatera Barat cukup sering hujan sepanjang tahun, terutama sore hari.',
+      days: [3, 4],
+      gateway: 'Bandara Internasional Minangkabau, Padang (PDG)',
+      access: 'Dari bandara, perjalanan darat ke Bukittinggi sekitar 2,5–3 jam lewat Lembah Anai. Travel dan taksi tersedia di bandara.',
+      cost: { hemat: 250000, sedang: 600000, nyaman: 1300000 },
+      highlights: [
+        { title: 'Jam Gadang', text: 'Menara jam ikon kota, dikelilingi pasar dan penjual kuliner Minang.' },
+        { title: 'Ngarai Sianok', text: 'Lembah sedalam sekitar 100 meter dengan sawah dan sungai di dasarnya; bisa disusuri lewat Janjang Koto Gadang.' },
+        { title: 'Danau Maninjau', text: 'Danau kaldera yang dicapai lewat Kelok 44, terbaik dilihat dari Puncak Lawang.' },
+        { title: 'Istana Pagaruyung', text: 'Replika istana raja Minangkabau di Batusangkar, sekitar 1,5 jam dari kota.' }
+      ],
+      itinerary: [
+        'Tiba di Padang, berhenti di Air Terjun Lembah Anai, sore di Jam Gadang.',
+        'Ngarai Sianok, Lobang Jepang, dan Janjang Koto Gadang.',
+        'Puncak Lawang dan Danau Maninjau lewat Kelok 44.',
+        'Istana Pagaruyung atau Lembah Harau, lalu kembali ke Padang.'
+      ],
+      tips: [
+        'Sumatera Barat kuat memegang adat dan agama; berpakaian sopan saat masuk nagari dan masjid.',
+        'Di rumah makan Padang, kamu hanya membayar lauk yang disentuh atau dimakan.',
+        'Jalur Padang–Bukittinggi rawan longsor saat hujan deras; cek kondisi jalan.'
+      ],
+      photo: { path: '9/90/Danau_Maninjau_dari_Lawang.jpg', w: 5349, by: 'seven red', license: 'CC0' },
+      scene: { type: 'canyon', palette: ['#a9cbe0', '#e6f0ee', '#fff4da', '#6f8f5a', '#4f7040', '#34502a', '#5f8f6a'], sun: [300, 60] }
+    },
+    {
+      id: 'sabang',
+      name: 'Sabang & Pulau Weh',
+      place: 'Aceh',
+      region: 'sumatra',
+      categories: ['laut', 'pantai', 'budaya'],
+      tagline: 'Titik Kilometer Nol Indonesia dan laut jernih di ujung barat.',
+      summary: 'Pulau Weh adalah pulau vulkanik kecil di ujung utara Sumatera. Lautnya jernih dengan karang yang sehat dan ikan yang melimpah tepat di depan pantai Iboih dan Pulau Rubiah. Perjalanan ke sana biasanya dimulai dari Banda Aceh, kota yang menyimpan kisah tsunami 2004.',
+      bestTime: 'Maret–Oktober',
+      bestTimeNote: 'Laut umumnya lebih tenang. November–Januari hujan dan ombak lebih besar, jadwal kapal bisa terganggu.',
+      days: [3, 4],
+      gateway: 'Bandara Sultan Iskandar Muda, Banda Aceh (BTJ)',
+      access: 'Dari bandara ke Pelabuhan Ulee Lheue sekitar 30 menit. Kapal cepat ke Balohan, Sabang, memakan waktu sekitar 45 menit; feri lambat sekitar 2 jam. Di pulau, sewa motor atau mobil.',
+      cost: { hemat: 300000, sedang: 700000, nyaman: 1500000 },
+      highlights: [
+        { title: 'Tugu Kilometer Nol', text: 'Penanda titik paling barat Indonesia di tebing hutan dekat Iboih.' },
+        { title: 'Pulau Rubiah', text: 'Taman laut tepat di seberang Iboih; snorkeling di antara karang dan ikan karang.' },
+        { title: 'Danau Aneuk Laot', text: 'Danau air tawar di tengah pulau dengan bukit di sekelilingnya.' },
+        { title: 'Banda Aceh', text: 'Masjid Raya Baiturrahman, Museum Tsunami, dan kapal PLTD Apung yang terseret ke daratan.' }
+      ],
+      itinerary: [
+        'Tiba di Banda Aceh: Masjid Raya Baiturrahman, Museum Tsunami, PLTD Apung.',
+        'Kapal ke Sabang, menuju Iboih, sore di Tugu Kilometer Nol.',
+        'Snorkeling atau menyelam di Pulau Rubiah dan Gapang.',
+        'Keliling pulau: Danau Aneuk Laot, Pantai Sumur Tiga, lalu kapal kembali.'
+      ],
+      tips: [
+        'Aceh menerapkan syariat Islam: berpakaian sopan di tempat umum, dan tidak ada alkohol.',
+        'Di pantai, pakaian renang terbuka sebaiknya hanya di area penginapan; di tempat umum gunakan pakaian renang yang tertutup.',
+        'Beli tiket kapal lebih awal saat libur panjang; antrean di Ulee Lheue bisa panjang.'
+      ],
+      scene: { type: 'laut', palette: ['#8fd0ea', '#e2f4f6', '#fff6dc', '#3f8f6f', '#1f9fb6', '#f2c14e', '#0f7f9a'], sun: [320, 50], turtle: true }
+    },
+    {
+      id: 'dieng',
+      name: 'Dataran Tinggi Dieng',
+      place: 'Wonosobo dan Banjarnegara, Jawa Tengah',
+      region: 'jawa',
+      categories: ['gunung', 'budaya', 'danau'],
+      tagline: 'Candi Hindu tertua di Jawa, telaga berwarna, dan kawah berasap di atas awan.',
+      summary: 'Di ketinggian sekitar 2.000 meter, Dieng adalah kaldera tua yang dipenuhi kawah aktif, telaga, dan ladang kentang di lereng curam. Kompleks Candi Arjuna di sini termasuk candi Hindu tertua di Jawa. Pagi di Bukit Sikunir, matahari terbit di atas lautan awan dengan Sindoro dan Sumbing di kejauhan.',
+      bestTime: 'Juni–September',
+      bestTimeNote: 'Paling cerah. Juli–Agustus pagi bisa di bawah 5°C, kadang muncul embun beku yang disebut embun upas.',
+      days: [2, 2],
+      gateway: 'Bandara Internasional Yogyakarta (YIA) atau Ahmad Yani, Semarang (SRG)',
+      access: 'Dari Yogyakarta atau Semarang, perjalanan darat sekitar 3–4 jam lewat Wonosobo. Dari Wonosobo, minibus naik ke Dieng sekitar 1 jam.',
+      cost: { hemat: 250000, sedang: 550000, nyaman: 1200000 },
+      highlights: [
+        { title: 'Bukit Sikunir', text: 'Pendakian pendek sebelum fajar ke titik matahari terbit di atas awan.' },
+        { title: 'Kompleks Candi Arjuna', text: 'Deretan candi Hindu dari abad ke-7–8 di tengah padang rumput.' },
+        { title: 'Telaga Warna', text: 'Telaga yang airnya berubah hijau, biru, dan kuning karena kandungan belerang.' },
+        { title: 'Kawah Sikidang', text: 'Kawah dengan lumpur mendidih yang bisa dilihat dari jalur kayu.' }
+      ],
+      itinerary: [
+        'Perjalanan ke Dieng, sore ke Candi Arjuna dan Telaga Warna.',
+        'Sikunir saat fajar, Kawah Sikidang, lalu turun ke Wonosobo.'
+      ],
+      tips: [
+        'Siapkan jaket tebal, sarung tangan, dan kaus kaki; malam di Dieng sangat dingin.',
+        'Dieng Culture Festival biasanya digelar sekitar Agustus dan penginapan cepat penuh.',
+        'Beberapa kawah mengeluarkan gas beracun; patuhi area yang ditutup.'
+      ],
+      photo: { path: '1/10/Telaga_Warna_in_The_Dieng_Plateau.jpg', w: 6000, by: 'Tanpa nama', license: 'Domain publik' },
+      scene: { type: 'danau', palette: ['#f2b48c', '#fbe0c8', '#fff3dc', '#7f8f7a', '#55684f', '#35463a', '#7fbfa4'], sun: [80, 64] }
+    },
+    {
+      id: 'karimunjawa',
+      name: 'Karimunjawa',
+      place: 'Jepara, Jawa Tengah',
+      region: 'jawa',
+      categories: ['pantai', 'laut'],
+      tagline: 'Gugusan pulau berpasir putih di Laut Jawa, beberapa jam dari Jepara.',
+      summary: 'Karimunjawa adalah taman nasional laut dengan 27 pulau, sebagian besar tak berpenghuni. Hari-hari di sini diisi naik perahu dari satu pulau kecil ke pulau lain, snorkeling di karang dangkal, dan makan ikan bakar di pantai saat matahari terbenam.',
+      bestTime: 'April–Oktober',
+      bestTimeNote: 'Laut lebih tenang. Desember–Februari ombak tinggi dan kapal sering batal berangkat.',
+      days: [3, 4],
+      gateway: 'Bandara Ahmad Yani, Semarang (SRG)',
+      access: 'Dari Semarang ke Pelabuhan Kartini, Jepara, sekitar 2 jam. Kapal cepat ke Karimunjawa sekitar 2 jam, kapal feri sekitar 4–5 jam. Jadwal tidak setiap hari, jadi cek dan pesan lebih dulu.',
+      cost: { hemat: 350000, sedang: 750000, nyaman: 1600000 },
+      highlights: [
+        { title: 'Tur pulau', text: 'Perahu ke Menjangan Kecil, Cemara Kecil, dan Tanjung Gelam dalam sehari.' },
+        { title: 'Snorkeling', text: 'Karang dangkal dengan ikan badut dan kima di perairan yang jernih.' },
+        { title: 'Bukit Love', text: 'Bukit kecil dengan pemandangan pelabuhan dan pulau-pulau sekitarnya.' },
+        { title: 'Senja di Tanjung Gelam', text: 'Pantai pasir putih yang menghadap barat, ramai saat matahari terbenam.' }
+      ],
+      itinerary: [
+        'Kapal dari Jepara, sore keliling desa dan alun-alun Karimunjawa.',
+        'Tur pulau dan snorkeling seharian, makan siang ikan bakar di pulau.',
+        'Pagi ke Bukit Love dan hutan mangrove, sore ke Tanjung Gelam.',
+        'Kapal kembali ke Jepara.'
+      ],
+      tips: [
+        'Jadwal kapal bergantung cuaca; sisakan satu hari cadangan sebelum penerbangan pulang.',
+        'Listrik dan sinyal di pulau-pulau kecil terbatas; bawa uang tunai.',
+        'Jangan menginjak atau memegang karang saat snorkeling.'
+      ],
+      scene: { type: 'pantai', palette: ['#8fd3ea', '#e4f5f6', '#fff6dc', '#7fae7a', '#4f8a5a', '#2f6040', '#1fa3be'], sun: [90, 60] }
+    },
+    {
+      id: 'nusa-penida',
+      name: 'Nusa Penida',
+      place: 'Klungkung, Bali',
+      region: 'bali-nusa',
+      categories: ['pantai', 'laut'],
+      tagline: 'Tebing kapur raksasa, pantai tersembunyi, dan pari manta.',
+      summary: 'Pulau di tenggara Bali ini jauh lebih kering dan terjal daripada Bali daratan. Tebing kapurnya menjulang di atas laut biru, membentuk pantai-pantai seperti Kelingking dan Diamond, sementara di sisi lain pulau pari manta berenang di perairan dangkal.',
+      bestTime: 'April–Oktober',
+      bestTimeNote: 'Musim kemarau. Juli–Oktober air lebih dingin dan kadang muncul ikan mola-mola di lokasi selam.',
+      days: [2, 3],
+      gateway: 'Bandara I Gusti Ngurah Rai, Denpasar (DPS)',
+      access: 'Kapal cepat dari Sanur ke Nusa Penida sekitar 30–45 menit, berangkat beberapa kali sehari. Di pulau, sewa mobil dengan sopir lebih aman daripada motor karena jalan curam dan rusak.',
+      cost: { hemat: 350000, sedang: 800000, nyaman: 2000000 },
+      highlights: [
+        { title: 'Pantai Kelingking', text: 'Tanjung kapur berbentuk punggung dinosaurus di atas pantai pasir putih.' },
+        { title: 'Pantai Diamond dan Atuh', text: 'Tangga batu menuruni tebing ke dua teluk biru di sisi timur.' },
+        { title: 'Manta Point', text: 'Snorkeling atau menyelam bersama pari manta di selatan pulau.' },
+        { title: 'Broken Beach', text: 'Lengkungan batu alami dengan laguna laut di bawahnya.' }
+      ],
+      itinerary: [
+        'Kapal dari Sanur, sisi barat: Kelingking, Broken Beach, Angel\'s Billabong.',
+        'Tur snorkeling: Manta Point, Crystal Bay, dan Gamat Bay.',
+        'Sisi timur: Diamond, Atuh, lalu kembali ke Sanur.'
+      ],
+      tips: [
+        'Turunan ke Pantai Kelingking curam dan licin; gunakan sepatu dan jangan memaksakan diri.',
+        'Arus di sekitar pulau kuat; berenang hanya di tempat yang ditunjukkan pemandu.',
+        'Datang ke tempat populer pagi hari sebelum rombongan tur tiba.'
+      ],
+      photo: { path: '5/57/Nusa_Penida_%28247339781%29.jpeg', w: 1920, by: 'Artem Kavalerov', license: 'CC0' },
+      scene: { type: 'tafel', palette: ['#8fcfe8', '#e0f2f4', '#fff6dc', '#8fae6a', '#5f8a4a', '#3f6034', '#1f9fbe'], sun: [300, 56] }
+    },
+    {
+      id: 'sumba',
+      name: 'Sumba',
+      place: 'Nusa Tenggara Timur',
+      region: 'bali-nusa',
+      categories: ['pantai', 'budaya'],
+      tagline: 'Sabana bergelombang, kampung adat beratap menara, dan laguna biru.',
+      summary: 'Sumba terasa berbeda dari pulau-pulau tetangganya: bukit sabana luas, kuda yang dilepas di padang, dan kampung adat dengan rumah beratap tinggi serta kubur batu megalitik di halamannya. Di pesisir, laguna Weekuri dan pantai-pantai sepi menunggu.',
+      bestTime: 'April–Oktober',
+      bestTimeNote: 'Musim kemarau; sabana menguning dan jalan lebih mudah dilalui. Festival Pasola biasanya digelar Februari–Maret di Sumba Barat.',
+      days: [4, 5],
+      gateway: 'Bandara Lede Kalumbang, Tambolaka (TMC) atau Umbu Mehang Kunda, Waingapu (WGP)',
+      access: 'Terbang lewat Denpasar atau Kupang. Tambolaka di barat dekat laguna dan kampung adat, Waingapu di timur dekat bukit sabana. Perjalanan darat barat ke timur sekitar 4–5 jam, jadi sewa mobil dengan sopir.',
+      cost: { hemat: 450000, sedang: 1000000, nyaman: 3000000 },
+      highlights: [
+        { title: 'Danau Weekuri', text: 'Laguna air asin berwarna toska yang terlindung tebing karang.' },
+        { title: 'Kampung Ratenggaro', text: 'Rumah adat beratap menara dan kubur batu di tepi laut.' },
+        { title: 'Bukit Wairinding', text: 'Perbukitan sabana bergelombang di Sumba Timur, terbaik saat senja.' },
+        { title: 'Pantai Walakiri', text: 'Pohon bakau kerdil yang siluetnya tampak menari saat matahari terbenam.' }
+      ],
+      itinerary: [
+        'Tiba di Tambolaka, sore ke Danau Weekuri dan Pantai Mandorak.',
+        'Kampung Ratenggaro, Pantai Pero, dan Air Terjun Lapopu.',
+        'Perjalanan ke timur lewat bukit-bukit sabana, menginap di Waingapu.',
+        'Bukit Wairinding pagi, sore di Pantai Walakiri.',
+        'Terbang pulang dari Waingapu.'
+      ],
+      tips: [
+        'Di kampung adat, minta izin sebelum memotret dan beri sumbangan sukarela di buku tamu.',
+        'Jarak antarobjek jauh dan jalan sepi; isi bensin dan bawa makanan.',
+        'Kartu ATM dan sinyal terbatas di luar kota; siapkan uang tunai.'
+      ],
+      scene: { type: 'sabana', palette: ['#f5c38a', '#fbe8c8', '#fff0cc', '#b9a36e', '#d2b06a', '#7f6a3a', '#5f7a3a'], sun: [300, 76], horse: true }
+    },
+    {
+      id: 'kelimutu',
+      name: 'Kelimutu & Flores',
+      place: 'Ende, Nusa Tenggara Timur',
+      region: 'bali-nusa',
+      categories: ['gunung', 'danau', 'budaya'],
+      tagline: 'Tiga danau kawah yang warnanya bisa berubah.',
+      summary: 'Di puncak Gunung Kelimutu ada tiga danau kawah bersebelahan dengan warna berbeda, dari toska, hijau tua, sampai cokelat kemerahan, dan warnanya bisa berganti dari tahun ke tahun. Bagi masyarakat Lio, danau ini adalah tempat bersemayam arwah. Desa Moni di kaki gunung jadi tempat menginap sebelum naik saat fajar.',
+      bestTime: 'April–Oktober',
+      bestTimeNote: 'Musim kemarau; pagi lebih sering cerah. Kabut biasanya naik menjelang siang.',
+      days: [2, 3],
+      gateway: 'Bandara H. Hasan Aroeboesman, Ende (ENE)',
+      access: 'Terbang ke Ende lewat Kupang atau Denpasar, lalu sekitar 2 jam berkendara ke Moni. Alternatif: terbang ke Maumere (MOF), sekitar 3–4 jam ke Moni. Dari Moni ke parkiran Kelimutu sekitar 30 menit.',
+      cost: { hemat: 350000, sedang: 750000, nyaman: 1600000 },
+      highlights: [
+        { title: 'Matahari terbit di Kelimutu', text: 'Berangkat dari Moni sekitar pukul 04.00 untuk melihat ketiga danau muncul dari kabut.' },
+        { title: 'Tiga danau', text: 'Tiwu Ata Polo, Tiwu Nuwa Muri Koo Fai, dan Tiwu Ata Mbupu dengan warna masing-masing.' },
+        { title: 'Desa Moni', text: 'Desa sejuk di kaki gunung dengan air panas dan sawah berundak.' },
+        { title: 'Rumah pengasingan Bung Karno', text: 'Rumah di Ende tempat Sukarno diasingkan dan merenungkan Pancasila.' }
+      ],
+      itinerary: [
+        'Tiba di Ende, mampir ke rumah pengasingan Bung Karno, lalu ke Moni.',
+        'Kelimutu saat fajar, siang berendam air panas dan jalan ke sawah Moni.',
+        'Kembali ke Ende atau lanjut ke Maumere atau Bajawa.'
+      ],
+      tips: [
+        'Bawa jaket; pagi di puncak dingin dan berangin.',
+        'Jangan melewati pagar pembatas danau; tebingnya curam dan gembur.',
+        'Kelimutu bisa disambung jalan darat lintas Flores sampai Labuan Bajo dalam 4–5 hari.'
+      ],
+      scene: { type: 'danau', palette: ['#f0b08a', '#fbdcc4', '#fff2dc', '#8a8f7a', '#5c6a50', '#3a4636', '#4fbfb0'], sun: [80, 70] }
+    },
+    {
+      id: 'wakatobi',
+      name: 'Wakatobi',
+      place: 'Sulawesi Tenggara',
+      region: 'sulawesi',
+      categories: ['laut', 'pantai'],
+      tagline: 'Terumbu karang luas di empat pulau ujung tenggara Sulawesi.',
+      summary: 'Nama Wakatobi berasal dari empat pulau utamanya: Wangi-Wangi, Kaledupa, Tomia, dan Binongko. Taman nasional lautnya menyimpan terumbu karang yang sangat luas, dengan dinding karang yang turun tajam tak jauh dari pantai. Di darat, kampung Suku Bajo berdiri di atas air.',
+      bestTime: 'Maret–Juni dan September–Desember',
+      bestTimeNote: 'Laut biasanya paling tenang. Juli–Agustus angin timur bisa membuat laut berombak.',
+      days: [4, 6],
+      gateway: 'Bandara Matahora, Wangi-Wangi (WNI)',
+      access: 'Terbang ke Kendari atau Makassar, lalu lanjut ke Wangi-Wangi. Alternatif: kapal malam dari Kendari atau Baubau. Antarpulau dengan perahu reguler atau sewaan.',
+      cost: { hemat: 500000, sedang: 1100000, nyaman: 3500000 },
+      highlights: [
+        { title: 'Menyelam di Tomia', text: 'Dinding karang dan kebun karang lunak dengan jarak pandang jauh.' },
+        { title: 'Pulau Hoga', text: 'Pulau kecil dekat Kaledupa dengan snorkeling langsung dari pantai.' },
+        { title: 'Kampung Bajo Mola', text: 'Permukiman Suku Bajo di atas laut di Wangi-Wangi.' },
+        { title: 'Puncak Kahyangan', text: 'Bukit di Tomia dengan pemandangan pulau dan laut di sekelilingnya.' }
+      ],
+      itinerary: [
+        'Tiba di Wangi-Wangi, sore ke Kampung Bajo Mola.',
+        'Perahu ke Kaledupa dan Pulau Hoga, snorkeling.',
+        'Menyeberang ke Tomia, menyelam atau snorkeling di lokasi taman nasional.',
+        'Hari selam kedua, sore ke Puncak Kahyangan.',
+        'Kembali ke Wangi-Wangi dan terbang pulang.'
+      ],
+      tips: [
+        'Jadwal penerbangan ke Wangi-Wangi tidak setiap hari; susun rencana dari jadwal itu.',
+        'Perahu antarpulau berangkat sesuai pasang surut dan cuaca, jadi siapkan waktu longgar.',
+        'Bawa uang tunai yang cukup dan obat-obatan pribadi.'
+      ],
+      photo: { path: 'f/fa/Taman-nasional-wakatobi.jpg', w: 1200, by: 'Kementerian Pariwisata dan Ekonomi Kreatif RI', license: 'Domain publik' },
+      scene: { type: 'laut', palette: ['#8fd3ea', '#e2f4f6', '#fff6dc', '#3fa58a', '#1f9fb6', '#f28c6a', '#0f7f9a'], sun: [80, 50] }
+    },
+    {
+      id: 'baliem',
+      name: 'Lembah Baliem',
+      place: 'Jayawijaya, Papua Pegunungan',
+      region: 'papua',
+      categories: ['budaya', 'gunung'],
+      tagline: 'Lembah luas di pegunungan Papua, rumah honai dan budaya Suku Dani.',
+      summary: 'Lembah Baliem terbentang di ketinggian sekitar 1.600 meter, dikelilingi pegunungan tinggi dan hanya bisa dicapai lewat udara. Di sini Suku Dani, Lani, dan Yali hidup di kampung honai beratap jerami. Setiap Agustus, Festival Lembah Baliem menampilkan tarian dan simulasi perang antarsuku.',
+      bestTime: 'Juni–Agustus',
+      bestTimeNote: 'Relatif lebih kering, dan Agustus bertepatan dengan Festival Lembah Baliem. Hujan tetap bisa turun kapan saja.',
+      days: [4, 5],
+      gateway: 'Bandara Wamena (WMX), lewat Sentani, Jayapura (DJJ)',
+      access: 'Terbang ke Jayapura (Sentani), lalu penerbangan sekitar 45 menit ke Wamena. Tidak ada jalan darat yang praktis dari luar. Di lembah, sewa mobil dengan pemandu lokal.',
+      cost: { hemat: 700000, sedang: 1500000, nyaman: 3500000 },
+      highlights: [
+        { title: 'Festival Lembah Baliem', text: 'Tarian, musik pikon, dan simulasi perang yang digelar setiap Agustus.' },
+        { title: 'Kampung honai', text: 'Kampung adat seperti Obia atau Jiwika dengan rumah bulat beratap jerami.' },
+        { title: 'Pasar Jibama', text: 'Pasar tradisional Wamena dengan ubi, noken, dan hasil kebun.' },
+        { title: 'Trekking lembah', text: 'Jalan kaki melewati kebun, jembatan gantung, dan kampung di lereng.' }
+      ],
+      itinerary: [
+        'Terbang Sentani–Wamena, istirahat untuk menyesuaikan diri, sore ke Pasar Jibama.',
+        'Kampung adat di sekitar Kurulu bersama pemandu.',
+        'Trekking setengah hari ke kampung di lereng lembah.',
+        'Festival (bila Agustus) atau kunjungan ke danau dan telaga sekitar Wamena.',
+        'Terbang kembali ke Sentani.'
+      ],
+      tips: [
+        'Cek kondisi keamanan terbaru dan imbauan pemerintah sebelum berangkat, serta apakah perlu surat jalan.',
+        'Pakai pemandu lokal; ia membantu soal izin, bahasa, dan tata krama di kampung.',
+        'Harga barang tinggi karena semua dikirim lewat udara; minta izin dan sepakati tarif sebelum memotret warga.'
+      ],
+      scene: { type: 'danau', palette: ['#b4c8d8', '#e6eef0', '#fff4dc', '#6f8a6a', '#4f6a4a', '#304a32', '#8fae7a'], sun: [300, 64] }
+    },
+    {
+      id: 'togean',
+      name: 'Kepulauan Togean',
+      place: 'Tojo Una-Una, Sulawesi Tengah',
+      region: 'sulawesi',
+      categories: ['laut', 'pantai'],
+      tagline: 'Pulau terpencil di Teluk Tomini, danau ubur-ubur, dan kampung Bajo.',
+      summary: 'Togean berada di tengah Teluk Tomini dan butuh usaha untuk dicapai, tetapi itu yang membuatnya tenang. Penginapan berupa pondok kayu di pantai, listrik sering hanya menyala malam hari, dan karang sehat ada tepat di depan teras. Di Pulau Togean, ada danau berisi ubur-ubur yang tak menyengat.',
+      bestTime: 'Maret–Oktober',
+      bestTimeNote: 'Teluk Tomini relatif terlindung, tetapi laut lebih tenang di bulan-bulan ini.',
+      days: [4, 6],
+      gateway: 'Bandara Djalaluddin, Gorontalo (GTO)',
+      access: 'Dari Gorontalo, feri malam ke Wakai berangkat beberapa kali seminggu. Alternatif: lewat Palu atau Poso ke Ampana, lalu kapal ke Wakai. Dari Wakai, penginapan biasanya menjemput dengan perahu.',
+      cost: { hemat: 450000, sedang: 900000, nyaman: 2000000 },
+      highlights: [
+        { title: 'Danau ubur-ubur', text: 'Berenang di antara ubur-ubur tak menyengat di danau air asin Pulau Togean.' },
+        { title: 'Pulau Kadidiri', text: 'Pantai pasir putih dan snorkeling dari dermaga penginapan.' },
+        { title: 'Bangkai pesawat B-24', text: 'Pesawat pengebom Perang Dunia II di dasar laut, lokasi selam yang terkenal.' },
+        { title: 'Kampung Bajo', text: 'Permukiman di atas air dengan rumah panggung dan perahu kayu.' }
+      ],
+      itinerary: [
+        'Feri malam dari Gorontalo ke Wakai.',
+        'Perahu ke Kadidiri, snorkeling di karang depan penginapan.',
+        'Tur perahu: danau ubur-ubur dan kampung Bajo.',
+        'Menyelam di bangkai B-24 atau santai di pantai.',
+        'Kembali ke Wakai dan feri ke Gorontalo atau Ampana.'
+      ],
+      tips: [
+        'Jadwal feri jarang dan bisa berubah; cek jadwal terbaru sebelum memesan penerbangan.',
+        'Bawa uang tunai yang cukup; tidak ada ATM di pulau-pulau kecil.',
+        'Di danau ubur-ubur, jangan memakai tabir surya dan jangan mengangkat ubur-ubur dari air.'
+      ],
+      photo: { path: 'd/dc/Kabalutan_Bajau_village.jpg', w: 5184, by: 'Benoît Vicart', license: 'CC0' },
+      scene: { type: 'lagun', palette: ['#8fd3ea', '#e4f5f6', '#fff6dc', '#4f8a5a', '#3fb7c4', '#f4ead2', '#1aa3c4'], sun: [300, 52] }
+    },
+    {
+      id: 'banda-neira',
+      name: 'Banda Neira',
+      place: 'Maluku Tengah, Maluku',
+      region: 'papua',
+      categories: ['budaya', 'laut'],
+      tagline: 'Pulau pala yang pernah diperebutkan dunia, dengan karang di atas lava.',
+      summary: 'Kepulauan Banda dulu satu-satunya sumber pala di dunia, dan sejarah perebutannya masih tampak pada benteng, gedung kolonial, dan kebun pala di bawah pohon kenari. Di seberang Neira, Gunung Api berdiri dengan aliran lava tahun 1988 yang kini sudah ditumbuhi karang.',
+      bestTime: 'Oktober–Desember dan Maret–April',
+      bestTimeNote: 'Masa peralihan; laut paling tenang. Juni–Agustus Laut Banda berombak tinggi.',
+      days: [4, 5],
+      gateway: 'Bandara Pattimura, Ambon (AMQ)',
+      access: 'Dari Ambon, kapal cepat ke Banda Neira sekitar 6–7 jam, berangkat beberapa kali seminggu. Kapal Pelni juga singgah. Penerbangan perintis Ambon–Banda ada, tetapi kursinya sedikit dan jadwalnya tidak tetap.',
+      cost: { hemat: 450000, sedang: 900000, nyaman: 1800000 },
+      highlights: [
+        { title: 'Benteng Belgica', text: 'Benteng segi lima di atas bukit dengan pemandangan Gunung Api dan teluk.' },
+        { title: 'Lava Flow', text: 'Karang meja yang tumbuh di atas aliran lava, bagus untuk snorkeling.' },
+        { title: 'Kebun pala Lonthoir', text: 'Perkebunan pala di Pulau Banda Besar, dinaungi pohon kenari tua.' },
+        { title: 'Rumah pengasingan', text: 'Rumah tempat Hatta dan Sjahrir diasingkan pada 1930-an.' }
+      ],
+      itinerary: [
+        'Kapal dari Ambon, sore jalan kaki keliling Neira.',
+        'Benteng Belgica, Istana Mini, dan rumah pengasingan Hatta dan Sjahrir.',
+        'Snorkeling di Lava Flow, sore ke kebun pala Lonthoir.',
+        'Mendaki Gunung Api saat fajar atau perahu ke Pulau Hatta.',
+        'Kapal kembali ke Ambon.'
+      ],
+      tips: [
+        'Susun rencana dari jadwal kapal Ambon–Banda; sisakan hari cadangan di Ambon.',
+        'Pendakian Gunung Api curam dan berpasir; mulai sebelum terang dan bawa air.',
+        'Sinyal dan ATM terbatas; siapkan uang tunai.'
+      ],
+      scene: { type: 'gunung', palette: ['#9fcbe4', '#e4f0f2', '#fff4dc', '#6f7f6a', '#4a5a46', '#2f3a2c', '#2f9fb6'], sun: [80, 60] }
     }
   ]);
 })(typeof module !== 'undefined' && module.exports ? require('../data.js') : this.TRAVEL);
