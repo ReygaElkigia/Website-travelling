@@ -133,8 +133,10 @@
       out += '<rect y="194" width="' + W + '" height="46" fill="' + p[5] + '"/>' + trees(r, 200, 14, 10, 22, p[5]);
       return out;
     },
-    danau: function (p, s, r, id) {
+    danau: function (p, s, r, id, sc) {
       return sun(p, s) +
+        (sc && sc.fuji ? '<path d="M84 152 L184 62 Q200 52 216 62 L316 152Z" fill="#7f93ab"/>' +
+          '<path d="M184 62 Q200 52 216 62 L236 80 L222 76 L212 86 L200 77 L188 86 L178 76 L164 80Z" fill="#fff"/>' : '') +
         '<path d="M-20 152 L-20 70 Q60 64 120 110 Q160 140 200 152 Z" fill="' + p[3] + '"/>' +
         '<path d="M420 152 L420 82 Q350 76 300 116 Q270 140 236 152 Z" fill="' + p[3] + '"/>' +
         sea(id, 150) + glints(s, 152) +
@@ -492,9 +494,9 @@
       pines.forEach(function (t) { out += '<path d="M' + t[0] + ' ' + (t[1] - 28) + ' L' + (t[0] + 9) + ' ' + t[1] + ' L' + (t[0] - 9) + ' ' + t[1] + 'Z" fill="' + p[5] + '"/>'; });
       return out + ridge(r, 220, 8, 60, p[5]) + '<rect y="220" width="' + W + '" height="20" fill="' + p[5] + '"/>';
     },
-    toskana: function (p, s, r, id) {
+    toskana: function (p, s, r, id, sc) {
       var out = sun(p, s) + ridge(r, 140, 12, 80, p[3]);
-      out += '<path d="M304 136 Q304 112 320 108 Q336 112 336 136Z" fill="' + p[6] + '"/><rect x="318" y="100" width="4" height="9" fill="' + p[6] + '"/><rect x="342" y="106" width="6" height="30" fill="' + p[6] + '"/>';
+      if (!sc || sc.village !== false) out += '<path d="M304 136 Q304 112 320 108 Q336 112 336 136Z" fill="' + p[6] + '"/><rect x="318" y="100" width="4" height="9" fill="' + p[6] + '"/><rect x="342" y="106" width="6" height="30" fill="' + p[6] + '"/>';
       out += '<path d="M-10 240 L-10 158 Q80 138 170 160 Q260 182 410 150 L410 240Z" fill="' + p[4] + '"/>';
       out += '<rect x="96" y="134" width="34" height="18" fill="#e8d2a6"/><path d="M92 136 L113 124 L134 136Z" fill="' + p[6] + '"/>';
       out += '<path d="M-10 240 L-10 204 Q120 180 230 206 Q320 226 410 198 L410 240Z" fill="' + p[5] + '"/>';
