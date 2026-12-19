@@ -14,6 +14,7 @@
       place: 'Prancis',
       country: 'Prancis',
       region: 'eropa-barat',
+      coords: [48.8566, 2.3522],
       categories: ['kota', 'budaya'],
       tagline: 'Menara Eiffel, museum kelas dunia, dan kafe di setiap sudut.',
       summary: 'Paris adalah kota yang paling banyak dikunjungi di dunia karena alasan yang jelas: bulevar yang anggun, Sungai Seine, dan koleksi seni yang luar biasa. Kota ini paling nikmat dijelajahi dengan berjalan kaki dan metro, berhenti sesering mungkin untuk kopi dan roti.',

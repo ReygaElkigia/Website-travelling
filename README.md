@@ -18,6 +18,10 @@ Dibuat dengan HTML, CSS, dan JavaScript biasa — tanpa framework dan tanpa pros
 - Filter dan pencarian tersimpan di alamat halaman, jadi hasilnya bisa dibagikan
 - Simpan destinasi incaran (disimpan di browser) dan lihat daftarnya lewat menu **Tersimpan**
 - Kalkulator biaya: lama perjalanan × jumlah orang × gaya perjalanan (hemat, sedang, nyaman)
+- Peta interaktif di setiap halaman destinasi (Leaflet dan ubin OpenStreetMap) yang bisa digeser dan diperbesar,
+  dengan fasilitas terdekat dari data OpenStreetMap: toilet, air minum, masjid dan musala, ATM dan tukar uang, apotek,
+  rumah sakit dan klinik, polisi, serta kantor informasi wisata. Daftar diurutkan dari yang terdekat dengan tengah peta
+  atau dengan lokasi pengunjung (tombol **Lokasi saya**), dan tiap tempat punya tautan rute jalan kaki di OpenStreetMap
 - Tema terang dan gelap, nyaman di HP maupun komputer, bisa dicetak
 
 ## Menjalankan di komputer
@@ -56,6 +60,8 @@ Tambahkan satu objek baru ke daftar `TRAVEL.add([...])` di berkas wilayah atau n
   highlights: [{ title: '...', text: '...' }],             // minimal 3
   itinerary: ['Hari 1 ...', 'Hari 2 ...'],
   tips: ['...', '...'],                                    // minimal 2
+  coords: [-8.5069, 115.2625],     // lintang, bujur titik pusat peta, sebaiknya kota atau desa utama tempat wisatawan singgah
+  zoom: 14,                        // opsional, perbesaran awal peta (3–18, bawaan 14)
   // Wajib untuk destinasi luar negeri:
   country: 'Jepang',
   visa: 'Ketentuan visa untuk paspor Indonesia.',
@@ -98,6 +104,7 @@ node --test tests/
 | `js/data.js` | Daftar wilayah, daerah, jenis wisata, gaya perjalanan |
 | `js/data/*.js` | Destinasi per wilayah, atau per negara untuk negara yang destinasinya banyak |
 | `js/scene.js` | Ilustrasi lanskap SVG |
+| `js/peta.js` | Peta destinasi dan pencarian fasilitas terdekat (Overpass API) |
 | `js/common.js` | Tema, penyimpanan di browser, format rupiah |
 | `css/style.css` | Semua gaya tampilan |
 
@@ -106,3 +113,6 @@ node --test tests/
 Biaya adalah perkiraan kasar per orang per hari, di luar tiket pesawat atau kapal ke daerah tujuan.
 Harga, jadwal, aturan visa, dan aturan masuk (misalnya kuota naik Candi Borobudur atau biaya masuk Raja Ampat) bisa berubah,
 jadi selalu cek informasi resmi sebelum berangkat.
+
+Data fasilitas di peta berasal dari OpenStreetMap dan diambil langsung dari server Overpass publik saat pengunjung membuka peta.
+Kelengkapannya bergantung pada kontributor setempat, jadi bisa saja ada tempat yang belum tercatat.
