@@ -81,6 +81,7 @@
         'SkyCab tutup saat angin kencang; datang pagi.',
         'Langkawi mudah digabung dengan Koh Lipe di Thailand lewat kapal.'
       ],
+      photo: { path: 'b/b6/Langkawi_Sky_Bridge_%28November_2016%29.jpg', w: 7952, by: 'Engin Akyurt', license: 'CC0' },
       scene: { type: 'lagun', palette: ['#f6c29a', '#fde2c8', '#fff2d6', '#3f6a4a', '#45b7c4', '#f6eed8', '#1f9fb6'], sun: [300, 64], peak: true }
     },
     {
@@ -118,6 +119,7 @@
         'Bawa payung; hujan tropis datang tiba-tiba.',
         'Rumah Biru Cheong Fatt Tze bisa dikunjungi dengan tur berpemandu.'
       ],
+      photo: { path: 'e/e4/Georgetown%2C_Penang_in_2023_01.jpg', w: 4000, by: 'Renek78', license: 'CC0' },
       scene: { type: 'kota', palette: ['#f6c08a', '#fde6c8', '#fff3d8', '#d9b48a', '#b08a5a', '#6a4a36', '#5f8a80'], sun: [300, 70], calm: true }
     },
     {
@@ -192,6 +194,7 @@
         'Minum obat antimabuk sebelum perjalanan bus.',
         'Kebun teh biasanya tutup di hari Senin; cek jadwal.'
       ],
+      photo: { path: 'e/e6/Mawar_Tepian_Desa_1.jpg', w: 3509, by: 'Slleong', license: 'CC0' },
       scene: { type: 'sawah', palette: ['#c9d6e2', '#eef2f4', '#fff6ea', '#7fa36a', '#5f8a4a', '#3f6a32', '#9fc46a'], sun: [80, 56], palms: false }
     },
     {
@@ -383,6 +386,7 @@
         'Terengganu cukup konservatif; berpakaian sopan di luar pantai.',
         'Bayar biaya taman laut di dermaga sebelum berangkat.'
       ],
+      photo: { path: '6/6e/October_2025_on_Perhentian_Kecil_04.jpg', w: 4000, by: 'Renek78', license: 'CC0' },
       scene: { type: 'lagun', palette: ['#8fd3ee', '#e2f6f6', '#fff6da', '#3f7a52', '#45c3c9', '#fbf8f0', '#1fb0c8'], sun: [80, 52] }
     },
     {
@@ -419,6 +423,7 @@
         'Pesan tiket kereta ETS lebih awal untuk akhir pekan.',
         'Ipoh bisa disinggahi dalam perjalanan ke Cameron Highlands atau Penang.'
       ],
+      photo: { path: '2/24/Hills_around_Ipoh_%282%29.jpg', w: 2560, by: 'Johnwxh30', license: 'Domain publik' },
       scene: { type: 'karst', palette: ['#c3d6d3', '#eef1ea', '#fbf3df', '#9fb7a9', '#6d8f7c', '#3f604f', '#8a9a7a'], sun: [80, 60] }
     },
     {

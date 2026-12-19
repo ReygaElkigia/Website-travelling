@@ -122,6 +122,7 @@
         'Pakai Grab untuk menghindari taksi tanpa argo.',
         'Restoran halal bisa ditemukan di sekitar Masjid Jamia di Distrik 1.'
       ],
+      photo: { path: 'e/e9/A_segment_of_the_%22District_10_Health_Street%22_on_S%C6%B0_V%E1%BA%A1n_H%E1%BA%A1nh_St._%282%29.jpg', w: 6240, by: 'Blueconcorde', license: 'CC0' },
       scene: { type: 'skyline', palette: ['#f6c29a', '#fde2c8', '#fff2d6', '#b8a89a', '#5a5a6a', '#3a3a4a', '#8a7a6a'], sun: [300, 64], water: true }
     },
     {
@@ -159,6 +160,7 @@
         'Bawa jaket hangat dan jas hujan.',
         'Pedagang kecil sering mengikuti; tolak dengan sopan bila tidak ingin membeli.'
       ],
+      photo: { path: 'f/ff/Rice_terraces_in_Sapa%2C_Vietnam.jpg', w: 4272, by: 'Eerin25', license: 'CC0' },
       scene: { type: 'sawah', palette: ['#c9d6e2', '#eef2f4', '#fff6ea', '#8fa37a', '#6f8a4a', '#4f6a32', '#b8c46a'], sun: [80, 56], palms: false }
     },
     {
@@ -195,6 +197,7 @@
         'Naik Hang Mua pagi-pagi sebelum panas dan ramai.',
         'Beri tip kecil kepada pendayung perahu; tarifnya kecil.'
       ],
+      photo: { path: '6/64/Ben_Trang_An.jpg', w: 2048, by: 'Kien1980v', license: 'Domain publik' },
       scene: { type: 'karst', palette: ['#c3d6d3', '#eef1ea', '#fbf3df', '#8fb77a', '#5f8f5a', '#3f604f', '#6fa88c'], sun: [80, 60] }
     },
     {
@@ -380,6 +383,7 @@
         'Bawa pakaian ganti dan sandal untuk Gua Dark.',
         'Phong Nha cocok sebagai persinggahan antara Hanoi dan Hue.'
       ],
+      photo: { path: 'c/c9/Phongnhakebang2.jpg', w: 3072, by: 'Genghiskhanviet', license: 'Domain publik' },
       scene: { type: 'karst', palette: ['#b9d0c6', '#e6eee8', '#f6f2e4', '#4f7a52', '#3f6a42', '#26402a', '#5f9a8a'], sun: [300, 56] }
     },
     {
@@ -418,6 +422,7 @@
         'Bai Dai dan pantai di luar kota lebih sepi.',
         'Tawar harga oleh-oleh di pasar Dam.'
       ],
+      photo: { path: '5/55/H%C3%B2n_N%E1%BB%99i%2C_Nha_Trang_Bay%2C_Vietnam.jpg', w: 6000, by: 'Minh Duc Ly', license: 'Domain publik' },
       scene: { type: 'skyline', palette: ['#9fd0ea', '#e2f4f6', '#fff6da', '#b8c0c8', '#6a7686', '#3e4858', '#2fa8c4'], sun: [80, 56], water: true }
     },
     {
@@ -531,6 +536,7 @@
         'ATM dan pilihan makan terbatas; bawa uang tunai.',
         'Pulau ini tenang dan konservatif; cocok untuk istirahat, bukan pesta.'
       ],
+      photo: { path: 'd/dc/Ch%C3%B9a_V%C3%A2n_S%C6%A1n_%E1%BB%9F_C%C3%B4n_%C4%90%E1%BA%A3o_%282%29.jpg', w: 4160, by: 'Phương Huy', license: 'Domain publik' },
       scene: { type: 'lagun', palette: ['#8fd3ea', '#e6f6f4', '#fff6dc', '#3f7a52', '#45b7c4', '#f6eed8', '#1f9fb6'], sun: [80, 52], peak: true }
     }
   ]);

@@ -85,6 +85,7 @@
         'Kereta TER jauh lebih murah dan cepat daripada taksi di sepanjang pesisir.',
         'Coba socca, panekuk kacang arab khas Nice.'
       ],
+      photo: { path: 'c/c2/Eze_in_Frankreich_-_Blick_%C3%BCber_das_Mittelmeer.jpg', w: 8160, by: 'Jackson EW', license: 'CC0' },
       scene: { type: 'pantai', palette: ['#8ec5e8', '#e0f0f6', '#fff3d8', '#b9b0a0', '#7a8a6a', '#3f5a42', '#2f7fc0'], sun: [300, 64], palms: false }
     },
     {
@@ -124,6 +125,7 @@
         'Ladang lavender milik petani; jangan masuk dan memetik.',
         'Musim panas sangat panas di siang hari; mulai pagi-pagi.'
       ],
+      photo: { path: 'd/df/DSC_8758_2_-_Flickr_-_Gabriele_Spalla.jpg', w: 5568, by: 'Gabriele Spalla', license: 'Domain publik' },
       scene: { type: 'toskana', palette: ['#b8c8ea', '#e6eaf6', '#fff3e0', '#a88ac8', '#8a6aa8', '#5a8a4a', '#d9b48a'], sun: [300, 64], village: false }
     },
     {
@@ -199,6 +201,7 @@
         'Beli tiket château daring untuk musim panas.',
         'Amboise atau Tours adalah basis menginap yang nyaman.'
       ],
+      photo: { path: '1/16/ChateauxDeChambord_Mai_2024.jpg', w: 4032, by: 'DgOlsen', license: 'CC0' },
       scene: { type: 'toskana', palette: ['#b9cfe4', '#e8eef4', '#fff6e4', '#c9c08a', '#8fa36a', '#4f6a42', '#d8c8a8'], sun: [300, 60], village: false }
     },
     {
@@ -274,6 +277,7 @@
         'Lyon adalah persinggahan bagus antara Paris dan Pegunungan Alpen.',
         'Lyon City Card mencakup museum dan transportasi.'
       ],
+      photo: { path: '4/4a/Lyon_5e_-_Chemin_de_Montauban_-_Couvent_des_Carmes_d%C3%A9chauss%C3%A9s%2C_vue_sur_Lyon_%2808%29.jpg', w: 4128, by: 'Romainbehar', license: 'CC0' },
       scene: { type: 'lisbon', palette: ['#f6c29a', '#fde2c8', '#fff2d6', '#e0b48a', '#b8865a', '#8a5a3a', '#6f8aa8'], sun: [300, 64], bridge: false }
     },
     {
@@ -311,6 +315,7 @@
         'Saint-Émilion menarik untuk arsitekturnya meski tidak minum anggur.',
         'Naik Dune du Pilat lewat tangga di musim ramai.'
       ],
+      photo: { path: '4/4c/Bordeaux%2C_France_%28Unsplash_ulhxvMjzI_4%29.jpg', w: 5196, by: 'Juan Di Nella', license: 'CC0' },
       scene: { type: 'lisbon', palette: ['#a9c4e2', '#e9eef4', '#fff2dc', '#e8d4a8', '#c8a86a', '#8a6a3a', '#7c96b0'], sun: [300, 64], bridge: false }
     },
     {
@@ -425,6 +430,7 @@
         'Bawa air yang cukup dan sepatu yang baik untuk jalur Calanques.',
         'Marseille punya banyak restoran halal di sekitar Noailles.'
       ],
+      photo: { path: 'e/e8/Calanque_d%27en_Vau_bateau.jpg', w: 4032, by: 'DanielMichaelPerry', license: 'CC0' },
       scene: { type: 'lagun', palette: ['#8ec5e8', '#e0f0f6', '#fff3d8', '#e8e0d0', '#3fb0c4', '#f0ece0', '#1f8fb8'], sun: [300, 60], peak: true, palms: false, dhow: false }
     },
     {
