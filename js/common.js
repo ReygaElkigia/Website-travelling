@@ -127,7 +127,8 @@
   }
   function route(d, cls) {
     var code = airport(d);
-    if (!code) return '';
+    // Jakarta adalah titik berangkat, jadi destinasi di Jakarta tidak diberi label rute.
+    if (!code || code === 'CGK' || code === 'HLP') return '';
     return '<span class="route ' + (cls || '') + '" title="Penerbangan dari Jakarta (CGK) ke ' + esc(d.gateway.split(',')[0]) + '">' +
       '<span class="visually-hidden">Rute penerbangan: </span>CGK' + PLANE + code + '</span>';
   }
