@@ -90,11 +90,22 @@
   }
 
   function related(d) {
-    var same = T.DESTINATIONS.filter(function (x) { return x.id !== d.id && x.region === d.region; });
-    var others = T.DESTINATIONS.filter(function (x) {
-      return x.id !== d.id && x.region !== d.region && x.categories.some(function (c) { return d.categories.indexOf(c) !== -1; });
-    });
-    return same.concat(others).slice(0, 3);
+    var area = T.areaOf(d);
+    function shares(x) { return x.categories.some(function (c) { return d.categories.indexOf(c) !== -1; }); }
+    var others = T.DESTINATIONS.filter(function (x) { return x.id !== d.id; });
+    var sameRegion = others.filter(function (x) { return x.region === d.region; });
+    var sameArea = others.filter(function (x) { return x.region !== d.region && T.areaOf(x) === area && shares(x); });
+    var elsewhere = others.filter(function (x) { return T.areaOf(x) !== area && shares(x); });
+    return sameRegion.concat(sameArea, elsewhere).slice(0, 3);
+  }
+
+  function prep(d) {
+    if (!d.visa) return '';
+    return '<section><h2>Sebelum berangkat</h2><dl class="prep">' +
+      '<div><dt>Visa (paspor Indonesia)</dt><dd>' + esc(d.visa) + '</dd></div>' +
+      '<div><dt>Mata uang</dt><dd>' + esc(d.currency) + '</dd></div>' +
+      '<div><dt>Penerbangan dari Jakarta</dt><dd>' + esc(d.flight) + '</dd></div>' +
+      '</dl><p class="prep-note">Aturan visa dan masuk negara bisa berubah sewaktu-waktu. Pastikan lagi di situs kedutaan atau imigrasi negara tujuan sebelum memesan tiket.</p></section>';
   }
 
   function render(main, d) {
@@ -140,6 +151,7 @@
             d.itinerary.map(function (t, i) { return '<li><span class="day">Hari ' + (i + 1) + '</span><p>' + esc(t) + '</p></li>'; }).join('') +
           '</ol></section>' +
           '<section><h2>Cara ke sana</h2><p>' + esc(d.access) + '</p></section>' +
+          prep(d) +
           '<section><h2>Tips</h2><ul class="tips">' +
             d.tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') +
           '</ul></section>' +

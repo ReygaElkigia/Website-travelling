@@ -3,14 +3,22 @@
   'use strict';
 
   var T = window.TRAVEL, App = window.App;
-  var state = { q: '', pulau: '', jenis: '', urut: 'pilihan', simpan: false };
+  var state = { q: '', wilayah: '', daerah: '', jenis: '', urut: 'pilihan', simpan: false };
+
+  // Hanya wilayah dan daerah yang sudah punya destinasi yang ditampilkan.
+  function used(list, test) { return list.filter(function (x) { return T.DESTINATIONS.some(function (d) { return test(x, d); }); }); }
+  var AREAS = used(T.AREAS, function (a, d) { return T.areaOf(d) === a.id; });
+  var REGIONS = used(T.REGIONS, function (r, d) { return d.region === r.id; });
 
   var els = {};
 
   function readUrl() {
     var p = new URLSearchParams(location.search);
     state.q = p.get('q') || '';
-    state.pulau = App.byId(T.REGIONS, p.get('pulau')) ? p.get('pulau') : '';
+    var daerah = p.get('daerah') || p.get('pulau'); // "pulau" dari alamat versi lama
+    var region = App.byId(REGIONS, daerah);
+    state.wilayah = App.byId(AREAS, p.get('wilayah')) ? p.get('wilayah') : (region ? region.area : '');
+    state.daerah = region && region.area === state.wilayah ? region.id : '';
     state.jenis = App.byId(T.CATEGORIES, p.get('jenis')) ? p.get('jenis') : '';
     state.urut = ['pilihan', 'nama', 'biaya', 'durasi'].indexOf(p.get('urut')) !== -1 ? p.get('urut') : 'pilihan';
     state.simpan = p.get('simpan') === '1';
@@ -19,7 +27,8 @@
   function writeUrl() {
     var p = new URLSearchParams();
     if (state.q.trim()) p.set('q', state.q.trim());
-    if (state.pulau) p.set('pulau', state.pulau);
+    if (state.wilayah) p.set('wilayah', state.wilayah);
+    if (state.daerah) p.set('daerah', state.daerah);
     if (state.jenis) p.set('jenis', state.jenis);
     if (state.urut !== 'pilihan') p.set('urut', state.urut);
     if (state.simpan) p.set('simpan', '1');
@@ -27,18 +36,30 @@
     history.replaceState(null, '', qs ? '?' + qs : location.pathname);
   }
 
-  function chips(container, items, key, allLabel) {
+  function chipsHtml(items, allLabel) {
     var html = '<button type="button" class="chip" data-value="">' + allLabel + '</button>';
     items.forEach(function (it) {
       html += '<button type="button" class="chip" data-value="' + it.id + '">' + App.esc(it.name) + '</button>';
     });
-    container.innerHTML = html;
+    return html;
+  }
+
+  function chips(container, items, key, allLabel) {
+    container.innerHTML = chipsHtml(items, allLabel);
     container.addEventListener('click', function (e) {
       var b = e.target.closest('.chip');
       if (!b) return;
       state[key] = b.getAttribute('data-value');
+      if (key === 'wilayah') { state.daerah = ''; renderRegions(); }
       update();
     });
+  }
+
+  function renderRegions() {
+    var list = REGIONS.filter(function (r) { return r.area === state.wilayah; });
+    els.regionRow.hidden = !state.wilayah || list.length < 2;
+    var area = App.byId(AREAS, state.wilayah);
+    els.regions.innerHTML = chipsHtml(list, 'Semua ' + (area ? area.name : ''));
   }
 
   function syncChips(container, value) {
@@ -48,9 +69,9 @@
   }
 
   function haystack(d) {
-    var region = App.byId(T.REGIONS, d.region);
+    var region = App.byId(T.REGIONS, d.region), area = App.byId(T.AREAS, T.areaOf(d));
     return App.normalize([
-      d.name, d.place, d.tagline, d.summary, region ? region.name : '',
+      d.name, d.place, d.country || '', d.tagline, d.summary, region ? region.name : '', area ? area.name : '',
       d.categories.map(function (c) { var x = App.byId(T.CATEGORIES, c); return x ? x.name : ''; }).join(' '),
       d.highlights.map(function (h) { return h.title; }).join(' ')
     ].join(' '));
@@ -60,7 +81,8 @@
     var words = App.normalize(state.q).split(/\s+/).filter(Boolean);
     var savedIds = App.saved.list();
     var list = T.DESTINATIONS.filter(function (d) {
-      if (state.pulau && d.region !== state.pulau) return false;
+      if (state.wilayah && T.areaOf(d) !== state.wilayah) return false;
+      if (state.daerah && d.region !== state.daerah) return false;
       if (state.jenis && d.categories.indexOf(state.jenis) === -1) return false;
       if (state.simpan && savedIds.indexOf(d.id) === -1) return false;
       if (words.length) {
@@ -94,7 +116,7 @@
   }
 
   function activeFilters() {
-    return !!(state.q.trim() || state.pulau || state.jenis || state.simpan);
+    return !!(state.q.trim() || state.wilayah || state.jenis || state.simpan);
   }
 
   function render() {
@@ -112,14 +134,15 @@
       els.emptyTitle.textContent = savedEmpty ? 'Belum ada destinasi tersimpan' : 'Tidak ada destinasi yang cocok';
       els.emptyText.textContent = savedEmpty ?
         'Tekan ikon simpan di kartu destinasi untuk mengumpulkan tempat yang ingin kamu kunjungi.' :
-        'Coba kata lain, atau longgarkan filter pulau dan jenis wisata.';
+        'Coba kata lain, atau longgarkan filter wilayah dan jenis wisata.';
       els.emptyBtn.textContent = savedEmpty ? 'Lihat semua destinasi' : 'Hapus semua filter';
     }
     els.empty.hidden = list.length !== 0;
   }
 
   function update() {
-    syncChips(els.regions, state.pulau);
+    syncChips(els.areas, state.wilayah);
+    syncChips(els.regions, state.daerah);
     syncChips(els.cats, state.jenis);
     els.sort.value = state.urut;
     els.savedOnly.setAttribute('aria-pressed', String(state.simpan));
@@ -129,21 +152,25 @@
   }
 
   function clearAll() {
-    state.q = ''; state.pulau = ''; state.jenis = ''; state.simpan = false;
+    state.q = ''; state.wilayah = ''; state.daerah = ''; state.jenis = ''; state.simpan = false;
+    renderRegions();
     update();
     els.q.focus();
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    ['q', 'regions', 'cats', 'sort', 'grid', 'count', 'reset', 'empty', 'savedOnly'].forEach(function (id) {
+    ['q', 'areas', 'regions', 'cats', 'sort', 'grid', 'count', 'reset', 'empty', 'savedOnly'].forEach(function (id) {
       els[id] = document.getElementById(id);
     });
     els.emptyTitle = els.empty.querySelector('h2');
     els.emptyText = els.empty.querySelector('p');
     els.emptyBtn = els.empty.querySelector('button');
+    els.regionRow = document.getElementById('region-row');
 
     readUrl();
-    chips(els.regions, T.REGIONS, 'pulau', 'Semua pulau');
+    chips(els.areas, AREAS, 'wilayah', 'Semua');
+    chips(els.regions, [], 'daerah', '');
+    renderRegions();
     chips(els.cats, T.CATEGORIES, 'jenis', 'Semua jenis');
 
     els.q.addEventListener('input', function () { state.q = els.q.value; writeUrl(); render(); });

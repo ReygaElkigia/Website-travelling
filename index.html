@@ -3,11 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Singgah — Panduan wisata Nusantara</title>
-  <meta name="description" content="Panduan ringkas destinasi wisata di Indonesia: waktu terbaik, cara ke sana, rencana per hari, dan perkiraan biaya.">
+  <title>Singgah — Panduan wisata Indonesia dan dunia</title>
+  <meta name="description" content="Panduan ringkas destinasi wisata di Indonesia dan luar negeri: waktu terbaik, cara ke sana, visa, rencana per hari, dan perkiraan biaya.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f6e5f'/%3E%3Ccircle cx='22' cy='10' r='4' fill='%23ffd98a'/%3E%3Cpath d='M3 25l9-11 5 6 3-3 9 8z' fill='%23fff'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/data.js"></script>
+  <script src="js/data/indonesia.js"></script>
+  <script src="js/data/asia.js"></script>
   <script src="js/common.js"></script>
   <script src="js/scene.js"></script>
   <script src="js/home.js"></script>
@@ -34,19 +36,23 @@
   <main id="main" class="wrap">
     <section class="intro">
       <h1>Mau singgah ke mana?</h1>
-      <p class="lede">Panduan ringkas destinasi di Indonesia: kapan sebaiknya datang, cara ke sana, rencana per hari, dan perkiraan biayanya.</p>
+      <p class="lede">Panduan ringkas destinasi di Indonesia dan luar negeri: kapan sebaiknya datang, cara ke sana, rencana per hari, dan perkiraan biayanya.</p>
     </section>
 
     <div class="controls">
       <form class="search" role="search" onsubmit="return false">
         <label class="visually-hidden" for="q">Cari destinasi</label>
         <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="Cari tempat, provinsi, atau kegiatan" autocomplete="off" spellcheck="false">
+        <input id="q" type="search" placeholder="Cari tempat, negara, atau kegiatan" autocomplete="off" spellcheck="false">
       </form>
 
       <div class="filter-row">
-        <span class="filter-label" id="lbl-pulau">Pulau</span>
-        <div class="chips" id="regions" role="group" aria-labelledby="lbl-pulau"></div>
+        <span class="filter-label" id="lbl-wilayah">Wilayah</span>
+        <div class="chips" id="areas" role="group" aria-labelledby="lbl-wilayah"></div>
+      </div>
+      <div class="filter-row" id="region-row" hidden>
+        <span class="filter-label" id="lbl-daerah">Daerah</span>
+        <div class="chips" id="regions" role="group" aria-labelledby="lbl-daerah"></div>
       </div>
       <div class="filter-row">
         <span class="filter-label" id="lbl-jenis">Jenis</span>

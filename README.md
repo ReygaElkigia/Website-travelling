@@ -1,14 +1,17 @@
 # Singgah — Panduan Wisata Nusantara
 
-Website panduan destinasi wisata di Indonesia. Untuk setiap destinasi ada waktu terbaik berkunjung, cara ke sana,
-rencana perjalanan per hari, tips, dan kalkulator perkiraan biaya.
+Website panduan destinasi wisata di Indonesia dan luar negeri. Untuk setiap destinasi ada waktu terbaik berkunjung,
+cara ke sana, rencana perjalanan per hari, tips, dan kalkulator perkiraan biaya. Destinasi luar negeri juga
+mencantumkan info visa untuk paspor Indonesia, mata uang, dan lama penerbangan dari Jakarta.
+
+Live: https://reygaelkigia.github.io/Website-travelling/
 
 Dibuat dengan HTML, CSS, dan JavaScript biasa — tanpa framework dan tanpa proses build.
 
 ## Fitur
 
-- 14 destinasi dari Sumatra sampai Papua, masing-masing dengan ilustrasi lanskap yang digambar dengan SVG
-- Pencarian (nama tempat, provinsi, kegiatan) serta filter pulau dan jenis wisata
+- 14 destinasi Indonesia dan 14 destinasi Asia, masing-masing dengan ilustrasi lanskap yang digambar dengan SVG
+- Pencarian (nama tempat, negara, kegiatan) serta filter wilayah, daerah, dan jenis wisata
 - Urutkan menurut pilihan, nama, biaya termurah, atau durasi tersingkat
 - Filter dan pencarian tersimpan di alamat halaman, jadi hasilnya bisa dibagikan
 - Simpan destinasi incaran (disimpan di browser) dan lihat daftarnya lewat menu **Tersimpan**
@@ -29,15 +32,16 @@ Lalu buka http://localhost:5174
 
 ## Menambah destinasi
 
-Semua destinasi ada di [`js/data.js`](js/data.js). Tambahkan satu objek baru ke dalam daftar `DESTINATIONS`:
+Destinasi dikelompokkan per wilayah di folder [`js/data/`](js/data/): `indonesia.js`, `asia.js`, dan seterusnya.
+Tambahkan satu objek baru ke daftar `TRAVEL.add([...])` di berkas wilayahnya:
 
 ```js
 {
   id: 'nama-tempat',               // dipakai di alamat: destinasi.html?id=nama-tempat (unik, huruf kecil, pakai -)
   name: 'Nama Tempat',
   place: 'Kabupaten, Provinsi',
-  region: 'jawa',                  // sumatra, jawa, bali-nusa, kalimantan, sulawesi, papua
-  categories: ['pantai', 'laut'],  // pantai, laut, gunung, danau, budaya, satwa
+  region: 'jawa',                  // lihat REGIONS di js/data.js, mis. jawa, asia-tenggara, asia-timur
+  categories: ['pantai', 'laut'],  // pantai, laut, gunung, danau, budaya, kota, satwa
   tagline: 'Satu kalimat pendek.',
   summary: 'Satu paragraf tentang tempat ini.',
   bestTime: 'Mei–September',
@@ -49,13 +53,23 @@ Semua destinasi ada di [`js/data.js`](js/data.js). Tambahkan satu objek baru ke 
   highlights: [{ title: '...', text: '...' }],             // minimal 3
   itinerary: ['Hari 1 ...', 'Hari 2 ...'],
   tips: ['...', '...'],                                    // minimal 2
+  // Wajib untuk destinasi luar negeri:
+  country: 'Jepang',
+  visa: 'Ketentuan visa untuk paspor Indonesia.',
+  currency: 'Yen Jepang (JPY)',
+  flight: 'Sekitar 7 jam penerbangan langsung',
   scene: {
-    type: 'pantai',  // pantai, karst, gunung, candi, danau, kawah, kota, rumah, sawah, granit, laut, hutan
+    type: 'pantai',  // pantai, karst, gunung, candi, danau, kawah, kota, rumah, sawah, granit, laut, hutan,
+                     // wat, skyline, angkor, pagoda, himalaya, balon
     palette: ['#langitAtas', '#langitBawah', '#matahari', '#jauh', '#tengah', '#dekat', '#air'],
     sun: [300, 60]   // posisi matahari dalam kanvas 400 × 240
   }
 }
 ```
+
+Wilayah baru (misalnya Eropa): tambahkan daerahnya ke `REGIONS` di [`js/data.js`](js/data.js), buat `js/data/eropa.js`,
+lalu tambahkan `<script src="js/data/eropa.js"></script>` di `index.html` dan `destinasi.html`.
+Wilayah otomatis muncul di filter begitu punya destinasi.
 
 Setelah menambah atau mengubah data, jalankan pemeriksaan:
 
@@ -69,7 +83,8 @@ node --test tests/
 |---|---|
 | `index.html`, `js/home.js` | Halaman depan: daftar, pencarian, filter |
 | `destinasi.html`, `js/destinasi.js` | Halaman detail dan kalkulator biaya |
-| `js/data.js` | Semua data destinasi |
+| `js/data.js` | Daftar wilayah, daerah, jenis wisata, gaya perjalanan |
+| `js/data/*.js` | Destinasi per wilayah |
 | `js/scene.js` | Ilustrasi lanskap SVG |
 | `js/common.js` | Tema, penyimpanan di browser, format rupiah |
 | `css/style.css` | Semua gaya tampilan |
@@ -77,5 +92,5 @@ node --test tests/
 ## Catatan isi
 
 Biaya adalah perkiraan kasar per orang per hari, di luar tiket pesawat atau kapal ke daerah tujuan.
-Harga, jadwal, dan aturan masuk (misalnya kuota naik Candi Borobudur atau biaya masuk Raja Ampat) bisa berubah,
+Harga, jadwal, aturan visa, dan aturan masuk (misalnya kuota naik Candi Borobudur atau biaya masuk Raja Ampat) bisa berubah,
 jadi selalu cek informasi resmi sebelum berangkat.
