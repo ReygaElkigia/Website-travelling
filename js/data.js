@@ -24,6 +24,7 @@
     { id: 'asia-timur', area: 'asia', name: 'Asia Timur' },
     { id: 'asia-selatan', area: 'asia', name: 'Asia Selatan' },
     { id: 'asia-barat', area: 'asia', name: 'Asia Barat' },
+    { id: 'asia-tengah', area: 'asia', name: 'Asia Tengah' },
     { id: 'eropa-barat', area: 'eropa', name: 'Eropa Barat' },
     { id: 'eropa-selatan', area: 'eropa', name: 'Eropa Selatan' },
     { id: 'eropa-tengah-timur', area: 'eropa', name: 'Eropa Tengah & Timur' },
