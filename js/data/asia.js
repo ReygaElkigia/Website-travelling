@@ -271,45 +271,6 @@
       scene: { type: 'karst', palette: ['#86d0e8', '#e0f5f4', '#fff6d6', '#4f6f66', '#35504a', '#1f3530', '#15b3b0'], sun: [90, 60] }
     },
     {
-      id: 'seoul',
-      name: 'Seoul',
-      place: 'Korea Selatan',
-      country: 'Korea Selatan',
-      region: 'asia-timur',
-      categories: ['kota', 'budaya'],
-      tagline: 'Istana Joseon, pasar malam, dan budaya pop yang mendunia.',
-      summary: 'Seoul memadukan istana dan desa hanok berusia ratusan tahun dengan distrik mode, kafe, dan K-pop. Gunung-gunung yang mengelilingi kota membuat pendakian ringan bisa dilakukan tanpa keluar dari jalur kereta bawah tanah.',
-      bestTime: 'April–Juni, September–November',
-      bestTimeNote: 'Musim semi dan gugur sejuk. Musim dingin bisa di bawah nol derajat.',
-      days: [4, 5],
-      gateway: 'Bandara Incheon (ICN)',
-      access: 'AREX dari Incheon ke Stasiun Seoul sekitar 45–60 menit. Kartu T-money untuk kereta bawah tanah dan bus.',
-      visa: 'Perlu visa turis yang diajukan sebelum berangkat. Cek aturan terbaru di Kedutaan Korea.',
-      currency: 'Won Korea (KRW)',
-      flight: 'Sekitar 7 jam penerbangan langsung',
-      cost: { hemat: 900000, sedang: 1800000, nyaman: 4000000 },
-      highlights: [
-        { title: 'Gyeongbokgung', text: 'Istana utama Dinasti Joseon; masuk gratis jika memakai hanbok.' },
-        { title: 'Bukchon Hanok Village', text: 'Permukiman rumah tradisional di lereng antara dua istana.' },
-        { title: 'Myeongdong dan Gwangjang', text: 'Belanja kosmetik dan jajanan, lalu makan di pasar tradisional.' },
-        { title: 'N Seoul Tower', text: 'Menara di Gunung Namsan dengan pemandangan kota di malam hari.' }
-      ],
-      itinerary: [
-        'Tiba, malam di Myeongdong.',
-        'Gyeongbokgung, Bukchon, Insadong.',
-        'Pasar Gwangjang, Dongdaemun, malam di N Seoul Tower.',
-        'Hongdae dan Sungai Han, atau perjalanan sehari ke Nami atau DMZ.',
-        'Pulang.'
-      ],
-      tips: [
-        'Aplikasi peta lokal (Naver Map atau KakaoMap) lebih akurat dibanding Google Maps.',
-        'Tur DMZ harus lewat operator resmi dan membawa paspor.',
-        'Banyak restoran menyajikan minimal dua porsi untuk menu barbeku.'
-      ],
-      photo: { path: 'f/fb/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%2C_Seoul%2C_South_Korea_%28Unsplash%29.jpg', w: 3264, by: 'Jenny Kim', license: 'CC0' },
-      scene: { type: 'skyline', palette: ['#9fc3e6', '#e3eef6', '#fff3dc', '#8fa59a', '#52627a', '#323e54', '#6d8aa6'], sun: [80, 60], landmark: 'namsan' }
-    },
-    {
       id: 'hong-kong',
       name: 'Hong Kong',
       place: 'Hong Kong',
@@ -691,44 +652,6 @@
       ],
       photo: { path: 'a/ac/Sunset_over_Taipei_City_%28Unsplash%29.jpg', w: 6729, by: 'Thomas Tucker', license: 'CC0' },
       scene: { type: 'skyline', palette: ['#9fc3e6', '#e3eef6', '#fff3dc', '#8fa59a', '#52627a', '#323e54', '#6d8aa6'], sun: [80, 60] }
-    },
-    {
-      id: 'jeju',
-      name: 'Pulau Jeju',
-      place: 'Korea Selatan',
-      country: 'Korea Selatan',
-      region: 'asia-timur',
-      categories: ['pantai', 'gunung'],
-      tagline: 'Pulau vulkanik dengan kawah matahari terbit dan penyelam haenyeo.',
-      summary: 'Jeju adalah pulau vulkanik di selatan Semenanjung Korea. Gunung Hallasan berdiri di tengahnya, kawah Seongsan Ilchulbong menjulang dari laut di timur, dan pesisirnya penuh tebing basal, pantai, dan desa penyelam perempuan haenyeo. Pulau ini punya aturan masuk sendiri yang lebih longgar daripada daratan Korea.',
-      bestTime: 'April–Mei, September–November',
-      bestTimeNote: 'Sejuk dan cerah; April ladang canola menguning. Juli–Agustus panas dan musim topan.',
-      days: [3, 4],
-      gateway: 'Bandara Internasional Jeju (CJU)',
-      access: 'Belum ada penerbangan langsung dari Jakarta; terbang ke Jeju lewat Singapura, Kuala Lumpur, atau Bangkok. Di pulau, sewa mobil (perlu SIM internasional) atau ikut tur harian.',
-      visa: 'Bebas visa hingga 30 hari bila terbang langsung ke Jeju dari luar negeri tanpa singgah di bandara lain di Korea. Untuk ke daratan Korea tetap perlu visa Korea. Cek aturan terbaru sebelum berangkat.',
-      currency: 'Won Korea (KRW)',
-      flight: 'Transit via Singapura atau Kuala Lumpur, total sekitar 9–11 jam',
-      cost: { hemat: 550000, sedang: 1200000, nyaman: 2800000 },
-      highlights: [
-        { title: 'Seongsan Ilchulbong', text: 'Kawah tuff di tepi laut; mendaki saat fajar untuk matahari terbit.' },
-        { title: 'Gunung Hallasan', text: 'Gunung tertinggi Korea Selatan, dengan jalur pendakian sehari.' },
-        { title: 'Manjanggul', text: 'Gua lava panjang yang terbentuk dari aliran lava purba.' },
-        { title: 'Pulau Udo', text: 'Pulau kecil dengan pantai pasir karang dan es krim kacang lokal.' }
-      ],
-      itinerary: [
-        'Tiba, sore ke pesisir Aewol dan kafe tepi laut.',
-        'Timur: Seongsan saat fajar, Pulau Udo, Manjanggul.',
-        'Selatan: Air Terjun Cheonjiyeon, tebing Jusangjeolli, Seogwipo.',
-        'Hallasan (pendakian sehari) atau santai, lalu pulang.'
-      ],
-      tips: [
-        'Untuk pendakian puncak Hallasan, reservasi daring diperlukan; cek kuota sebelum berangkat.',
-        'Transportasi umum ada tetapi jarang; sewa mobil jauh lebih praktis.',
-        'Pastikan rute penerbanganmu tidak transit di bandara Korea lain bila memakai bebas visa Jeju.'
-      ],
-      photo: { path: 'f/fc/Seongsan_Ilchulbong_01.jpg', w: 5084, by: 'Bernard Gagnon', license: 'CC0' },
-      scene: { type: 'gunung', palette: ['#9fc3e2', '#e2eef4', '#fff3dc', '#7f9a84', '#55745c', '#34503c', '#3f9fb6'], sun: [80, 60], calm: true }
     },
     {
       id: 'delhi-agra-jaipur',

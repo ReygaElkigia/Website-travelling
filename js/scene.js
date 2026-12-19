@@ -190,7 +190,7 @@
       }
       return out;
     },
-    sawah: function (p, s, r, id) {
+    sawah: function (p, s, r, id, sc) {
       var out = sun(p, s) +
         '<path d="M150 140 L262 60 Q272 54 282 60 L400 140 Z" fill="' + p[3] + '" opacity=".55"/>' +
         ridge(r, 140, 14, 40, p[4]);
@@ -200,6 +200,7 @@
         out += '<path d="M-20 ' + (y + 6) + ' Q100 ' + (y - 8) + ' 200 ' + (y + 2) + ' T420 ' + (y - 4) + ' L420 240 L-20 240Z" fill="' + colors[i] + '"/>';
         out += '<path d="M-20 ' + (y + 6) + ' Q100 ' + (y - 8) + ' 200 ' + (y + 2) + ' T420 ' + (y - 4) + '" stroke="' + p[6] + '" stroke-width="1.5" fill="none" opacity=".7"/>';
       }
+      if (sc && sc.palms === false) return out;
       return out + palm(330, 168, 70, p[5], 12) + palm(360, 172, 56, p[5], -10);
     },
     granit: function (p, s, r, id) {
