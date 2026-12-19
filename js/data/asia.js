@@ -6,82 +6,6 @@
 
   TRAVEL.add([
     {
-      id: 'bangkok',
-      name: 'Bangkok',
-      place: 'Thailand',
-      country: 'Thailand',
-      region: 'asia-tenggara',
-      categories: ['kota', 'budaya'],
-      tagline: 'Kuil berlapis emas, pasar terapung, dan kuliner jalanan 24 jam.',
-      summary: 'Ibu kota Thailand ini memadukan istana dan kuil yang megah dengan pusat belanja raksasa dan jalanan yang tak pernah tidur. Sungai Chao Phraya menjadi jalur paling menyenangkan untuk berpindah antar-objek wisata.',
-      bestTime: 'November–Februari',
-      bestTimeNote: 'Musim paling sejuk dan kering. Maret–Mei sangat panas.',
-      days: [3, 4],
-      gateway: 'Bandara Suvarnabhumi (BKK) atau Don Mueang (DMK)',
-      access: 'Dari Suvarnabhumi, kereta Airport Rail Link menuju pusat kota sekitar 30 menit. Di kota, gunakan BTS Skytrain, MRT, dan perahu Chao Phraya Express agar terhindar dari macet.',
-      visa: 'Bebas visa untuk kunjungan wisata singkat (kesepakatan ASEAN).',
-      currency: 'Baht Thailand (THB)',
-      flight: 'Sekitar 3,5 jam penerbangan langsung',
-      cost: { hemat: 500000, sedang: 1100000, nyaman: 2800000 },
-      highlights: [
-        { title: 'Grand Palace dan Wat Phra Kaew', text: 'Kompleks istana dengan Kuil Buddha Zamrud yang paling dihormati di Thailand.' },
-        { title: 'Wat Pho dan Wat Arun', text: 'Patung Buddha berbaring raksasa, lalu menyeberang ke kuil di tepi sungai.' },
-        { title: 'Pasar akhir pekan Chatuchak', text: 'Ribuan lapak pakaian, kerajinan, tanaman, dan jajanan.' },
-        { title: 'Kuliner Yaowarat', text: 'Pecinan Bangkok yang ramai dengan makanan kaki lima di malam hari.' }
-      ],
-      itinerary: [
-        'Tiba, naik perahu di Chao Phraya, malam di Yaowarat.',
-        'Grand Palace, Wat Pho, menyeberang ke Wat Arun saat senja.',
-        'Pasar Chatuchak (akhir pekan) atau pasar terapung, malam di rooftop atau pasar malam.',
-        'Belanja di Siam dan pulang.'
-      ],
-      tips: [
-        'Grand Palace mewajibkan pakaian sopan: bahu dan lutut tertutup.',
-        'Waspadai orang yang bilang tempat wisata "sedang tutup" lalu menawarkan tur; itu modus penipuan klasik.',
-        'Pakai aplikasi taksi daring atau minta argo dinyalakan.'
-      ],
-      photo: { path: '2/25/Grand_Palace_Bangkok_%28Unsplash%29.jpg', w: 4896, by: 'Hanny Naibaho', license: 'CC0' },
-      scene: { type: 'wat', palette: ['#f6b98a', '#fde4c8', '#fff2d6', '#c99a6b', '#8a5a3c', '#5a3826', '#6f8a80'], sun: [310, 80], river: true }
-    },
-    {
-      id: 'chiang-mai',
-      name: 'Chiang Mai',
-      place: 'Thailand utara',
-      country: 'Thailand',
-      region: 'asia-tenggara',
-      categories: ['budaya', 'gunung', 'satwa'],
-      tagline: 'Kota tua bertembok di antara pegunungan, kuil, dan kafe.',
-      summary: 'Chiang Mai lebih santai dari Bangkok. Kota tuanya dikelilingi parit dan dipenuhi ratusan kuil, sementara pegunungan di sekitarnya menawarkan air terjun, desa suku, dan suaka gajah.',
-      bestTime: 'November–Februari',
-      bestTimeNote: 'Sejuk dan cerah. Maret–April sering berkabut asap dari pembakaran lahan.',
-      days: [3, 4],
-      gateway: 'Bandara Internasional Chiang Mai (CNX)',
-      access: 'Belum ada penerbangan langsung dari Jakarta; transit di Bangkok atau Kuala Lumpur. Dari Bangkok juga bisa naik kereta tidur semalam.',
-      visa: 'Bebas visa untuk kunjungan wisata singkat (kesepakatan ASEAN).',
-      currency: 'Baht Thailand (THB)',
-      flight: 'Transit via Bangkok atau Kuala Lumpur, total sekitar 6–8 jam',
-      cost: { hemat: 400000, sedang: 900000, nyaman: 2200000 },
-      highlights: [
-        { title: 'Wat Phra That Doi Suthep', text: 'Kuil emas di puncak bukit dengan pemandangan seluruh kota.' },
-        { title: 'Kota tua', text: 'Bersepeda di antara Wat Chedi Luang, Wat Phra Singh, dan gang-gang berkafe.' },
-        { title: 'Suaka gajah etis', text: 'Melihat gajah yang diselamatkan, tanpa atraksi tunggang.' },
-        { title: 'Pasar malam', text: 'Pasar Minggu di Jalan Wualai dan Ratchadamnoen, penuh kerajinan dan jajanan.' }
-      ],
-      itinerary: [
-        'Tiba, sore keliling kota tua dan pasar malam.',
-        'Doi Suthep pagi, siang kelas memasak masakan Thai.',
-        'Seharian di suaka gajah atau Doi Inthanon, gunung tertinggi Thailand.',
-        'Kafe dan belanja kerajinan di Nimmanhaemin, lalu pulang.'
-      ],
-      tips: [
-        'Pilih suaka gajah yang tidak menawarkan tunggang gajah atau pertunjukan.',
-        'Sewa skuter hanya jika punya SIM internasional dan terbiasa; jalan gunung berkelok.',
-        'Jika datang Maret–April, cek kualitas udara dan bawa masker.'
-      ],
-      photo: { path: '8/88/Chiang_Mai%2C_Thailand_%28Unsplash_74yB8FhZyWc%29.jpg', w: 4896, by: 'Jesse Schoff', license: 'CC0' },
-      scene: { type: 'wat', palette: ['#b9d9e2', '#eef4ec', '#fff5da', '#7f9c84', '#9b5b36', '#5c3622', '#5f8a62'], sun: [80, 70] }
-    },
-    {
       id: 'singapura',
       name: 'Singapura',
       place: 'Singapura',
@@ -812,45 +736,6 @@
       ],
       photo: { path: 'e/e3/H%E1%BB%99i_An%2C_Vietnam_%28Unsplash_rem9J638fPs%29.jpg', w: 2700, by: 'Kate Ferguson', license: 'CC0' },
       scene: { type: 'kota', palette: ['#f6c08a', '#fde6c8', '#fff3d8', '#d9b46a', '#b08a3c', '#6a4a26', '#5f8a80'], sun: [310, 80], calm: true }
-    },
-    {
-      id: 'phuket-krabi',
-      name: 'Phuket & Krabi',
-      place: 'Thailand selatan',
-      country: 'Thailand',
-      region: 'asia-tenggara',
-      categories: ['pantai', 'laut'],
-      tagline: 'Tebing kapur di laut Andaman dan pulau-pulau berpasir putih.',
-      summary: 'Pesisir Andaman Thailand dipenuhi tebing kapur yang menjulang langsung dari laut hijau toska. Phuket adalah pulau terbesar dengan pilihan penginapan paling banyak, sedangkan Krabi punya Railay, semenanjung yang hanya bisa dicapai dengan perahu. Di antara keduanya ada Kepulauan Phi Phi dan Teluk Phang Nga.',
-      bestTime: 'November–April',
-      bestTimeNote: 'Laut tenang dan langit cerah. Mei–Oktober musim hujan dan ombak; Maya Bay biasanya ditutup sementara setiap tahun.',
-      days: [4, 5],
-      gateway: 'Bandara Internasional Phuket (HKT) atau Krabi (KBV)',
-      access: 'Terbang ke Phuket atau Krabi, langsung atau lewat Bangkok dan Kuala Lumpur. Feri Phuket–Phi Phi–Krabi sekitar 2–3 jam, dan Railay dicapai dengan perahu panjang dari Ao Nang.',
-      visa: 'Bebas visa untuk kunjungan wisata singkat (kesepakatan ASEAN).',
-      currency: 'Baht Thailand (THB)',
-      flight: 'Sekitar 3,5 jam bila langsung, atau transit via Kuala Lumpur atau Bangkok',
-      cost: { hemat: 500000, sedang: 1200000, nyaman: 3000000 },
-      highlights: [
-        { title: 'Railay', text: 'Pantai di bawah tebing kapur, surga pemanjat tebing, hanya bisa dicapai perahu.' },
-        { title: 'Phi Phi dan Maya Bay', text: 'Laguna dan teluk berdinding tebing; berenang di Maya Bay tidak diizinkan.' },
-        { title: 'Teluk Phang Nga', text: 'Kayak di antara pulau karst dan gua laut, termasuk Pulau James Bond.' },
-        { title: 'Kota tua Phuket', text: 'Ruko Sino-Portugis berwarna pastel dan pasar malam akhir pekan.' }
-      ],
-      itinerary: [
-        'Tiba di Phuket, sore di kota tua Phuket.',
-        'Tur perahu ke Teluk Phang Nga dan kayak di gua laut.',
-        'Feri ke Phi Phi, snorkeling dan Maya Bay.',
-        'Lanjut ke Krabi, perahu panjang ke Railay.',
-        'Tur empat pulau Krabi, lalu pulang dari Krabi.'
-      ],
-      tips: [
-        'Pilih operator tur yang memakai jaket pelampung dan tidak memberi makan ikan.',
-        'Di musim hujan, bendera merah di pantai berarti arus berbahaya; jangan berenang.',
-        'Bayar biaya taman nasional dengan tunai di loket atau saat tur.'
-      ],
-      photo: { path: '4/48/Phi_Phi_From_Above_%28Unsplash%29.jpg', w: 3992, by: 'Jakob Owens', license: 'CC0' },
-      scene: { type: 'karst', palette: ['#8fd0ea', '#e2f4f6', '#fff6dc', '#3f8f6f', '#2f7f60', '#1f5a45', '#1fa3be'], sun: [300, 60] }
     }
   ]);
 })(typeof module !== 'undefined' && module.exports ? require('../data.js') : this.TRAVEL);
