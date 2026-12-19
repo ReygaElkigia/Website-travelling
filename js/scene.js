@@ -244,6 +244,156 @@
       }
       return out;
     },
+    wat: function (p, s, r, id, sc) {
+      var gold = '#e2b04a', white = '#f3e7cf', base = sc.river ? 178 : 188;
+      var out = sun(p, s) + ridge(r, sc.river ? 150 : 140, 28, 60, p[3]);
+      if (sc.river) out += sea(id, 178) + glints(s, 178);
+      else out += ridge(r, 186, 10, 60, p[6]) + '<rect y="188" width="' + W + '" height="52" fill="' + p[6] + '"/>';
+      // aula kuil dengan atap bertingkat
+      out += '<rect x="108" y="' + (base - 8) + '" width="128" height="8" fill="' + p[5] + '"/>';
+      out += '<rect x="122" y="' + (base - 30) + '" width="100" height="22" fill="' + white + '"/>';
+      for (var i = 0; i < 5; i++) out += '<rect x="' + (130 + i * 20) + '" y="' + (base - 30) + '" width="4" height="22" fill="' + p[5] + '" opacity=".35"/>';
+      [[102, 242, base - 28, base - 62, 34], [124, 220, base - 56, base - 86, 30], [142, 202, base - 80, base - 104, 22]].forEach(function (t, k) {
+        var midL = (t[0] + t[1]) / 2 - t[4], midR = (t[0] + t[1]) / 2 + t[4];
+        out += '<path d="M' + t[0] + ' ' + t[2] + ' L' + midL + ' ' + t[3] + ' L' + midR + ' ' + t[3] + ' L' + t[1] + ' ' + t[2] + 'Z" fill="' + (k === 1 ? p[5] : p[4]) + '"/>';
+        out += '<path d="M' + t[0] + ' ' + t[2] + ' L' + midL + ' ' + t[3] + ' M' + t[1] + ' ' + t[2] + ' L' + midR + ' ' + t[3] + '" stroke="' + gold + '" stroke-width="2"/>';
+        out += '<path d="M' + t[0] + ' ' + t[2] + ' q-7 -3 -5 -12 M' + t[1] + ' ' + t[2] + ' q7 -3 5 -12" stroke="' + gold + '" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
+      });
+      out += '<path d="M172 ' + (base - 104) + ' q-3 -6 0 -12 q3 6 0 12Z" fill="' + gold + '"/>';
+      // chedi
+      out += '<rect x="282" y="' + (base - 16) + '" width="40" height="16" fill="' + white + '"/>';
+      out += '<path d="M286 ' + (base - 16) + ' Q288 ' + (base - 52) + ' 302 ' + (base - 60) + ' Q316 ' + (base - 52) + ' 318 ' + (base - 16) + 'Z" fill="' + gold + '"/>';
+      out += '<path d="M298 ' + (base - 58) + ' L302 ' + (base - 112) + ' L306 ' + (base - 58) + 'Z" fill="' + gold + '"/>';
+      return out;
+    },
+    skyline: function (p, s, r, id, sc) {
+      var b = (sc.water || sc.dunes) ? 180 : 196, out = sun(p, s), x, w, h, i;
+      if (sc.fuji) {
+        out += '<path d="M10 ' + b + ' L104 74 Q120 64 136 74 L240 ' + b + 'Z" fill="' + p[3] + '"/>' +
+          '<path d="M104 74 Q120 64 136 74 L152 92 L140 88 L130 96 L120 88 L108 96 L98 88 L88 92Z" fill="#fff"/>';
+      }
+      if (sc.landmark === 'harbour') out += ridge(r, 128, 46, 70, p[3]);
+      // gedung lapis belakang
+      for (x = -10; x < W + 10; x += w + 2) {
+        w = 14 + r() * 14; h = (sc.landmark === 'harbour' ? 50 : 30) + r() * 44;
+        out += '<rect x="' + n(x) + '" y="' + n(b - h) + '" width="' + n(w) + '" height="' + n(h) + '" fill="' + p[3] + '" opacity=".9"/>';
+      }
+      var c = p[5];
+      if (sc.landmark === 'namsan') {
+        out += '<path d="M90 ' + b + ' Q200 ' + (b - 70) + ' 320 ' + b + 'Z" fill="' + p[4] + '"/>';
+        out += '<rect x="198" y="' + (b - 104) + '" width="5" height="50" fill="' + c + '"/>' +
+          '<ellipse cx="200.5" cy="' + (b - 96) + '" rx="10" ry="5" fill="' + c + '"/>' +
+          '<rect x="199.5" y="' + (b - 124) + '" width="2" height="22" fill="' + c + '"/>';
+      }
+      if (sc.landmark === 'petronas') {
+        [180, 222].forEach(function (tx) {
+          out += '<path d="M' + (tx - 10) + ' ' + b + ' L' + (tx - 10) + ' ' + (b - 92) + ' L' + (tx - 7) + ' ' + (b - 104) + ' L' + (tx - 4) + ' ' + (b - 114) + ' L' + tx + ' ' + (b - 140) +
+            ' L' + (tx + 4) + ' ' + (b - 114) + ' L' + (tx + 7) + ' ' + (b - 104) + ' L' + (tx + 10) + ' ' + (b - 92) + ' L' + (tx + 10) + ' ' + b + 'Z" fill="' + c + '"/>';
+        });
+        out += '<rect x="190" y="' + (b - 66) + '" width="22" height="4" fill="' + c + '"/>';
+      }
+      if (sc.landmark === 'mbs') {
+        [176, 200, 224].forEach(function (tx) { out += '<rect x="' + (tx - 8) + '" y="' + (b - 72) + '" width="16" height="72" fill="' + c + '"/>'; });
+        out += '<path d="M160 ' + (b - 72) + ' L248 ' + (b - 76) + ' Q260 ' + (b - 78) + ' 266 ' + (b - 72) + ' L160 ' + (b - 68) + 'Z" fill="' + c + '"/>';
+      }
+      if (sc.landmark === 'tokyo') {
+        out += '<path d="M286 ' + b + ' L298 ' + (b - 70) + ' L300 ' + (b - 118) + ' L302 ' + (b - 70) + ' L314 ' + b + ' L308 ' + b + ' L300 ' + (b - 50) + ' L292 ' + b + 'Z" fill="#e0533b"/>' +
+          '<rect x="293" y="' + (b - 56) + '" width="14" height="4" fill="#f4f1ea"/><rect x="296" y="' + (b - 86) + '" width="8" height="4" fill="#f4f1ea"/>';
+      }
+      if (sc.landmark === 'harbour') {
+        out += '<path d="M150 ' + b + ' L150 ' + (b - 84) + ' L162 ' + (b - 118) + ' L174 ' + (b - 84) + ' L174 ' + b + 'Z" fill="' + c + '"/>' +
+          '<rect x="286" y="' + (b - 122) + '" width="22" height="122" fill="' + c + '"/>';
+      }
+      if (sc.landmark === 'burj') {
+        out += '<path d="M188 ' + b + ' L191 ' + (b - 60) + ' L194 ' + (b - 60) + ' L196 ' + (b - 112) + ' L198.5 ' + (b - 150) + ' L200 ' + (b - 176) +
+          ' L201.5 ' + (b - 150) + ' L204 ' + (b - 112) + ' L206 ' + (b - 60) + ' L209 ' + (b - 60) + ' L212 ' + b + 'Z" fill="' + c + '"/>';
+      }
+      // gedung lapis depan
+      for (x = -10; x < W + 10; x += w + 3) {
+        w = 18 + r() * 20; h = 14 + r() * (sc.landmark === 'harbour' ? 60 : 34);
+        if (x > 160 && x < 236 && sc.landmark !== 'harbour') h = Math.min(h, 22);
+        out += '<rect x="' + n(x) + '" y="' + n(b - h) + '" width="' + n(w) + '" height="' + n(h) + '" fill="' + p[4] + '"/>';
+        for (i = 0; i < 3; i++) out += '<rect x="' + n(x + 4 + r() * (w - 8)) + '" y="' + n(b - h + 5 + r() * (h - 10)) + '" width="2.5" height="3" fill="' + p[2] + '" opacity=".7"/>';
+      }
+      if (sc.water) {
+        out += sea(id, b) + glints(s, b);
+        for (i = 0; i < 8; i++) out += '<rect x="' + n(20 + r() * 360) + '" y="' + n(b + 6 + r() * 40) + '" width="' + n(10 + r() * 20) + '" height="1.5" fill="' + p[2] + '" opacity=".5"/>';
+      } else if (sc.dunes) {
+        out += '<path d="M-10 ' + b + ' Q100 ' + (b - 10) + ' 200 ' + (b + 6) + ' T410 ' + (b - 4) + ' L410 240 L-10 240Z" fill="' + p[6] + '"/>' +
+          '<path d="M-10 220 Q120 196 240 222 T410 212 L410 240 L-10 240Z" fill="#c99a67"/>';
+      } else {
+        out += '<rect y="' + b + '" width="' + W + '" height="' + (H - b) + '" fill="' + p[5] + '"/>';
+      }
+      return out;
+    },
+    angkor: function (p, s, r, id) {
+      function tower(x, base, h, w) {
+        return '<path d="M' + (x - w / 2) + ' ' + base + ' L' + (x - w / 2) + ' ' + n(base - h * 0.35) + ' Q' + n(x - w * 0.6) + ' ' + n(base - h * 0.78) + ' ' + x + ' ' + (base - h) +
+          ' Q' + n(x + w * 0.6) + ' ' + n(base - h * 0.78) + ' ' + (x + w / 2) + ' ' + n(base - h * 0.35) + ' L' + (x + w / 2) + ' ' + base + 'Z"/>';
+      }
+      var temple = '<g fill="' + p[5] + '">' + '<rect x="70" y="156" width="260" height="16"/>' + '<rect x="120" y="146" width="160" height="12"/>' +
+        tower(200, 148, 92, 34) + tower(150, 150, 62, 26) + tower(250, 150, 62, 26) + tower(108, 158, 42, 20) + tower(292, 158, 42, 20) + '</g>';
+      return sun(p, s, 28) + ridge(r, 160, 10, 60, p[3]) +
+        '<rect y="172" width="' + W + '" height="68" fill="url(#w' + id + ')"/>' +
+        temple + '<g transform="translate(0 344) scale(1 -1)" opacity=".28">' + temple + '</g>' +
+        '<rect y="172" width="' + W + '" height="3" fill="' + p[5] + '"/>' +
+        palm(30, 176, 84, p[5], 8) + palm(372, 176, 76, p[5], -8);
+    },
+    pagoda: function (p, s, r, id) {
+      var c = p[5], out = sun(p, s) + ridge(r, 130, 30, 70, p[3]) + ridge(r, 170, 14, 50, p[4]);
+      var x = 250, b = 196;
+      out += '<rect x="' + (x - 3) + '" y="' + (b - 148) + '" width="6" height="30" fill="' + c + '"/>';
+      for (var i = 0; i < 5; i++) {
+        var w = 44 - i * 6, y = b - 14 - i * 24;
+        out += '<rect x="' + (x - w * 0.5) + '" y="' + (y - 4) + '" width="' + w + '" height="14" fill="' + c + '" opacity=".85"/>';
+        out += '<path d="M' + (x - w - 8) + ' ' + (y - 2) + ' Q' + x + ' ' + (y - 10) + ' ' + (x + w + 8) + ' ' + (y - 2) + ' L' + n(x + w * 0.6) + ' ' + (y - 12) + ' L' + n(x - w * 0.6) + ' ' + (y - 12) + 'Z" fill="' + c + '"/>';
+      }
+      out += '<rect y="' + b + '" width="' + W + '" height="' + (H - b) + '" fill="' + p[4] + '"/>';
+      // torii
+      out += '<g fill="#d2462f"><rect x="72" y="150" width="7" height="60"/><rect x="117" y="150" width="7" height="60"/>' +
+        '<rect x="66" y="160" width="64" height="5"/><path d="M58 146 Q98 140 138 146 L136 152 Q98 147 60 152Z"/></g>';
+      // pohon sakura
+      [[20, 176, 30], [48, 190, 22], [350, 172, 32], [384, 188, 26], [320, 194, 18]].forEach(function (t) {
+        out += '<circle cx="' + t[0] + '" cy="' + t[1] + '" r="' + t[2] + '" fill="' + p[6] + '"/>';
+      });
+      return out;
+    },
+    himalaya: function (p, s, r, id) {
+      var out = sun(p, s, 18);
+      [[70, 60, 120], [170, 36, 140], [280, 52, 130], [370, 70, 110]].forEach(function (m) {
+        out += '<path d="M' + (m[0] - m[2]) + ' 170 L' + m[0] + ' ' + m[1] + ' L' + (m[0] + m[2]) + ' 170Z" fill="' + p[3] + '"/>' +
+          '<path d="M' + m[0] + ' ' + m[1] + ' L' + (m[0] + m[2]) + ' 170 L' + (m[0] + 10) + ' 170Z" fill="' + p[4] + '" opacity=".35"/>';
+      });
+      out += ridge(r, 168, 18, 50, p[4]) + sea(id, 190) + glints(s, 190);
+      out += '<path d="M-10 240 L-10 196 Q60 184 130 210 Q160 224 170 240Z" fill="' + p[5] + '"/>';
+      // bendera doa
+      out += '<path d="M10 112 Q90 150 190 138" stroke="' + p[5] + '" stroke-width="1" fill="none"/>';
+      var flags = ['#3b6fd8', '#f4f4f4', '#d9483b', '#3f9a5a', '#f2c230'];
+      for (var i = 0; i < 12; i++) {
+        var t = i / 11, fx = (1 - t) * (1 - t) * 10 + 2 * (1 - t) * t * 90 + t * t * 190, fy = (1 - t) * (1 - t) * 112 + 2 * (1 - t) * t * 150 + t * t * 138;
+        out += '<rect x="' + n(fx - 4) + '" y="' + n(fy) + '" width="8" height="10" fill="' + flags[i % 5] + '"/>';
+      }
+      return out;
+    },
+    balon: function (p, s, r, id) {
+      function balloon(x, y, k, col) {
+        return '<path d="M' + x + ' ' + n(y + 22 * k) + ' Q' + n(x - 20 * k) + ' ' + n(y + 6 * k) + ' ' + n(x - 18 * k) + ' ' + n(y - 8 * k) + ' A' + n(18 * k) + ' ' + n(18 * k) + ' 0 0 1 ' + n(x + 18 * k) + ' ' + n(y - 8 * k) +
+          ' Q' + n(x + 20 * k) + ' ' + n(y + 6 * k) + ' ' + x + ' ' + n(y + 22 * k) + 'Z" fill="' + col + '"/>' +
+          '<path d="M' + x + ' ' + n(y - 26 * k) + ' L' + x + ' ' + n(y + 22 * k) + '" stroke="#fff" stroke-opacity=".5" stroke-width="' + n(3 * k) + '"/>' +
+          '<rect x="' + n(x - 3 * k) + '" y="' + n(y + 26 * k) + '" width="' + n(6 * k) + '" height="' + n(5 * k) + '" fill="#5a3d2b"/>';
+      }
+      var out = sun(p, s) + ridge(r, 150, 8, 80, p[3]);
+      var cols = ['#d9483b', '#f2b134', '#3d7ea6', '#5aa36b', '#e86f9a', '#8a5cc2'];
+      [[60, 86, 0.6], [140, 72, 0.85], [250, 80, 0.7], [330, 70, 0.9], [200, 116, 0.5], [370, 118, 0.45], [100, 124, 0.4]].forEach(function (bl, i) {
+        out += balloon(bl[0], bl[1], bl[2], cols[i % cols.length]);
+      });
+      [[40, 70, 16, p[4]], [96, 54, 12, p[4]], [300, 76, 18, p[4]], [356, 58, 13, p[4]], [180, 46, 11, p[4]]].forEach(function (f) {
+        out += '<path d="M' + (f[0] - f[2]) + ' 200 L' + n(f[0] - f[2] * 0.35) + ' ' + (200 - f[1]) + ' L' + n(f[0] + f[2] * 0.35) + ' ' + (200 - f[1]) + ' L' + (f[0] + f[2]) + ' 200Z" fill="' + f[3] + '"/>' +
+          '<ellipse cx="' + f[0] + '" cy="' + (200 - f[1]) + '" rx="' + n(f[2] * 0.6) + '" ry="' + n(f[2] * 0.3) + '" fill="' + p[5] + '"/>';
+      });
+      out += ridge(r, 204, 12, 50, p[5]) + '<rect y="206" width="' + W + '" height="34" fill="' + p[5] + '"/>';
+      return out;
+    },
     hutan: function (p, s, r, id) {
       var out = sun(p, s, 18);
       out += '<rect y="120" width="' + W + '" height="40" fill="' + p[3] + '"/>' + trees(r, 128, 26, 9, 16, p[3]);

@@ -173,7 +173,7 @@ button, input, select { font: inherit; color: inherit; }
 .search input:focus-visible { outline-offset: 0; border-color: var(--focus); }
 
 .filter-row { display: flex; align-items: center; gap: var(--s3); min-width: 0; }
-.filter-label { flex: none; width: 52px; font-size: 0.875rem; font-weight: 600; color: var(--muted); }
+.filter-label { flex: none; width: 60px; font-size: 0.875rem; font-weight: 600; color: var(--muted); }
 .chips {
   display: flex; gap: var(--s2); overflow-x: auto; scrollbar-width: none;
   padding: 2px; margin: -2px; min-width: 0;
@@ -331,6 +331,13 @@ button, input, select { font: inherit; color: inherit; }
 .tips { margin: 0; padding-left: 1.2em; display: grid; gap: var(--s2); }
 .tips li { padding-left: var(--s1); }
 .tips li::marker { color: var(--accent); }
+
+.prep { margin: 0; display: grid; gap: 1px; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--line); background: var(--line); }
+.prep > div { display: grid; gap: var(--s1); padding: var(--s3) var(--s4); background: var(--surface); }
+@media (min-width: 600px) { .prep > div { grid-template-columns: 190px 1fr; gap: var(--s4); } }
+.prep dt { font-size: 0.875rem; font-weight: 600; color: var(--muted); }
+.prep dd { margin: 0; }
+.dest-main .prep-note { margin-top: var(--s3); font-size: 0.875rem; color: var(--muted); }
 
 /* Kalkulator */
 .calc {

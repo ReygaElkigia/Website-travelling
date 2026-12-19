@@ -1,10 +1,17 @@
 /* Pemeriksaan data destinasi. Jalankan: node --test tests/ */
 'use strict';
+const fs = require('fs');
 const test = require('node:test');
 const assert = require('node:assert');
-const { REGIONS, CATEGORIES, STYLES, DESTINATIONS } = require('../js/data.js');
+const path = require('path');
+const T = require('../js/data.js');
+// Muat semua berkas destinasi per wilayah.
+fs.readdirSync(path.join(__dirname, '../js/data')).filter((f) => f.endsWith('.js')).forEach((f) => require('../js/data/' + f));
+const { AREAS, REGIONS, CATEGORIES, STYLES, DESTINATIONS } = T;
 
-const SCENE_TYPES = ['pantai', 'karst', 'gunung', 'candi', 'danau', 'kawah', 'kota', 'rumah', 'sawah', 'granit', 'laut', 'hutan'];
+const SCENE_TYPES = ['pantai', 'karst', 'gunung', 'candi', 'danau', 'kawah', 'kota', 'rumah', 'sawah', 'granit', 'laut',
+  'wat', 'skyline', 'angkor', 'pagoda', 'himalaya', 'balon', 'hutan'];
+const areaIds = AREAS.map((a) => a.id);
 const regionIds = REGIONS.map((r) => r.id);
 const categoryIds = CATEGORIES.map((c) => c.id);
 
@@ -34,13 +41,23 @@ for (const d of DESTINATIONS) {
     assert.ok(d.itinerary.length >= 1);
     assert.ok(d.tips.length >= 2);
 
+    if (T.areaOf(d) !== 'indonesia') {
+      ['country', 'visa', 'currency', 'flight'].forEach((k) => {
+        assert.ok(typeof d[k] === 'string' && d[k].trim(), `${k} wajib untuk destinasi luar negeri`);
+      });
+    }
+
     assert.ok(SCENE_TYPES.includes(d.scene.type), `jenis ilustrasi tidak dikenal: ${d.scene.type}`);
     assert.strictEqual(d.scene.palette.length, 7);
     d.scene.palette.forEach((c) => assert.match(c, /^#[0-9a-f]{6}$/i));
   });
 }
 
-test('setiap pulau dan jenis wisata punya minimal satu destinasi', () => {
+test('setiap daerah masuk wilayah yang dikenal', () => {
+  REGIONS.forEach((r) => assert.ok(areaIds.includes(r.area), r.id));
+});
+
+test('setiap daerah dan jenis wisata punya minimal satu destinasi', () => {
   regionIds.forEach((r) => assert.ok(DESTINATIONS.some((d) => d.region === r), r));
   categoryIds.forEach((c) => assert.ok(DESTINATIONS.some((d) => d.categories.includes(c)), c));
 });
