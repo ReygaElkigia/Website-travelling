@@ -209,3 +209,68 @@ test('biaya makan terbagi ke tiga waktu makan', () => {
   const m = P.mealSplit(200000);
   assert.strictEqual(m.breakfast + m.lunch + m.dinner, 200000);
 });
+
+test('data harga lama (5 kolom) tetap terbaca sebagai satu tiket', () => {
+  const [f] = P.priceMonths({ '2027-02': [3000000, '2027-02-10', '2027-02-15', 'GA', 1] }, '2026-12-20');
+  assert.strictEqual(f.kind, 0);
+  assert.strictEqual(f.transfersBack, 1);
+  assert.strictEqual(f.airlineBack, 'GA');
+  assert.strictEqual(f.hubTo, '');
+});
+
+test('label transit membedakan pergi dan pulang', () => {
+  assert.strictEqual(P.transfersLabel(0), 'Langsung');
+  assert.strictEqual(P.transfersLabel(1, 1), '1 transit');
+  assert.strictEqual(P.transfersLabel(1, 0), 'Pergi 1 transit, pulang langsung');
+  assert.strictEqual(P.hoursLabel(975), '16 jam 15 menit');
+  assert.strictEqual(P.hoursLabel(60), '1 jam');
+});
+
+test('keterangan tarif menjelaskan transit dan tiket terpisah', () => {
+  const data = { airlines: { EK: 'Emirates', QR: 'Qatar Airways' } };
+  const [hub] = P.priceMonths({ '2027-03': [21000000, '2027-03-01', '2027-03-09', 'EK', 2, 1, 1500, 1200, 2, 'QR', 'DXB', ''] }, '2026-12-20');
+  assert.match(P.fareSummary(hub, data), /Emirates \/ Qatar Airways · Pergi 2 transit, pulang 1 transit · lewat Dubai/);
+  const notes = P.fareNotes(hub, data).join(' ');
+  assert.match(notes, /tiket terpisah/);
+  assert.match(notes, /check-in ulang/);
+  assert.match(notes, /25 jam/);
+  const [one] = P.priceMonths({ '2027-03': [2000000, '2027-03-01', '2027-03-05', 'JT', 0, 0, 120, 120, 1, 'QG', '', ''] }, '2026-12-20');
+  assert.match(P.fareNotes(one, {}).join(' '), /Dua tiket sekali jalan/);
+  assert.doesNotMatch(P.fareNotes(one, {}).join(' '), /Ada transit/);
+});
+
+test('kota transit punya nama tampilan', () => {
+  ['JKT', 'SIN', 'DXB', 'IST'].forEach((c) => assert.ok(P.HUBS[c]));
+});
+
+test('bandara alternatif dibaca dari teks gateway', () => {
+  assert.deepStrictEqual(P.airports({ gateway: 'Bandara Silangit (DTB) atau Kualanamu, Medan (KNO)' }),
+    [{ code: 'DTB', name: 'Silangit' }, { code: 'KNO', name: 'Kualanamu, Medan' }]);
+  assert.deepStrictEqual(P.airports({ gateway: 'Bandara Wamena (WMX), lewat Sentani, Jayapura (DJJ)' })[1], { code: 'DJJ', name: 'Sentani, Jayapura' });
+  assert.deepStrictEqual(P.airports({}), []);
+});
+
+test('harga memakai bandara alternatif bila bandara utama belum punya data', async () => {
+  const saved = global.fetch;
+  global.fetch = async () => ({ ok: true, status: 200, json: async () => ({ updated: '2026-12-20', airlines: {}, routes: { KNO: { '2027-02': [1500000, '2027-02-10', '2027-02-14', 'QG', 0] } } }) });
+  try {
+    const q = await P.quote({ gateway: 'Bandara Silangit (DTB) atau Kualanamu, Medan (KNO)' }, { from: 'SUB', depart: '2027-02-05', today: '2026-12-20' });
+    assert.strictEqual(q.kind, 'ok');
+    assert.strictEqual(q.code, 'KNO');
+    assert.strictEqual(q.alt.code, 'KNO');
+    assert.match(P.altNote(q), /Belum ada harga ke Silangit \(DTB\)\. Harga ini ke Kualanamu, Medan \(KNO\)/);
+  } finally { global.fetch = saved; }
+});
+
+test('perkiraan beranda: biaya di tujuan ditambah tiket termurah, atau tanpa tiket di kota asal', () => {
+  const style = STYLES.find((s) => s.id === 'sedang');
+  const d = { cost: { sedang: 1000000 }, gateway: 'Bandara Ngurah Rai (DPS)' };
+  const local = P.breakdown(1000000, style.split, 4, 1, null).total;
+  const data = { routes: { DPS: { '2027-01': [1800000, '2027-01-10', '2027-01-14', 'JT', 0], '2027-02': [1500400, '2027-02-10', '2027-02-14', 'QG', 0] } } };
+  const e = P.estimate(d, style, 4, data, 'CGK', '2026-12-20');
+  assert.strictEqual(e.status, 'ok');
+  assert.strictEqual(e.flight, 1500000);
+  assert.strictEqual(e.total, local + 1500000);
+  assert.strictEqual(P.estimate(d, style, 4, null, 'CGK', '2026-12-20').status, 'none');
+  assert.strictEqual(P.estimate(d, style, 4, data, 'DPS', '2026-12-20').status, 'same');
+});
