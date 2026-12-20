@@ -1,6 +1,6 @@
-/* Tiket & penginapan: tautan pencarian yang sudah terisi rute, tanggal, dan jumlah orang.
- * Situs statis tidak bisa mengambil harga langsung tanpa kunci API, jadi harga termurah
- * dilihat di situs pemesanan itu sendiri. Format tautan dicek manual di tiap situs. */
+/* Perjalanan: data rencana bersama (lama liburan, jumlah orang, gaya, kota asal, tanggal),
+ * rincian biaya, harga tiket termurah dari data/harga, dan tautan pencarian tiket serta penginapan.
+ * Format tautan dicek manual di tiap situs. */
 (function (global) {
   'use strict';
 
@@ -12,6 +12,8 @@
     ['PDG', 'Padang'], ['BTJ', 'Banda Aceh'], ['PNK', 'Pontianak'], ['BDJ', 'Banjarmasin'],
     ['MDC', 'Manado'], ['LOP', 'Lombok'], ['KOE', 'Kupang'], ['AMQ', 'Ambon'], ['DJJ', 'Jayapura']
   ];
+  // Kota asal yang harganya diambil setiap hari (tools/harga.js). Batas API membuat daftar ini dibuat ringkas.
+  var PRICE_ORIGINS = ['CGK', 'SUB', 'DPS', 'KNO', 'UPG', 'YIA', 'BPN', 'BTH'];
   // Bandara yang melayani kota yang sama.
   var SAME_CITY = { HLP: 'CGK' };
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
@@ -106,8 +108,141 @@
     };
   }
 
-  /* ---------- Tampilan ---------- */
+  /* ---------- Harga dari data/harga/<ASAL>.json ---------- */
+  var MONTHS_LONG = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+  function monthLabel(ym, long) {
+    var y = ym.slice(0, 4), m = +ym.slice(5, 7) - 1;
+    return (long ? MONTHS_LONG[m] : MONTHS[m]) + ' ' + y;
+  }
+  function rangeLabel(a, b) {
+    var da = parse(a), db = parse(b);
+    if (da.getFullYear() === db.getFullYear()) return da.getDate() + ' ' + MONTHS[da.getMonth()] + ' – ' + dateLabel(b);
+    return dateLabel(a) + ' – ' + dateLabel(b);
+  }
+  function transfersLabel(n) { return n ? n + ' transit' : 'Langsung'; }
+
+  /* months: { 'YYYY-MM': [harga, tgl pergi, tgl pulang, maskapai, transit] } menjadi daftar bulan berurutan.
+   * Tarif yang tanggal perginya sudah lewat dibuang; tarif terendah diberi tanda cheapest. */
+  function priceMonths(months, today) {
+    var list = Object.keys(months || {}).sort().map(function (m) {
+      var f = months[m];
+      return { month: m, price: f[0], depart: f[1], ret: f[2], airline: f[3], transfers: f[4] };
+    }).filter(function (f) { return f.price > 0 && f.depart >= today && f.ret > f.depart; });
+    var min = Math.min.apply(null, list.map(function (f) { return f.price; }));
+    list.forEach(function (f) { f.cheapest = f.price === min; });
+    return list;
+  }
+  function fareFor(list, depart) {
+    var m = depart.slice(0, 7);
+    for (var i = 0; i < list.length; i++) if (list[i].month === m) return list[i];
+    return null;
+  }
+
+  var priceCache = {};
+  function loadPrices(origin) {
+    if (!priceCache[origin]) {
+      // Data diperbarui sekali sehari, jadi tanggal hari ini cukup untuk melewati cache lama.
+      priceCache[origin] = fetch('data/harga/' + origin + '.json?d=' + isoDate(new Date())).then(function (r) {
+        // Kota asal yang datanya belum pernah diambil dianggap belum punya harga, bukan galat.
+        if (r.status === 404) return { routes: {} };
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      });
+      priceCache[origin].catch(function () { delete priceCache[origin]; });
+    }
+    return priceCache[origin];
+  }
+
+  /* ---------- Rencana perjalanan bersama ---------- */
+  function clampInt(v, min, max, fallback) {
+    v = parseInt(v, 10);
+    return isNaN(v) ? fallback : Math.min(max, Math.max(min, v));
+  }
+
+  /* Satu sumber data untuk perencana biaya dan bagian tiket. Perubahan diteruskan ke pendengar lewat on(). */
+  function createTrip(d, App, styles) {
+    var today = isoDate(new Date());
+    var ids = styles.map(function (x) { return x.id; });
+    var savedDepart = App.store.get('depart', '');
+    var savedFrom = App.store.get('origin', 'CGK');
+    var state = {
+      days: clampInt(d.days && d.days[0], 1, 21, 3),
+      people: clampInt(App.store.get('people', 1), 1, 20, 1),
+      style: ids.indexOf(App.store.get('style', 'sedang')) !== -1 ? App.store.get('style', 'sedang') : 'sedang',
+      from: ORIGINS.some(function (o) { return o[0] === savedFrom; }) ? savedFrom : 'CGK',
+      depart: parse(savedDepart) && savedDepart >= today ? savedDepart : addDays(today, 30)
+    };
+    var subs = [];
+    function get() {
+      var out = {};
+      for (var k in state) out[k] = state[k];
+      out.nights = Math.max(1, state.days - 1);
+      out.ret = addDays(state.depart, out.nights);
+      out.today = today;
+      return out;
+    }
+    return {
+      get: get,
+      set: function (patch) {
+        if ('days' in patch) state.days = clampInt(patch.days, 1, 21, state.days);
+        if ('people' in patch) { state.people = clampInt(patch.people, 1, 20, state.people); App.store.set('people', state.people); }
+        if ('style' in patch && ids.indexOf(patch.style) !== -1) { state.style = patch.style; App.store.set('style', state.style); }
+        if ('from' in patch && ORIGINS.some(function (o) { return o[0] === patch.from; })) { state.from = patch.from; App.store.set('origin', state.from); }
+        if ('depart' in patch) {
+          state.depart = parse(patch.depart) && patch.depart >= today ? patch.depart : today;
+          App.store.set('depart', state.depart);
+        }
+        var now = get();
+        subs.forEach(function (fn) { fn(now, patch); });
+      },
+      on: function (fn) { subs.push(fn); }
+    };
+  }
+
+  /* Rincian biaya. costPerDay = biaya harian per orang untuk gaya itu, split dari TRAVEL.STYLES.
+   * Akomodasi dihitung per malam, makan, transport, dan aktivitas per hari. flightPerPerson boleh null. */
+  function breakdown(costPerDay, split, days, people, flightPerPerson) {
+    var n = Math.max(1, days - 1);
+    var r = function (v) { return Math.round(v / 1000) * 1000; };
+    var out = {
+      nights: n,
+      stay: r(costPerDay * split.stay * people * n),
+      food: r(costPerDay * split.food * people * days),
+      transport: r(costPerDay * split.transport * people * days),
+      activity: r(costPerDay * split.activity * people * days),
+      flight: flightPerPerson == null ? null : r(flightPerPerson * people)
+    };
+    out.total = out.stay + out.food + out.transport + out.activity + (out.flight || 0);
+    return out;
+  }
+
+  /* Harga tiket untuk rencana: { kind, fare, list, data }.
+   * kind: nocode, same, no-origin, empty, missing (bulan itu tidak ada data), ok, error. */
+  function quote(code, t) {
+    if (!code) return Promise.resolve({ kind: 'nocode' });
+    if (sameCity(t.from, code)) return Promise.resolve({ kind: 'same' });
+    if (PRICE_ORIGINS.indexOf(t.from) === -1) return Promise.resolve({ kind: 'no-origin' });
+    return loadPrices(t.from).then(function (data) {
+      var list = priceMonths(data.routes && data.routes[code], t.today);
+      if (!list.length) return { kind: 'empty', data: data, list: list };
+      var fare = fareFor(list, t.depart);
+      return { kind: fare ? 'ok' : 'missing', fare: fare, list: list, data: data };
+    }, function () { return { kind: 'error' }; });
+  }
+  function airlineName(data, c) { return (data && data.airlines && data.airlines[c]) || c || 'Beberapa maskapai'; }
+  function priceOriginNames() {
+    var names = ORIGINS.filter(function (o) { return PRICE_ORIGINS.indexOf(o[0]) !== -1; }).map(function (o) { return o[1].split(',')[0]; });
+    return names.slice(0, -1).join(', ') + ', dan ' + names[names.length - 1];
+  }
+  function originOptions(selected) {
+    return ORIGINS.map(function (o) {
+      return '<option value="' + o[0] + '"' + (o[0] === selected ? ' selected' : '') + '>' + o[1] + ' (' + o[0] + ')</option>';
+    }).join('');
+  }
+
+  /* ---------- Tampilan bagian Tiket & penginapan ---------- */
   var ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
+  var PLANE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
@@ -125,85 +260,100 @@
   }
 
   function section() {
-    var opts = ORIGINS.map(function (o) { return '<option value="' + o[0] + '">' + o[1] + ' (' + o[0] + ')</option>'; }).join('');
-    var people = '';
-    for (var i = 1; i <= 9; i++) people += '<option value="' + i + '">' + i + ' orang</option>';
     return '<section class="pesan" id="pesan" aria-labelledby="pesan-title">' +
       '<h2 id="pesan-title">Tiket & penginapan</h2>' +
-      '<p class="pesan-intro">Pilih tanggal, lalu buka pencarian di situs pemesanan. Rute, tanggal, dan jumlah orang sudah terisi, tinggal bandingkan harga termurahnya.</p>' +
-      '<div class="pesan-form">' +
-        '<div class="field"><label for="pesan-from">Berangkat dari</label><select id="pesan-from" class="input">' + opts + '</select></div>' +
-        '<div class="field"><label for="pesan-people">Jumlah orang</label><select id="pesan-people" class="input">' + people + '</select></div>' +
-        '<div class="field"><label for="pesan-depart">Tanggal berangkat</label><input id="pesan-depart" class="input" type="date" required></div>' +
-        '<div class="field"><label for="pesan-ret">Tanggal pulang</label><input id="pesan-ret" class="input" type="date" required></div>' +
-      '</div>' +
       '<p class="pesan-summary" id="pesan-summary" aria-live="polite"></p>' +
       '<div id="pesan-results"></div>' +
-      '<p class="pesan-note-foot">Harga dan ketersediaan ada di situs pemesanan dan bisa berubah sewaktu-waktu. Penginapan dicari di sekitar titik peta destinasi. Singgah tidak menerima komisi dari tautan ini.</p>' +
+      '<p class="pesan-note-foot">Tautan membuka pencarian yang rute, tanggal, dan jumlah orangnya sudah terisi. Harga final dan ketersediaan ada di situs pemesanan. Penginapan dicari di sekitar titik peta destinasi. Singgah tidak menerima komisi dari tautan ini.</p>' +
     '</section>';
   }
 
-  function mount(d, deps) {
-    var App = deps || global.App;
+  /* Bagian Tiket & penginapan mengikuti rencana dari perencana biaya. */
+  function mount(d, trip, App) {
     var code = App.airport(d);
-    var from = document.getElementById('pesan-from');
-    var depart = document.getElementById('pesan-depart');
-    var ret = document.getElementById('pesan-ret');
-    var people = document.getElementById('pesan-people');
     var summary = document.getElementById('pesan-summary');
     var results = document.getElementById('pesan-results');
-    var today = isoDate(new Date());
-    var stay = (d.days && d.days[0]) || 3;
+    var originName = function (c) { for (var i = 0; i < ORIGINS.length; i++) if (ORIGINS[i][0] === c) return ORIGINS[i][1]; return c; };
+    var seq = 0, focusCard = false;
 
-    var savedFrom = App.store.get('origin', 'CGK');
-    from.value = ORIGINS.some(function (o) { return o[0] === savedFrom; }) ? savedFrom : 'CGK';
-    var savedPeople = +App.store.get('people', 1);
-    people.value = savedPeople >= 1 && savedPeople <= 9 ? String(savedPeople) : '1';
-    var savedDepart = App.store.get('depart', '');
-    depart.value = parse(savedDepart) && savedDepart >= today ? savedDepart : addDays(today, 30);
-    ret.value = addDays(depart.value, stay);
-    depart.min = today;
-
-    function render() {
-      if (!parse(depart.value) || depart.value < today) depart.value = today;
-      ret.min = addDays(depart.value, 1);
-      if (!parse(ret.value) || ret.value <= depart.value) ret.value = addDays(depart.value, stay);
-      var t = { from: from.value, to: code, depart: depart.value, ret: ret.value, people: +people.value, coords: d.coords };
-      var nn = nights(t.depart, t.ret);
-      summary.textContent = dateLabel(t.depart) + ' sampai ' + dateLabel(t.ret) + ' · ' + nn + ' malam · ' + t.people + ' orang';
-
+    function render(t) {
+      summary.innerHTML = esc(rangeLabel(t.depart, t.ret)) + ' · ' + t.nights + ' malam · ' + t.people + ' orang · dari ' + esc(originName(t.from)) +
+        '. <a href="#calc">Ubah rencana</a>';
       var html = '<h3 class="pesan-head">Tiket pesawat' +
-        (code && !sameCity(t.from, code) ? ' <span class="route">' + t.from + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' + code + '</span>' : '') + '</h3>';
+        (code && !sameCity(t.from, code) ? ' <span class="route">' + t.from + PLANE + code + '</span>' : '') + '</h3>';
       if (!code) html += '<p class="pesan-empty">Bandara tujuan belum tercatat untuk destinasi ini.</p>';
-      else if (sameCity(t.from, code)) html += '<p class="pesan-empty">Destinasi ini ada di kota asalmu, jadi tidak perlu tiket pesawat. Ganti kota asal untuk mencari penerbangan.</p>';
-      else html += '<ul class="pesan-list">' + rows(flightLinks(t)) + '</ul>';
+      else if (sameCity(t.from, code)) html += '<p class="pesan-empty">Destinasi ini ada di kota asalmu, jadi tidak perlu tiket pesawat. Ganti kota asal di perencana biaya untuk mencari penerbangan.</p>';
+      else html += '<div class="harga" id="pesan-harga" aria-live="polite"></div><ul class="pesan-list">' + rows(flightLinks({ from: t.from, to: code, depart: t.depart, ret: t.ret, people: t.people })) + '</ul>';
       if (d.coords) {
-        var s = stayLinks(t);
+        var s = stayLinks({ coords: d.coords, depart: t.depart, ret: t.ret, people: t.people });
         html += '<h3 class="pesan-head">Hotel</h3><ul class="pesan-list">' + rows(s.hotel) + '</ul>' +
           '<h3 class="pesan-head">Akomodasi lain</h3><ul class="pesan-list">' + rows(s.other) + '</ul>';
       }
       results.innerHTML = html;
+      prices(t);
     }
 
-    from.addEventListener('change', function () { App.store.set('origin', from.value); render(); });
-    people.addEventListener('change', function () { App.store.set('people', people.value); render(); });
-    depart.addEventListener('change', function () {
-      // Lama menginap ikut terbawa saat tanggal berangkat digeser.
-      var keep = parse(ret.value) && parse(depart.dataset.prev) ? nights(depart.dataset.prev, ret.value) : stay;
-      if (!parse(depart.value) || depart.value < today) depart.value = today;
-      ret.value = addDays(depart.value, Math.max(1, keep));
-      depart.dataset.prev = depart.value;
-      App.store.set('depart', depart.value);
-      render();
+    function prices(t) {
+      var box = document.getElementById('pesan-harga');
+      if (!box) return;
+      var mine = ++seq;
+      box.innerHTML = '<p class="harga-empty" data-kind="loading">Memuat harga termurah…</p>';
+      quote(code, t).then(function (q) {
+        if (mine !== seq) return;
+        if (q.kind === 'no-origin') { box.innerHTML = '<p class="harga-empty">Harga tiket baru tersedia dari ' + priceOriginNames() + '. Dari kota ini, bandingkan harga lewat pencarian di bawah.</p>'; return; }
+        if (q.kind === 'error') { box.innerHTML = '<p class="harga-empty">Harga gagal dimuat. Muat ulang halaman, atau bandingkan lewat pencarian di bawah.</p>'; return; }
+        if (q.kind === 'empty') { box.innerHTML = '<p class="harga-empty">Belum ada data harga untuk rute ini. Bandingkan langsung lewat pencarian di bawah.</p>'; return; }
+        var list = q.list, chosen = t.depart.slice(0, 7);
+        var shown = q.fare || list.filter(function (f) { return f.cheapest; })[0];
+        var tripDays = nights(shown.depart, shown.ret) + 1;
+        var canUse = tripDays >= 1 && tripDays <= 21 && !(shown.depart === t.depart && tripDays === t.days);
+        var gf = flightLinks({ from: t.from, to: code, depart: shown.depart, ret: shown.ret, people: t.people })[0].links[0].url;
+        var max = Math.max.apply(null, list.map(function (f) { return f.price; }));
+        var min = Math.min.apply(null, list.map(function (f) { return f.price; }));
+        box.innerHTML =
+          '<div class="harga-card" tabindex="-1">' +
+            '<p class="harga-label">' + (q.fare ? 'Termurah di ' + monthLabel(shown.month, true) : 'Belum ada harga untuk ' + monthLabel(chosen, true) + '. Termurah yang tercatat') + '</p>' +
+            '<p class="harga-price">' + App.rupiah(shown.price) + '<span>per orang, pulang pergi</span></p>' +
+            '<p class="harga-meta">' + rangeLabel(shown.depart, shown.ret) + ' (' + tripDays + ' hari) · ' + esc(airlineName(q.data, shown.airline)) + ' · ' + transfersLabel(shown.transfers) + '</p>' +
+            (t.people > 1 ? '<p class="harga-meta">Sekitar ' + App.rupiah(shown.price * t.people) + ' untuk ' + t.people + ' orang</p>' : '') +
+            '<div class="harga-actions">' +
+              (!canUse ? '' : '<button type="button" class="harga-use" data-dep="' + shown.depart + '" data-days="' + tripDays + '">Pakai tanggal ini</button>') +
+              '<a href="' + esc(gf) + '" target="_blank" rel="noopener noreferrer">Cek di Google Flights' + ARROW + '<span class="visually-hidden"> (tab baru)</span></a>' +
+            '</div>' +
+          '</div>' +
+          '<p class="harga-sub" id="harga-sub">Termurah per bulan. Pilih bulan untuk berangkat di tanggal tarif itu.</p>' +
+          '<ul class="harga-months" aria-labelledby="harga-sub">' + list.map(function (f) {
+            var h = max === min ? 60 : Math.round(30 + 70 * (f.price - min) / (max - min));
+            return '<li><button type="button" data-dep="' + f.depart + '" aria-pressed="' + (f.month === chosen) + '"' +
+              (f.cheapest ? ' class="is-cheapest"' : '') + ' aria-label="' + monthLabel(f.month, true) + ', ' + App.rupiah(f.price) + (f.cheapest ? ', termurah' : '') + '">' +
+              '<span class="harga-bar" style="height:' + h + '%"></span>' +
+              '<span class="harga-mp">' + App.rupiahShort(f.price) + '</span>' +
+              '<span class="harga-mm">' + monthLabel(f.month) + '</span></button></li>';
+          }).join('') + '</ul>' +
+          '<p class="harga-foot">Harga per orang, kelas ekonomi, dari pencarian pengguna Aviasales beberapa hari terakhir, diperbarui ' +
+            dateLabel(String(q.data.updated).slice(0, 10)) + '. Tanggal lain bisa berbeda harga, dan kursi bisa habis, jadi cek ulang sebelum memesan.</p>';
+        if (focusCard) { focusCard = false; box.querySelector('.harga-card').focus({ preventScroll: true }); }
+      });
+    }
+
+    results.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-dep]');
+      if (!b) return;
+      var patch = { depart: b.getAttribute('data-dep') };
+      if (b.hasAttribute('data-days')) patch.days = +b.getAttribute('data-days');
+      focusCard = true;
+      trip.set(patch);
     });
-    ret.addEventListener('change', render);
-    depart.dataset.prev = depart.value;
-    render();
+    trip.on(render);
+    render(trip.get());
   }
 
   global.Pesan = {
-    ORIGINS: ORIGINS, section: section, mount: mount,
-    flightLinks: flightLinks, stayLinks: stayLinks,
+    ORIGINS: ORIGINS, PRICE_ORIGINS: PRICE_ORIGINS, section: section, mount: mount,
+    createTrip: createTrip, breakdown: breakdown, quote: quote, airlineName: airlineName,
+    priceOriginNames: priceOriginNames, originOptions: originOptions, transfersLabel: transfersLabel,
+    flightLinks: flightLinks, stayLinks: stayLinks, loadPrices: loadPrices,
+    priceMonths: priceMonths, fareFor: fareFor, monthLabel: monthLabel, rangeLabel: rangeLabel,
     isoDate: isoDate, addDays: addDays, nights: nights, dateLabel: dateLabel, sameCity: sameCity
   };
 })(typeof window !== 'undefined' ? window : this);

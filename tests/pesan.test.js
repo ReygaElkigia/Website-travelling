@@ -82,3 +82,96 @@ test('semua kota asal punya kode bandara tiga huruf yang unik', () => {
   codes.forEach((c) => assert.match(c, /^[A-Z]{3}$/));
   assert.strictEqual(new Set(codes).size, codes.length);
 });
+
+test('harga per bulan diurutkan, tarif lewat dibuang, dan termurah ditandai', () => {
+  const months = {
+    '2027-02': [2742755, '2027-02-20', '2027-02-22', '8B', 0],
+    '2026-12': [2282934, '2026-12-01', '2026-12-04', 'JT', 0],
+    '2027-01': [2590006, '2027-01-16', '2027-01-22', 'IP', 0],
+    '2027-03': [0, '2027-03-02', '2027-03-05', 'JT', 0]
+  };
+  const list = P.priceMonths(months, '2026-12-20');
+  assert.deepStrictEqual(list.map((f) => f.month), ['2027-01', '2027-02']);
+  assert.deepStrictEqual(list.filter((f) => f.cheapest).map((f) => f.month), ['2027-01']);
+  assert.strictEqual(list[0].airline, 'IP');
+  assert.strictEqual(P.fareFor(list, '2027-02-03').price, 2742755);
+  assert.strictEqual(P.fareFor(list, '2027-05-01'), null);
+  assert.deepStrictEqual(P.priceMonths(undefined, '2026-12-20'), []);
+});
+
+test('label bulan dan rentang tanggal', () => {
+  assert.strictEqual(P.monthLabel('2027-01'), 'Jan 2027');
+  assert.strictEqual(P.monthLabel('2027-08', true), 'Agustus 2027');
+  assert.strictEqual(P.rangeLabel('2027-01-16', '2027-01-22'), '16 Jan – 22 Jan 2027');
+  assert.strictEqual(P.rangeLabel('2026-12-28', '2027-01-03'), '28 Des 2026 – 3 Jan 2027');
+});
+
+test('setiap kota asal berharga juga ada di daftar kota asal', () => {
+  const codes = P.ORIGINS.map((o) => o[0]);
+  P.PRICE_ORIGINS.forEach((c) => assert.ok(codes.includes(c), c));
+});
+
+const { STYLES } = require('../js/data.js');
+
+test('pembagian biaya tiap gaya berjumlah 1', () => {
+  STYLES.forEach((s) => {
+    const sum = s.split.stay + s.split.food + s.split.transport + s.split.activity;
+    assert.ok(Math.abs(sum - 1) < 1e-9, s.id + ' = ' + sum);
+  });
+});
+
+test('rincian biaya menghitung malam, orang, dan tiket pesawat', () => {
+  const split = { stay: 0.45, food: 0.25, transport: 0.15, activity: 0.15 };
+  const b = P.breakdown(1000000, split, 5, 2, 2590006);
+  assert.strictEqual(b.nights, 4);
+  assert.strictEqual(b.stay, 3600000);      // 450 rb × 2 orang × 4 malam
+  assert.strictEqual(b.food, 2500000);      // 250 rb × 2 orang × 5 hari
+  assert.strictEqual(b.transport, 1500000);
+  assert.strictEqual(b.activity, 1500000);
+  assert.strictEqual(b.flight, 5180000);    // dibulatkan ke ribuan
+  assert.strictEqual(b.total, 3600000 + 2500000 + 1500000 + 1500000 + 5180000);
+});
+
+test('tanpa harga tiket, total hanya biaya di tujuan; satu hari tetap satu malam', () => {
+  const split = { stay: 0.35, food: 0.30, transport: 0.15, activity: 0.20 };
+  const b = P.breakdown(500000, split, 1, 1, null);
+  assert.strictEqual(b.flight, null);
+  assert.strictEqual(b.nights, 1);
+  assert.strictEqual(b.total, b.stay + b.food + b.transport + b.activity);
+});
+
+function memStore() {
+  const m = {};
+  return { get: (k, f) => (k in m ? m[k] : f), set: (k, v) => { m[k] = v; }, m };
+}
+
+test('rencana bersama menjaga batas isian dan memberi tahu pendengar', () => {
+  const store = memStore();
+  const trip = P.createTrip({ days: [4, 6] }, { store }, STYLES);
+  const t0 = trip.get();
+  assert.strictEqual(t0.days, 4);
+  assert.strictEqual(t0.nights, 3);
+  assert.strictEqual(t0.ret, P.addDays(t0.depart, 3));
+  assert.strictEqual(t0.style, 'sedang');
+  assert.strictEqual(t0.from, 'CGK');
+
+  let seen = null;
+  trip.on((t) => { seen = t; });
+  trip.set({ days: 40, people: 0, style: 'mewah', from: 'XXX' });
+  assert.strictEqual(seen.days, 21);
+  assert.strictEqual(seen.people, 1);
+  assert.strictEqual(seen.style, 'sedang');
+  assert.strictEqual(seen.from, 'CGK');
+
+  trip.set({ depart: '2001-01-01', style: 'hemat', from: 'SUB' });
+  assert.strictEqual(seen.depart, seen.today);
+  assert.strictEqual(store.m.style, 'hemat');
+  assert.strictEqual(store.m.origin, 'SUB');
+});
+
+test('harga tiket: kota asal sama atau tanpa data harga dikenali tanpa memuat berkas', async () => {
+  const t = { from: 'CGK', depart: '2027-01-10', today: '2026-12-20' };
+  assert.strictEqual((await P.quote('HLP', t)).kind, 'same');
+  assert.strictEqual((await P.quote('', t)).kind, 'nocode');
+  assert.strictEqual((await P.quote('DPS', { ...t, from: 'SOC' })).kind, 'no-origin');
+});
