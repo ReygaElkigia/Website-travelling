@@ -47,7 +47,7 @@
         '<p class="ticket-head"><span>Total sekitar</span>' + App.route(d) + '</p>' +
         '<p class="calc-total" id="calc-total"></p>' +
         '<p class="calc-breakdown" id="calc-breakdown"></p>' +
-        '<p class="calc-note">Mencakup penginapan, makan, transport lokal, dan tiket masuk. Di luar tiket pesawat atau kapal ke ' + esc(d.gateway.split(',')[0]) + '. Angka ini perkiraan kasar dan bisa berubah.</p>' +
+        '<p class="calc-note">Mencakup penginapan, makan, transport lokal, dan tiket masuk. Di luar tiket pesawat atau kapal ke ' + esc(d.gateway.split(',')[0]) + '. Angka ini perkiraan kasar dan bisa berubah.' + (window.Pesan ? ' <a href="#pesan">Cek tiket dan penginapan</a>' : '') + '</p>' +
       '</div>' +
     '</section>';
   }
@@ -157,6 +157,7 @@
             d.itinerary.map(function (t, i) { return '<li><span class="day">Hari ' + (i + 1) + '</span><p>' + esc(t) + '</p></li>'; }).join('') +
           '</ol></section>' +
           '<section><h2>Cara ke sana</h2><p>' + esc(d.access) + '</p></section>' +
+          (window.Pesan ? Pesan.section() : '') +
           (window.Peta && d.coords ? Peta.section() : '') +
           prep(d) +
           '<section><h2>Tips</h2><ul class="tips">' +
@@ -167,6 +168,7 @@
       '</div>' +
       (more ? '<section class="more"><h2>Destinasi lain yang mirip</h2><ul class="mini-list">' + more + '</ul></section>' : '');
 
+    if (window.Pesan) Pesan.mount(d);
     if (window.Peta && d.coords) Peta.mount(d);
 
     var save = document.getElementById('save');

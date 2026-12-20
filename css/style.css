@@ -560,3 +560,43 @@ button, input, select { font: inherit; color: inherit; }
 .peta .leaflet-popup-content { margin: 12px 14px; line-height: 1.5; }
 .peta .leaflet-popup-content a { color: #0f6e5f; font-weight: 500; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .peta-status[data-kind="error"] { color: #f2b8b5; } }
+
+/* ============ Tiket & penginapan ============ */
+.dest-main .pesan-intro { font-size: .9375rem; color: var(--ink-2); margin-bottom: 20px; }
+.pesan-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 520px; }
+.input {
+  width: 100%; height: 44px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: var(--r);
+  background: var(--bg); color: var(--ink); font: 1rem var(--font); font-variant-numeric: tabular-nums;
+  transition: border-color .15s var(--ease);
+}
+.input:hover { border-color: color-mix(in srgb, var(--ink) 40%, transparent); }
+select.input { appearance: none; padding-right: 32px; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23776e62' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 10px center; background-size: 16px; }
+input.input::-webkit-calendar-picker-indicator { cursor: pointer; opacity: .6; }
+.dest-main .pesan-summary { margin-top: 12px; font-size: .875rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.pesan-head { display: flex; align-items: center; gap: 12px; margin: 28px 0 4px; font-size: 1rem; font-weight: 500; }
+.pesan-head .route { color: var(--muted); }
+.pesan-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.pesan-list li { display: flex; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.pesan-text { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.pesan-name { font-size: .9375rem; font-weight: 500; }
+.pesan-note { font-size: .8125rem; color: var(--muted); line-height: 1.45; }
+.pesan-go { flex: none; display: flex; gap: 8px; }
+.pesan-go a {
+  display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px;
+  border: 1px solid var(--line-strong); border-radius: var(--r); color: var(--ink);
+  font-size: .875rem; font-weight: 500; text-decoration: none; white-space: nowrap;
+  transition: background-color .15s var(--ease), border-color .15s var(--ease);
+}
+.pesan-go a:hover { background: var(--raised); color: var(--ink); }
+.pesan-go a:active { transform: scale(.98); }
+.pesan-go svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.dest-main .pesan-empty { font-size: .9375rem; color: var(--ink-2); padding: 12px 0; border-top: 1px solid var(--line); }
+.dest-main .pesan-note-foot { margin-top: 16px; font-size: .8125rem; color: var(--muted); }
+@media (max-width: 479px) {
+  .pesan-list li { flex-wrap: wrap; gap: 8px 16px; }
+  .pesan-go { width: 100%; }
+  .pesan-go a { flex: 1; justify-content: center; }
+}
+@media print { .pesan { display: none; } }
