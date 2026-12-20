@@ -85,6 +85,18 @@
   /* Ikon simpan (bookmark) dipakai di kartu dan halaman detail. */
   var SAVE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.5L5 21V4.5a1 1 0 0 1 1-1z"/></svg>';
 
+  /* ---- Maskot ----
+   * Lala si burung layang-layang: burung pengembara yang singgah di banyak tempat. Gerakannya diatur di CSS
+   * (.maskot) dan berhenti bila pengguna memilih mengurangi animasi. Salinan statisnya ada di logo tiap halaman. */
+  var MASKOT = '<g class="m-body"><path d="M18.5 34.5 1.5 31.8l14.6 7.6zM18 39.5 3 51.5l15.8-8.6z" fill="#0b4f45"/><ellipse cx="32" cy="35" rx="17.5" ry="15.5" fill="#0f6e5f"/><path d="M26.5 41.5c2-7 9.5-10.5 16-9 4.4 1 7 4.6 6.6 8.4-.6 6-7 9.6-13.4 9.6-5.6 0-10.3-3.4-9.2-9z" fill="#fbf1dc"/><ellipse cx="45.6" cy="35.6" rx="2.5" ry="1.6" fill="#f09a80" opacity=".85"/><g class="m-eye"><circle cx="41" cy="29" r="4.4" fill="#fff"/><circle cx="42" cy="29.3" r="2.6" fill="#1f1b16"/><circle cx="42.9" cy="28.2" r=".9" fill="#fff"/></g><path d="M48.6 30.2 56 32.6l-7.4 2.6c-.7-1.6-.7-3.4 0-5z" fill="#f0a23a"/><path d="M26 41.6c6.6 4.2 15.4 4.4 22-1l1.4 3.4c-7.4 5.8-17.4 5.6-24.8.8z" fill="#e8783d"/><path class="m-scarf" d="M30.5 44.5c-2.4 2.4-4.6 5.6-5 9.5l3.6.6c.6-3.4 2.4-6 4.6-8.2z" fill="#d4652e"/><path class="m-wing" d="M28.5 33.5C22 25 13.5 24.8 8.5 28.2c3.8 6.8 11 11.6 20.6 11.2 2-.1 2.4-3.4-.6-5.9z" fill="#0b4f45"/><path d="M33 50.4v4.2m5-4.4v4.4" stroke="#8a5a2b" stroke-width="2" stroke-linecap="round"/></g>';
+  function maskot(cls) { return '<svg class="maskot ' + (cls || '') + '" viewBox="0 0 64 64" aria-hidden="true">' + MASKOT + '</svg>'; }
+
+  // Tempat maskot di halaman: <span data-maskot="kelas"></span>.
+  document.addEventListener('DOMContentLoaded', function () {
+    [].forEach.call(document.querySelectorAll('[data-maskot]'), function (el) { el.innerHTML = maskot(el.getAttribute('data-maskot')); });
+    [].forEach.call(document.querySelectorAll('[data-icon]'), function (el) { el.innerHTML = icon(el.getAttribute('data-icon')); });
+  });
+
   /* ---- Foto ----
    * Foto berasal dari Wikimedia Commons dengan lisensi CC0, domain publik, CC BY, atau CC BY-SA.
    * d.photo = { path: '9/9e/Nama_berkas.jpg', w: 4032, by: 'Pemotret', license: 'CC0' }  (w = lebar asli dalam piksel)
@@ -219,7 +231,7 @@
     store: store, saved: saved, rupiah: rupiah, rupiahShort: rupiahShort, daysLabel: daysLabel,
     esc: esc, normalize: normalize, byId: byId, SAVE_ICON: SAVE_ICON,
     photo: photo, photoUrl: photoUrl, photoPage: photoPage, photoCredit: photoCredit, route: route, airport: airport,
-    gatewayCity: gatewayCity, originName: originName, icon: icon
+    gatewayCity: gatewayCity, originName: originName, icon: icon, maskot: maskot
   };
   document.addEventListener('DOMContentLoaded', initShell);
 })(this);

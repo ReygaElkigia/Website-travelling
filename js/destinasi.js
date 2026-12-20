@@ -24,8 +24,8 @@
       '<div class="stepper">' +
         '<button type="button" class="step" data-for="' + id + '" data-step="-1" aria-label="Kurangi ' + label.toLowerCase() + '">−</button>' +
         '<input id="' + id + '" type="number" inputmode="numeric" min="' + min + '" max="' + max + '" value="' + value + '">' +
-        '<span class="unit" aria-hidden="true">' + unit + '</span>' +
         '<button type="button" class="step" data-for="' + id + '" data-step="1" aria-label="Tambah ' + label.toLowerCase() + '">+</button>' +
+        '<span class="unit" aria-hidden="true">' + unit + '</span>' +
       '</div>' +
     '</div>';
   }
@@ -264,11 +264,11 @@
     }).join('');
 
     var trip = Pesan.createTrip(d, App, T.STYLES);
-    var credit = d.photo ? '<p class="photo-credit">Foto: ' + App.photoCredit(d) + '</p>' : '';
+    var credit = d.photo ? '<p class="photo-credit" id="slide-credit">Foto: ' + App.photoCredit(d) + '</p>' : '';
     main.innerHTML =
       '<nav class="crumbs" aria-label="Navigasi"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Semua destinasi</a></nav>' +
       '<header class="dest-hero">' +
-        '<div class="photo">' + App.photo(d, { alt: 'Foto ' + d.name, widths: [960, 1280, 1920], sizes: '(min-width: 1240px) 1180px, 100vw', eager: true }) + '</div>' +
+        '<div class="slides" id="slides"><div class="slide is-active"><div class="photo">' + App.photo(d, { alt: 'Foto ' + d.name, widths: [960, 1280, 1920], sizes: '(min-width: 1240px) 1180px, 100vw', eager: true }) + '</div></div></div>' +
         '<span id="hero-route">' + App.route(d, 'tag', trip.get().from) + '</span>' +
         '<div class="dest-hero-text">' +
           '<p class="dest-place">' + esc(d.place) + (d.place.indexOf(region.name) === -1 ? ' · ' + esc(region.name) : '') + '</p>' +
@@ -277,6 +277,7 @@
         '</div>' +
         credit +
       '</header>' +
+      '<div class="slide-thumbs" id="slide-thumbs" hidden></div>' +
       '<div class="dest-actions">' +
         '<ul class="tags" aria-label="Jenis wisata">' + cats + '</ul>' +
         '<button type="button" class="btn btn-save" id="save" aria-pressed="' + isSaved + '">' + saveLabel(isSaved) + '</button>' +
@@ -336,6 +337,157 @@
     bindCalculator(d, trip);
     trip.on(function (t) { document.getElementById('hero-route').innerHTML = App.route(d, 'tag', t.from); });
     bindToc();
+    if (d.photo) bindSlides(d);
+  }
+
+  /* ---- Galeri foto dari Wikimedia Commons ----
+   * Satu foto untuk setiap tempat yang jangan dilewatkan, dicari langsung dari browser pengunjung
+   * (satu permintaan per tempat) dan disimpan 7 hari di perangkat. Hanya foto lanskap besar dengan lisensi
+   * CC0, domain publik, CC BY, atau CC BY-SA, dan nama berkasnya harus memuat nama tempat itu. */
+  var GALLERY_DAYS = 7;
+  var EN = [['air terjun', 'waterfall'], ['kota tua', 'old town'], ['taman nasional', 'national park'], ['pantai', 'beach'], ['gunung', 'mount'], ['danau', 'lake'],
+    ['kepulauan', 'islands'], ['pulau', 'island'], ['kuil', 'temple'], ['masjid', 'mosque'], ['benteng', 'fort'], ['kastel', 'castle'], ['istana', 'palace'],
+    ['taman', 'park'], ['pasar', 'market'], ['desa', 'village'], ['sungai', 'river'], ['teluk', 'bay'], ['gereja', 'church'], ['jembatan', 'bridge'],
+    ['lembah', 'valley'], ['bukit', 'hill'], ['hutan', 'forest'], ['ngarai', 'gorge'], ['goa', 'cave'], ['gua', 'cave'], ['kawah', 'crater'],
+    ['biara', 'monastery'], ['katedral', 'cathedral'], ['menara', 'tower'], ['gurun', 'desert'], ['tebing', 'cliffs'], ['kebun', 'garden']];
+  var STOP = ['dan', 'di', 'ke', 'dari', 'yang', 'serta', 'atau', 'untuk', 'dengan', 'the', 'of', 'tur', 'jalan', 'kaki', 'malam', 'pagi', 'sore', 'hari',
+    'naik', 'kuliner', 'makan', 'wisata', 'kota', 'sekitar', 'perjalanan', 'sehari', 'menyelam', 'snorkeling', 'selam', 'berenang', 'melihat',
+    'pemandangan', 'matahari', 'terbit', 'terbenam', 'kapal', 'perahu', 'pusat', 'lama', 'baru', 'besar', 'kecil'];
+  var GENERIC = ['beach', 'mount', 'lake', 'islands', 'island', 'temple', 'mosque', 'fort', 'castle', 'palace', 'park', 'market', 'village', 'river', 'bay',
+    'church', 'old', 'town', 'bridge', 'valley', 'hill', 'forest', 'gorge', 'cave', 'crater', 'monastery', 'cathedral', 'tower', 'desert', 'cliffs',
+    'garden', 'national', 'waterfall', 'new', 'great', 'grand'];
+  var LICENSE_OK = /^(CC0|Public domain|PD|CC BY(-SA)? (2\.0|2\.5|3\.0|4\.0))$/i;
+  function fold(s) { return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  function terms(title) {
+    var t = fold(title).replace(/[’'()]/g, ' ');
+    EN.forEach(function (p) { t = t.replace(new RegExp('\\b' + p[0] + '\\b', 'g'), p[1]); });
+    return t.split(/[\s,&\/:;.–-]+/).filter(function (w) { return w.length >= 3 && STOP.indexOf(w) === -1; });
+  }
+  function stripHtml(h) { var el = document.createElement('div'); el.innerHTML = String(h || ''); return el.textContent.replace(/\s+/g, ' ').trim(); }
+  // Satu pencarian Commons; mengembalikan foto yang lolos saringan, yang berlabel Quality image didahulukan.
+  function commonsSearch(q, key, used, caption) {
+    var url = 'https://commons.wikimedia.org/w/api.php?origin=*&format=json&action=query&generator=search&gsrnamespace=6&gsrlimit=20' +
+      '&gsrsearch=' + encodeURIComponent(q + ' filetype:bitmap') + '&prop=imageinfo|categories&clcategories=Category:Quality_images|Category:Featured_pictures_on_Wikimedia_Commons' +
+      '&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|LicenseUrl|Artist';
+    function attempt(left) {
+      return fetch(url).then(function (r) { return r.json(); }).then(function (j) {
+        if (j.error && left) return new Promise(function (res) { setTimeout(res, 1500); }).then(function () { return attempt(left - 1); });
+        var pages = Object.keys((j.query && j.query.pages) || {}).map(function (k) { return j.query.pages[k]; }).sort(function (a, b) { return a.index - b.index; });
+        var out = [];
+        pages.forEach(function (p) {
+          var ii = p.imageinfo && p.imageinfo[0]; if (!ii) return;
+          var m = ii.extmetadata || {}, lic = stripHtml(m.LicenseShortName && m.LicenseShortName.value);
+          var path = ii.url.split('?')[0].replace('https://upload.wikimedia.org/wikipedia/commons/', '');
+          if (!LICENSE_OK.test(lic) || used.indexOf(path) !== -1 || ii.width < 1500 || ii.width < ii.height * 1.25 || !/\.jpe?g$/i.test(path)) return;
+          var name = fold(p.title);
+          if (!key.some(function (w) { return name.indexOf(w) !== -1; })) return;
+          out.push({ path: path, w: ii.width, by: stripHtml(m.Artist && m.Artist.value).replace(/\s*\(talk\)$/i, '').slice(0, 60) || 'Wikimedia Commons',
+            license: lic.replace(/^(Public domain|PD)$/i, 'Domain publik'),
+            licenseUrl: /^CC BY/i.test(lic) && m.LicenseUrl ? m.LicenseUrl.value.replace(/^http:/, 'https:') : '', caption: caption, quality: !!p.categories });
+        });
+        return out.sort(function (a, b) { return b.quality - a.quality; });
+      }).catch(function () { return []; });
+    }
+    return attempt(1);
+  }
+  // Foto untuk satu tempat: cari dengan nama destinasi dulu, lalu tanpa nama destinasi bila tidak ketemu.
+  function searchPhoto(h, place, used) {
+    var ts = terms(h.title), key = ts.filter(function (w) { return GENERIC.indexOf(w) === -1; });
+    if (!key.length) return Promise.resolve(null);
+    var extra = place.filter(function (w) { return ts.indexOf(w) === -1; });
+    return commonsSearch(ts.concat(extra).join(' '), key, used, h.title).then(function (list) {
+      if (list.length || !extra.length) return list[0] || null;
+      return commonsSearch(ts.join(' '), key, used, h.title).then(function (l2) { return l2[0] || null; });
+    });
+  }
+  function loadGallery(d) {
+    var key = 'galeri:' + d.id, cached = App.store.get(key);
+    if (cached && cached.v === 3 && cached.t > Date.now() - GALLERY_DAYS * 864e5) return Promise.resolve(cached.list);
+    var nameTerms = terms(d.name).filter(function (w) { return GENERIC.indexOf(w) === -1; });
+    var place = nameTerms.slice(0, 1);
+    var used = [d.photo.path];
+    return Promise.all(d.highlights.map(function (h) { return searchPhoto(h, place, used); })).then(function (found) {
+      var list = [], seen = used.slice();
+      found.forEach(function (x) { if (x && seen.indexOf(x.path) === -1) { seen.push(x.path); list.push(x); } });
+      if (list.length >= 3 || !nameTerms.length) return list;
+      // Masih sedikit: tambah foto destinasi itu secara umum, hanya yang berlabel Quality image di Commons.
+      return commonsSearch(nameTerms.slice(0, 2).join(' '), nameTerms.slice(0, 1), seen, d.name).then(function (more) {
+        more.filter(function (x) { return x.quality; }).slice(0, 4 - list.length).forEach(function (x) { if (seen.indexOf(x.path) === -1) { seen.push(x.path); list.push(x); } });
+        return list;
+      });
+    }).then(function (list) {
+      // Hasil kosong (mis. server sibuk) tidak disimpan agar dicoba lagi di kunjungan berikutnya.
+      if (list.length) App.store.set(key, { v: 3, t: Date.now(), list: list });
+      return list;
+    });
+  }
+
+  /* Slideshow foto di hero: foto utama lalu foto galeri. Berganti sendiri tiap 6 detik sampai pengguna
+   * menyentuhnya; bisa digeser, diklik panahnya, dipilih dari gambar kecil, atau dengan tombol panah keyboard. */
+  function bindSlides(d) {
+    loadGallery(d).then(function (list) {
+      if (!list || !list.length) return;
+      var slides = [{ id: d.id, name: d.name, caption: d.name, photo: d.photo, scene: d.scene }].concat(list.map(function (g) {
+        return { id: d.id, name: g.caption, caption: g.caption, photo: g, scene: d.scene };
+      }));
+      var hero = document.querySelector('.dest-hero'), box = document.getElementById('slides');
+      var credit = document.getElementById('slide-credit'), thumbs = document.getElementById('slide-thumbs');
+      slides.slice(1).forEach(function (x) {
+        var el = document.createElement('div');
+        el.className = 'slide';
+        el.innerHTML = '<div class="photo">' + App.photo(x, { alt: 'Foto ' + x.caption + ', ' + d.name, widths: [960, 1280, 1920], sizes: '(min-width: 1240px) 1180px, 100vw' }) + '</div>';
+        box.appendChild(el);
+      });
+      hero.classList.add('has-slides');
+      hero.setAttribute('aria-roledescription', 'slideshow');
+      hero.insertAdjacentHTML('beforeend',
+        '<button type="button" class="slide-nav slide-prev" aria-label="Foto sebelumnya">' + App.icon('kiri') + '</button>' +
+        '<button type="button" class="slide-nav slide-next" aria-label="Foto berikutnya">' + App.icon('kanan') + '</button>' +
+        '<p class="slide-count num" aria-live="polite"></p>');
+      thumbs.innerHTML = slides.map(function (x, i) {
+        return '<button type="button" class="slide-thumb" data-i="' + i + '" aria-label="Lihat foto ' + esc(x.caption) + '">' +
+          '<span class="photo">' + App.photo(x, { alt: '', widths: [500], sizes: '120px' }) + '</span>' +
+          '<span class="slide-thumb-name">' + esc(x.caption) + '</span></button>';
+      }).join('');
+      thumbs.hidden = false;
+      var els = box.children, count = hero.querySelector('.slide-count'), at = 0, timer = null, stopped = false;
+      function show(i) {
+        at = (i + slides.length) % slides.length;
+        [].forEach.call(els, function (el, j) { el.classList.toggle('is-active', j === at); });
+        [].forEach.call(thumbs.children, function (el, j) { el.setAttribute('aria-current', j === at ? 'true' : 'false'); });
+        var x = slides[at];
+        credit.innerHTML = (at ? '<span class="slide-caption">' + esc(x.caption) + '</span> · ' : '') + 'Foto: ' + App.photoCredit(x);
+        count.textContent = (at + 1) + ' / ' + slides.length;
+        // Muat foto berikutnya lebih dulu agar pergantian mulus.
+        var next = els[(at + 1) % slides.length].querySelector('img');
+        if (next) next.loading = 'eager';
+      }
+      function stop() { stopped = true; clearInterval(timer); }
+      function go(step) { stop(); show(at + step); }
+      hero.querySelector('.slide-prev').addEventListener('click', function () { go(-1); });
+      hero.querySelector('.slide-next').addEventListener('click', function () { go(1); });
+      thumbs.addEventListener('click', function (e) {
+        var b = e.target.closest('.slide-thumb'); if (!b) return;
+        stop(); show(+b.getAttribute('data-i'));
+      });
+      hero.tabIndex = -1;
+      hero.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') go(-1);
+        else if (e.key === 'ArrowRight') go(1);
+      });
+      // Geser dengan jari atau tetikus.
+      var startX = null;
+      box.addEventListener('pointerdown', function (e) { startX = e.clientX; });
+      box.addEventListener('pointerup', function (e) {
+        if (startX === null) return;
+        var dx = e.clientX - startX; startX = null;
+        if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+      });
+      var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function tick() { if (!stopped && !document.hidden && !hero.matches(':hover, :focus-within')) show(at + 1); }
+      if (!calm) timer = setInterval(tick, 6000);
+      show(0);
+    });
   }
 
   /* Navigasi isi halaman: tandai bagian yang sedang dibaca, dan tampilkan ringkasan biaya

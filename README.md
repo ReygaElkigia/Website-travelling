@@ -14,12 +14,19 @@ Dibuat dengan HTML, CSS, dan JavaScript biasa — tanpa framework dan tanpa pros
 - Foto destinasi dari Wikimedia Commons berlisensi CC0, domain publik, CC BY, atau CC BY-SA, lengkap dengan kredit pemotret
   dan tautan lisensi di halaman detail serta di halaman Kredit foto (`kredit.html`).
   Jika foto gagal dimuat, halaman memakai ilustrasi lanskap SVG sebagai gantinya
-- Pencarian (nama tempat, negara, kegiatan) serta filter wilayah, daerah, dan jenis wisata
+- Slideshow foto di halaman detail: foto utama lalu satu foto untuk setiap tempat yang jangan dilewatkan, dicari
+  langsung dari Wikimedia Commons di browser pengunjung (hanya CC0, domain publik, CC BY, atau CC BY-SA) dan disimpan
+  7 hari di perangkat. Bisa digeser, diklik panahnya, dipilih dari gambar kecil, atau dengan tombol panah keyboard;
+  nama tempat, pemotret, dan lisensi tampil di setiap foto
+- Maskot Lala, burung layang-layang yang berkedip dan mengepakkan sayap, menjadi logo dan menyapa di panduan
+  pemula (animasi mati otomatis bila pengguna memilih gerakan dikurangi)
+- Pencarian (nama tempat, negara, kegiatan) serta filter wilayah, daerah, negara, dan jenis wisata
 - Urutkan menurut pilihan, nama, biaya termurah, atau durasi tersingkat
 - Filter dan pencarian tersimpan di alamat halaman, jadi hasilnya bisa dibagikan
 - Simpan destinasi incaran (disimpan di browser) dan lihat daftarnya lewat menu **Tersimpan**
 - Beranda untuk pemula: kotak pencarian berlabel (mau ke mana, berangkat dari, budget per orang, gaya liburan),
-  panduan tiga langkah, pilihan suasana berikon, dan deretan rekomendasi (paling hemat, cukup 2–3 hari, Indonesia).
+  panduan tiga langkah, pilihan suasana berikon, ubin foto "Jelajahi per negara" untuk 14 negara dengan destinasi
+  terbanyak, dan deretan rekomendasi (paling hemat, Jepang, cukup 2–3 hari, Korea Selatan, Indonesia, Eropa, pantai).
   Tiap kartu menampilkan perkiraan total per orang termasuk tiket pesawat termurah, dan filter yang aktif tampil
   sebagai label yang bisa dihapus satu per satu
 - Halaman detail punya navigasi isi yang menempel di atas (Ringkasan, Rencana harian, Biaya, Tiket & hotel, Peta,

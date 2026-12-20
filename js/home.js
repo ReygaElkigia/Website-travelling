@@ -4,7 +4,9 @@
   'use strict';
 
   var T = window.TRAVEL, App = window.App, esc = App.esc;
-  var state = { q: '', wilayah: '', daerah: '', jenis: '', urut: 'pilihan', simpan: false, anggaran: 0 };
+  var state = { q: '', wilayah: '', daerah: '', jenis: '', negara: '', urut: 'pilihan', simpan: false, anggaran: 0 };
+  // Destinasi Indonesia tidak menyimpan nama negara.
+  function countryOf(d) { return d.country || 'Indonesia'; }
 
   // Perkiraan biaya per orang termasuk tiket: kota asal dan gaya disimpan bersama halaman detail.
   var P = window.Pesan;
@@ -44,6 +46,7 @@
     state.wilayah = App.byId(AREAS, p.get('wilayah')) ? p.get('wilayah') : (region ? region.area : '');
     state.daerah = region && region.area === state.wilayah ? region.id : '';
     state.jenis = App.byId(T.CATEGORIES, p.get('jenis')) ? p.get('jenis') : '';
+    state.negara = T.DESTINATIONS.some(function (d) { return countryOf(d) === p.get('negara'); }) ? p.get('negara') : '';
     state.urut = ['pilihan', 'nama', 'biaya', 'durasi'].indexOf(p.get('urut')) !== -1 ? p.get('urut') : 'pilihan';
     state.simpan = p.get('simpan') === '1';
     state.anggaran = BUDGETS.indexOf(+p.get('anggaran')) !== -1 ? +p.get('anggaran') : 0;
@@ -55,6 +58,7 @@
     if (state.wilayah) p.set('wilayah', state.wilayah);
     if (state.daerah) p.set('daerah', state.daerah);
     if (state.jenis) p.set('jenis', state.jenis);
+    if (state.negara) p.set('negara', state.negara);
     if (state.urut !== 'pilihan') p.set('urut', state.urut);
     if (state.simpan) p.set('simpan', '1');
     if (state.anggaran) p.set('anggaran', state.anggaran);
@@ -108,6 +112,7 @@
       if (state.wilayah && T.areaOf(d) !== state.wilayah) return false;
       if (state.daerah && d.region !== state.daerah) return false;
       if (state.jenis && d.categories.indexOf(state.jenis) === -1) return false;
+      if (state.negara && countryOf(d) !== state.negara) return false;
       if (state.simpan && savedIds.indexOf(d.id) === -1) return false;
       if (state.anggaran && !withinBudget(d)) return false;
       return matchesQuery(d, words);
@@ -116,7 +121,7 @@
   }
 
   function activeFilters() {
-    return !!(state.q.trim() || state.wilayah || state.jenis || state.simpan || state.anggaran);
+    return !!(state.q.trim() || state.wilayah || state.jenis || state.negara || state.simpan || state.anggaran);
   }
 
   /* ---- Kartu ---- */
@@ -180,6 +185,25 @@
     }).join('');
   }
 
+  /* ---- Jelajahi per negara: ubin foto untuk negara dengan destinasi terbanyak ---- */
+  // Foto sampul pilihan per negara; negara lain memakai destinasi pertamanya yang berfoto.
+  var COVERS = { 'Indonesia': 'raja-ampat', 'Jepang': 'kyoto', 'Korea Selatan': 'seoul', 'Thailand': 'bangkok', 'Italia': 'venesia',
+    'Tiongkok': 'guilin-yangshuo', 'Amerika Serikat': 'new-york', 'Prancis': 'paris', 'Vietnam': 'hanoi-halong', 'Malaysia': 'kuala-lumpur',
+    'Spanyol': 'barcelona', 'Inggris': 'london', 'Australia': 'sydney', 'Selandia Baru': 'queenstown', 'Yunani': 'santorini', 'Swiss': 'zermatt' };
+  function renderCountries() {
+    var el = document.getElementById('countries'); if (!el) return;
+    var by = {};
+    T.DESTINATIONS.forEach(function (d) { (by[countryOf(d)] = by[countryOf(d)] || []).push(d); });
+    var list = Object.keys(by).sort(function (a, b) { return by[b].length - by[a].length || a.localeCompare(b, 'id'); }).slice(0, 14);
+    el.innerHTML = list.map(function (c, i) {
+      var cover = App.byId(T.DESTINATIONS, COVERS[c]) || by[c].filter(function (d) { return d.photo; })[0] || by[c][0];
+      return '<button type="button" class="country' + (i < 2 ? ' is-big' : '') + '" data-negara="' + esc(c) + '">' +
+        '<span class="photo">' + App.photo(cover, { alt: '', widths: [500, 960], sizes: i < 2 ? '(min-width: 960px) 40vw, 90vw' : '(min-width: 960px) 20vw, 45vw' }) + '</span>' +
+        '<span class="country-text"><span class="country-name">' + esc(c) + '</span><span class="country-count num">' + by[c].length + ' destinasi</span></span>' +
+      '</button>';
+    }).join('');
+  }
+
   /* ---- Deretan rekomendasi, hanya saat belum ada filter ---- */
   var ROWS = [
     { id: 'hemat', title: function () { return 'Paling hemat dari ' + App.originName(plan.from); },
@@ -193,14 +217,32 @@
     { id: 'indonesia', title: function () { return 'Keliling Indonesia'; },
       sub: function () { return 'Tanpa paspor dan visa, dari pantai sampai pegunungan.'; },
       list: function () { return T.DESTINATIONS.filter(function (d) { return T.areaOf(d) === 'indonesia'; }); },
-      more: { wilayah: 'indonesia' } }
+      more: { wilayah: 'indonesia' } },
+    { id: 'jepang', title: function () { return 'Pesona Jepang'; },
+      sub: function () { return 'Kuil kuno, kota neon, onsen, dan salju. ' + countIn(function (d) { return d.country === 'Jepang'; }) + ' tempat dari Hokkaido sampai Okinawa.'; },
+      list: function () { return T.DESTINATIONS.filter(function (d) { return d.country === 'Jepang'; }); },
+      more: { negara: 'Jepang' } },
+    { id: 'korea', title: function () { return 'Korea Selatan'; },
+      sub: function () { return 'Istana Seoul, pantai Busan, dan pulau vulkanik Jeju.'; },
+      list: function () { return T.DESTINATIONS.filter(function (d) { return d.country === 'Korea Selatan'; }); },
+      more: { negara: 'Korea Selatan' } },
+    { id: 'eropa', title: function () { return 'Jelajah Eropa'; },
+      sub: function () { return 'Kota tua, pegunungan Alpen, dan pantai Mediterania.'; },
+      list: function () { return T.DESTINATIONS.filter(function (d) { return T.areaOf(d) === 'eropa'; }); },
+      more: { wilayah: 'eropa' } },
+    { id: 'pantai', title: function () { return 'Pantai dan pulau impian'; },
+      sub: function () { return 'Pasir putih dan air jernih, di dalam dan luar negeri.'; },
+      list: function () { return T.DESTINATIONS.filter(function (d) { return d.categories.indexOf('pantai') !== -1; }); },
+      more: { jenis: 'pantai' } }
   ];
+  // Urutan tampil: biaya dulu, lalu negara populer berselang-seling dengan tema.
+  var ROW_ORDER = ['hemat', 'jepang', 'singkat', 'korea', 'indonesia', 'eropa', 'pantai'];
 
   function renderRows() {
     var show = !activeFilters() && state.urut === 'pilihan';
     els.rows.hidden = !show;
     if (!show) return;
-    els.rows.innerHTML = ROWS.map(function (r) {
+    els.rows.innerHTML = ROW_ORDER.map(function (id) { return ROWS.filter(function (r) { return r.id === id; })[0]; }).map(function (r) {
       var list = r.list().slice(0, 10);
       if (!list.length) return '';
       return '<section class="row" aria-labelledby="row-' + r.id + '">' +
@@ -223,6 +265,7 @@
     if (state.q.trim()) items.push(['q', '“' + state.q.trim() + '”']);
     if (state.daerah) items.push(['daerah', App.byId(REGIONS, state.daerah).name]);
     else if (state.wilayah) items.push(['wilayah', App.byId(AREAS, state.wilayah).name]);
+    if (state.negara) items.push(['negara', state.negara]);
     if (state.jenis) items.push(['jenis', App.byId(T.CATEGORIES, state.jenis).name]);
     if (state.anggaran) items.push(['anggaran', 'Sampai Rp' + state.anggaran + ' juta']);
     if (state.simpan) items.push(['simpan', 'Tersimpan']);
@@ -315,7 +358,7 @@
 
   // Lepas filter lain, tetapi pertahankan kata kunci.
   function widenSearch() {
-    state.wilayah = ''; state.daerah = ''; state.jenis = ''; state.simpan = false; state.anggaran = 0;
+    state.wilayah = ''; state.daerah = ''; state.jenis = ''; state.negara = ''; state.simpan = false; state.anggaran = 0;
     renderRegions();
     update();
   }
@@ -334,11 +377,12 @@
   }
 
   function clear(key) {
-    if (key === 'all') { state.q = ''; state.wilayah = ''; state.daerah = ''; state.jenis = ''; state.simpan = false; state.anggaran = 0; }
+    if (key === 'all') { state.q = ''; state.wilayah = ''; state.daerah = ''; state.jenis = ''; state.negara = ''; state.simpan = false; state.anggaran = 0; }
     else if (key === 'q') state.q = '';
     else if (key === 'wilayah') { state.wilayah = ''; state.daerah = ''; }
     else if (key === 'daerah') state.daerah = '';
     else if (key === 'jenis') state.jenis = '';
+    else if (key === 'negara') state.negara = '';
     else if (key === 'anggaran') state.anggaran = 0;
     else if (key === 'simpan') state.simpan = false;
     renderRegions();
@@ -372,6 +416,12 @@
       els[id] = document.getElementById(id);
     });
     els.emptyTitle = els.empty.querySelector('h3');
+    renderCountries();
+    document.getElementById('countries').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-negara]'); if (!b) return;
+      state.negara = b.getAttribute('data-negara'); state.wilayah = ''; state.daerah = ''; renderRegions();
+      update(); showResults();
+    });
     els.emptyText = els.empty.querySelector('p');
     els.emptyBtn = els.empty.querySelector('button');
     els.regionRow = document.getElementById('region-row');
@@ -438,6 +488,8 @@
         var r = ROWS.filter(function (x) { return x.id === more.getAttribute('data-row'); })[0];
         if (r.more.urut) state.urut = r.more.urut;
         if (r.more.wilayah) { state.wilayah = r.more.wilayah; state.daerah = ''; renderRegions(); }
+        if (r.more.negara) state.negara = r.more.negara;
+        if (r.more.jenis) state.jenis = r.more.jenis;
         update();
         showResults();
       }
