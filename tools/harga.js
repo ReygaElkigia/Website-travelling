@@ -21,9 +21,12 @@ global.window = {};
 require(path.join(ROOT, 'js/pesan.js'));
 const Pesan = global.window.Pesan;
 
-const airportOf = (d) => { const m = /\(([A-Z]{3})\)/.exec(d.gateway || ''); return m ? m[1] : ''; };
-const DESTS = [...new Set(T.DESTINATIONS.map(airportOf).filter(Boolean))].sort();
-const ORIGINS = process.argv.slice(2).length ? process.argv.slice(2) : Pesan.PRICE_ORIGINS;
+// Semua bandara di teks gateway, termasuk alternatif seperti Kualanamu untuk Danau Toba.
+const DESTS = [...new Set(T.DESTINATIONS.flatMap((d) => Pesan.airports(d).map((a) => a.code)))].sort();
+// --tambah: hanya bandara yang belum ada di berkas lama, lalu digabung ke berkas itu.
+const ADD = process.argv.includes('--tambah');
+const ARGS = process.argv.slice(2).filter((a) => !a.startsWith('--'));
+const ORIGINS = ARGS.length ? ARGS : Pesan.PRICE_ORIGINS;
 const UA = 'SinggahTravelGuide/1.0 (static site build)';
 const API = 'https://api.travelpayouts.com';
 const MAX_NIGHTS = 20;
@@ -144,12 +147,15 @@ async function main() {
   for (const origin of ORIGINS) {
     const oc = city(origin);
     // Cari per kota, jadi penerbangan ke semua bandara di kota itu ikut terhitung (misalnya Tokyo: HND dan NRT).
+    const file = path.join(outDir, origin + '.json');
+    const prev = ADD && fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
     const byCity = {};
     for (const dest of DESTS) {
+      if (prev && prev.routes[dest]) continue;
       if (Pesan.sameCity(origin, dest) || city(dest) === oc) continue;
       (byCity[city(dest)] = byCity[city(dest)] || []).push(dest);
     }
-    const routes = {}, used = {}, kinds = [0, 0, 0];
+    const routes = prev ? prev.routes : {}, used = prev ? prev.airlines : {}, kinds = [0, 0, 0];
     let found = 0;
     const cities = Object.keys(byCity);
     // Beberapa kota diproses bersamaan; laju tetap dijaga oleh get().
@@ -177,9 +183,9 @@ async function main() {
     await Promise.all([worker(), worker(), worker(), worker()]);
     const sorted = {};
     Object.keys(routes).sort().forEach((k) => { sorted[k] = routes[k]; });
-    const out = { origin, updated: new Date().toISOString(), airlines: used, routes: sorted };
-    fs.writeFileSync(path.join(outDir, origin + '.json'), JSON.stringify(out));
-    console.log(origin + ': ' + found + ' dari ' + DESTS.length + ' bandara punya harga. Bulan per jenis tarif: pulang pergi ' +
+    const out = { origin, updated: prev ? prev.updated : new Date().toISOString(), airlines: used, routes: sorted };
+    fs.writeFileSync(file, JSON.stringify(out));
+    console.log(origin + ': ' + (prev ? 'tambah ' : '') + found + ' dari ' + DESTS.length + ' bandara punya harga. Bulan per jenis tarif: pulang pergi ' +
       kinds[0] + ', dua sekali jalan ' + kinds[1] + ', lewat kota transit ' + kinds[2]);
   }
 }

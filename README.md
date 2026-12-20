@@ -17,6 +17,10 @@ Dibuat dengan HTML, CSS, dan JavaScript biasa — tanpa framework dan tanpa pros
 - Urutkan menurut pilihan, nama, biaya termurah, atau durasi tersingkat
 - Filter dan pencarian tersimpan di alamat halaman, jadi hasilnya bisa dibagikan
 - Simpan destinasi incaran (disimpan di browser) dan lihat daftarnya lewat menu **Tersimpan**
+- Beranda: pilih kota asal dan gaya, lalu tiap kartu menampilkan perkiraan total per orang termasuk tiket pesawat
+  termurah. Filter anggaran (sampai 5, 10, 20, atau 35 juta) dan urutan biaya memakai angka itu
+- Bila bandara utama belum punya harga, harga ke bandara alternatif di teks gateway dipakai (misalnya Kualanamu
+  untuk Danau Toba) dengan keterangan bahwa perjalanan lanjutan belum termasuk
 - Perencana biaya: pilih lama liburan, jumlah orang, dan gaya (hemat, sedang, nyaman), lalu lihat rincian lengkap:
   tiket pesawat pulang pergi termurah bulan itu dari kota asal, akomodasi per malam, makan, transport lokal, serta tiket
   masuk dan aktivitas. Di HP perencana tampil sebelum isi panduan
@@ -130,7 +134,8 @@ Kelengkapannya bergantung pada kontributor setempat, jadi bisa saja ada tempat y
 
 Harga tiket berasal dari Travelpayouts (data pencarian pengguna Aviasales beberapa hari terakhir), bukan harga detik ini.
 GitHub Actions mengambilnya setiap hari memakai secret repositori `TRAVELPAYOUTS_TOKEN`, jadi token tidak ikut terbit di situs.
-Untuk mengambil manual: `TP_TOKEN=... node tools/harga.js [ASAL ...]`. Pencarian memakai kode kota (Tokyo mencakup HND
+Untuk mengambil manual: `TP_TOKEN=... node tools/harga.js [ASAL ...]`, atau tambah `--tambah` untuk hanya mengambil bandara
+yang belum ada di berkas lama. Pencarian memakai kode kota (Tokyo mencakup HND
 dan NRT) dan menggabungkan tiga sumber: tiket pulang pergi, dua tiket sekali jalan, dan tiket terpisah lewat kota transit
 (`Pesan.HUBS`, misalnya Singapura, Doha, Dubai) untuk rute yang tidak tercatat langsung. Penerbangan transit ikut
 dihitung, dan situs menampilkan keterangan jenis tiket, jumlah transit, serta lama perjalanannya. Tiket terpisah baru

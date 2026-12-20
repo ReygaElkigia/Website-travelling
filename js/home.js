@@ -3,7 +3,30 @@
   'use strict';
 
   var T = window.TRAVEL, App = window.App;
-  var state = { q: '', wilayah: '', daerah: '', jenis: '', urut: 'pilihan', simpan: false };
+  var state = { q: '', wilayah: '', daerah: '', jenis: '', urut: 'pilihan', simpan: false, anggaran: 0 };
+
+  // Perkiraan biaya per orang termasuk tiket: kota asal dan gaya disimpan bersama halaman detail.
+  var P = window.Pesan;
+  var BUDGETS = [5, 10, 20, 35]; // juta rupiah per orang
+  var plan = { from: 'CGK', style: 'sedang', data: null };
+  var today = P ? P.isoDate(new Date()) : '';
+  var estCache = {};
+  function est(d) {
+    if (!P) return null;
+    var key = d.id;
+    if (!estCache[key]) estCache[key] = P.estimate(d, App.byId(T.STYLES, plan.style), d.days[0], plan.data, plan.from, today);
+    return estCache[key];
+  }
+  function loadPlanPrices() {
+    plan.data = null; estCache = {};
+    if (!P || P.PRICE_ORIGINS.indexOf(plan.from) === -1) { render(); return; }
+    var from = plan.from;
+    P.loadPrices(from).then(function (data) {
+      if (from !== plan.from) return;
+      plan.data = data; estCache = {}; render();
+    }, function () { render(); });
+    render();
+  }
 
   // Hanya wilayah dan daerah yang sudah punya destinasi yang ditampilkan.
   function used(list, test) { return list.filter(function (x) { return T.DESTINATIONS.some(function (d) { return test(x, d); }); }); }
@@ -22,6 +45,7 @@
     state.jenis = App.byId(T.CATEGORIES, p.get('jenis')) ? p.get('jenis') : '';
     state.urut = ['pilihan', 'nama', 'biaya', 'durasi'].indexOf(p.get('urut')) !== -1 ? p.get('urut') : 'pilihan';
     state.simpan = p.get('simpan') === '1';
+    state.anggaran = BUDGETS.indexOf(+p.get('anggaran')) !== -1 ? +p.get('anggaran') : 0;
   }
 
   function writeUrl() {
@@ -32,6 +56,7 @@
     if (state.jenis) p.set('jenis', state.jenis);
     if (state.urut !== 'pilihan') p.set('urut', state.urut);
     if (state.simpan) p.set('simpan', '1');
+    if (state.anggaran) p.set('anggaran', state.anggaran);
     var qs = p.toString();
     history.replaceState(null, '', qs ? '?' + qs : location.pathname);
   }
@@ -106,10 +131,19 @@
       if (state.daerah && d.region !== state.daerah) return false;
       if (state.jenis && d.categories.indexOf(state.jenis) === -1) return false;
       if (state.simpan && savedIds.indexOf(d.id) === -1) return false;
+      if (state.anggaran) {
+        var e = est(d);
+        if (!e || e.status === 'none' || e.total > state.anggaran * 1e6) return false;
+      }
       return matchesQuery(d, words);
     });
     if (state.urut === 'nama') list.sort(function (a, b) { return a.name.localeCompare(b.name, 'id'); });
-    if (state.urut === 'biaya') list.sort(function (a, b) { return a.cost.hemat - b.cost.hemat; });
+    if (state.urut === 'biaya') list.sort(function (a, b) {
+      var x = est(a), y = est(b);
+      if (!x || !y) return a.cost.hemat - b.cost.hemat;
+      // Yang belum punya harga tiket ditaruh setelah yang sudah lengkap.
+      return (x.status === 'none') - (y.status === 'none') || x.total - y.total;
+    });
     if (state.urut === 'durasi') list.sort(function (a, b) { return a.days[0] - b.days[0] || a.days[1] - b.days[1]; });
     return list;
   }
@@ -125,11 +159,22 @@
         '<p class="card-tagline">' + App.esc(d.tagline) + '</p>' +
         '<ul class="card-meta">' +
           '<li><span class="visually-hidden">Durasi ideal: </span>' + App.daysLabel(d.days) + '</li>' +
-          '<li class="cost"><span class="visually-hidden">Biaya: </span>dari ' + App.rupiahShort(d.cost.hemat) + '/hari</li>' +
           '<li><span class="visually-hidden">Waktu terbaik: </span>' + App.esc(d.bestTime.split(',')[0]) + '</li>' +
         '</ul>' +
+        costLine(d) +
       '</div>' +
     '</article>';
+  }
+
+  function costLine(d) {
+    var e = est(d);
+    if (!e) return '<p class="card-cost"><span class="visually-hidden">Biaya: </span>dari ' + App.rupiahShort(d.cost.hemat) + '/hari</p>';
+    var days = d.days[0] + ' hari';
+    var note = e.status === 'ok' ? days + ', termasuk tiket' + (e.alt ? ' ke ' + e.alt.code : '') :
+      e.status === 'same' ? days + ', tanpa tiket pesawat' :
+      days + (plan.data || P.PRICE_ORIGINS.indexOf(plan.from) === -1 ? ', belum termasuk tiket' : ', memuat tiket…');
+    return '<p class="card-cost"><span class="visually-hidden">Perkiraan biaya per orang: </span><strong>' + App.rupiahShort(e.total) + '</strong>' +
+      '<span> per orang · ' + note + '</span></p>';
   }
 
   // Satu destinasi berfoto ditampilkan besar di hero, berganti setiap hari.
@@ -152,7 +197,7 @@
   }
 
   function activeFilters() {
-    return !!(state.q.trim() || state.wilayah || state.jenis || state.simpan);
+    return !!(state.q.trim() || state.wilayah || state.jenis || state.simpan || state.anggaran);
   }
 
   function joinNames(names) {
@@ -162,7 +207,7 @@
   // "di Asia" bila hanya wilayah yang membatasi, selain itu "dengan filter ini".
   function filterLabel() {
     var area = App.byId(AREAS, state.wilayah), region = App.byId(REGIONS, state.daerah);
-    if ((area || region) && !state.jenis && !state.simpan) return 'di ' + (region || area).name;
+    if ((area || region) && !state.jenis && !state.simpan && !state.anggaran) return 'di ' + (region || area).name;
     return 'dengan filter ini';
   }
 
@@ -201,8 +246,14 @@
     els.grid.hidden = list.length === 0;
 
     var total = T.DESTINATIONS.length;
-    els.count.textContent = list.length === total ? total + ' destinasi' :
-      list.length + ' dari ' + total + ' destinasi';
+    els.count.textContent = (list.length === total ? total + ' destinasi' : list.length + ' dari ' + total + ' destinasi') +
+      (state.anggaran ? ' sampai ' + state.anggaran + ' juta per orang, termasuk tiket' +
+        (!P || P.PRICE_ORIGINS.indexOf(plan.from) === -1 ? '. Harga tiket baru tersedia dari ' + P.priceOriginNames() + ', jadi hanya destinasi di kota asalmu yang ikut' :
+          plan.data ? '' : ' (memuat harga tiket…)') : '');
+    if (state.anggaran && plan.data) {
+      var unknown = T.DESTINATIONS.filter(function (d) { var e = est(d); return e && e.status === 'none'; }).length;
+      if (unknown) els.count.textContent += '. ' + unknown + ' destinasi tanpa harga tiket tidak ikut disaring';
+    }
     els.reset.hidden = !activeFilters();
 
     if (list.length === 0) {
@@ -228,7 +279,7 @@
 
   // Lepas filter wilayah, jenis, dan tersimpan, tetapi pertahankan kata kunci.
   function widenSearch() {
-    state.wilayah = ''; state.daerah = ''; state.jenis = ''; state.simpan = false;
+    state.wilayah = ''; state.daerah = ''; state.jenis = ''; state.simpan = false; state.anggaran = 0;
     renderRegions();
     update();
   }
@@ -237,6 +288,8 @@
     syncChips(els.areas, state.wilayah);
     syncChips(els.regions, state.daerah);
     syncChips(els.cats, state.jenis);
+    if (els.budgets) syncChips(els.budgets, String(state.anggaran || ''));
+    if (els.styles) syncChips(els.styles, plan.style);
     els.sort.value = state.urut;
     els.savedOnly.setAttribute('aria-pressed', String(state.simpan));
     if (els.q.value !== state.q) els.q.value = state.q;
@@ -245,10 +298,43 @@
   }
 
   function clearAll() {
-    state.q = ''; state.wilayah = ''; state.daerah = ''; state.jenis = ''; state.simpan = false;
+    state.q = ''; state.wilayah = ''; state.daerah = ''; state.jenis = ''; state.simpan = false; state.anggaran = 0;
     renderRegions();
     update();
     els.q.focus();
+  }
+
+  function setupPlan() {
+    els.from = document.getElementById('from');
+    els.styles = document.getElementById('styles');
+    els.budgets = document.getElementById('budgets');
+    if (!P) { els.budgets.closest('.filter-row').hidden = true; els.from.closest('.filter-row').hidden = true; return; }
+    var savedFrom = App.store.get('origin', 'CGK');
+    plan.from = P.ORIGINS.some(function (o) { return o[0] === savedFrom; }) ? savedFrom : 'CGK';
+    var savedStyle = App.store.get('style', 'sedang');
+    plan.style = App.byId(T.STYLES, savedStyle) ? savedStyle : 'sedang';
+    els.from.innerHTML = P.ORIGINS.map(function (o) {
+      return '<option value="' + o[0] + '"' + (o[0] === plan.from ? ' selected' : '') + '>Dari ' + App.esc(o[1].split(',')[0]) + '</option>';
+    }).join('');
+    els.styles.innerHTML = T.STYLES.map(function (s) {
+      return '<button type="button" class="chip" data-value="' + s.id + '">' + App.esc(s.name) + '</button>';
+    }).join('');
+    els.budgets.innerHTML = '<button type="button" class="chip" data-value="">Semua</button>' + BUDGETS.map(function (b) {
+      return '<button type="button" class="chip" data-value="' + b + '">Sampai ' + b + ' jt</button>';
+    }).join('');
+    els.from.addEventListener('change', function () {
+      plan.from = els.from.value; App.store.set('origin', plan.from); loadPlanPrices();
+    });
+    els.styles.addEventListener('click', function (e) {
+      var b = e.target.closest('.chip');
+      if (!b) return;
+      plan.style = b.getAttribute('data-value'); App.store.set('style', plan.style); estCache = {}; update();
+    });
+    els.budgets.addEventListener('click', function (e) {
+      var b = e.target.closest('.chip');
+      if (!b) return;
+      state.anggaran = +b.getAttribute('data-value') || 0; update();
+    });
   }
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -269,6 +355,7 @@
     chips(els.regions, [], 'daerah', '');
     renderRegions();
     chips(els.cats, T.CATEGORIES, 'jenis', 'Semua jenis');
+    setupPlan();
 
     els.q.addEventListener('input', function () { state.q = els.q.value; writeUrl(); render(); });
     els.sort.addEventListener('change', function () { state.urut = els.sort.value; update(); });
@@ -316,5 +403,6 @@
     });
 
     update();
+    loadPlanPrices();
   });
 })();

@@ -267,16 +267,64 @@
 
   /* Harga tiket untuk rencana: { kind, fare, list, data }.
    * kind: nocode, same, no-origin, empty, missing (bulan itu tidak ada data), ok, error. */
-  function quote(code, t) {
-    if (!code) return Promise.resolve({ kind: 'nocode' });
-    if (sameCity(t.from, code)) return Promise.resolve({ kind: 'same' });
+  /* Semua bandara di teks gateway, berurutan: [{ code, name }]. Nama diambil dari teks sebelum kodenya,
+   * misalnya "Bandara Silangit (DTB) atau Kualanamu, Medan (KNO)" memberi Silangit dan Kualanamu, Medan. */
+  function airports(d) {
+    var text = (d && d.gateway) || '', out = [], re = /\(([A-Z]{3})\)/g, m, last = 0;
+    while ((m = re.exec(text))) {
+      var name = text.slice(last, m.index).replace(/^[\s,;]*(atau|lewat|lalu|via|dan)?\s*/i, '').replace(/^Bandara\s+/i, '').replace(/[\s,]+$/, '');
+      if (out.every(function (a) { return a.code !== m[1]; })) out.push({ code: m[1], name: name || m[1] });
+      last = m.index + m[0].length;
+    }
+    return out;
+  }
+
+  /* Harga tiket untuk rencana. target: objek destinasi (memakai bandara alternatif bila bandara utama
+   * belum punya harga) atau satu kode bandara. Hasil: { kind, fare, list, data, code, alt, main }. */
+  function quote(target, t) {
+    var list0 = typeof target === 'string' ? (target ? [{ code: target, name: target }] : []) : airports(target);
+    if (!list0.length) return Promise.resolve({ kind: 'nocode' });
+    var main = list0[0];
+    if (sameCity(t.from, main.code)) return Promise.resolve({ kind: 'same' });
     if (PRICE_ORIGINS.indexOf(t.from) === -1) return Promise.resolve({ kind: 'no-origin' });
     return loadPrices(t.from).then(function (data) {
-      var list = priceMonths(data.routes && data.routes[code], t.today);
-      if (!list.length) return { kind: 'empty', data: data, list: list };
-      var fare = fareFor(list, t.depart);
-      return { kind: fare ? 'ok' : 'missing', fare: fare, list: list, data: data };
+      var base = pickRoute(data, list0, t.from, t.today);
+      if (!base.list.length) { base.kind = 'empty'; return base; }
+      base.fare = fareFor(base.list, t.depart);
+      base.kind = base.fare ? 'ok' : 'missing';
+      return base;
     }, function () { return { kind: 'error' }; });
+  }
+  /* Daftar harga per bulan ke bandara utama, atau ke bandara alternatif pertama yang punya data. */
+  function pickRoute(data, list0, from, today) {
+    var main = list0[0], use = main, list = [];
+    for (var i = 0; i < list0.length; i++) {
+      if (sameCity(from, list0[i].code)) continue;
+      list = priceMonths(data.routes && data.routes[list0[i].code], today);
+      if (list.length) { use = list0[i]; break; }
+    }
+    return { data: data, list: list, code: list.length ? use.code : main.code, alt: list.length && use.code !== main.code ? use : null, main: main };
+  }
+
+  /* Perkiraan total per orang untuk kartu beranda: biaya di tujuan selama days hari ditambah tiket
+   * pulang pergi termurah yang tercatat. data boleh null (harga belum dimuat atau kota asal tanpa data).
+   * Hasil: { total, local, flight, status } dengan status 'ok', 'same' (tanpa tiket), atau 'none'. */
+  function estimate(d, style, days, data, from, today) {
+    var local = breakdown(d.cost[style.id], style.split, days, 1, null).total;
+    var list0 = airports(d);
+    if (!list0.length || sameCity(from, list0[0].code)) return { total: local, local: local, flight: 0, status: 'same' };
+    if (!data) return { total: local, local: local, flight: null, status: 'none' };
+    var r = pickRoute(data, list0, from, today);
+    var cheap = r.list.filter(function (f) { return f.cheapest; })[0];
+    if (!cheap) return { total: local, local: local, flight: null, status: 'none' };
+    var flight = Math.round(cheap.price / 1000) * 1000;
+    return { total: local + flight, local: local, flight: flight, status: 'ok', fare: cheap, alt: r.alt };
+  }
+
+  /* Kalimat penjelasan bila harga memakai bandara alternatif. */
+  function altNote(q) {
+    return q && q.alt ? 'Belum ada harga ke ' + q.main.name + ' (' + q.main.code + '). Harga ini ke ' + q.alt.name + ' (' + q.alt.code +
+      '), lalu lanjut lewat darat, kapal, atau penerbangan lanjutan seperti di bagian Cara ke sana. Biaya lanjutan itu belum termasuk.' : '';
   }
   function airlineName(data, c) { return (data && data.airlines && data.airlines[c]) || c || 'Beberapa maskapai'; }
   function priceOriginNames() {
@@ -379,7 +427,7 @@
       if (!box) return;
       var mine = ++seq;
       box.innerHTML = '<p class="harga-empty" data-kind="loading">Memuat harga termurah…</p>';
-      quote(code, t).then(function (q) {
+      quote(d, t).then(function (q) {
         if (mine !== seq) return;
         if (q.kind === 'no-origin') { box.innerHTML = '<p class="harga-empty">Harga tiket baru tersedia dari ' + priceOriginNames() + '. Dari kota ini, bandingkan harga lewat pencarian di bawah.</p>'; return; }
         if (q.kind === 'error') { box.innerHTML = '<p class="harga-empty">Harga gagal dimuat. Muat ulang halaman, atau bandingkan lewat pencarian di bawah.</p>'; return; }
@@ -388,14 +436,15 @@
         var shown = q.fare || list.filter(function (f) { return f.cheapest; })[0];
         var tripDays = nights(shown.depart, shown.ret) + 1;
         var canUse = tripDays >= 1 && tripDays <= 21 && !(shown.depart === t.depart && tripDays === t.days);
-        var gf = flightLinks({ from: t.from, to: code, depart: shown.depart, ret: shown.ret, people: t.people })[0].links[0].url;
+        var gf = flightLinks({ from: t.from, to: q.code, depart: shown.depart, ret: shown.ret, people: t.people })[0].links[0].url;
         var max = Math.max.apply(null, list.map(function (f) { return f.price; }));
         var min = Math.min.apply(null, list.map(function (f) { return f.price; }));
         box.innerHTML =
           '<div class="harga-card" tabindex="-1">' +
             '<p class="harga-label">' + (q.fare ? 'Termurah di ' + monthLabel(shown.month, true) : 'Belum ada harga untuk ' + monthLabel(chosen, true) + '. Termurah yang tercatat') + '</p>' +
             '<p class="harga-price">' + App.rupiah(shown.price) + '<span>per orang, pulang pergi</span></p>' +
-            '<p class="harga-meta">' + rangeLabel(shown.depart, shown.ret) + ' (' + tripDays + ' hari) · ' + esc(fareSummary(shown, q.data)) + '</p>' +
+            (q.alt ? '<p class="harga-alt">' + esc(altNote(q)) + '</p>' : '') +
+            '<p class="harga-meta">' + (q.alt ? q.alt.code + ' · ' : '') + rangeLabel(shown.depart, shown.ret) + ' (' + tripDays + ' hari) · ' + esc(fareSummary(shown, q.data)) + '</p>' +
             '<ul class="harga-notes' + (shown.kind === 2 ? ' is-warn' : '') + '">' + fareNotes(shown, q.data).map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' +
             (t.people > 1 ? '<p class="harga-meta">Sekitar ' + App.rupiah(shown.price * t.people) + ' untuk ' + t.people + ' orang</p>' : '') +
             '<div class="harga-actions">' +
@@ -433,7 +482,7 @@
 
   global.Pesan = {
     ORIGINS: ORIGINS, PRICE_ORIGINS: PRICE_ORIGINS, section: section, mount: mount,
-    HUBS: HUBS, fareSummary: fareSummary, fareNotes: fareNotes, hoursLabel: hoursLabel,
+    HUBS: HUBS, airports: airports, pickRoute: pickRoute, estimate: estimate, altNote: altNote, fareSummary: fareSummary, fareNotes: fareNotes, hoursLabel: hoursLabel,
     createTrip: createTrip, breakdown: breakdown, planItinerary: planItinerary, mealSplit: mealSplit, quote: quote, airlineName: airlineName,
     priceOriginNames: priceOriginNames, originOptions: originOptions, transfersLabel: transfersLabel,
     flightLinks: flightLinks, stayLinks: stayLinks, loadPrices: loadPrices,
