@@ -175,3 +175,37 @@ test('harga tiket: kota asal sama atau tanpa data harga dikenali tanpa memuat be
   assert.strictEqual((await P.quote('', t)).kind, 'nocode');
   assert.strictEqual((await P.quote('DPS', { ...t, from: 'SOC' })).kind, 'no-origin');
 });
+
+test('rencana harian dipendekkan dengan tetap menyimpan hari tiba dan pulang', () => {
+  const it = ['Tiba', 'A', 'B', 'C', 'Kembali ke bandara'];
+  const r = P.planItinerary(it, [], 3);
+  assert.deepStrictEqual(r.plan.map((p) => p.text), ['Tiba', 'A', 'Kembali ke bandara']);
+  assert.deepStrictEqual(r.skipped, ['B', 'C']);
+  assert.deepStrictEqual(P.planItinerary(it, [], 1).plan.map((p) => p.text), ['Tiba']);
+  assert.deepStrictEqual(P.planItinerary(it, [], 5).skipped, []);
+});
+
+test('rencana harian diperpanjang dengan tempat unggulan sebelum hari pulang', () => {
+  const it = ['Tiba', 'A', 'Pulang'];
+  const hl = [{ title: 'Pantai', text: 'Pasir putih.' }];
+  const r = P.planItinerary(it, hl, 5);
+  assert.strictEqual(r.plan.length, 5);
+  assert.strictEqual(r.plan[4].text, 'Pulang');
+  assert.ok(r.plan[2].extra && r.plan[2].text.includes('Pantai'));
+  assert.ok(r.plan[3].extra && /santai/i.test(r.plan[3].text));
+});
+
+test('rencana tanpa hari pulang dipotong dari belakang', () => {
+  const r = P.planItinerary(['Tiba', 'A', 'Lanjut ke kota lain'], [], 2);
+  assert.deepStrictEqual(r.plan.map((p) => p.text), ['Tiba', 'A']);
+  assert.deepStrictEqual(r.skipped, ['Lanjut ke kota lain']);
+});
+
+test('setiap gaya punya keterangan untuk tiap pos biaya', () => {
+  STYLES.forEach((s) => ['stay', 'food', 'transport', 'activity'].forEach((k) => assert.ok(s.items && s.items[k], s.id + '.' + k)));
+});
+
+test('biaya makan terbagi ke tiga waktu makan', () => {
+  const m = P.mealSplit(200000);
+  assert.strictEqual(m.breakfast + m.lunch + m.dinner, 200000);
+});
