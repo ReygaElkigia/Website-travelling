@@ -1133,6 +1133,163 @@
       ],
       photo: { path: 'c/c7/ISS021-E-17726_-_View_of_Aitutaki%2C_Cook_Islands.jpg', w: 4288, by: 'NASA, Stasiun Antariksa Internasional', license: 'Domain publik' },
       scene: { type: 'lagun', palette: ['#8fd3ee', '#e2f6f6', '#fff6da', '#3f7a52', '#45c3c9', '#f6eed8', '#1fb0c8'], sun: [80, 52] }
+    },
+    {
+      id: 'adelaide-barossa',
+      name: 'Adelaide & Lembah Barossa',
+      place: 'South Australia, Australia',
+      country: 'Australia',
+      region: 'australia',
+      coords: [-34.9285, 138.6007],
+      categories: ['kota', 'budaya'],
+      tagline: 'Kota taman yang tertata, pasar sentral, dan lembah kebun anggur satu jam ke utara.',
+      summary: 'Adelaide adalah ibu kota South Australia yang dirancang dengan jalan berpola kisi dan dikelilingi taman kota. Museum, galeri, dan kebun raya berjajar di North Terrace, trem menuju pantai Glenelg, dan sekitar satu jam ke utara, Lembah Barossa yang dibuka pendatang Jerman pada abad ke-19 dikenal dengan kebun anggur, toko hasil pertanian, dan pasar petani.',
+      bestTime: 'Maret–Mei, September–November',
+      bestTimeNote: 'Musim gugur dan semi yang hangat; Maret–April musim panen anggur di Barossa. Desember–Februari bisa sangat panas dengan gelombang panas di atas 40°C; Februari–Maret kota ramai oleh Adelaide Fringe.',
+      days: [3, 4],
+      gateway: 'Bandara Adelaide, Adelaide (ADL)',
+      access: 'Bandara hanya sekitar 7 km dari pusat kota, sekitar 20 menit dengan bus atau taksi. Trem ke Glenelg sekitar 30 menit. Barossa sekitar 1–1,5 jam dengan mobil; angkutan umum terbatas, jadi ikut tur harian atau sewa mobil.',
+      visa: AUS,
+      currency: 'Dolar Australia (AUD)',
+      flight: 'Transit, total sekitar 9–12 jam',
+      cost: { hemat: 1600000, sedang: 3200000, nyaman: 7500000 },
+      highlights: [
+        { title: 'Adelaide Central Market', text: 'Pasar beratap dengan lebih dari 70 lapak sayur, roti, keju, dan makanan dari berbagai negara.' },
+        { title: 'North Terrace dan Kebun Raya', text: 'Galeri Seni South Australia, Museum South Australia dengan koleksi budaya Aborigin, dan Kebun Raya Adelaide yang gratis.' },
+        { title: 'Glenelg', text: 'Pantai kota di ujung jalur trem, dengan dermaga panjang dan Jetty Road yang penuh kafe.' },
+        { title: 'Lembah Barossa', text: 'Titik pandang Mengler Hill, toko pertanian Maggie Beer’s Farm Shop, pasar petani Sabtu pagi, dan kebun anggur berumur lebih dari seabad.' }
+      ],
+      itinerary: [
+        'Tiba, Adelaide Central Market, sore di North Terrace dan Kebun Raya.',
+        'Trem ke Glenelg, sore ke desa Jerman Hahndorf di Adelaide Hills.',
+        'Seharian di Lembah Barossa: Mengler Hill, toko pertanian, dan desa Tanunda.',
+        'Pagi di tepi Sungai Torrens, lalu pulang.'
+      ],
+      tips: [
+        'Naik trem di pusat kota dan sepanjang North Terrace gratis.',
+        'Kalau ikut mencicipi di kilang anggur Barossa, pilih tur dengan sopir; aturan alkohol untuk pengemudi di Australia ketat.',
+        'Pasar Petani Barossa hanya buka Sabtu pagi; atur hari kunjunganmu.'
+      ],
+      photo: { path: '9/9b/Adelaide_skyline%2C_December_2022_b.jpg', w: 2048, by: 'Ardash Muradian', license: 'CC BY-SA 2.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/' },
+      scene: { type: 'toskana', palette: ['#a9c4e2', '#e9eef4', '#fff2dc', '#c8b08a', '#a88a5a', '#6a8a4a', '#d9b48a'], sun: [300, 64], village: false }
+    },
+    {
+      id: 'byron-bay',
+      name: 'Byron Bay',
+      place: 'New South Wales, Australia',
+      country: 'Australia',
+      region: 'australia',
+      coords: [-28.6474, 153.6020],
+      categories: ['pantai', 'laut'],
+      tagline: 'Mercusuar di titik paling timur Australia dan ombak yang ramah peselancar.',
+      summary: 'Byron Bay adalah kota pantai di ujung utara New South Wales, tempat Cape Byron menjadi titik paling timur daratan Australia. Pantai-pantainya cocok untuk belajar selancar, lumba-lumba sering terlihat dari tebing, dan antara Juni dan November paus bungkuk melintas di lepas pantai. Di belakangnya, perbukitan hijau menyimpan desa-desa kecil dan air terjun di hutan hujan.',
+      bestTime: 'September–November, Maret–Mei',
+      bestTimeNote: 'Hangat dan tidak terlalu ramai. Juni–November musim paus. Desember–Januari musim liburan sekolah: penginapan sangat mahal dan cepat penuh.',
+      days: [3, 4],
+      gateway: 'Bandara Ballina Byron, Ballina (BNK) atau Bandara Gold Coast, Gold Coast (OOL)',
+      access: 'Dari Ballina ke Byron Bay sekitar 30 menit, dari Gold Coast sekitar 50–60 menit dengan shuttle atau mobil sewaan. Pusat kota dan pantai utama bisa dijelajahi dengan berjalan kaki atau sepeda; ke perbukitan perlu mobil.',
+      visa: AUS,
+      currency: 'Dolar Australia (AUD)',
+      flight: 'Transit (mis. lewat Sydney, Bali, atau Brisbane), total sekitar 9–12 jam',
+      cost: { hemat: 1800000, sedang: 3600000, nyaman: 8500000 },
+      highlights: [
+        { title: 'Cape Byron Walking Track', text: 'Jalur melingkar sekitar 3,7 km lewat hutan pesisir dan tebing ke Mercusuar Cape Byron dan titik paling timur Australia.' },
+        { title: 'The Pass dan Main Beach', text: 'Ombak panjang yang ramah untuk belajar selancar, dan pantai utama yang dijaga petugas.' },
+        { title: 'Julian Rocks', text: 'Cagar laut di lepas pantai untuk snorkeling dan menyelam, sering bertemu penyu dan pari; bisa dicapai dengan tur kayak bersama lumba-lumba.' },
+        { title: 'Perbukitan Byron', text: 'Desa Bangalow dengan pasar dan kafe, serta Air Terjun Minyon di Taman Nasional Nightcap.' }
+      ],
+      itinerary: [
+        'Tiba, sore di Main Beach, senja dari bukit di The Pass.',
+        'Subuh di Cape Byron Walking Track, siang kayak atau snorkeling di Julian Rocks.',
+        'Perbukitan: Bangalow, Air Terjun Minyon, dan pemandangan dari Pantai Broken Head.',
+        'Pelajaran selancar pagi, lalu pulang.'
+      ],
+      tips: [
+        'Matahari terbit di Cape Byron adalah salah satu yang pertama di daratan Australia; parkir di mercusuar berbayar dan cepat penuh, jadi berjalan kaki dari kota.',
+        'Berenang hanya di antara bendera merah-kuning yang dijaga penjaga pantai.',
+        'Pesan penginapan jauh hari untuk akhir pekan panjang, liburan sekolah, dan musim festival.'
+      ],
+      photo: { path: '6/6d/Byron_Bay_Lighthouse%2C_Beach_and_Hinterland_in_the_Northern_Rivers%2C_NSW%2C_Australia.jpg', w: 5472, by: 'Kpravin2', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'pantai', palette: ['#8ec5e8', '#e0f0f6', '#fff3d8', '#e8d8b0', '#6f8a5a', '#3f5a42', '#2f8fc4'], sun: [80, 56], palms: false }
+    },
+    {
+      id: 'christchurch-kaikoura',
+      name: 'Christchurch & Kaikōura',
+      place: 'Canterbury, Selandia Baru',
+      country: 'Selandia Baru',
+      region: 'selandia-baru',
+      coords: [-43.5321, 172.6362],
+      categories: ['kota', 'satwa', 'laut'],
+      tagline: 'Kota taman yang bangkit setelah gempa dan paus sperma di depan pegunungan bersalju.',
+      summary: 'Christchurch adalah kota terbesar di Pulau Selatan, dibangun ulang setelah gempa 2011 dengan taman luas, Sungai Avon, dan bangunan baru di antara gedung batu lama. Dua setengah jam ke utara, Kaikōura terletak di antara pegunungan bersalju dan palung laut dalam yang menjadi tempat makan paus sperma sepanjang tahun, serta lumba-lumba, anjing laut berbulu, dan albatros.',
+      bestTime: 'Desember–Maret',
+      bestTimeNote: 'Musim panas yang paling hangat dan cerah. Paus sperma bisa dilihat sepanjang tahun, tetapi laut lebih tenang di musim panas; Juni–Agustus dingin dan tur laut lebih sering dibatalkan.',
+      days: [3, 4],
+      gateway: 'Bandara Christchurch, Christchurch (CHC)',
+      access: 'Bandara sekitar 20 menit dari pusat kota dengan bus atau taksi. Ke Kaikōura sekitar 2,5 jam (180 km) dengan mobil lewat jalan pesisir, atau kereta wisata Coastal Pacific sekitar 3 jam (hanya beroperasi musiman).',
+      visa: NZ,
+      currency: 'Dolar Selandia Baru (NZD)',
+      flight: 'Transit, total sekitar 13–16 jam',
+      cost: { hemat: 1600000, sedang: 3200000, nyaman: 7500000 },
+      highlights: [
+        { title: 'Kebun Raya dan Sungai Avon', text: 'Kebun raya luas di tepi sungai, bisa dijelajahi dengan perahu punting yang didayung dengan galah.' },
+        { title: 'Katedral Kardus dan trem kota', text: 'Gereja sementara dari tabung karton rancangan Shigeru Ban, dan trem warisan yang berkeliling pusat kota.' },
+        { title: 'Melihat paus di Kaikōura', text: 'Kapal tur ke Palung Kaikōura untuk melihat paus sperma muncul dan menyelam; bisa juga dari pesawat kecil.' },
+        { title: 'Kaikōura Peninsula Walkway', text: 'Jalur tebing dan pantai dengan koloni anjing laut berbulu di Point Kean.' }
+      ],
+      itinerary: [
+        'Tiba, Kebun Raya, punting di Sungai Avon, sore naik trem dan ke Katedral Kardus.',
+        'Seharian ke Akaroa di Semenanjung Banks, kapal untuk melihat lumba-lumba Hector.',
+        'Berkendara ke Kaikōura, sore di Peninsula Walkway dan koloni anjing laut.',
+        'Tur paus pagi hari, lalu kembali ke Christchurch dan pulang.'
+      ],
+      tips: [
+        'Tur paus sering batal saat laut berombak; jadwalkan di hari pertama di Kaikōura supaya ada cadangan.',
+        'Minum obat antimabuk sebelum naik kapal; laut di atas palung bisa bergelombang.',
+        'Jaga jarak sedikitnya 10 meter dari anjing laut dan jangan berdiri di antara mereka dan laut.'
+      ],
+      photo: { path: 'f/f3/Kaik%C5%8Dura_seen_from_Kaik%C5%8Dura_Peninsula.jpg', w: 5148, by: 'Clilly4', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'laut', palette: ['#8fc6e6', '#e2f0f4', '#fff6da', '#c9d2d8', '#5f7a6a', '#1f5a7a', '#2f8fb0'], sun: [80, 46] }
+    },
+    {
+      id: 'wanaka-franz-josef',
+      name: 'Wanaka & Franz Josef',
+      place: 'Pulau Selatan, Selandia Baru',
+      country: 'Selandia Baru',
+      region: 'selandia-baru',
+      coords: [-44.6943, 169.1417],
+      categories: ['danau', 'gunung'],
+      tagline: 'Pohon di tengah danau, jalan gunung Haast Pass, dan gletser di hutan hujan.',
+      summary: 'Wanaka adalah kota danau yang lebih tenang dari Queenstown, dikelilingi pegunungan dan jalur pendakian seperti Roys Peak. Dari sana, jalan Haast Pass menembus Pegunungan Alpen Selatan ke Pesisir Barat, tempat Gletser Franz Josef turun dari gunung hingga dekat hutan hujan beriklim sedang, dan danau-danau kecil memantulkan Aoraki/Mount Cook di pagi yang tenang.',
+      bestTime: 'Desember–April',
+      bestTimeNote: 'Musim panas dan awal gugur dengan hari panjang untuk berkendara dan mendaki. Pesisir Barat hujan sepanjang tahun, jadi siapkan hari cadangan. Juni–Agustus musim ski di Cardrona dan Treble Cone; jalan bisa bersalju.',
+      days: [4, 5],
+      gateway: 'Bandara Queenstown, Queenstown (ZQN)',
+      access: 'Dari Queenstown ke Wanaka sekitar 1 jam lewat Crown Range. Wanaka ke Franz Josef sekitar 3,5–4 jam lewat Haast Pass. Dari Franz Josef, bisa lanjut ke Christchurch sekitar 5,5 jam lewat Arthur’s Pass. Sewa mobil; bus antarkota ada tetapi jarang.',
+      visa: NZ,
+      currency: 'Dolar Selandia Baru (NZD)',
+      flight: 'Transit, total sekitar 13–17 jam',
+      cost: { hemat: 1800000, sedang: 3600000, nyaman: 8500000 },
+      highlights: [
+        { title: 'Pohon Wanaka', text: 'Pohon dedalu yang tumbuh di air di tepi Danau Wanaka, paling indah saat subuh dengan pegunungan di belakangnya.' },
+        { title: 'Roys Peak', text: 'Pendakian sekitar 16 km pulang-pergi ke punggung bukit di atas danau; jalur ditutup sekitar Oktober–November untuk musim beranak domba.' },
+        { title: 'Haast Pass dan Blue Pools', text: 'Jalan gunung lewat hutan beech, dengan kolam sungai biru jernih dan air terjun di sepanjang jalan.' },
+        { title: 'Gletser Franz Josef dan Danau Matheson', text: 'Jalan kaki ke titik pandang gletser atau heli-hike ke atas es, dan danau cermin yang memantulkan Aoraki di dekat Fox Glacier.' }
+      ],
+      itinerary: [
+        'Tiba di Queenstown, berkendara lewat Crown Range ke Wanaka, senja di Pohon Wanaka.',
+        'Mendaki Roys Peak, sore santai di tepi danau atau ke Puzzling World.',
+        'Haast Pass: Blue Pools, Thunder Creek Falls, dan pantai Haast, lalu ke Franz Josef.',
+        'Jalan kaki atau heli-hike ke Gletser Franz Josef, senja di Danau Matheson.',
+        'Lanjut ke Christchurch lewat Arthur’s Pass atau kembali ke Queenstown, lalu pulang.'
+      ],
+      tips: [
+        'Penerbangan helikopter ke gletser sangat bergantung cuaca; menginap dua malam di Franz Josef menambah peluang terbang.',
+        'Isi bensin penuh sebelum Haast Pass; pom bensin jarang di sepanjang Pesisir Barat.',
+        'Bawa obat nyamuk; sandfly sangat banyak di Pesisir Barat.'
+      ],
+      photo: { path: 'a/a9/W%C4%81naka%2C_Part_I_-_Wanaka9347.jpg', w: 5110, by: 'lumoplank', license: 'CC0' },
+      scene: { type: 'alpen', palette: ['#8ec3ea', '#e1f0f8', '#fff6df', '#e9eef3', '#5f7a56', '#3a5236', '#2f8fb5'], sun: [80, 50], chalet: false }
     }
   ]);
 })(typeof module !== 'undefined' && module.exports ? require('../data.js') : this.TRAVEL);

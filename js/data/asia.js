@@ -1632,6 +1632,943 @@
       ],
       photo: { path: '9/9c/Abu_dhabi_skylines_2014.jpg', w: 5726, by: 'Wadiia', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
       scene: { type: 'skyline', palette: ['#f3c08e', '#fde6c8', '#fff3da', '#e9e2d6', '#8a7f74', '#4e4842', '#4b8fb0'], sun: [320, 80], landmark: 'masjid', water: true }
+    },
+    {
+      id: 'udaipur-jodhpur',
+      name: 'Udaipur & Jodhpur',
+      place: 'Rajasthan, India',
+      country: 'India',
+      region: 'asia-selatan',
+      coords: [24.5764, 73.6835],
+      categories: ['budaya', 'kota', 'danau'],
+      tagline: 'Istana putih di tepi danau dan kota biru di bawah benteng raksasa.',
+      summary: 'Udaipur dibangun di sekeliling Danau Pichola, dengan City Palace yang memanjang di tepi air dan istana-istana kecil di tengah danau. Sekitar lima jam ke utara, Jodhpur dinaungi Benteng Mehrangarh di atas tebing, dan rumah-rumah bercat biru di kota tuanya terlihat jelas dari tembok benteng. Di antara keduanya ada kuil Jain Ranakpur yang dipahat dari marmer.',
+      bestTime: 'Oktober–Maret',
+      bestTimeNote: 'Sejuk dan kering. April–Juni sangat panas, sering di atas 40°C; Juli–September musim hujan, meski danau Udaipur justru paling penuh setelahnya.',
+      days: [4, 5],
+      gateway: 'Bandara Maharana Pratap, Udaipur (UDR) atau Bandara Jodhpur, Jodhpur (JDH)',
+      access: 'Bandara Udaipur sekitar 22 km dari kota tua, kira-kira 40 menit dengan taksi. Udaipur–Jodhpur sekitar 5–6 jam dengan mobil lewat Ranakpur; banyak pelancong menyewa mobil dan sopir untuk rute ini. Di dalam kota, bajaj (auto-rickshaw) dan taksi daring paling praktis.',
+      visa: 'Perlu e-Visa India yang diajukan daring di situs resmi pemerintah India sebelum berangkat. Cek aturan terbaru.',
+      currency: 'Rupee India (INR)',
+      flight: 'Transit via Delhi atau Mumbai, total sekitar 10–13 jam',
+      cost: { hemat: 400000, sedang: 900000, nyaman: 2500000 },
+      highlights: [
+        { title: 'City Palace dan Danau Pichola', text: 'Kompleks istana terbesar di Rajasthan, lalu naik perahu ke Jag Mandir saat senja.' },
+        { title: 'Benteng Mehrangarh', text: 'Benteng di atas tebing setinggi sekitar 120 meter, dengan museum dan pemandangan Kota Biru.' },
+        { title: 'Kuil Ranakpur', text: 'Kuil Jain abad ke-15 dengan lebih dari seribu pilar marmer yang ukirannya tidak ada yang sama.' },
+        { title: 'Kota tua Jodhpur', text: 'Lorong rumah biru, Menara Jam dan Pasar Sardar, serta makam marmer Jaswant Thada.' }
+      ],
+      itinerary: [
+        'Tiba di Udaipur, senja di Ambrai Ghat menghadap City Palace.',
+        'City Palace, perahu di Danau Pichola, malam menonton tari di Bagore Ki Haveli.',
+        'Perjalanan ke Jodhpur, singgah di Kuil Ranakpur.',
+        'Benteng Mehrangarh pagi, Jaswant Thada, sore di Menara Jam dan Pasar Sardar.',
+        'Istana Umaid Bhawan, lalu terbang pulang dari Jodhpur.'
+      ],
+      tips: [
+        'Kuil Ranakpur dibuka untuk wisatawan non-Jain mulai siang; barang dari kulit dilarang dibawa masuk.',
+        'Senja dari atap kafe atau hotel di tepi Danau Pichola sering lebih bagus daripada dari dek perahu.',
+        'Sepakati tarif bajaj sebelum naik, atau pakai aplikasi taksi daring yang beroperasi di kedua kota.'
+      ],
+      photo: { path: 'd/d9/City_of_lakes.jpeg', w: 5152, by: 'Meenal2107', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/' },
+      scene: { type: 'danau', palette: ['#f2c08e', '#fbe4c6', '#fff4dc', '#e9dcc8', '#b8a088', '#6f5a48', '#5f9ab0'], sun: [290, 75] }
+    },
+    {
+      id: 'mumbai',
+      name: 'Mumbai',
+      place: 'Maharashtra, India',
+      country: 'India',
+      region: 'asia-selatan',
+      coords: [18.9220, 72.8347],
+      categories: ['kota', 'budaya'],
+      tagline: 'Gedung kolonial, pesisir Laut Arab, dan kota yang tak pernah berhenti bergerak.',
+      summary: 'Mumbai adalah kota terbesar dan pusat keuangan India, sekaligus rumah industri film Bollywood. Di Mumbai selatan berdiri bangunan Gothik Victoria seperti stasiun Chhatrapati Shivaji Maharaj Terminus, sementara Marine Drive melengkung di sepanjang teluk. Sekitar satu jam dengan feri, Gua Elephanta menyimpan pahatan Siwa dari sekitar abad ke-6.',
+      bestTime: 'November–Februari',
+      bestTimeNote: 'Paling kering dan tidak terlalu panas. Juni–September musim monsun dengan hujan sangat deras dan banjir; Maret–Mei panas dan lembap.',
+      days: [2, 3],
+      gateway: 'Bandara Chhatrapati Shivaji Maharaj, Mumbai (BOM)',
+      access: 'Dari bandara ke Colaba atau Fort sekitar 1–1,5 jam dengan taksi, tergantung macet. Metro Jalur 3 (Aqua Line) menghubungkan bandara dengan Mumbai selatan di bawah tanah. Kereta komuter murah tetapi sangat padat pada jam sibuk; taksi daring dan taksi hitam-kuning tersedia di mana-mana.',
+      visa: 'Perlu e-Visa India yang diajukan daring di situs resmi pemerintah India sebelum berangkat. Cek aturan terbaru.',
+      currency: 'Rupee India (INR)',
+      flight: 'Sekitar 6,5 jam penerbangan langsung, atau transit via Kuala Lumpur atau Singapura',
+      cost: { hemat: 500000, sedang: 1100000, nyaman: 3000000 },
+      highlights: [
+        { title: 'Gateway of India dan Colaba', text: 'Gapura batu di tepi pelabuhan, Hotel Taj Mahal Palace, dan pasar di Colaba Causeway.' },
+        { title: 'Chhatrapati Shivaji Maharaj Terminus', text: 'Stasiun bergaya Gothik Victoria yang menjadi warisan dunia UNESCO dan masih melayani jutaan penumpang.' },
+        { title: 'Gua Elephanta', text: 'Kuil gua di sebuah pulau dengan patung Siwa berkepala tiga, dicapai dengan feri dari Gateway of India.' },
+        { title: 'Marine Drive dan Haji Ali', text: 'Jalan tepi laut yang ramai saat senja, dan masjid di pulau kecil yang dicapai lewat jalan setapak di atas laut.' }
+      ],
+      itinerary: [
+        'Tiba, sore di Gateway of India dan Colaba, senja di Marine Drive.',
+        'Feri ke Gua Elephanta pagi, sore ke CSMT, Pasar Crawford, dan kawasan Fort.',
+        'Masjid Haji Ali, Dhobi Ghat, dan Bandra, lalu pulang.'
+      ],
+      tips: [
+        'Gua Elephanta tutup setiap Senin; berangkat dengan feri pagi untuk menghindari panas dan keramaian.',
+        'Hindari kereta komuter pada jam berangkat dan pulang kerja; ada gerbong khusus perempuan bila perlu.',
+        'Cicipi vada pav dan pav bhaji di Chowpatty, atau Jalan Mohammed Ali saat Ramadan untuk kuliner malam.'
+      ],
+      photo: { path: 'c/ca/Entry_to_India-_The_gateway_of_India.jpg', w: 4320, by: 'Satyabrata Nanda', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'skyline', palette: ['#f2b98e', '#fce2c6', '#fff3da', '#c9b8a6', '#7a6a5e', '#4a3e36', '#4f8fa8'], sun: [300, 75], water: true }
+    },
+    {
+      id: 'darjeeling-sikkim',
+      name: 'Darjeeling & Sikkim',
+      place: 'Benggala Barat & Sikkim, India',
+      country: 'India',
+      region: 'asia-selatan',
+      coords: [27.0410, 88.2663],
+      categories: ['gunung', 'budaya'],
+      tagline: 'Kebun teh di lereng Himalaya dan matahari terbit di Kangchenjunga.',
+      summary: 'Darjeeling adalah kota bukit di ketinggian sekitar 2.000 meter yang terkenal dengan tehnya dan kereta uap mungil warisan UNESCO. Saat cerah, Kangchenjunga, gunung tertinggi ketiga di dunia, terlihat jelas dari kota. Beberapa jam ke timur laut, Gangtok di Sikkim menjadi pangkalan ke biara-biara Buddha Tibet dan danau di ketinggian.',
+      bestTime: 'Oktober–November, Maret–Mei',
+      bestTimeNote: 'Oktober–November langit paling jernih untuk melihat gunung; Maret–Mei hangat dengan bunga rhododendron. Juni–September musim hujan dengan kabut dan longsor.',
+      days: [5, 6],
+      gateway: 'Bandara Bagdogra, Siliguri (IXB)',
+      access: 'Dari Bagdogra ke Darjeeling sekitar 3 jam dengan taksi atau jip bersama lewat jalan berkelok. Darjeeling–Gangtok sekitar 4 jam, dan Bagdogra–Gangtok sekitar 4–5 jam. Untuk berkeliling Sikkim, sewa mobil dengan sopir dari Gangtok.',
+      visa: 'Perlu e-Visa India yang diajukan daring sebelum berangkat. Untuk masuk Sikkim, wisatawan asing juga butuh Restricted Area Permit yang gratis dan bisa diurus daring atau di pos perbatasan Rangpo; Danau Tsomgo dan Sikkim utara perlu izin tambahan lewat agen terdaftar. Cek aturan terbaru.',
+      currency: 'Rupee India (INR)',
+      flight: 'Transit via Kolkata atau Delhi, total sekitar 9–12 jam',
+      cost: { hemat: 350000, sedang: 800000, nyaman: 2000000 },
+      highlights: [
+        { title: 'Tiger Hill', text: 'Bukit di atas Darjeeling untuk melihat cahaya pagi pertama menyentuh puncak Kangchenjunga.' },
+        { title: 'Kereta Darjeeling Himalaya', text: 'Kereta uap mungil warisan UNESCO; perjalanan pendek ke Ghum melewati putaran Batasia.' },
+        { title: 'Kebun teh', text: 'Tur pabrik dan cicip teh di Happy Valley atau perkebunan lain di sekitar kota.' },
+        { title: 'Gangtok dan Danau Tsomgo', text: 'Jalan MG Marg, Biara Rumtek, dan danau glasial di ketinggian sekitar 3.750 meter.' }
+      ],
+      itinerary: [
+        'Tiba di Bagdogra, perjalanan ke Darjeeling.',
+        'Matahari terbit di Tiger Hill, Biara Ghum, kereta uap ke Batasia Loop.',
+        'Kebun teh Happy Valley, Himalayan Mountaineering Institute, sore di Chowrasta.',
+        'Perjalanan ke Gangtok, malam di MG Marg.',
+        'Danau Tsomgo pagi, sore ke Biara Rumtek.',
+        'Kembali ke Bagdogra dan pulang.'
+      ],
+      tips: [
+        'Bawa paspor dan beberapa pasfoto untuk izin Sikkim; simpan salinannya karena diperiksa di beberapa pos.',
+        'Tiket kereta uap Darjeeling cepat habis di musim ramai; pesan daring jauh hari.',
+        'Malam di Darjeeling dan Gangtok dingin hampir sepanjang tahun; bawa jaket hangat.'
+      ],
+      photo: { path: '9/95/Darjeeling%2C_West_Bengal%2C_India.jpg', w: 3648, by: 'Debapriya Hore', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'himalaya', palette: ['#8ebde6', '#dcecf6', '#fff6df', '#e9eef4', '#6f9a6a', '#3f6a44', '#6fa0b8'], sun: [80, 55] }
+    },
+    {
+      id: 'rishikesh',
+      name: 'Rishikesh & Haridwar',
+      place: 'Uttarakhand, India',
+      country: 'India',
+      region: 'asia-selatan',
+      coords: [30.0869, 78.2676],
+      categories: ['budaya', 'gunung'],
+      tagline: 'Ashram yoga dan upacara api di tepi Gangga yang masih jernih.',
+      summary: 'Di Rishikesh, Sungai Gangga keluar dari kaki Himalaya dan airnya masih hijau jernih. Kota ini dikenal sebagai ibu kota yoga dunia, penuh ashram dan jembatan gantung, dan menjadi terkenal setelah The Beatles belajar meditasi di sini pada 1968. Sekitar 25 km ke selatan, Haridwar adalah salah satu kota paling suci bagi umat Hindu, dengan upacara Ganga Aarti di Har Ki Pauri setiap senja.',
+      bestTime: 'September–November, Februari–April',
+      bestTimeNote: 'Cuaca nyaman dan musim arung jeram. Juli–Agustus musim hujan dengan longsor dan arung jeram ditutup; Desember–Januari dingin.',
+      days: [3, 4],
+      gateway: 'Bandara Jolly Grant, Dehradun (DED)',
+      access: 'Bandara sekitar 20 km dari Rishikesh, kira-kira 40 menit dengan taksi, dan sekitar 1 jam ke Haridwar. Alternatif dari Delhi: kereta ke Haridwar sekitar 4–5 jam. Rishikesh–Haridwar sekitar 1 jam dengan taksi atau bus.',
+      visa: 'Perlu e-Visa India yang diajukan daring di situs resmi pemerintah India sebelum berangkat. Cek aturan terbaru.',
+      currency: 'Rupee India (INR)',
+      flight: 'Transit via Delhi, total sekitar 10–13 jam',
+      cost: { hemat: 300000, sedang: 700000, nyaman: 1800000 },
+      highlights: [
+        { title: 'Ganga Aarti', text: 'Upacara lampu dan nyanyian di Parmarth Niketan, Rishikesh, dan di Har Ki Pauri, Haridwar, setiap senja.' },
+        { title: 'Ram Jhula dan Swarg Ashram', text: 'Jembatan gantung di atas Gangga dengan kuil, ashram, dan kedai di kedua sisinya.' },
+        { title: 'Ashram Beatles', text: 'Bekas ashram Maharishi Mahesh Yogi di tepi hutan, kini penuh mural dan kubah meditasi.' },
+        { title: 'Arung jeram Gangga', text: 'Rute dari Shivpuri ke Rishikesh sekitar 16 km, dengan jeram tingkat menengah.' }
+      ],
+      itinerary: [
+        'Tiba, berjalan di Ram Jhula dan Swarg Ashram, senja di Ganga Aarti Parmarth Niketan.',
+        'Kelas yoga pagi, Ashram Beatles, sore arung jeram dari Shivpuri.',
+        'Matahari terbit di Kuil Kunjapuri, siang ke Haridwar, senja di Har Ki Pauri.',
+        'Kelas yoga atau meditasi terakhir, lalu ke Dehradun dan pulang.'
+      ],
+      tips: [
+        'Rishikesh dan Haridwar adalah kota vegetarian; daging dan alkohol dilarang dijual di kawasan sucinya.',
+        'Pilih operator arung jeram berlisensi dengan pelampung dan helm; musimnya biasanya September–Juni.',
+        'Hindari Haridwar saat Kumbh Mela atau Kanwar Yatra bila tidak ingin terjebak lautan peziarah.'
+      ],
+      photo: { path: '6/63/Lakshman_Jhula_Bridge_-_Hrishikesh_-_Uttarakhand_001.jpg', w: 5184, by: 'Snehrashmi', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'danau', palette: ['#9cc4e2', '#e2eef4', '#fff4dc', '#7a9a7a', '#4f7a5a', '#2f4f3a', '#5fa8a0'], sun: [290, 70] }
+    },
+    {
+      id: 'hampi',
+      name: 'Hampi',
+      place: 'Karnataka, India',
+      country: 'India',
+      region: 'asia-selatan',
+      coords: [15.3350, 76.4600],
+      categories: ['budaya'],
+      tagline: 'Reruntuhan ibu kota kerajaan di antara bukit batu raksasa.',
+      summary: 'Hampi pernah menjadi Vijayanagara, ibu kota salah satu kerajaan Hindu terbesar di India selatan, sebelum dijarah pada 1565. Ratusan kuil, pasar, dan istananya kini tersebar di lanskap bongkahan granit kemerahan dan kebun pisang di tepi Sungai Tungabhadra. Kawasan ini menjadi warisan dunia UNESCO sejak 1986.',
+      bestTime: 'Oktober–Februari',
+      bestTimeNote: 'Sejuk dan kering, nyaman untuk bersepeda di antara reruntuhan. April–Mei sangat panas, bisa di atas 40°C.',
+      days: [2, 3],
+      gateway: 'Bandara Kempegowda, Bengaluru (BLR) atau Bandara Hubballi, Hubballi (HBX)',
+      access: 'Dari Bengaluru, kereta malam ke Hosapete sekitar 8–9 jam, lalu 13 km ke Hampi dengan bajaj atau bus. Dari Hubballi sekitar 3–3,5 jam dengan mobil. Ada juga penerbangan dari Bengaluru ke Bandara Jindal Vijaynagar, sekitar 1 jam dari Hampi.',
+      visa: 'Perlu e-Visa India yang diajukan daring di situs resmi pemerintah India sebelum berangkat. Cek aturan terbaru.',
+      currency: 'Rupee India (INR)',
+      flight: 'Transit via Kuala Lumpur atau Singapura ke Bengaluru, total sekitar 8–10 jam',
+      cost: { hemat: 300000, sedang: 650000, nyaman: 1600000 },
+      highlights: [
+        { title: 'Kuil Virupaksha', text: 'Kuil yang masih aktif dengan gopuram setinggi sekitar 50 meter di ujung Pasar Hampi.' },
+        { title: 'Kuil Vittala', text: 'Kereta batu yang ikonik dan aula dengan pilar-pilar yang berbunyi bila diketuk.' },
+        { title: 'Royal Enclosure', text: 'Lotus Mahal, kandang gajah, kolam bertingkat, dan panggung Mahanavami Dibba.' },
+        { title: 'Bukit Matanga dan Hemakuta', text: 'Matahari terbit dan terbenam di atas lautan batu dan kuil.' }
+      ],
+      itinerary: [
+        'Tiba di Hosapete, ke Hampi, Kuil Virupaksha dan senja di Bukit Hemakuta.',
+        'Matahari terbit di Bukit Matanga, Kuil Vittala, siang ke Royal Enclosure dan Lotus Mahal.',
+        'Perahu coracle di Tungabhadra, Bukit Anjanadri, lalu kembali ke Hosapete dan pulang.'
+      ],
+      tips: [
+        'Tiket Kuil Vittala juga berlaku untuk Lotus Mahal dan kandang gajah pada hari yang sama; simpan tiketnya.',
+        'Sewa sepeda, skuter, atau bajaj seharian untuk berpindah antar-reruntuhan yang tersebar.',
+        'Mulai pagi sekali dan istirahat saat siang; bawa topi dan banyak air.'
+      ],
+      photo: { path: '0/04/Old_stone_ruins_and_rocky_paths_of_Hampi.jpg', w: 4032, by: 'Mbigul', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'granit', palette: ['#f2c08e', '#fbe4c6', '#fff4dc', '#d9a882', '#b07a56', '#7a5038', '#6f9a5a'], sun: [80, 70] }
+    },
+    {
+      id: 'chitwan',
+      name: 'Taman Nasional Chitwan',
+      place: 'Chitwan, Nepal',
+      country: 'Nepal',
+      region: 'asia-selatan',
+      coords: [27.5750, 84.4950],
+      categories: ['satwa'],
+      tagline: 'Badak bercula satu di padang rumput dan hutan dataran rendah Nepal.',
+      summary: 'Chitwan adalah taman nasional pertama Nepal dan warisan dunia UNESCO di dataran rendah Terai, jauh berbeda dari citra Nepal yang bergunung-gunung. Hutan sal dan padang rumput tingginya menjadi rumah badak India bercula satu, harimau Benggala, buaya gharial, dan ratusan jenis burung. Desa Sauraha di tepi Sungai Rapti menjadi pangkalan safari.',
+      bestTime: 'Oktober–Maret',
+      bestTimeNote: 'Sejuk dan kering. Februari–April rumput dipangkas sehingga satwa lebih mudah terlihat, tetapi mulai panas. Juni–September musim hujan, banyak pacet dan sebagian kawasan ditutup.',
+      days: [2, 3],
+      gateway: 'Bandara Tribhuvan, Kathmandu (KTM) atau Bandara Bharatpur, Bharatpur (BHR)',
+      access: 'Dari Kathmandu ke Sauraha sekitar 5–7 jam dengan bus wisata, atau terbang sekitar 25 menit ke Bharatpur lalu 30 menit dengan taksi. Dari Pokhara sekitar 5 jam lewat darat.',
+      visa: 'Visa on arrival tersedia di bandara Kathmandu; bisa juga diisi daring sebelumnya. Cek aturan terbaru.',
+      currency: 'Rupee Nepal (NPR)',
+      flight: 'Transit via Kuala Lumpur atau Bangkok ke Kathmandu, total sekitar 8–10 jam',
+      cost: { hemat: 400000, sedang: 900000, nyaman: 2200000 },
+      highlights: [
+        { title: 'Safari jip', text: 'Menjelajah hutan dan padang rumput untuk mencari badak, rusa, beruang sloth, dan bila beruntung, harimau.' },
+        { title: 'Kano di Sungai Rapti', text: 'Kano kayu yang meluncur pelan melewati buaya gharial, buaya rawa, dan burung air.' },
+        { title: 'Jalan kaki di hutan', text: 'Bersama dua pemandu berlisensi, untuk melihat jejak satwa dan burung dari dekat.' },
+        { title: 'Budaya Tharu', text: 'Desa suku Tharu, penduduk asli Terai, dan pertunjukan tari tongkat di malam hari.' }
+      ],
+      itinerary: [
+        'Tiba di Sauraha, sore di tepi Sungai Rapti saat senja, malam tari Tharu.',
+        'Kano pagi di Sungai Rapti, jalan kaki di hutan, sore safari jip.',
+        'Pengamatan burung pagi, desa Tharu, lalu kembali ke Kathmandu atau lanjut ke Pokhara.'
+      ],
+      tips: [
+        'Pilih safari jip atau jalan kaki daripada naik gajah; gajah tunggangan di Chitwan sering dirantai dan dilatih dengan keras.',
+        'Pakai baju berwarna netral, bukan merah atau putih mencolok, dan jangan bersuara keras di dalam hutan.',
+        'Bawa obat nyamuk dan krim antiserangga, terutama menjelang dan setelah musim hujan.'
+      ],
+      photo: { path: 'd/d8/Beauty_of_Chitwan_National_Park.jpg', w: 5472, by: 'Shlok Maharjan', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'sabana', palette: ['#f5c38a', '#fbe8c8', '#fff0cc', '#a9b07a', '#7f9a5a', '#4f6a3a', '#6f9a8a'], sun: [300, 70] }
+    },
+    {
+      id: 'everest-namche',
+      name: 'Namche Bazaar & Everest',
+      place: 'Khumbu, Nepal',
+      country: 'Nepal',
+      region: 'asia-selatan',
+      coords: [27.8057, 86.7145],
+      categories: ['gunung', 'budaya'],
+      tagline: 'Desa Sherpa di lereng Himalaya dengan pemandangan ke puncak tertinggi dunia.',
+      summary: 'Jalur pendakian dari Lukla ke Namche Bazaar dan Tengboche adalah cara paling mudah untuk melihat Everest dengan mata kepala sendiri tanpa naik gunung secara teknis. Namche, pusat perdagangan Sherpa di ketinggian sekitar 3.440 meter, punya penginapan, kafe, dan toko perlengkapan. Bagi yang punya waktu dua minggu, jalur yang sama berlanjut sampai Everest Base Camp di ketinggian sekitar 5.364 meter.',
+      bestTime: 'Oktober–November, Maret–Mei',
+      bestTimeNote: 'Langit paling cerah dan penerbangan ke Lukla lebih lancar. Juni–September hujan dan berawan; Desember–Februari sangat dingin di malam hari.',
+      days: [8, 9],
+      gateway: 'Bandara Tribhuvan, Kathmandu (KTM)',
+      access: 'Dari Kathmandu, terbang sekitar 35 menit dengan pesawat kecil ke Lukla (2.860 m). Di musim ramai, penerbangan ke Lukla sering berangkat dari Bandara Manthali di Ramechhap, sekitar 4–5 jam lewat darat dari Kathmandu. Dari Lukla, Namche dicapai dalam dua hari berjalan kaki.',
+      visa: 'Visa on arrival tersedia di bandara Kathmandu; bisa juga diisi daring sebelumnya. Untuk mendaki, perlu izin daerah Khumbu Pasang Lhamu yang dibeli di Lukla dan tiket Taman Nasional Sagarmatha di Monjo. Cek aturan terbaru.',
+      currency: 'Rupee Nepal (NPR)',
+      flight: 'Transit via Kuala Lumpur atau Bangkok ke Kathmandu, total sekitar 8–10 jam',
+      cost: { hemat: 700000, sedang: 1400000, nyaman: 3000000 },
+      highlights: [
+        { title: 'Namche Bazaar', text: 'Desa bertingkat di lereng berbentuk tapal kuda, dengan pasar Sabtu dan Museum Sherpa.' },
+        { title: 'Hotel Everest View', text: 'Pendakian aklimatisasi ke ketinggian sekitar 3.880 meter untuk melihat Everest, Lhotse, dan Ama Dablam.' },
+        { title: 'Biara Tengboche', text: 'Biara terbesar di Khumbu dengan latar Ama Dablam; datang sore untuk mendengar doa para biksu.' },
+        { title: 'Jembatan gantung Hillary', text: 'Jembatan tinggi di atas Sungai Dudh Kosi dalam tanjakan panjang menuju Namche.' }
+      ],
+      itinerary: [
+        'Tiba di Kathmandu, urus perlengkapan dan bertemu pemandu.',
+        'Terbang ke Lukla, mendaki ringan ke Phakding.',
+        'Lewat Monjo dan jembatan Hillary, tanjakan panjang ke Namche Bazaar.',
+        'Hari aklimatisasi: Hotel Everest View dan Desa Khumjung.',
+        'Mendaki ke Tengboche, sore di biara dengan latar Ama Dablam.',
+        'Matahari terbit di Tengboche, kembali turun ke Namche.',
+        'Turun ke Lukla.',
+        'Terbang ke Kathmandu; hari ini juga cadangan bila penerbangan tertunda cuaca.',
+        'Pulang dari Kathmandu.'
+      ],
+      tips: [
+        'Sisihkan satu atau dua hari cadangan; penerbangan Lukla sering batal karena kabut atau angin.',
+        'Pakai pemandu atau porter berlisensi; aturan wajib pemandu di Nepal bisa berubah, jadi cek sebelum berangkat.',
+        'Naik perlahan dan minum banyak air; bila sakit kepala berat, mual, atau sesak napas, turun ke ketinggian lebih rendah.'
+      ],
+      photo: { path: 'd/d6/Mt.Everest%2C_Nupche%2C_Loche_%26_Amadablem_from_the_Thyanboche.jpg', w: 3008, by: 'Pitambergrg', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'himalaya', palette: ['#8ebde6', '#dcecf6', '#fff6df', '#e9eef4', '#7a8fa6', '#4a5a6e', '#6fa0b8'], sun: [80, 55] }
+    },
+    {
+      id: 'khiva',
+      name: 'Khiva',
+      place: 'Khorezm, Uzbekistan',
+      country: 'Uzbekistan',
+      region: 'asia-tengah',
+      coords: [41.3783, 60.3639],
+      categories: ['budaya', 'kota', 'gurun'],
+      tagline: 'Kota bertembok tanah liat di tepi gurun, utuh seperti museum terbuka.',
+      summary: 'Khiva adalah kota oasis di tepi Gurun Karakum yang dulu menjadi pusat Kekhanan Khiva. Kota dalamnya, Itchan Kala, dikelilingi tembok bata lumpur dan memuat puluhan madrasah, masjid, istana, dan menara dalam area yang bisa dikelilingi berjalan kaki. Itchan Kala menjadi situs warisan dunia UNESCO pertama di Uzbekistan pada 1990.',
+      bestTime: 'April–Mei, September–Oktober',
+      bestTimeNote: 'Hangat dan cerah. Juli–Agustus bisa di atas 40°C; Desember–Februari sangat dingin dan banyak toko tutup.',
+      days: [2, 3],
+      gateway: 'Bandara Urgench, Urgench (UGC)',
+      access: 'Terbang dari Tashkent ke Urgench sekitar 1,5 jam, lalu 35 km ke Khiva, kira-kira 40 menit dengan taksi. Dari Bukhara sekitar 6–7 jam lewat darat melintasi Gurun Kyzylkum, atau dengan kereta.',
+      visa: 'Bebas visa hingga 30 hari untuk kunjungan wisata. Cek aturan terbaru.',
+      currency: 'Som Uzbekistan (UZS)',
+      flight: 'Transit via Kuala Lumpur, Istanbul, atau Dubai ke Tashkent, lalu penerbangan domestik; total sekitar 12–16 jam',
+      cost: { hemat: 400000, sedang: 850000, nyaman: 1800000 },
+      highlights: [
+        { title: 'Kalta Minor', text: 'Menara gemuk berlapis ubin hijau toska yang tidak pernah selesai dibangun.' },
+        { title: 'Masjid Juma', text: 'Aula dengan lebih dari 200 pilar kayu berukir, sebagian berumur ratusan tahun.' },
+        { title: 'Kunya Ark dan Tash Hauli', text: 'Istana para khan dengan ubin biru, dan menara pengawas untuk melihat senja di atas kota.' },
+        { title: 'Menara Islam Khodja', text: 'Menara tertinggi di Khiva; naik tangganya untuk melihat kota dan gurun di sekelilingnya.' }
+      ],
+      itinerary: [
+        'Tiba dari Urgench, berjalan di tembok kota, senja dari menara Kunya Ark.',
+        'Itchan Kala seharian: Kalta Minor, Masjid Juma, Tash Hauli, Makam Pahlavon Mahmud, dan Menara Islam Khodja.',
+        'Pagi di Dishan Kala dan Istana Nurullabay, lalu kembali ke Urgench atau lanjut ke Bukhara.'
+      ],
+      tips: [
+        'Tiket terusan Itchan Kala berlaku dua hari untuk sebagian besar museum; naik menara dan Kunya Ark biasanya bayar terpisah.',
+        'Menginaplah di dalam tembok; kota paling indah saat pagi dan malam ketika rombongan tur sudah pergi.',
+        'Berpakaian sopan saat masuk masjid dan makam Pahlavon Mahmud yang masih menjadi tempat ziarah.'
+      ],
+      photo: { path: 'e/e7/Kalta_Minor_and_Kukhna_Ark%2C_Khiva.jpg', w: 5772, by: 'Adam Harangozó', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'medina', palette: ['#9fc6e4', '#e2eef4', '#fff3da', '#e2c79a', '#c9a470', '#8a6a42', '#3fa0a8'], sun: [80, 64] }
+    },
+    {
+      id: 'tashkent',
+      name: 'Tashkent',
+      place: 'Uzbekistan',
+      country: 'Uzbekistan',
+      region: 'asia-tengah',
+      coords: [41.2995, 69.2401],
+      categories: ['kota', 'budaya'],
+      tagline: 'Ibu kota Asia Tengah dengan Mushaf Utsman, bazar berkubah, dan metro berhias.',
+      summary: 'Tashkent adalah kota terbesar di Asia Tengah dan gerbang utama ke Uzbekistan. Sebagian besar kota dibangun ulang setelah gempa 1966, tetapi kompleks Hazrati Imam menyimpan salah satu mushaf Al-Qur’an tertua di dunia, yang diyakini dari masa Khalifah Utsman. Pasar Chorsu, stasiun metro bergaya Soviet, dan pilaf yang dimasak di kuali raksasa melengkapi kunjungan.',
+      bestTime: 'April–Mei, September–Oktober',
+      bestTimeNote: 'Hangat dan cerah. Juli–Agustus sangat panas; Desember–Februari dingin dan kadang bersalju.',
+      days: [2, 3],
+      gateway: 'Bandara Internasional Islam Karimov, Tashkent (TAS)',
+      access: 'Bandara hanya sekitar 6 km dari pusat kota, kira-kira 20 menit dengan taksi daring Yandex Go. Metro dan bus kota murah dan mudah dipakai. Ke Samarkand sekitar 2–2,5 jam dengan kereta cepat Afrosiyob.',
+      visa: 'Bebas visa hingga 30 hari untuk kunjungan wisata. Cek aturan terbaru.',
+      currency: 'Som Uzbekistan (UZS)',
+      flight: 'Transit via Kuala Lumpur, Istanbul, atau Dubai, total sekitar 10–14 jam',
+      cost: { hemat: 450000, sedang: 950000, nyaman: 2200000 },
+      highlights: [
+        { title: 'Kompleks Hazrati Imam', text: 'Masjid, madrasah, dan perpustakaan Muyi Muborak yang menyimpan Mushaf Utsman.' },
+        { title: 'Pasar Chorsu', text: 'Bazar di bawah kubah biru raksasa, penuh roti non, buah kering, rempah, dan keju kurt.' },
+        { title: 'Metro Tashkent', text: 'Stasiun berhias marmer, lampu gantung, dan mosaik, seperti Kosmonavtlar dan Alisher Navoi.' },
+        { title: 'Pusat Plov Asia Tengah', text: 'Plov dimasak di kuali raksasa dan dijual sampai habis, biasanya sebelum sore.' }
+      ],
+      itinerary: [
+        'Tiba, sore di Lapangan Amir Timur dan Teater Alisher Navoi, malam naik metro.',
+        'Hazrati Imam, Pasar Chorsu, dan Madrasah Kukeldash, makan siang plov, sore di Masjid Minor.',
+        'Museum Seni Terapan atau perjalanan sehari ke Pegunungan Chimgan dan Waduk Charvak, lalu pulang.'
+      ],
+      tips: [
+        'Pasang aplikasi Yandex Go untuk taksi; tarifnya jelas dan pengemudi tidak perlu ditawar.',
+        'Tukar uang di bank atau ATM resmi; kartu Visa dan Mastercard makin banyak diterima di kota besar.',
+        'Hotel wajib mendaftarkan tamu asing; simpan slip registrasinya sampai pulang.'
+      ],
+      photo: { path: '2/21/Ko%CA%BBkaldosh_madrasasi_03.jpg', w: 5198, by: 'Jamshid Nurkulov', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'medina', palette: ['#9fc6e4', '#e2eef4', '#fff3da', '#d9c8a8', '#b09a76', '#6f5f48', '#3f8fb0'], sun: [80, 64] }
+    },
+    {
+      id: 'amman-laut-mati',
+      name: 'Amman & Laut Mati',
+      place: 'Yordania',
+      country: 'Yordania',
+      region: 'asia-barat',
+      coords: [31.9539, 35.9106],
+      categories: ['kota', 'budaya', 'danau'],
+      tagline: 'Kota tujuh bukit dengan teater Romawi, dan mengapung di titik terendah bumi.',
+      summary: 'Amman dibangun di atas bukit-bukit, dengan Benteng Amman dan Teater Romawi yang berdiri di tengah kota modern. Kurang dari satu jam ke barat daya, Laut Mati berada sekitar 430 meter di bawah permukaan laut, dan airnya sangat asin sehingga siapa pun bisa mengapung. Dari Amman juga mudah ke kota Romawi Jerash, Gunung Nebo, dan Gua Ashabul Kahfi.',
+      bestTime: 'Maret–Mei, September–November',
+      bestTimeNote: 'Hangat dan nyaman. Juni–Agustus terik, apalagi di Laut Mati; Desember–Februari Amman dingin dan kadang bersalju, tetapi Laut Mati tetap hangat.',
+      days: [3, 4],
+      gateway: 'Bandara Queen Alia, Amman (AMM)',
+      access: 'Bandara sekitar 35 km dari pusat Amman, kira-kira 45 menit dengan taksi atau bus Airport Express. Laut Mati sekitar 45 menit–1 jam dari Amman, dan Jerash sekitar 1 jam ke utara. Sewa mobil atau sopir harian paling praktis untuk perjalanan ke luar kota.',
+      visa: 'Cek ke Kedutaan Yordania apakah paspor Indonesia bisa mendapat visa saat kedatangan. Jordan Pass mencakup biaya visa bila kamu menginap minimal tiga malam di Yordania. Cek aturan terbaru.',
+      currency: 'Dinar Yordania (JOD)',
+      flight: 'Transit via Doha, Dubai, atau Abu Dhabi, total sekitar 12–15 jam',
+      cost: { hemat: 800000, sedang: 1600000, nyaman: 3800000 },
+      highlights: [
+        { title: 'Benteng dan Teater Romawi', text: 'Kuil Herkules dan istana Umayyah di puncak bukit, lalu teater berkapasitas sekitar 6.000 penonton di bawahnya.' },
+        { title: 'Laut Mati', text: 'Mengapung di air yang sangat asin dan berbalur lumpur hitam, di pantai umum atau resor.' },
+        { title: 'Jerash', text: 'Salah satu kota Romawi paling utuh di luar Italia, dengan jalan bertiang dan lapangan oval.' },
+        { title: 'Gunung Nebo dan Madaba', text: 'Pemandangan ke Lembah Yordan, dan peta mozaik Tanah Suci di gereja St. George.' }
+      ],
+      itinerary: [
+        'Tiba di Amman, malam di pusat kota dan Rainbow Street.',
+        'Benteng Amman, Teater Romawi, Masjid Raja Abdullah I, sore ke Gua Ashabul Kahfi.',
+        'Jerash pagi, sore kembali ke Amman.',
+        'Madaba dan Gunung Nebo, lalu turun ke Laut Mati untuk berenang sebelum ke bandara.'
+      ],
+      tips: [
+        'Beli Jordan Pass sebelum berangkat bila menginap tiga malam atau lebih; pass ini juga mencakup Jerash dan Benteng Amman.',
+        'Jangan bercukur sehari sebelum ke Laut Mati, jangan sampai air masuk ke mata, dan pakai sandal karena dasarnya berbatu garam.',
+        'Coba falafel di Hashem dan kunafa di Habibah, dua kedai legendaris di pusat kota.'
+      ],
+      photo: { path: '6/64/2022-11-15_10-02-43_JO_day3_Dead_Sea_JH_%2852594775449%29.jpg', w: 6000, by: 'Jan Helebrant', license: 'CC0' },
+      scene: { type: 'medina', palette: ['#9cc6e6', '#f2e6d4', '#fff2d6', '#e6d8c0', '#c9b08a', '#8a7454', '#5f8a9a'], sun: [300, 60] }
+    },
+    {
+      id: 'alula',
+      name: 'AlUla',
+      place: 'Madinah, Arab Saudi',
+      country: 'Arab Saudi',
+      region: 'asia-barat',
+      coords: [26.6250, 37.9200],
+      categories: ['gurun', 'budaya'],
+      tagline: 'Makam Nabath di tebing gurun dan batu raksasa berbentuk gajah.',
+      summary: 'AlUla adalah lembah oasis di barat laut Arab Saudi yang dikelilingi tebing batu pasir. Di dekatnya, Hegra memiliki lebih dari seratus makam Nabath yang dipahat di bukit batu, dan menjadi situs warisan dunia UNESCO pertama di Arab Saudi pada 2008. Kota tua dari bata lumpur, Batu Gajah, dan gedung konser berlapis cermin Maraya melengkapi kunjungan.',
+      bestTime: 'Oktober–Maret',
+      bestTimeNote: 'Siang hangat dan malam sejuk, bertepatan dengan musim festival. April–September sangat panas, sering di atas 40°C.',
+      days: [2, 3],
+      gateway: 'Bandara Internasional AlUla, AlUla (ULH)',
+      access: 'Terbang dari Jeddah atau Riyadh sekitar 1–1,5 jam ke AlUla; bandaranya sekitar 30–40 menit dari kota. Dari Madinah sekitar 3,5–4 jam lewat darat. Situs-situsnya saling berjauhan, jadi sewa mobil atau ikut tur; Hegra hanya bisa dikunjungi dengan tur resmi.',
+      visa: 'Ketentuan visa turis Arab Saudi untuk paspor Indonesia sering berubah, jadi cek di situs resmi visa Arab Saudi dan Kedutaan Arab Saudi sebelum memesan. Pemegang visa Amerika Serikat, Inggris, atau Schengen yang masih berlaku umumnya bisa mengajukan e-Visa, dan visa umrah juga bisa dipakai berkunjung ke kota lain. Cek aturan terbaru.',
+      currency: 'Riyal Saudi (SAR)',
+      flight: 'Sekitar 9–10 jam penerbangan langsung ke Jeddah, ditambah penerbangan domestik sekitar 1 jam 15 menit',
+      cost: { hemat: 1400000, sedang: 3000000, nyaman: 7000000 },
+      highlights: [
+        { title: 'Hegra', text: 'Makam-makam Nabath berfasad megah, termasuk Qasr al-Farid yang berdiri sendirian di atas pasir.' },
+        { title: 'Batu Gajah', text: 'Bongkahan batu setinggi sekitar 50 meter yang menyerupai gajah, paling indah saat senja.' },
+        { title: 'Kota Tua AlUla', text: 'Ratusan rumah bata lumpur di lorong-lorong sempit di bawah benteng, kini berisi kafe dan toko.' },
+        { title: 'Dadan dan Jabal Ikmah', text: 'Makam singa kerajaan Lihyan dan tebing penuh prasasti kuno yang disebut perpustakaan terbuka.' }
+      ],
+      itinerary: [
+        'Tiba di AlUla, Kota Tua dan benteng, senja di Batu Gajah.',
+        'Tur Hegra pagi, siang di Maraya, sore ke Harrat Viewpoint.',
+        'Dadan dan Jabal Ikmah pagi, lalu terbang pulang lewat Jeddah atau Riyadh.'
+      ],
+      tips: [
+        'Pesan tur Hegra dan tiket situs lain di situs resmi Experience AlUla jauh hari, terutama saat musim festival.',
+        'Penginapan di AlUla terbatas dan mahal; pesan lebih awal atau cari kemah gurun dan rumah tamu lokal.',
+        'Malam di gurun bisa dingin di musim dingin; bawa jaket untuk melihat bintang.'
+      ],
+      photo: { path: 'e/e2/27%2C_Hegra_%28Mada%27in_Salih%29%2C_Saudi_Arabia.jpg', w: 6016, by: 'Following Hadrian', license: 'CC BY-SA 2.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/' },
+      scene: { type: 'canyon', palette: ['#f2b48c', '#fbdcc4', '#fff2dc', '#d9a27a', '#b47a52', '#7a4e34', '#e0a986'], sun: [300, 60] }
+    },
+    {
+      id: 'jeddah',
+      name: 'Jeddah',
+      place: 'Mekkah, Arab Saudi',
+      country: 'Arab Saudi',
+      region: 'asia-barat',
+      coords: [21.4858, 39.1925],
+      categories: ['kota', 'budaya', 'pantai'],
+      tagline: 'Rumah batu karang berbalkon kayu dan corniche di tepi Laut Merah.',
+      summary: 'Jeddah sudah berabad-abad menjadi pintu masuk jamaah haji dan umrah dari seberang laut, termasuk dari Nusantara. Kota lamanya, Al-Balad, dipenuhi rumah batu karang dengan jendela kayu berukir yang disebut roshan, dan menjadi warisan dunia UNESCO sejak 2014. Di sepanjang corniche ada masjid terapung, taman tepi laut, dan air mancur yang menyembur lebih dari 200 meter.',
+      bestTime: 'November–Maret',
+      bestTimeNote: 'Hangat dan lebih nyaman. Mei–September sangat panas dan lembap; Ramadan dan musim haji membuat kota sangat ramai.',
+      days: [2, 3],
+      gateway: 'Bandara King Abdulaziz, Jeddah (JED)',
+      access: 'Bandara di utara kota, sekitar 30–45 menit ke Al-Balad dengan taksi daring Uber atau Careem. Kereta cepat Haramain menghubungkan bandara dan Jeddah dengan Mekkah dan Madinah.',
+      visa: 'Ketentuan visa turis Arab Saudi untuk paspor Indonesia sering berubah, jadi cek di situs resmi visa Arab Saudi dan Kedutaan Arab Saudi sebelum memesan. Pemegang visa Amerika Serikat, Inggris, atau Schengen yang masih berlaku umumnya bisa mengajukan e-Visa, dan visa umrah juga bisa dipakai berkunjung ke kota lain. Cek aturan terbaru.',
+      currency: 'Riyal Saudi (SAR)',
+      flight: 'Sekitar 9–10 jam penerbangan langsung',
+      cost: { hemat: 900000, sedang: 1800000, nyaman: 4500000 },
+      highlights: [
+        { title: 'Al-Balad', text: 'Kota lama dengan Rumah Nasseef, Masjid Al-Shafi’i, dan Souq Al-Alawi yang hidup sampai malam.' },
+        { title: 'Corniche dan Masjid Ar-Rahmah', text: 'Jalan tepi laut sepanjang puluhan kilometer, dengan masjid yang seolah mengapung di atas air.' },
+        { title: 'Air Mancur Raja Fahd', text: 'Air mancur tertinggi di dunia yang menyala di malam hari, terlihat dari Jeddah Waterfront.' },
+        { title: 'Laut Merah', text: 'Snorkeling dan menyelam di terumbu karang di utara kota, sekitar Obhur.' }
+      ],
+      itinerary: [
+        'Tiba, sore dan malam di Al-Balad, makan malam mutabbaq dan foul di kedai lama.',
+        'Masjid Ar-Rahmah, corniche dan Jeddah Waterfront, malam melihat Air Mancur Raja Fahd.',
+        'Snorkeling atau perahu di Obhur, lalu ke bandara atau lanjut ke Mekkah dengan kereta.'
+      ],
+      tips: [
+        'Al-Balad paling nyaman dikunjungi menjelang sore sampai malam saat udara lebih sejuk.',
+        'Berpakaian sopan; banyak toko tutup sebentar saat waktu shalat.',
+        'Coba ayam goreng Al Baik, waralaba yang lahir di Jeddah dan selalu diburu jamaah Indonesia.'
+      ],
+      photo: { path: '4/44/Al-Balad%2C_Yeda%2C_Arabia_Saudita%2C_2025-05-24%2C_DD_11.jpg', w: 7254, by: 'Diego Delso', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'skyline', palette: ['#f3c08e', '#fde6c8', '#fff3da', '#d9c8b0', '#8a7f74', '#4e4842', '#3f8fb0'], sun: [300, 80], landmark: 'masjid', water: true }
+    },
+    {
+      id: 'fethiye-oludeniz',
+      name: 'Fethiye & Ölüdeniz',
+      place: 'Muğla, Turki',
+      country: 'Turki',
+      region: 'asia-barat',
+      coords: [36.5494, 29.1150],
+      categories: ['pantai', 'laut', 'gunung'],
+      tagline: 'Laguna biru toska di bawah gunung tempat ratusan paralayang mendarat.',
+      summary: 'Ölüdeniz, yang berarti laut mati karena airnya hampir selalu tenang, adalah laguna biru toska di pesisir barat daya Turki. Di atasnya, Gunung Babadağ setinggi hampir 2.000 meter menjadi salah satu titik paralayang paling terkenal di dunia. Kota pelabuhan Fethiye di dekatnya menjadi pangkalan tur perahu ke teluk-teluk tersembunyi dan makam Lykia yang dipahat di tebing.',
+      bestTime: 'Mei–Juni, September–Oktober',
+      bestTimeNote: 'Laut hangat dan cuaca stabil untuk paralayang tanpa keramaian puncak musim. Juli–Agustus panas dan padat; November–April banyak usaha wisata tutup.',
+      days: [3, 4],
+      gateway: 'Bandara Dalaman, Dalaman (DLM)',
+      access: 'Dari Bandara Dalaman ke Fethiye sekitar 45 menit–1 jam dengan shuttle Havaş atau taksi. Minibus dolmuş Fethiye–Ölüdeniz sekitar 25 menit dan berangkat sering. Saklıkent sekitar 1 jam dari Fethiye.',
+      visa: 'Bebas visa untuk kunjungan wisata hingga 30 hari bagi pemegang paspor biasa. Cek aturan terbaru.',
+      currency: 'Lira Turki (TRY)',
+      flight: 'Sekitar 12–13 jam penerbangan langsung ke Istanbul, ditambah penerbangan domestik sekitar 1 jam 15 menit',
+      cost: { hemat: 750000, sedang: 1500000, nyaman: 3800000 },
+      highlights: [
+        { title: 'Laguna Biru Ölüdeniz', text: 'Kawasan konservasi berair tenang dan dangkal, cocok untuk berenang dan mendayung.' },
+        { title: 'Paralayang dari Babadağ', text: 'Terbang tandem sekitar 30 menit dari puncak gunung, mendarat di pantai Ölüdeniz.' },
+        { title: 'Lembah Kupu-Kupu', text: 'Teluk di bawah tebing curam yang dicapai dengan perahu dari Ölüdeniz.' },
+        { title: 'Kayaköy', text: 'Desa Yunani yang ditinggalkan sejak 1923, dengan ratusan rumah batu tanpa atap di lereng bukit.' }
+      ],
+      itinerary: [
+        'Tiba di Fethiye, makam Amyntas dan pelabuhan, makan malam ikan di pasar ikan.',
+        'Paralayang pagi dari Babadağ, sore berenang di Laguna Biru.',
+        'Tur perahu ke Lembah Kupu-Kupu atau Tur 12 Pulau dari Fethiye, senja di Kayaköy.',
+        'Ngarai Saklıkent, lalu ke Bandara Dalaman dan pulang.'
+      ],
+      tips: [
+        'Pilih operator paralayang berlisensi dan terbang pagi saat angin lebih tenang; jadwal bisa digeser bila cuaca buruk.',
+        'Laguna Biru adalah kawasan berbayar; datang pagi untuk mendapat tempat dan air paling jernih.',
+        'Di pasar ikan Fethiye, beli ikan segar di tengah lalu minta dimasak di restoran sekelilingnya.'
+      ],
+      photo: { path: 'e/ec/Blue_Lagoon_-_2014.10_-_panoramio.jpg', w: 4286, by: 'rheins', license: 'CC BY 3.0', licenseUrl: 'https://creativecommons.org/licenses/by/3.0/' },
+      scene: { type: 'lagun', palette: ['#8fd3ea', '#e6f6f4', '#fff6dc', '#7fa88a', '#3fb7c4', '#f4ead2', '#1f9fb6'], sun: [80, 52] }
+    },
+    {
+      id: 'bodrum',
+      name: 'Bodrum',
+      place: 'Muğla, Turki',
+      country: 'Turki',
+      region: 'asia-barat',
+      coords: [37.0344, 27.4305],
+      categories: ['pantai', 'budaya', 'laut'],
+      tagline: 'Kastil Kesatria di tepi pelabuhan dan rumah putih di semenanjung Aegea.',
+      summary: 'Bodrum berdiri di atas kota kuno Halikarnassos, tempat Mausoleum, salah satu tujuh keajaiban dunia kuno, pernah berdiri. Kastil St. Petrus dari abad ke-15 menjaga pelabuhannya dan kini berisi museum arkeologi bawah laut. Di sekeliling semenanjung ada desa-desa nelayan berumah putih, teluk untuk berenang, dan pelabuhan kapal pesiar.',
+      bestTime: 'Mei–Juni, September–Oktober',
+      bestTimeNote: 'Laut hangat dan suasana lebih santai. Juli–Agustus sangat ramai dan mahal; November–April sebagian hotel dan restoran tutup.',
+      days: [3, 4],
+      gateway: 'Bandara Milas-Bodrum, Bodrum (BJV)',
+      access: 'Bandara sekitar 35 km dari pusat Bodrum, kira-kira 40 menit dengan shuttle Havaş atau taksi. Minibus dolmuş dari terminal Bodrum menghubungkan kota dengan Gümüşlük, Yalıkavak, dan Bitez.',
+      visa: 'Bebas visa untuk kunjungan wisata hingga 30 hari bagi pemegang paspor biasa. Cek aturan terbaru.',
+      currency: 'Lira Turki (TRY)',
+      flight: 'Sekitar 12–13 jam penerbangan langsung ke Istanbul, ditambah penerbangan domestik sekitar 1 jam 10 menit',
+      cost: { hemat: 850000, sedang: 1800000, nyaman: 4500000 },
+      highlights: [
+        { title: 'Kastil Bodrum', text: 'Benteng Kesatria Hospitaller dengan Museum Arkeologi Bawah Laut, termasuk bangkai kapal kuno.' },
+        { title: 'Mausoleum Halikarnassos', text: 'Sisa fondasi salah satu tujuh keajaiban dunia kuno, dan teater kuno di bukit di atas kota.' },
+        { title: 'Tur perahu gulet', text: 'Seharian berlayar ke teluk-teluk jernih dan Pulau Kara Ada dengan gua air panasnya.' },
+        { title: 'Gümüşlük', text: 'Desa nelayan di atas reruntuhan Myndos, dengan restoran ikan di tepi air saat senja.' }
+      ],
+      itinerary: [
+        'Tiba, berjalan di pelabuhan dan bukit kincir angin saat senja.',
+        'Kastil Bodrum dan museumnya, Mausoleum, dan teater kuno.',
+        'Tur perahu gulet seharian ke teluk-teluk dan Kara Ada.',
+        'Pantai Bitez pagi, senja di Gümüşlük, lalu pulang.'
+      ],
+      tips: [
+        'Feri ke Pulau Kos di Yunani hanya sekitar satu jam, tetapi butuh visa Schengen yang berlaku.',
+        'Pilih penginapan di sisi barat semenanjung bila ingin tenang; Gümbet dan Jalan Bar ramai sampai pagi di musim panas.',
+        'Bandingkan harga tur perahu di pelabuhan dan tanyakan apakah makan siang sudah termasuk.'
+      ],
+      photo: { path: '2/2d/BodrumKalesi_2020.jpg', w: 5184, by: 'Chansey', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'santorini', palette: ['#8ec5e8', '#e0f0f6', '#fff3d8', '#efe8da', '#c9a67a', '#8a6a4a', '#2f8fbf'], sun: [300, 60] }
+    },
+    {
+      id: 'trabzon-uzungol',
+      name: 'Trabzon & Uzungöl',
+      place: 'Trabzon, Turki',
+      country: 'Turki',
+      region: 'asia-barat',
+      coords: [41.0027, 39.7168],
+      categories: ['danau', 'gunung', 'budaya'],
+      tagline: 'Danau berkabut di lembah hijau dan biara yang menempel di tebing.',
+      summary: 'Trabzon adalah kota pelabuhan di pesisir Laut Hitam, wilayah Turki yang hijau dan sering hujan. Dari sini, jalan berkelok naik ke Uzungöl, desa di tepi danau dengan masjid di tepi air dan lereng hutan pinus. Biara Sumela abad ke-4 menempel di tebing curam di Lembah Altındere, sementara kebun teh menutupi bukit-bukit Rize di timur.',
+      bestTime: 'Mei–September',
+      bestTimeNote: 'Paling hangat dan hijau, meski hujan bisa turun kapan saja. Oktober daun mulai berubah warna; Desember–Maret Uzungöl bersalju dan jalan ke dataran tinggi bisa tertutup.',
+      days: [3, 4],
+      gateway: 'Bandara Trabzon, Trabzon (TZX)',
+      access: 'Bandara hanya sekitar 15 menit dari pusat Trabzon. Uzungöl sekitar 2 jam dan Sumela sekitar 1 jam dengan mobil; banyak tur harian berangkat dari pusat kota. Sewa mobil memudahkan perjalanan ke dataran tinggi Ayder.',
+      visa: 'Bebas visa untuk kunjungan wisata hingga 30 hari bagi pemegang paspor biasa. Cek aturan terbaru.',
+      currency: 'Lira Turki (TRY)',
+      flight: 'Sekitar 12–13 jam penerbangan langsung ke Istanbul, ditambah penerbangan domestik sekitar 1 jam 45 menit',
+      cost: { hemat: 600000, sedang: 1300000, nyaman: 3200000 },
+      highlights: [
+        { title: 'Uzungöl', text: 'Danau di ketinggian sekitar 1.100 meter dengan masjid di tepi air dan bukit pinus berkabut.' },
+        { title: 'Biara Sumela', text: 'Biara Ortodoks Yunani di tebing curam pada ketinggian sekitar 1.200 meter, dengan lukisan dinding di dalam gua.' },
+        { title: 'Ayder dan kebun teh Rize', text: 'Dataran tinggi berpemandian air panas, dan bukit teh tempat sebagian besar teh Turki ditanam.' },
+        { title: 'Hagia Sophia Trabzon', text: 'Gereja Bizantium abad ke-13 yang kini menjadi masjid, dengan lukisan dinding yang masih tersisa.' }
+      ],
+      itinerary: [
+        'Tiba di Trabzon, Hagia Sophia, lapangan Meydan, senja dari Bukit Boztepe.',
+        'Biara Sumela pagi, sore kembali ke kota.',
+        'Seharian di Uzungöl, berjalan mengelilingi danau dan naik ke titik pandang.',
+        'Kebun teh Rize atau Ayder, lalu ke bandara dan pulang.'
+      ],
+      tips: [
+        'Bawa jaket hujan dan sepatu yang tidak licin; cuaca Laut Hitam cepat berubah.',
+        'Cicipi kuymak, keju leleh dengan tepung jagung, dan ikan teri hamsi saat musimnya di musim dingin.',
+        'Uzungöl sangat ramai di akhir pekan dan musim liburan Teluk; datang pagi pada hari kerja.'
+      ],
+      photo: { path: 'f/fa/Trabzon_%2C_Uzung%C3%B6l_Lake_%2C_By_%22_Siraj_Almogarbe_%22.jpg', w: 5184, by: 'Siraj Almogrby', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'danau', palette: ['#a9c6d6', '#e2ecef', '#f6f4e4', '#5f8a5a', '#3f6a40', '#264a2a', '#4f8a9a'], sun: [290, 65] }
+    },
+    {
+      id: 'coron',
+      name: 'Coron',
+      place: 'Palawan, Filipina',
+      country: 'Filipina',
+      region: 'asia-tenggara',
+      coords: [11.9986, 120.2043],
+      categories: ['pantai', 'laut'],
+      tagline: 'Danau air tawar di balik tebing kapur dan kapal perang yang karam di dasar teluk.',
+      summary: 'Coron adalah kota kecil di Pulau Busuanga, di utara Palawan, yang menjadi gerbang ke Pulau Coron dengan danau-danau jernih di antara tebing kapur hitam. Di perairan sekitarnya karam belasan kapal Jepang yang ditenggelamkan serangan udara Amerika pada September 1944, kini menjadi salah satu kawasan selam bangkai kapal terbaik di Asia.',
+      bestTime: 'Desember–Mei',
+      bestTimeNote: 'Musim kemarau, laut tenang untuk tur perahu dan menyelam. Juni–Oktober musim hujan dan topan; tur sering dibatalkan.',
+      days: [3, 4],
+      gateway: 'Bandara Francisco B. Reyes, Busuanga (USU)',
+      access: 'Terbang ke Manila lalu penerbangan domestik sekitar 1 jam ke Busuanga. Dari bandara ke kota Coron sekitar 30–40 menit dengan van. Feri cepat dari El Nido sekitar 4 jam bila ingin menggabungkan keduanya.',
+      visa: 'Bebas visa hingga 30 hari untuk kunjungan wisata (kesepakatan ASEAN). Wajib mengisi eTravel daring dalam 72 jam sebelum tiba. Cek aturan terbaru.',
+      currency: 'Peso Filipina (PHP)',
+      flight: 'Sekitar 4,5 jam ke Manila, ditambah penerbangan domestik sekitar 1 jam',
+      cost: { hemat: 600000, sedang: 1300000, nyaman: 3000000 },
+      highlights: [
+        { title: 'Danau Kayangan', text: 'Danau payau berair biru jernih yang dicapai lewat tangga di bukit kapur; titik pandang di tengah jalan menghadap laguna di bawahnya.' },
+        { title: 'Twin Lagoon dan Danau Barracuda', text: 'Dua laguna yang dihubungkan celah batu, dan danau berlapis air tawar dan asin yang hangat di kedalaman.' },
+        { title: 'Bangkai kapal Perang Dunia II', text: 'Kapal-kapal Jepang seperti Okikawa Maru dan Akitsushima di kedalaman 10–40 meter; beberapa yang dangkal bisa dilihat dengan snorkeling.' },
+        { title: 'Gunung Tapyas', text: 'Sekitar 700 anak tangga dari kota ke puncak bukit dengan pemandangan teluk dan pulau-pulau saat senja.' }
+      ],
+      itinerary: [
+        'Tiba di Coron, senja di Gunung Tapyas, lalu berendam di air panas Maquinit.',
+        'Tur Pulau Coron: Danau Kayangan, Twin Lagoon, Danau Barracuda, dan Pantai CYC.',
+        'Island hopping ke Pulau Malcapuya, Banana, dan Bulog Dos, atau seharian menyelam bangkai kapal.',
+        'Pagi santai di kota, lalu terbang pulang atau naik feri ke El Nido.'
+      ],
+      tips: [
+        'Pulau Coron adalah wilayah adat suku Tagbanua; tiap danau memungut biaya masuk sendiri, jadi bawa uang tunai pecahan kecil.',
+        'Menyelam bangkai kapal yang dalam butuh sertifikat Advanced; bangkai Lusong Gunboat cukup dangkal untuk snorkeling.',
+        'Ikut tur pagi agar tiba di Danau Kayangan sebelum rombongan besar datang menjelang siang.'
+      ],
+      photo: { path: 'b/ba/Coron_-_Kayangan_Lake.jpg', w: 2784, by: 'H.abanil', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/' },
+      scene: { type: 'karst', palette: ['#86d0e8', '#e0f5f4', '#fff6d6', '#3f5f56', '#2a453f', '#18302b', '#1aa9b0'], sun: [90, 60] }
+    },
+    {
+      id: 'batanes',
+      name: 'Batanes',
+      place: 'Lembah Cagayan, Filipina',
+      country: 'Filipina',
+      region: 'asia-tenggara',
+      coords: [20.4487, 121.9702],
+      categories: ['pantai', 'budaya'],
+      tagline: 'Padang rumput di atas tebing laut dan rumah batu beratap ilalang.',
+      summary: 'Batanes adalah provinsi paling utara Filipina, gugusan pulau kecil yang lebih dekat ke Taiwan daripada ke Manila. Bukit-bukit berumput hijau turun ke tebing dan pantai berbatu, dan suku Ivatan membangun rumah dari batu karang dan kapur berdinding tebal beratap ilalang supaya tahan terhadap topan.',
+      bestTime: 'Maret–Juni',
+      bestTimeNote: 'Paling kering dan laut cukup tenang untuk menyeberang ke Sabtang. Juli–Oktober musim topan; November–Februari berangin kencang dan penerbangan sering dibatalkan.',
+      days: [3, 4],
+      gateway: 'Bandara Basco, Basco (BSO)',
+      access: 'Penerbangan dari Manila ke Basco sekitar 1,5 jam (ada juga dari Clark). Bandara berada di pinggir kota Basco. Keliling Pulau Batan dengan tur tricycle atau sewa sepeda; ke Sabtang naik perahu falowa dari Ivana sekitar 30–45 menit, hanya pagi hari.',
+      visa: 'Bebas visa hingga 30 hari untuk kunjungan wisata (kesepakatan ASEAN). Wajib mengisi eTravel daring dalam 72 jam sebelum tiba. Cek aturan terbaru.',
+      currency: 'Peso Filipina (PHP)',
+      flight: 'Sekitar 4,5 jam ke Manila, ditambah penerbangan domestik sekitar 1,5 jam',
+      cost: { hemat: 900000, sedang: 1800000, nyaman: 3500000 },
+      highlights: [
+        { title: 'Racuh a Payaman', text: 'Padang penggembalaan di punggung bukit Mahatao, dikenal sebagai Marlboro Hills, dengan sapi dan pemandangan laut lepas.' },
+        { title: 'Sabtang', text: 'Desa Chavayan dengan deretan rumah batu tradisional dan Pantai Morong dengan lengkung batu alami.' },
+        { title: 'Mercusuar Naidi', text: 'Mercusuar putih di bukit Basco, tempat terbaik menonton matahari terbenam di atas Laut Cina Selatan.' },
+        { title: 'Ivana', text: 'Rumah Dakay dari 1887, salah satu rumah batu tertua, dan Honesty Coffee Shop yang tanpa penjaga.' }
+      ],
+      itinerary: [
+        'Terbang ke Basco, sore ke Mercusuar Naidi dan Bukit Vayang.',
+        'Tur Batan Selatan: Racuh a Payaman, Pantai Valugan, Ivana, dan Honesty Coffee Shop.',
+        'Perahu pagi ke Sabtang: Desa Chavayan dan Pantai Morong.',
+        'Pagi di Basco, lalu terbang pulang.'
+      ],
+      tips: [
+        'Sisakan satu hari cadangan; penerbangan dan perahu ke Sabtang mudah batal karena angin dan cuaca.',
+        'ATM di Basco sedikit dan sering bermasalah; bawa uang tunai yang cukup dari Manila.',
+        'Ada biaya lingkungan untuk turis yang dibayar saat tiba; simpan buktinya selama di Batanes.'
+      ],
+      photo: { path: '9/97/Sabtang_Batanes.jpg', w: 3600, by: 'Ranieljosecastaneda', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'pantai', palette: ['#8ec5e8', '#e0f0f6', '#fff3d8', '#8fb86a', '#5f8f4a', '#3a6034', '#2f8fc4'], sun: [300, 60], palms: false }
+    },
+    {
+      id: 'banaue-sagada',
+      name: 'Banaue & Sagada',
+      place: 'Cordillera, Filipina',
+      country: 'Filipina',
+      region: 'asia-tenggara',
+      coords: [16.9128, 121.0597],
+      categories: ['gunung', 'budaya'],
+      tagline: 'Sawah terasering berumur ratusan tahun dan peti mati yang digantung di tebing.',
+      summary: 'Di Pegunungan Cordillera, Luzon utara, suku Ifugao memahat lereng menjadi sawah bertingkat yang sebagian masuk daftar Warisan Dunia UNESCO, dengan Batad sebagai yang paling utuh. Tiga jam ke barat laut, kota pegunungan Sagada dikenal dengan peti mati yang digantung di tebing Echo Valley, gua kapur Sumaguing, dan lautan awan saat subuh.',
+      bestTime: 'Maret–Mei',
+      bestTimeNote: 'Musim kemarau dan sawah sedang hijau. Juni–Oktober hujan deras dan jalan gunung rawan longsor; Desember–Februari dingin dan sawah kebanyakan masih berupa petak air.',
+      days: [4, 5],
+      gateway: 'Bandara Ninoy Aquino, Manila (MNL)',
+      access: 'Dari Manila, bus malam ke Banaue sekitar 9 jam. Banaue–Sagada lewat Bontoc sekitar 3–4 jam dengan van. Dari Sagada ke Baguio sekitar 5–6 jam, lalu bus ke Manila sekitar 4–6 jam. Ke Batad naik jeepney atau tricycle ke Saddle Point, lalu berjalan kaki sekitar 30–45 menit.',
+      visa: 'Bebas visa hingga 30 hari untuk kunjungan wisata (kesepakatan ASEAN). Wajib mengisi eTravel daring dalam 72 jam sebelum tiba. Cek aturan terbaru.',
+      currency: 'Peso Filipina (PHP)',
+      flight: 'Sekitar 4,5 jam penerbangan langsung ke Manila, lalu bus malam ke Banaue',
+      cost: { hemat: 450000, sedang: 900000, nyaman: 2000000 },
+      highlights: [
+        { title: 'Terasering Batad', text: 'Sawah bertingkat yang melingkar seperti amfiteater; jalur turun ke desa dan ke Air Terjun Tappiya.' },
+        { title: 'Viewpoint Banaue', text: 'Titik pandang di atas kota dengan terasering yang dibangun suku Ifugao tanpa alat modern.' },
+        { title: 'Echo Valley', text: 'Peti mati kayu yang digantung di tebing kapur Sagada, tradisi pemakaman suku Igorot.' },
+        { title: 'Gua Sumaguing dan Kiltepan', text: 'Menyusuri gua kapur besar dengan pemandu, dan menonton lautan awan saat subuh dari Kiltepan.' }
+      ],
+      itinerary: [
+        'Terbang ke Manila, malamnya naik bus ke Banaue.',
+        'Tiba pagi di Banaue, viewpoint, lalu ke Batad dan menginap di desa.',
+        'Pagi di terasering Batad dan Air Terjun Tappiya, sore van ke Sagada.',
+        'Subuh di Kiltepan, Echo Valley dan peti mati gantung, sore Gua Sumaguing.',
+        'Van ke Baguio, lalu bus ke Manila dan pulang.'
+      ],
+      tips: [
+        'Di Sagada, daftar dulu di kantor pariwisata dan bayar biaya lingkungan; gua dan Echo Valley wajib memakai pemandu lokal.',
+        'Bawa jaket; malam di Sagada dan Batad bisa di bawah 15°C.',
+        'Pesan tiket bus malam Manila–Banaue beberapa hari sebelumnya, terutama menjelang akhir pekan dan Pekan Suci.'
+      ],
+      photo: { path: '5/50/Banaue_Philippines_Banaue-Rice-Terraces-01.jpg', w: 4272, by: 'CEphoto, Uwe Aranas', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/' },
+      scene: { type: 'sawah', palette: ['#a9cbe6', '#e6f0f6', '#fff6e0', '#8fb86a', '#5f8f4a', '#3a6034', '#7fa890'], sun: [80, 60], palms: false }
+    },
+    {
+      id: 'sun-moon-lake',
+      name: 'Taichung & Sun Moon Lake',
+      place: 'Taiwan Tengah, Taiwan',
+      country: 'Taiwan',
+      region: 'asia-timur',
+      coords: [23.8575, 120.9156],
+      categories: ['danau', 'kota'],
+      tagline: 'Danau gunung terbesar di Taiwan dan kota pasar malam di kaki bukit.',
+      summary: 'Sun Moon Lake adalah danau terbesar di Taiwan, di ketinggian sekitar 750 meter di Nantou, dikelilingi bukit berhutan, kuil, dan desa suku asli Thao. Taichung, kota terbesar kedua di Taiwan, menjadi titik singgahnya, dengan Pasar Malam Fengjia, teater karya Toyo Ito, dan lahan basah Gaomei yang terkenal saat senja.',
+      bestTime: 'Oktober–Desember, Maret–Mei',
+      bestTimeNote: 'Sejuk dan cenderung kering. Juni–September panas, sering hujan sore, dan musim topan; akhir pekan dan libur nasional sangat ramai di danau.',
+      days: [3, 4],
+      gateway: 'Bandara Taoyuan, Taipei (TPE)',
+      access: 'Dari bandara naik MRT Bandara ke stasiun HSR Taoyuan, lalu kereta cepat ke Taichung sekitar 40 menit. Dari stasiun HSR Taichung, bus Nantou 6670 ke Sun Moon Lake sekitar 1,5 jam. Di danau, naik perahu antar-dermaga, bus keliling, atau sewa sepeda.',
+      visa: 'Perlu visa Taiwan yang diajukan ke kantor perwakilan Taiwan (TETO) di Jakarta. Pemegang visa atau izin tinggal tertentu dari negara lain (mis. Jepang, Korea, AS, Schengen) bisa memenuhi syarat izin masuk daring (Travel Authorization Certificate). Cek aturan terbaru.',
+      currency: 'Dolar Taiwan Baru (TWD)',
+      flight: 'Sekitar 5 jam penerbangan langsung ke Taipei, lalu kereta cepat ke Taichung',
+      cost: { hemat: 600000, sedang: 1300000, nyaman: 2800000 },
+      highlights: [
+        { title: 'Perahu dan sepeda di Sun Moon Lake', text: 'Perahu menghubungkan Shuishe, Xuanguang, dan desa Ita Thao; jalur sepeda Xiangshan menyusuri tepi air.' },
+        { title: 'Kuil Wenwu dan Pagoda Ci’en', text: 'Kuil besar di lereng utara danau dan pagoda di puncak bukit dengan pemandangan seluruh danau.' },
+        { title: 'Lahan basah Gaomei', text: 'Dataran lumpur di pesisir Taichung dengan jalan kayu dan barisan turbin angin, paling indah saat matahari terbenam.' },
+        { title: 'Pasar Malam Fengjia', text: 'Salah satu pasar malam terbesar di Taiwan, di sekitar kampus Universitas Feng Chia.' }
+      ],
+      itinerary: [
+        'Tiba, kereta cepat ke Taichung, malam di Pasar Malam Fengjia.',
+        'Teater Nasional Taichung, kedai es krim Miyahara, senja di lahan basah Gaomei.',
+        'Bus ke Sun Moon Lake, perahu ke Xuanguang dan Ita Thao, sore bersepeda di jalur Xiangshan.',
+        'Pagi di Kuil Wenwu atau kereta gantung ke bukit, kembali ke Taichung, lalu pulang.'
+      ],
+      tips: [
+        'Beli tiket terusan Sun Moon Lake di stasiun HSR Taichung; sudah termasuk bus, perahu, dan pilihan kereta gantung atau sepeda.',
+        'Taichung punya masjid dan beberapa restoran bersertifikat ramah Muslim; di sekitar danau pilihannya lebih sedikit.',
+        'Menginap semalam di tepi danau supaya bisa melihat kabut pagi sebelum rombongan tur datang.'
+      ],
+      photo: { path: 'd/d0/Sun_Moon_Lake_%E6%97%A5%E6%9C%88%E6%BD%AD_-_panoramio_%286%29.jpg', w: 4423, by: 'lienyuan lee', license: 'CC BY 3.0', licenseUrl: 'https://creativecommons.org/licenses/by/3.0/' },
+      scene: { type: 'danau', palette: ['#9ccbe0', '#e2f0f2', '#fff6dd', '#6f9e88', '#4c7c66', '#2f5644', '#3f9fb0'], sun: [290, 66] }
+    },
+    {
+      id: 'alishan',
+      name: 'Alishan',
+      place: 'Chiayi, Taiwan',
+      country: 'Taiwan',
+      region: 'asia-timur',
+      coords: [23.5105, 120.8022],
+      categories: ['gunung'],
+      tagline: 'Kereta hutan tua, pohon cemara raksasa, dan matahari terbit di atas lautan awan.',
+      summary: 'Alishan adalah kawasan pegunungan di ketinggian sekitar 2.200 meter di Chiayi, terkenal dengan hutan cemara raksasa berumur ratusan hingga ribuan tahun dan matahari terbit di atas lautan awan dengan Gunung Yushan di kejauhan. Kereta Hutan Alishan, dibangun pada zaman Jepang untuk mengangkut kayu, kembali melayani rute penuh dari Chiayi sejak 2024.',
+      bestTime: 'Oktober–Desember, Maret–April',
+      bestTimeNote: 'Musim gugur paling sering cerah untuk lautan awan; Maret–April musim bunga sakura. Juni–September musim hujan dan topan yang kadang memutus jalan. Malam di gunung dingin sepanjang tahun.',
+      days: [2, 3],
+      gateway: 'Bandara Taoyuan, Taipei (TPE)',
+      access: 'Dari bandara ke stasiun HSR Taoyuan dengan MRT Bandara, lalu kereta cepat ke Chiayi sekitar 1 jam. Dari HSR Chiayi, bus Taiwan Tourist Shuttle 7322 ke Alishan sekitar 2,5 jam, atau naik Kereta Hutan Alishan dari Stasiun Chiayi (pesan jauh hari).',
+      visa: 'Perlu visa Taiwan yang diajukan ke kantor perwakilan Taiwan (TETO) di Jakarta. Pemegang visa atau izin tinggal tertentu dari negara lain (mis. Jepang, Korea, AS, Schengen) bisa memenuhi syarat izin masuk daring (Travel Authorization Certificate). Cek aturan terbaru.',
+      currency: 'Dolar Taiwan Baru (TWD)',
+      flight: 'Sekitar 5 jam penerbangan langsung ke Taipei, lalu kereta cepat ke Chiayi',
+      cost: { hemat: 650000, sedang: 1400000, nyaman: 3000000 },
+      highlights: [
+        { title: 'Matahari terbit di Zhushan', text: 'Kereta subuh dari Stasiun Alishan ke Zhushan untuk melihat matahari muncul di balik pegunungan Yushan.' },
+        { title: 'Kereta Hutan Alishan', text: 'Rel sempit yang mendaki dari dataran Chiayi lewat hutan bambu dan teh, dengan jalur berbentuk spiral dan zig-zag.' },
+        { title: 'Jalur Pohon Raksasa', text: 'Jalan kayu di antara cemara merah Taiwan raksasa, sebagian berumur lebih dari seribu tahun, dan Kolam Kembar Sister Ponds.' },
+        { title: 'Fenqihu', text: 'Desa bekas stasiun singgah di tengah jalur kereta, terkenal dengan nasi kotak kereta dan jalan tua.' }
+      ],
+      itinerary: [
+        'Kereta cepat ke Chiayi, lalu kereta hutan atau bus ke Alishan, sore di Jalur Pohon Raksasa.',
+        'Kereta subuh ke Zhushan, jalur hutan dan Sister Ponds, sore turun ke Fenqihu.',
+        'Kembali ke Chiayi, makan nasi ayam kalkun khas Chiayi, lalu ke Taipei atau Kaohsiung.'
+      ],
+      tips: [
+        'Tiket kereta hutan cepat habis; pesan lewat situs resmi Alishan Forest Railway begitu dibuka.',
+        'Kawasan Alishan memungut tiket masuk; simpan tiketnya karena diperiksa lagi saat keluar dari bus.',
+        'Bawa jaket tebal untuk subuh di Zhushan, suhunya bisa mendekati 0°C di musim dingin.'
+      ],
+      photo: { path: '1/10/Alishan%2C_Part_IV_-_Alishan5348.jpg', w: 4997, by: 'lumoplank', license: 'CC0' },
+      scene: { type: 'gunung', palette: ['#9fc3e2', '#e2eef4', '#fff3dc', '#7f9a84', '#55745c', '#34503c', '#c9d6e2'], sun: [80, 60], calm: true }
+    },
+    {
+      id: 'kenting',
+      name: 'Kenting',
+      place: 'Pingtung, Taiwan',
+      country: 'Taiwan',
+      region: 'asia-timur',
+      coords: [21.9467, 120.7983],
+      categories: ['pantai', 'laut'],
+      tagline: 'Ujung selatan Taiwan yang tropis, dengan pantai, tebing karang, dan mercusuar putih.',
+      summary: 'Kenting adalah taman nasional tertua di Taiwan, di ujung Semenanjung Hengchun tempat Selat Taiwan bertemu Samudra Pasifik dan Selat Bashi. Pantainya berpasir putih dan berair hangat hampir sepanjang tahun, dengan tebing karang terangkat, padang rumput di atas laut, dan Mercusuar Eluanbi di titik paling selatan.',
+      bestTime: 'Oktober–April',
+      bestTimeNote: 'Lebih kering dan tidak terlalu terik, meski angin musim dingin bisa kencang. Mei–September cocok untuk berenang tapi panas, sering hujan sore, dan musim topan.',
+      days: [3, 3],
+      gateway: 'Bandara Internasional Kaohsiung, Kaohsiung (KHH)',
+      access: 'Bus Kenting Express dari Kaohsiung (bandara atau stasiun HSR Zuoying) sekitar 2–2,5 jam. Di Kenting, naik bus wisata Taiwan Tourist Shuttle yang berkeliling semenanjung atau sewa mobil dan skuter.',
+      visa: 'Perlu visa Taiwan yang diajukan ke kantor perwakilan Taiwan (TETO) di Jakarta. Pemegang visa atau izin tinggal tertentu dari negara lain (mis. Jepang, Korea, AS, Schengen) bisa memenuhi syarat izin masuk daring (Travel Authorization Certificate). Cek aturan terbaru.',
+      currency: 'Dolar Taiwan Baru (TWD)',
+      flight: 'Transit di Taipei, Hong Kong, Singapura, atau Kuala Lumpur, total sekitar 7–9 jam; atau langsung ke Taipei sekitar 5 jam lalu kereta cepat ke Kaohsiung',
+      cost: { hemat: 600000, sedang: 1300000, nyaman: 2800000 },
+      highlights: [
+        { title: 'Mercusuar Eluanbi', text: 'Mercusuar putih abad ke-19 di taman pesisir, berjalan kaki ke titik paling selatan Taiwan di dekatnya.' },
+        { title: 'Taman Longpan', text: 'Padang rumput terbuka di atas tebing karang yang menghadap Pasifik, tempat favorit untuk matahari terbit dan melihat bintang.' },
+        { title: 'Pantai Baisha dan South Bay', text: 'Pantai pasir putih untuk berenang; Baisha menjadi lokasi syuting film Life of Pi.' },
+        { title: 'Jalan Kenting', text: 'Jalan utama yang setiap malam berubah menjadi pasar jajanan dan suvenir.' }
+      ],
+      itinerary: [
+        'Bus dari Kaohsiung ke Kenting, sore di South Bay, malam di Jalan Kenting.',
+        'Keliling semenanjung: Batu Layar, Mercusuar Eluanbi, Taman Longpan, dan bukit pasir Fengchuisha.',
+        'Snorkeling di Houbihu atau santai di Pantai Baisha, lalu kembali ke Kaohsiung.'
+      ],
+      tips: [
+        'Menyewa skuter dan mobil butuh SIM yang diakui Taiwan; cek dulu apakah SIM internasionalmu berlaku sebelum berangkat.',
+        'Arus di beberapa pantai kuat; berenang hanya di area yang dijaga petugas.',
+        'Penginapan penuh dan mahal saat libur nasional dan festival musik Spring Scream di awal April.'
+      ],
+      photo: { path: 'a/ae/Kenting_National_Park%2BLiTungFeng%2B%28WPDA9286_%29%285%29.jpg', w: 6000, by: 'LiTungFeng', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'pantai', palette: ['#7fd0e4', '#dcf4f4', '#fff6d6', '#e8dcb8', '#5f8f5a', '#3a6034', '#18a2b8'], sun: [80, 56] }
+    },
+    {
+      id: 'phnom-penh',
+      name: 'Phnom Penh',
+      place: 'Kamboja',
+      country: 'Kamboja',
+      region: 'asia-tenggara',
+      coords: [11.5564, 104.9282],
+      categories: ['kota', 'budaya'],
+      tagline: 'Istana beratap emas di tepi pertemuan Mekong dan Tonle Sap.',
+      summary: 'Phnom Penh adalah ibu kota Kamboja di pertemuan Sungai Mekong dan Tonle Sap. Istana Kerajaan dan Pagoda Perak berdiri di tepi sungai, Museum Nasional menyimpan arca Khmer terbaik di negeri ini, dan Tuol Sleng serta Choeung Ek menjadi pengingat kekejaman rezim Khmer Merah pada 1975–1979.',
+      bestTime: 'November–Februari',
+      bestTimeNote: 'Musim kemarau dan lebih sejuk. Maret–Mei sangat panas; Juni–Oktober musim hujan dengan hujan deras di sore hari.',
+      days: [2, 3],
+      gateway: 'Bandara Internasional Techo, Phnom Penh (KTI)',
+      access: 'Bandara Techo, yang menggantikan bandara lama pada September 2025, berada sekitar 20 km di selatan kota; taksi atau Grab ke pusat kota sekitar 45–60 menit, ada juga bus bandara. Di kota, naik tuk-tuk atau bajaj lewat aplikasi Grab dan PassApp.',
+      visa: 'Bebas visa hingga 30 hari untuk kunjungan wisata (kesepakatan ASEAN). Isi kartu kedatangan daring Cambodia e-Arrival dalam 7 hari sebelum tiba lewat udara. Cek aturan terbaru.',
+      currency: 'Riel Kamboja (KHR); dolar AS diterima luas',
+      flight: 'Transit di Kuala Lumpur, Singapura, atau Bangkok, total sekitar 5–7 jam',
+      cost: { hemat: 450000, sedang: 1000000, nyaman: 2400000 },
+      highlights: [
+        { title: 'Istana Kerajaan dan Pagoda Perak', text: 'Kompleks istana beratap emas; lantai Pagoda Perak dilapisi ribuan ubin perak.' },
+        { title: 'Museum Nasional', text: 'Bangunan merah bergaya Khmer dengan koleksi arca dari era Angkor dan sebelumnya.' },
+        { title: 'Tuol Sleng dan Choeung Ek', text: 'Bekas sekolah yang dijadikan penjara S-21 dan ladang pembantaian di luar kota; berat tapi penting untuk memahami Kamboja.' },
+        { title: 'Tepi Sungai Sisowath', text: 'Promenade di tepi Tonle Sap; naik perahu saat senja untuk melihat pertemuan sungai.' }
+      ],
+      itinerary: [
+        'Tiba, Wat Phnom, sore di tepi Sungai Sisowath dan perahu senja.',
+        'Istana Kerajaan, Pagoda Perak, Museum Nasional, sore ke Tuol Sleng.',
+        'Pagi ke Choeung Ek, siang di Pasar Rusia, lalu pulang.'
+      ],
+      tips: [
+        'Istana Kerajaan tutup sekitar pukul 11.00–14.00 dan mewajibkan pakaian yang menutup bahu dan lutut.',
+        'Sewa pemandu audio di Tuol Sleng dan Choeung Ek; ceritanya disampaikan dengan tenang dan jelas.',
+        'Ada komunitas Muslim Cham di Phnom Penh; warung halal mudah ditemukan di sekitar masjid-masjid kota.'
+      ],
+      photo: { path: '9/90/2016_Phnom_Penh%2C_Pa%C5%82ac_Kr%C3%B3lewski%2C_Preah_Tineang_Phhochani_i_Hor_Samritvimean.jpg', w: 5201, by: 'Marcin Konsek', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'wat', palette: ['#f6c08a', '#fde4c8', '#fff2d6', '#8f9a7a', '#d9a640', '#8a5a26', '#6f8a80'], sun: [300, 76], river: true }
+    },
+    {
+      id: 'kampot-koh-rong',
+      name: 'Kampot, Kep & Koh Rong',
+      place: 'Pesisir Selatan, Kamboja',
+      country: 'Kamboja',
+      region: 'asia-tenggara',
+      coords: [10.6104, 104.1815],
+      categories: ['pantai', 'laut'],
+      tagline: 'Kota sungai yang tenang, kebun lada, kepiting Kep, dan pulau berpasir putih.',
+      summary: 'Pesisir selatan Kamboja punya ritme yang jauh lebih santai dari Phnom Penh. Kampot adalah kota kecil bergaya kolonial di tepi sungai, dikelilingi kebun lada terkenal dan dataran tinggi Bokor; Kep, setengah jam dari sana, terkenal dengan pasar kepitingnya; dan dari Sihanoukville, kapal cepat menyeberang ke Koh Rong dan Koh Rong Samloem yang berpasir putih.',
+      bestTime: 'November–April',
+      bestTimeNote: 'Musim kemarau dengan laut tenang untuk menyeberang ke pulau. Juni–Oktober musim hujan; ombak tinggi dan kapal ke pulau bisa dibatalkan.',
+      days: [5, 6],
+      gateway: 'Bandara Internasional Techo, Phnom Penh (KTI) atau Bandara Sihanoukville, Sihanoukville (KOS)',
+      access: 'Dari Phnom Penh ke Kampot sekitar 3 jam dengan bus atau minivan. Kampot–Kep sekitar 30 menit, dan Kampot–Sihanoukville sekitar 2 jam. Kapal cepat dari Sihanoukville ke Koh Rong atau Koh Rong Samloem sekitar 45–60 menit. Di Kampot dan Kep, sewa tuk-tuk atau skuter.',
+      visa: 'Bebas visa hingga 30 hari untuk kunjungan wisata (kesepakatan ASEAN). Isi kartu kedatangan daring Cambodia e-Arrival dalam 7 hari sebelum tiba lewat udara. Cek aturan terbaru.',
+      currency: 'Riel Kamboja (KHR); dolar AS diterima luas',
+      flight: 'Transit di Kuala Lumpur, Singapura, atau Bangkok, total sekitar 5–7 jam',
+      cost: { hemat: 400000, sedang: 900000, nyaman: 2200000 },
+      highlights: [
+        { title: 'Sungai Kampot dan Bokor', text: 'Perahu senja di Sungai Praek Tuek Chhu, dan jalan berliku ke Dataran Tinggi Bokor dengan bangunan kolonial yang ditinggalkan.' },
+        { title: 'Kebun lada Kampot', text: 'Lada Kampot berstatus indikasi geografis; kunjungi kebunnya untuk melihat cara panen dan mencicipi lada hijau, hitam, dan merah.' },
+        { title: 'Pasar Kepiting Kep', text: 'Kepiting segar diangkat dari keranjang di laut lalu ditumis dengan lada hijau Kampot di warung tepi pantai.' },
+        { title: 'Koh Rong dan Koh Rong Samloem', text: 'Pantai pasir putih panjang seperti Long Beach dan Saracen Bay, snorkeling, dan plankton bercahaya di malam hari.' }
+      ],
+      itinerary: [
+        'Tiba di Phnom Penh, bus ke Kampot, senja naik perahu di sungai.',
+        'Seharian ke Dataran Tinggi Bokor, sore di kota tua Kampot.',
+        'Kebun lada pagi hari, lalu ke Kep untuk makan kepiting di pasar.',
+        'Ke Sihanoukville, kapal cepat ke Koh Rong.',
+        'Long Beach, snorkeling, dan berenang bersama plankton bercahaya saat malam.',
+        'Kapal kembali ke Sihanoukville, lalu terbang pulang.'
+      ],
+      tips: [
+        'Beli tiket kapal ke Koh Rong langsung dari operator resmi dan cek jam keberangkatan terakhir; jadwal berubah mengikuti musim.',
+        'ATM di pulau sedikit dan listrik kadang dari genset; bawa uang tunai dolar pecahan kecil.',
+        'Plankton bercahaya paling jelas di malam tanpa bulan; tanyakan ke penginapan pantai mana yang paling gelap.'
+      ],
+      photo: { path: 'd/df/Long-beach-kog-rong-cambodia.jpg', w: 4032, by: 'TomFitzhenry', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'pantai', palette: ['#8fd3ea', '#e6f6f4', '#fff6da', '#f4ecd2', '#4f8a5a', '#2f6040', '#2bb6c0'], sun: [300, 52] }
+    },
+    {
+      id: 'vang-vieng',
+      name: 'Vientiane & Vang Vieng',
+      place: 'Laos',
+      country: 'Laos',
+      region: 'asia-tenggara',
+      coords: [18.9235, 102.4478],
+      categories: ['gunung', 'budaya'],
+      tagline: 'Stupa emas di ibu kota yang santai dan sungai di antara bukit kapur.',
+      summary: 'Vientiane adalah ibu kota Laos yang tenang di tepi Mekong, dengan stupa emas Pha That Luang yang menjadi lambang negara. Satu jam ke utara dengan kereta Laos–Tiongkok, Vang Vieng terletak di tepi Sungai Nam Song di antara bukit-bukit kapur, dulu terkenal karena pesta tubing, kini lebih dikenal dengan kayak, gua, laguna biru, dan balon udara panas.',
+      bestTime: 'November–Februari',
+      bestTimeNote: 'Sejuk dan kering, sungai jernih untuk kayak. Maret–April berkabut asap dan panas; Juni–September musim hujan dan arus sungai deras.',
+      days: [4, 4],
+      gateway: 'Bandara Internasional Wattay, Vientiane (VTE)',
+      access: 'Bandara Wattay sekitar 15 menit dari pusat Vientiane. Kereta Laos–Tiongkok dari Stasiun Vientiane (di luar kota) ke Vang Vieng sekitar 1 jam; minivan lewat jalan tol sekitar 1,5–2 jam. Di Vang Vieng, sewa sepeda, skuter, atau buggy.',
+      visa: 'Bebas visa hingga 30 hari untuk kunjungan wisata (kesepakatan ASEAN). Cek aturan terbaru.',
+      currency: 'Kip Laos (LAK)',
+      flight: 'Transit via Bangkok atau Kuala Lumpur, total sekitar 5–7 jam',
+      cost: { hemat: 400000, sedang: 900000, nyaman: 2200000 },
+      highlights: [
+        { title: 'Pha That Luang', text: 'Stupa berlapis emas dari abad ke-16, monumen paling suci di Laos.' },
+        { title: 'Patuxai dan Buddha Park', text: 'Gerbang kemenangan di pusat kota, lalu taman berisi ratusan arca Buddha dan Hindu dari beton di tepi Mekong.' },
+        { title: 'Kayak dan tubing di Nam Song', text: 'Menyusuri sungai yang tenang di bawah tebing kapur, sering digabung dengan masuk gua dengan ban.' },
+        { title: 'Balon udara dan Blue Lagoon', text: 'Terbang di atas bukit kapur saat subuh, lalu berenang di laguna biru di depan Gua Phu Kham.' }
+      ],
+      itinerary: [
+        'Tiba di Vientiane, Pha That Luang dan Patuxai, senja di tepi Mekong dan pasar malam.',
+        'Pagi ke Buddha Park, siang kereta ke Vang Vieng, senja di tepi Nam Song.',
+        'Balon udara subuh, kayak di Nam Song, sore di Blue Lagoon dan Gua Phu Kham.',
+        'Pagi mendaki ke viewpoint Nam Xay, kereta kembali ke Vientiane, lalu pulang.'
+      ],
+      tips: [
+        'Tiket kereta Laos–Tiongkok cepat habis; beli lewat aplikasi resmi LCR Ticket atau di stasiun beberapa hari sebelumnya dengan paspor.',
+        'Pakai pelampung saat kayak dan tubing, dan hindari sungai setelah hujan deras.',
+        'Bawa uang tunai kip; di Vang Vieng banyak tempat hanya menerima tunai.'
+      ],
+      photo: { path: 'c/cc/Red_metal_bridge_over_the_Nam_Song_River_front_view_in_Vang_Vieng_Laos.jpg', w: 6720, by: 'Basile Morin', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'karst', palette: ['#9fd0e4', '#e4f4f2', '#fff6dc', '#4f7f5f', '#35604a', '#1f4535', '#4fa8a0'], sun: [80, 60] }
     }
   ]);
 })(typeof module !== 'undefined' && module.exports ? require('../data.js') : this.TRAVEL);

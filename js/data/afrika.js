@@ -1145,6 +1145,397 @@
       ],
       photo: { path: '6/6a/Heavenly_Seychelles_%28Unsplash%29.jpg', w: 2592, by: 'Yannick Bakker', license: 'CC0' },
       scene: { type: 'granit', palette: ['#8fd0ea', '#e2f4f6', '#fff6da', '#c9a69a', '#9a7a72', '#f4ead2', '#1fb0c4'], sun: [80, 52] }
+    },
+    {
+      id: 'essaouira',
+      name: 'Essaouira',
+      place: 'Maroko',
+      country: 'Maroko',
+      region: 'afrika-utara',
+      coords: [31.5125, -9.7700],
+      categories: ['pantai', 'budaya', 'kota'],
+      tagline: 'Medina bertembok putih, perahu nelayan biru, dan angin Atlantik.',
+      summary: 'Essaouira adalah kota pelabuhan di pesisir Atlantik dengan medina berdinding yang masuk daftar Warisan Dunia UNESCO. Benteng Skala de la Ville menghadap ombak, perahu nelayan biru berjajar di pelabuhan, dan angin yang hampir selalu bertiup membuat pantainya jadi tempat favorit selancar angin dan kitesurf. Suasananya jauh lebih santai daripada Marrakech.',
+      bestTime: 'April–Oktober',
+      bestTimeNote: 'Musim panas tetap sejuk karena angin laut, sekitar 22–26°C; Juni–Agustus anginnya paling kencang. November–Maret lebih dingin dan kadang hujan.',
+      days: [2, 3],
+      gateway: 'Bandara Menara, Marrakech (RAK) atau Bandara Mogador, Essaouira (ESU)',
+      access: 'Dari Marrakech sekitar 3 jam dengan bus Supratours atau CTM, atau mobil sewaan. Bandara Essaouira kecil dan hanya melayani sedikit rute dari Eropa. Di dalam medina, cukup jalan kaki.',
+      visa: ask('Maroko'),
+      currency: 'Dirham Maroko (MAD)',
+      flight: 'Transit, total sekitar 18–22 jam',
+      cost: { hemat: 600000, sedang: 1300000, nyaman: 3500000 },
+      highlights: [
+        { title: 'Skala de la Ville', text: 'Benteng tepi laut abad ke-18 dengan deretan meriam perunggu menghadap Atlantik.' },
+        { title: 'Pelabuhan nelayan', text: 'Perahu biru, lelang ikan pagi, dan kios ikan bakar segar di dekat dermaga.' },
+        { title: 'Medina', text: 'Gang putih-biru dengan bengkel ukiran kayu thuya, galeri, dan pasar rempah.' },
+        { title: 'Pantai Essaouira dan Sidi Kaouki', text: 'Pantai panjang berangin untuk kitesurf, selancar angin, atau berkuda di pasir.' }
+      ],
+      itinerary: [
+        'Tiba dari Marrakech, sore di Skala de la Ville dan senja di benteng pelabuhan.',
+        'Pagi di pelabuhan nelayan, siang menjelajah medina dan bengkel kayu thuya, sore di pantai.',
+        'Kitesurf atau berkuda di Sidi Kaouki, mampir ke koperasi minyak argan, lalu kembali ke Marrakech.'
+      ],
+      tips: [
+        'Bawa jaket tipis meski musim panas; angin dari laut membuat sore dan malam terasa dingin.',
+        'Di kios ikan bakar pelabuhan, sepakati harga per kilo dan biaya memasak sebelum ikan dipilih.',
+        'Festival Musik Gnaoua biasanya digelar akhir Juni; penginapan cepat penuh, jadi pesan jauh hari.'
+      ],
+      photo: { path: '2/26/Essaouira_Ramparts_-_February_2026.jpg', w: 7288, by: 'Christinagrabelusshaikh', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'medina', palette: ['#9cc6e6', '#e6eef4', '#fff2d6', '#f2ece2', '#4f86c0', '#2f5f96', '#2f8fbf'], sun: [300, 54] }
+    },
+    {
+      id: 'atlas-imlil',
+      name: 'Pegunungan Atlas & Imlil',
+      place: 'Atlas Tinggi, Maroko',
+      country: 'Maroko',
+      region: 'afrika-utara',
+      coords: [31.1372, -7.9196],
+      categories: ['gunung', 'budaya'],
+      tagline: 'Desa Berber, puncak tertinggi Afrika Utara, dan ksar tanah liat di tepi gurun.',
+      summary: 'Imlil adalah desa Berber di Atlas Tinggi, sekitar satu setengah jam dari Marrakech, dan titik awal pendakian Gunung Toubkal (4.167 m), puncak tertinggi di Afrika Utara. Di seberang celah Tizi n’Tichka, Aït Benhaddou adalah ksar tanah liat Warisan Dunia UNESCO yang sering dipakai sebagai lokasi film. Gempa September 2023 merusak banyak desa di kawasan ini, dan sebagian masih dibangun kembali.',
+      bestTime: 'April–Juni, September–Oktober',
+      bestTimeNote: 'Cuaca paling stabil untuk mendaki. November–Maret puncak Toubkal bersalju dan perlu crampon serta pengalaman; Juli–Agustus lembah panas tetapi puncaknya tetap dingin.',
+      days: [3, 4],
+      gateway: 'Bandara Menara, Marrakech (RAK)',
+      access: 'Dari Marrakech ke Imlil sekitar 1,5 jam dengan taksi bersama lewat Asni atau mobil sewaan. Aït Benhaddou sekitar 4 jam dari Marrakech lewat jalan gunung Tizi n’Tichka; biasanya dengan mobil sewaan atau tur.',
+      visa: ask('Maroko'),
+      currency: 'Dirham Maroko (MAD)',
+      flight: 'Transit, total sekitar 18–22 jam',
+      cost: { hemat: 700000, sedang: 1500000, nyaman: 3500000 },
+      highlights: [
+        { title: 'Gunung Toubkal', text: 'Pendakian dua hari dari Imlil, bermalam di pondok gunung sekitar 3.200 m, lalu ke puncak saat subuh.' },
+        { title: 'Imlil dan Lembah Aït Mizane', text: 'Desa bertingkat di lereng, kebun kenari, dan jalan setapak ke desa Aroumd.' },
+        { title: 'Tizi n’Tichka', text: 'Jalan berkelok melintasi celah sekitar 2.260 m dengan pemandangan lembah Atlas.' },
+        { title: 'Aït Benhaddou', text: 'Ksar berbenteng dari tanah liat di atas bukit, paling indah saat matahari terbenam.' }
+      ],
+      itinerary: [
+        'Dari Marrakech ke Imlil, sore jalan kaki ke desa Aroumd.',
+        'Mendaki bersama pemandu ke pondok Toubkal, sekitar 5–6 jam.',
+        'Ke puncak Toubkal saat subuh, lalu turun kembali ke Imlil.',
+        'Melintasi Tizi n’Tichka ke Aït Benhaddou, lalu menginap di sana atau kembali ke Marrakech.'
+      ],
+      tips: [
+        'Pendakian di Taman Nasional Toubkal wajib didampingi pemandu gunung berlisensi; atur lewat penginapan di Imlil.',
+        'Bawa jaket tebal dan sarung tangan; suhu di puncak bisa di bawah nol meski musim semi.',
+        'Menginap dan memakai pemandu dari desa setempat membantu warga yang masih memulihkan diri dari gempa 2023.'
+      ],
+      photo: { path: '2/21/%22Hervorragendes_Beispiel_marokkanischer_Lehmbauarchitektur%22._11.jpg', w: 5906, by: 'Holger Uwe Schmitt', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'gunung', palette: ['#9fcbe8', '#eaf0ee', '#fff3d6', '#b07a5a', '#8a5a3e', '#5a3a2a', '#6f8a4a'], sun: [80, 56], calm: true }
+    },
+    {
+      id: 'casablanca-rabat',
+      name: 'Casablanca & Rabat',
+      place: 'Maroko',
+      country: 'Maroko',
+      region: 'afrika-utara',
+      coords: [33.6084, -7.6325],
+      categories: ['kota', 'budaya'],
+      tagline: 'Masjid di atas ombak Atlantik dan ibu kota berkasbah biru-putih.',
+      summary: 'Casablanca adalah kota terbesar Maroko dan gerbang utama penerbangan internasionalnya. Masjid Hassan II berdiri di atas laut dengan menara sekitar 210 m, dan termasuk sedikit masjid di Maroko yang bisa dikunjungi non-Muslim lewat tur. Satu jam ke utara dengan kereta, Rabat adalah ibu kota yang tenang dengan Kasbah Oudaya, Menara Hassan, dan reruntuhan Chellah.',
+      bestTime: 'Maret–Juni, September–November',
+      bestTimeNote: 'Pesisir Atlantik relatif sejuk sepanjang tahun. Juli–Agustus hangat dan ramai; Desember–Februari lebih sering hujan.',
+      days: [2, 3],
+      gateway: 'Bandara Mohammed V, Casablanca (CMN)',
+      access: 'Kereta ONCF dari bandara ke stasiun Casa Voyageurs sekitar 40 menit. Casablanca–Rabat sekitar 1 jam dengan kereta ONCF biasa atau kereta cepat Al Boraq. Kedua kota punya trem.',
+      visa: ask('Maroko'),
+      currency: 'Dirham Maroko (MAD)',
+      flight: 'Transit, total sekitar 16–20 jam',
+      cost: { hemat: 700000, sedang: 1500000, nyaman: 4000000 },
+      highlights: [
+        { title: 'Masjid Hassan II', text: 'Masjid raksasa di tepi laut dengan ukiran kayu cedar, zellige, dan atap yang bisa dibuka.' },
+        { title: 'Corniche dan Habous', text: 'Jalan tepi pantai Ain Diab dan kawasan Habous dengan pasar serta toko kue Maroko.' },
+        { title: 'Kasbah Oudaya', text: 'Benteng di muara Sungai Bou Regreg dengan gang bercat biru-putih dan Taman Andalusia.' },
+        { title: 'Menara Hassan dan Chellah', text: 'Menara masjid abad ke-12 yang tak pernah selesai, makam Mohammed V, dan reruntuhan Romawi-Merinid.' }
+      ],
+      itinerary: [
+        'Tiba di Casablanca, sore di Masjid Hassan II dan Corniche.',
+        'Tur Masjid Hassan II pagi, kawasan Habous dan pusat kota berarsitektur art deco, lalu kereta ke Rabat.',
+        'Kasbah Oudaya, Menara Hassan, makam Mohammed V, dan Chellah, lalu kembali ke Casablanca untuk pulang.'
+      ],
+      tips: [
+        'Tur Masjid Hassan II berlangsung beberapa kali sehari di luar waktu salat; pada hari Jumat jadwalnya lebih sedikit.',
+        'Untuk kereta Al Boraq, beli tiket di aplikasi atau situs ONCF; harganya naik mendekati jam berangkat.',
+        'Kenakan pakaian yang menutup bahu dan lutut saat tur masjid; sepatu dilepas dan dibawa dalam kantong.'
+      ],
+      photo: { path: '3/3e/%D9%85%D8%B3%D8%AC%D8%AF_%D8%A7%D9%84%D8%AD%D8%B3%D9%86_%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A.jpg', w: 4000, by: 'RIM 75', license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/' },
+      scene: { type: 'skyline', palette: ['#9fd0ea', '#e4f2f4', '#fff3d6', '#e8dcc4', '#b89a72', '#6a5a4a', '#2f8fbf'], sun: [300, 60], landmark: 'masjid', water: true }
+    },
+    {
+      id: 'alexandria',
+      name: 'Alexandria',
+      place: 'Mesir',
+      country: 'Mesir',
+      region: 'afrika-utara',
+      coords: [31.2001, 29.9187],
+      categories: ['kota', 'budaya', 'pantai'],
+      tagline: 'Kota Aleksander Agung di tepi Mediterania.',
+      summary: 'Alexandria didirikan Aleksander Agung pada 331 SM dan pernah menjadi pusat ilmu dunia kuno, rumah Mercusuar Faros dan Perpustakaan Besar. Kini kota pelabuhan ini dikenal lewat Corniche yang memanjang di tepi Mediterania, Benteng Qaitbay di bekas lokasi mercusuar, dan Bibliotheca Alexandrina yang modern. Udaranya lebih sejuk dari Kairo, dan makanan lautnya terkenal.',
+      bestTime: 'April–Juni, September–November',
+      bestTimeNote: 'Hangat dan cerah. Juli–Agustus lembap dan pantai sangat ramai oleh wisatawan domestik; Desember–Februari berangin dan kadang hujan.',
+      days: [2, 3],
+      gateway: 'Bandara Borg el-Arab, Alexandria (HBE) atau Bandara Internasional Kairo (CAI)',
+      access: 'Dari Bandara Borg el-Arab ke pusat kota sekitar 1 jam dengan taksi. Dari Kairo sekitar 2,5–3 jam dengan kereta dari Stasiun Ramses, atau sekitar 3 jam lewat jalan tol gurun. Di dalam kota, taksi daring dan trem tua.',
+      visa: EGYPT,
+      currency: 'Pound Mesir (EGP)',
+      flight: 'Transit, total sekitar 14–18 jam',
+      cost: { hemat: 600000, sedang: 1300000, nyaman: 3500000 },
+      highlights: [
+        { title: 'Benteng Qaitbay', text: 'Benteng abad ke-15 di ujung semenanjung, dibangun di lokasi Mercusuar Faros.' },
+        { title: 'Bibliotheca Alexandrina', text: 'Perpustakaan modern berbentuk piringan miring, dengan museum manuskrip dan barang antik.' },
+        { title: 'Katakombe Kom el-Shoqafa', text: 'Makam bawah tanah abad ke-2 yang memadukan gaya Mesir, Yunani, dan Romawi.' },
+        { title: 'Corniche dan Montaza', text: 'Jalan tepi laut belasan kilometer, berujung di taman Istana Montaza.' }
+      ],
+      itinerary: [
+        'Tiba, sore menyusuri Corniche dan makan ikan bakar di dekat pelabuhan timur.',
+        'Benteng Qaitbay pagi, Bibliotheca Alexandrina, sore di Pilar Pompey dan Katakombe Kom el-Shoqafa.',
+        'Taman Istana Montaza, Museum Nasional Alexandria, lalu kembali ke Kairo atau pulang.'
+      ],
+      tips: [
+        'Di restoran ikan, pilih ikan mentah dari etalase dan tanyakan harga per kilo sebelum dimasak.',
+        'Menyeberang jalan Corniche ramai dan cepat; gunakan jembatan atau terowongan penyeberangan bila ada.',
+        'Hindari datang saat libur Idulfitri dan musim panas bila ingin kota yang lebih lengang.'
+      ],
+      photo: { path: '7/79/Castle_of_Qitbay_-14.JPG', w: 6016, by: 'Ahmed Younis Sif Saad', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'skyline', palette: ['#9fd0ea', '#e4f2f4', '#fff3d6', '#e6d6b6', '#b89a6a', '#6a5a42', '#2f8fbf'], sun: [300, 60], water: true }
+    },
+    {
+      id: 'siwa',
+      name: 'Oasis Siwa & Gurun Putih',
+      place: 'Gurun Barat, Mesir',
+      country: 'Mesir',
+      region: 'afrika-utara',
+      coords: [29.2032, 25.5195],
+      categories: ['gurun', 'budaya'],
+      tagline: 'Oasis terpencil di tepi Laut Pasir Besar dan batu kapur putih di tengah gurun.',
+      summary: 'Siwa adalah oasis di Gurun Barat dekat perbatasan Libya, dengan kebun kurma, danau garam, dan reruntuhan kota lumpur-garam Shali. Di sini berdiri Kuil Orakel Amun yang dikunjungi Aleksander Agung. Lebih jauh ke tenggara, Gurun Putih di dekat Farafra dipenuhi batu kapur putih berbentuk jamur yang dipahat angin, tempat berkemah di bawah langit penuh bintang.',
+      bestTime: 'Oktober–April',
+      bestTimeNote: 'Siang hangat dan nyaman. Desember–Februari malam di gurun bisa mendekati nol derajat; Mei–September terlalu panas untuk berkemah.',
+      days: [6, 7],
+      gateway: 'Bandara Internasional Kairo (CAI)',
+      access: 'Dari Kairo ke Siwa sekitar 9–10 jam dengan bus malam lewat Marsa Matruh, atau dari Alexandria sekitar 8 jam. Siwa–Bahariya lewat jalur gurun perlu izin dan mobil 4x4, biasanya diatur operator tur. Bahariya ke Kairo sekitar 4–5 jam.',
+      visa: EGYPT,
+      currency: 'Pound Mesir (EGP)',
+      flight: 'Transit, total sekitar 14–17 jam',
+      cost: { hemat: 700000, sedang: 1600000, nyaman: 4500000 },
+      highlights: [
+        { title: 'Benteng Shali', text: 'Reruntuhan kota tua dari lumpur bercampur garam di tengah Siwa, dengan pemandangan oasis dari atas.' },
+        { title: 'Kuil Orakel Amun', text: 'Kuil di bukit Aghurmi tempat Aleksander Agung meminta ramalan pada 331 SM.' },
+        { title: 'Laut Pasir Besar', text: 'Safari 4x4 ke bukit pasir, sandboarding, dan berendam di mata air panas Bir Wahed.' },
+        { title: 'Gurun Putih', text: 'Batu kapur putih berbentuk jamur dan ayam di dataran pasir, dilengkapi Gurun Hitam dan Gunung Kristal.' }
+      ],
+      itinerary: [
+        'Bus atau mobil dari Kairo ke Siwa lewat Marsa Matruh.',
+        'Benteng Shali, Kuil Orakel Amun, Mata Air Kleopatra, senja di Pulau Fatnas.',
+        'Safari 4x4 ke Laut Pasir Besar, sandboarding, dan mata air panas Bir Wahed.',
+        'Gunung Mati (Gebel al-Mawta), berendam di danau garam, malam bebas di pasar Siwa.',
+        'Jalur gurun dengan 4x4 dari Siwa ke Oasis Bahariya.',
+        'Gurun Hitam, Gunung Kristal, lalu berkemah di Gurun Putih.',
+        'Matahari terbit di Gurun Putih, kembali ke Kairo.'
+      ],
+      tips: [
+        'Siwa sangat konservatif; kenakan pakaian tertutup dan minta izin sebelum memotret warga.',
+        'ATM di Siwa sedikit; bawa uang tunai cukup dari Kairo atau Alexandria.',
+        'Bawa paspor dan salinannya; ada beberapa pos pemeriksaan di jalan gurun.'
+      ],
+      photo: { path: '4/4a/Al_Farafrah%2C_New_Valley_Governorate%2C_Egypt_-_panoramio_%2821%29.jpg', w: 5352, by: 'L-BBE', license: 'CC BY 3.0', licenseUrl: 'https://creativecommons.org/licenses/by/3.0/' },
+      scene: { type: 'gurun', palette: ['#8fbfe6', '#f6ead6', '#fff2d8', '#f0e4cc', '#e2c79a', '#b89a6a', '#5f7f4a'], sun: [80, 60] }
+    },
+    {
+      id: 'drakensberg',
+      name: 'Drakensberg',
+      place: 'KwaZulu-Natal, Afrika Selatan',
+      country: 'Afrika Selatan',
+      region: 'afrika-selatan',
+      coords: [-28.6960, 28.9350],
+      categories: ['gunung', 'budaya'],
+      tagline: 'Dinding basal raksasa, air terjun tinggi, dan lukisan batu suku San.',
+      summary: 'Drakensberg adalah barisan pegunungan tertinggi di Afrika Selatan, membentang di perbatasan Lesotho. Taman uKhahlamba-Drakensberg masuk daftar Warisan Dunia UNESCO karena lanskapnya dan ribuan lukisan batu suku San. Ikon utamanya Amphitheatre, dinding tebing sepanjang sekitar 5 km tempat Air Terjun Tugela jatuh bertingkat dari puncak.',
+      bestTime: 'Maret–Mei, September–November',
+      bestTimeNote: 'Cuaca cerah dan nyaman untuk mendaki. Desember–Februari hijau tetapi sering badai petir sore; Juni–Agustus kering, dingin, dan kadang bersalju.',
+      days: [3, 4],
+      gateway: 'Bandara King Shaka, Durban (DBN) atau Johannesburg (JNB)',
+      access: 'Dari Durban sekitar 3–4 jam berkendara ke Drakensberg Tengah atau Utara; dari Johannesburg sekitar 4–5 jam ke Royal Natal. Transportasi umum hampir tidak ada; sewa mobil.',
+      visa: ask('Afrika Selatan'),
+      currency: 'Rand Afrika Selatan (ZAR)',
+      flight: 'Transit, total sekitar 16–20 jam',
+      cost: { hemat: 1000000, sedang: 2000000, nyaman: 5000000 },
+      highlights: [
+        { title: 'Amphitheatre dan Ngarai Tugela', text: 'Jalur sungai di Royal Natal menuju kaki dinding Amphitheatre.' },
+        { title: 'Sentinel Peak', text: 'Pendakian dari Witsieshoek dengan tangga rantai ke puncak Amphitheatre dan bibir Air Terjun Tugela.' },
+        { title: 'Giant’s Castle', text: 'Gua utama dengan lukisan batu suku San dan tempat mengamati burung nasar janggut.' },
+        { title: 'Cathedral Peak', text: 'Lembah hijau dan puncak runcing dengan banyak jalur mendaki sehari.' }
+      ],
+      itinerary: [
+        'Berkendara dari Durban ke Drakensberg Tengah, sore jalan pendek di Cathedral Peak.',
+        'Ke Giant’s Castle, lukisan batu San di Main Caves, lalu pindah ke Royal Natal.',
+        'Jalur Ngarai Tugela atau pendakian Sentinel Peak ke puncak Amphitheatre.',
+        'Pagi santai di penginapan lereng gunung, lalu kembali ke Durban atau Johannesburg.'
+      ],
+      tips: [
+        'Mulai mendaki pagi; di musim panas badai petir biasanya datang setelah tengah hari.',
+        'Jangan menyentuh atau menyiram lukisan batu San; ikuti pemandu di situs yang dijaga.',
+        'Untuk Sani Pass ke Lesotho, perlu mobil 4x4 dan paspor; cek ketentuan masuk Lesotho lebih dulu.'
+      ],
+      photo: { path: '2/22/South_Africa_-_Drakensberg_%2816261357780%29.jpg', w: 5313, by: 'Diriye Amey', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/' },
+      scene: { type: 'gunung', palette: ['#a9d2e2', '#e8f3ee', '#fff4da', '#7f8f7a', '#5f7a52', '#3a5236', '#6f9a5a'], sun: [80, 60], calm: true }
+    },
+    {
+      id: 'durban',
+      name: 'Durban & iSimangaliso',
+      place: 'KwaZulu-Natal, Afrika Selatan',
+      country: 'Afrika Selatan',
+      region: 'afrika-selatan',
+      coords: [-29.8587, 31.0218],
+      categories: ['kota', 'pantai', 'satwa'],
+      tagline: 'Pantai Samudra Hindia yang hangat, kari India, dan kuda nil di muara.',
+      summary: 'Durban adalah kota pantai terbesar di pesisir timur Afrika Selatan, dengan laut yang hangat sepanjang tahun dan komunitas keturunan India yang besar, asal hidangan bunny chow. Sekitar tiga jam ke utara, Taman Lahan Basah iSimangaliso, Warisan Dunia UNESCO, punya muara St Lucia yang dihuni kuda nil dan buaya. Di dekatnya, Hluhluwe-iMfolozi adalah taman Big Five yang terkenal dengan pelestarian badaknya.',
+      bestTime: 'Mei–Oktober',
+      bestTimeNote: 'Musim dingin yang kering dan tetap hangat, cocok untuk pantai dan safari. Desember–Februari panas, lembap, sering hujan, dan pantai penuh musim liburan.',
+      days: [4, 5],
+      gateway: 'Bandara King Shaka, Durban (DBN)',
+      access: 'Taksi daring dari bandara ke pusat kota atau Umhlanga sekitar 30 menit. Ke St Lucia sekitar 3 jam berkendara; sewa mobil atau ikut tur untuk iSimangaliso dan Hluhluwe-iMfolozi.',
+      visa: ask('Afrika Selatan'),
+      currency: 'Rand Afrika Selatan (ZAR)',
+      flight: 'Transit, total sekitar 16–20 jam',
+      cost: { hemat: 1000000, sedang: 2000000, nyaman: 5000000 },
+      highlights: [
+        { title: 'Golden Mile', text: 'Promenade pantai berkilometer-kilometer dari uShaka Marine World sampai Stadion Moses Mabhida.' },
+        { title: 'Bunny chow dan pasar rempah', text: 'Roti tawar berisi kari, lalu rempah dan kain di Victoria Street Market dekat Masjid Juma.' },
+        { title: 'Muara St Lucia', text: 'Perahu menyusuri muara iSimangaliso melihat kuda nil, buaya, dan burung air.' },
+        { title: 'Hluhluwe-iMfolozi', text: 'Taman berbukit yang dihuni badak putih dan hitam, gajah, kerbau, dan singa.' }
+      ],
+      itinerary: [
+        'Tiba, sore di Golden Mile dan uShaka.',
+        'Victoria Street Market, Masjid Juma, makan bunny chow, senja dari SkyCar Stadion Moses Mabhida.',
+        'Berkendara ke St Lucia, perahu kuda nil sore di muara.',
+        'Safari sehari di Hluhluwe-iMfolozi.',
+        'Pantai Cape Vidal pagi, kembali ke Durban dan pulang.'
+      ],
+      tips: [
+        'Berenang hanya di pantai yang dijaga, di antara bendera penjaga pantai.',
+        'Di pusat kota Durban, gunakan taksi daring pada malam hari dan jangan memamerkan barang berharga.',
+        'Di St Lucia, kuda nil sering berjalan di jalan kota pada malam hari; jaga jarak dan jangan mendekat.'
+      ],
+      photo: { path: 'c/cd/Addington_Beach%2C_Durban%2C_KwaZulu-Natal%2C_South_Africa_%2819892672743%29.jpg', w: 4608, by: 'South African Tourism', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/' },
+      scene: { type: 'skyline', palette: ['#8fd0ea', '#e2f4f6', '#fff3d6', '#d6c8a8', '#8a8a7a', '#4a5a5a', '#1f9fc0'], sun: [80, 70], water: true }
+    },
+    {
+      id: 'swakopmund',
+      name: 'Swakopmund',
+      place: 'Erongo, Namibia',
+      country: 'Namibia',
+      region: 'afrika-selatan',
+      coords: [-22.6784, 14.5266],
+      categories: ['pantai', 'gurun', 'kota'],
+      tagline: 'Kota bergaya Jerman di tempat Gurun Namib bertemu Atlantik.',
+      summary: 'Swakopmund adalah kota pantai yang tenang di pesisir Atlantik Namibia, dengan bangunan peninggalan kolonial Jerman dan kabut pagi yang dibawa arus dingin Benguela. Di sekelilingnya, bukit pasir Gurun Namib menjadi tempat sandboarding dan tur gurun, sementara di Walvis Bay di dekatnya ada flamingo, anjing laut, dan lumba-lumba. Di Sandwich Harbour, bukit pasir turun langsung ke laut.',
+      bestTime: 'September–April',
+      bestTimeNote: 'Pesisir sejuk dan sering berkabut pagi sepanjang tahun. Desember–Januari musim liburan warga Namibia, penginapan cepat penuh; Mei–Agustus kadang angin timur membawa hawa panas dan debu.',
+      days: [3, 4],
+      gateway: 'Bandara Walvis Bay (WVB) atau Windhoek (WDH)',
+      access: 'Dari Bandara Walvis Bay ke Swakopmund sekitar 40 menit. Dari Windhoek sekitar 4 jam berkendara atau dengan shuttle bus. Swakopmund juga sering dicapai lewat jalan darat dari Sossusvlei, sekitar 5 jam.',
+      visa: ask('Namibia'),
+      currency: 'Dolar Namibia (NAD); rand Afrika Selatan juga berlaku',
+      flight: 'Transit dua kali, total sekitar 20–24 jam',
+      cost: { hemat: 1200000, sedang: 2500000, nyaman: 6000000 },
+      highlights: [
+        { title: 'Sandwich Harbour', text: 'Tur 4x4 di sepanjang pantai tempat bukit pasir tinggi bertemu ombak Atlantik.' },
+        { title: 'Living Desert Tour', text: 'Mencari bunglon, ular, dan kadal gurun bersama pemandu di bukit pasir dekat kota.' },
+        { title: 'Laguna Walvis Bay', text: 'Flamingo di laguna, lalu kayak atau katamaran bersama anjing laut dan lumba-lumba di Pelican Point.' },
+        { title: 'Kota tua dan dermaga', text: 'Bangunan kolonial Jerman seperti Woermannhaus, dan dermaga panjang untuk senja.' }
+      ],
+      itinerary: [
+        'Tiba, sore di kota tua dan senja di dermaga Swakopmund.',
+        'Living Desert Tour pagi, sore sandboarding atau quad bike di bukit pasir.',
+        'Katamaran atau kayak di Walvis Bay, lalu tur 4x4 ke Sandwich Harbour.',
+        'Koloni anjing laut Cape Cross atau Moon Landscape, lalu pulang.'
+      ],
+      tips: [
+        'Bawa jaket; pagi di pesisir sering dingin dan berkabut meski siangnya cerah.',
+        'Tur Sandwich Harbour bergantung pada pasang surut; pesan lewat operator yang menyesuaikan jadwal dengan air laut.',
+        'Jika menyetir sendiri di jalan kerikil, kurangi kecepatan; banyak kecelakaan terjadi karena mobil tergelincir.'
+      ],
+      photo: { path: 'a/a7/Mole%2C_Jetty_and_Lighthouse_Swakopmund%2C_Namibia.jpg', w: 4384, by: 'Olga Ernst', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'gurun', palette: ['#9cc4e2', '#e4eff6', '#fff2d8', '#e8b47a', '#d08f52', '#a86a3a', '#4f8fb0'], sun: [300, 56] }
+    },
+    {
+      id: 'diani-mombasa',
+      name: 'Mombasa & Pantai Diani',
+      place: 'Pesisir Kenya',
+      country: 'Kenya',
+      region: 'afrika-timur',
+      coords: [-4.2800, 39.5900],
+      categories: ['pantai', 'laut', 'budaya'],
+      tagline: 'Benteng Portugis, kota tua Swahili, dan pasir putih di tepi Samudra Hindia.',
+      summary: 'Mombasa adalah kota pelabuhan tertua Kenya, dengan Fort Jesus peninggalan Portugis abad ke-16 dan kota tua Swahili yang bergang sempit. Sekitar satu jam ke selatan, Pantai Diani punya pasir putih sepanjang belasan kilometer, laguna yang dilindungi karang, dan monyet colobus di hutan pesisirnya. Banyak pelancong menggabungkannya dengan safari di Masai Mara atau Amboseli.',
+      bestTime: 'Desember–Maret, Juli–Oktober',
+      bestTimeNote: 'Kering dan cerah; Desember–Maret paling panas dan anginnya cocok untuk kitesurf. April–Juni musim hujan panjang dan laut lebih keruh.',
+      days: [4, 5],
+      gateway: 'Bandara Moi, Mombasa (MBA)',
+      access: 'Dari Bandara Moi ke Diani sekitar 1–2 jam dengan taksi, tergantung antrean feri Likoni; ada juga penerbangan domestik dari Nairobi ke landasan Ukunda dekat Diani. Kereta Madaraka Express menghubungkan Nairobi–Mombasa sekitar 5 jam.',
+      visa: 'Kenya mewajibkan Electronic Travel Authorization (eTA) yang diajukan daring sebelum berangkat untuk hampir semua pengunjung. Cek aturan terbaru.',
+      currency: 'Shilling Kenya (KES); dolar AS diterima di banyak hotel dan tur',
+      flight: 'Transit (mis. di Timur Tengah), total sekitar 13–17 jam',
+      cost: { hemat: 1000000, sedang: 2200000, nyaman: 6000000 },
+      highlights: [
+        { title: 'Fort Jesus', text: 'Benteng Portugis akhir abad ke-16 di tepi pelabuhan, Warisan Dunia UNESCO.' },
+        { title: 'Kota Tua Mombasa', text: 'Gang Swahili dengan pintu kayu berukir, masjid tua, dan pelabuhan dhow.' },
+        { title: 'Pantai Diani', text: 'Pasir putih panjang, laguna dangkal untuk berenang, dan hutan dengan monyet colobus.' },
+        { title: 'Wasini dan Kisite-Mpunguti', text: 'Perahu dhow ke taman laut untuk snorkeling dan melihat lumba-lumba, makan siang hidangan laut di Wasini.' }
+      ],
+      itinerary: [
+        'Tiba di Mombasa, sore di Fort Jesus.',
+        'Kota tua Mombasa pagi, lalu ke Diani, sore di pantai.',
+        'Perahu dhow ke Kisite-Mpunguti dan Pulau Wasini.',
+        'Pagi di Colobus Conservation, sore kitesurf atau bersantai di pantai.',
+        'Pagi terakhir di pantai, kembali ke Mombasa dan pulang.'
+      ],
+      tips: [
+        'Cek tabel pasang surut; saat surut laguna Diani sangat dangkal dan karang terbuka.',
+        'Tolak dengan sopan penjual dan "beach boy" yang menawarkan tur di pantai; pesan lewat penginapan atau operator resmi.',
+        'Kenya melarang kantong plastik sekali pakai; jangan membawanya di koper.'
+      ],
+      photo: { path: '4/46/Diani_Beach_2013_-_panoramio_%28143%29.jpg', w: 4608, by: 'Roma Neus', license: 'CC BY 3.0', licenseUrl: 'https://creativecommons.org/licenses/by/3.0/' },
+      scene: { type: 'lagun', palette: ['#8fd3ea', '#e6f6f4', '#fff6dc', '#e9dcb8', '#3fb7c4', '#f4ead2', '#1f9fb6'], sun: [80, 52], dhow: true }
+    },
+    {
+      id: 'amboseli',
+      name: 'Amboseli',
+      place: 'Kajiado, Kenya',
+      country: 'Kenya',
+      region: 'afrika-timur',
+      coords: [-2.6527, 37.2606],
+      categories: ['satwa', 'gunung'],
+      tagline: 'Kawanan gajah dengan latar Kilimanjaro bersalju.',
+      summary: 'Taman Nasional Amboseli terletak di kaki Kilimanjaro, tepat di seberang perbatasan Tanzania, sehingga puncak bersaljunya menjadi latar hampir setiap pemandangan. Taman ini terkenal dengan kawanan gajahnya yang besar, termasuk gajah bergading panjang, yang berkumpul di rawa-rawa berair dari salju Kilimanjaro. Ukurannya kecil dan datar, sehingga satwa mudah terlihat.',
+      bestTime: 'Juni–Oktober, Januari–Februari',
+      bestTimeNote: 'Musim kering; satwa berkumpul di rawa. Kilimanjaro paling jelas saat subuh dan senja. Maret–Mei hujan panjang dan sebagian jalan becek.',
+      days: [2, 3],
+      gateway: 'Bandara Jomo Kenyatta, Nairobi (NBO)',
+      access: 'Dari Nairobi sekitar 4–5 jam lewat jalan darat dengan mobil safari, atau sekitar 45 menit dengan pesawat kecil dari Bandara Wilson ke landasan Amboseli.',
+      visa: 'Kenya mewajibkan Electronic Travel Authorization (eTA) yang diajukan daring sebelum berangkat untuk hampir semua pengunjung. Cek aturan terbaru.',
+      currency: 'Shilling Kenya (KES); dolar AS diterima untuk safari',
+      flight: 'Transit (mis. di Timur Tengah), total sekitar 12–16 jam',
+      cost: { hemat: 3000000, sedang: 6000000, nyaman: 15000000 },
+      highlights: [
+        { title: 'Kilimanjaro saat subuh', text: 'Puncak bersalju yang biasanya terlihat jelas sebelum awan siang datang.' },
+        { title: 'Kawanan gajah', text: 'Gajah dalam kelompok besar menyeberangi dataran dan berkubang di rawa.' },
+        { title: 'Observation Hill', text: 'Bukit kecil tempat boleh turun dari mobil untuk melihat rawa dan dataran dari atas.' },
+        { title: 'Rawa Enkongo Narok', text: 'Kuda nil, kerbau, pelikan, dan burung air di rawa hijau di tengah dataran kering.' }
+      ],
+      itinerary: [
+        'Dari Nairobi ke Amboseli, game drive sore dengan latar Kilimanjaro.',
+        'Game drive subuh, siang di penginapan, sore ke Observation Hill dan rawa, atau berkunjung ke desa Maasai.',
+        'Game drive pagi terakhir, kembali ke Nairobi atau lanjut ke Tsavo dan Mombasa.'
+      ],
+      tips: [
+        'Bangun sebelum subuh; Kilimanjaro sering tertutup awan setelah pukul 9 pagi.',
+        'Dataran kering Amboseli sangat berdebu; bawa penutup kamera dan kacamata.',
+        'Gabungkan dengan Masai Mara atau pantai Diani; banyak operator menawarkan paket rute ini.'
+      ],
+      photo: { path: '6/6c/Kilimanjaro_from_Amboseli.jpg', w: 3043, by: 'Sergey Pesterev', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'sabana', palette: ['#9cc8e8', '#e8f0ea', '#fff4d6', '#7f93a6', '#c9b07a', '#7f6a3a', '#5f7a3a'], sun: [80, 54], kili: true, elephant: true }
     }
   ]);
 })(typeof module !== 'undefined' && module.exports ? require('../data.js') : this.TRAVEL);
