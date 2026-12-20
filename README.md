@@ -10,7 +10,7 @@ Dibuat dengan HTML, CSS, dan JavaScript biasa — tanpa framework dan tanpa pros
 
 ## Fitur
 
-- 304 destinasi di 89 negara: 28 di Indonesia, 108 di Asia, 72 di Eropa, 40 di Amerika, dan masing-masing 28 di Afrika dan Oseania. Negara dengan destinasi terbanyak: Amerika Serikat (20), Jepang, Korea Selatan, Tiongkok, Thailand, dan Italia (masing-masing 16), Vietnam dan Malaysia (masing-masing 14), Prancis (13), serta Spanyol dan Inggris (masing-masing 12)
+- 377 destinasi di 107 negara: 46 di Indonesia, 141 di Asia, 93 di Eropa, 41 di Amerika, dan masing-masing 28 di Afrika dan Oseania. Negara dengan destinasi terbanyak: Jepang (24), Amerika Serikat (20), Korea Selatan, Tiongkok, Thailand, dan Italia (masing-masing 16), Vietnam dan Malaysia (masing-masing 14), Prancis (13), serta Spanyol dan Inggris (masing-masing 12)
 - Foto destinasi dari Wikimedia Commons berlisensi CC0, domain publik, CC BY, atau CC BY-SA, lengkap dengan kredit pemotret
   dan tautan lisensi di halaman detail serta di halaman Kredit foto (`kredit.html`).
   Jika foto gagal dimuat, halaman memakai ilustrasi lanskap SVG sebagai gantinya
