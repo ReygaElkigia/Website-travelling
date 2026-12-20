@@ -18,8 +18,12 @@ Dibuat dengan HTML, CSS, dan JavaScript biasa — tanpa framework dan tanpa pros
 - Urutkan menurut pilihan, nama, biaya termurah, atau durasi tersingkat
 - Filter dan pencarian tersimpan di alamat halaman, jadi hasilnya bisa dibagikan
 - Simpan destinasi incaran (disimpan di browser) dan lihat daftarnya lewat menu **Tersimpan**
-- Beranda: pilih kota asal dan gaya, lalu tiap kartu menampilkan perkiraan total per orang termasuk tiket pesawat
-  termurah. Filter anggaran (sampai 5, 10, 20, atau 35 juta) dan urutan biaya memakai angka itu
+- Beranda untuk pemula: kotak pencarian berlabel (mau ke mana, berangkat dari, budget per orang, gaya liburan),
+  panduan tiga langkah, pilihan suasana berikon, dan deretan rekomendasi (paling hemat, cukup 2–3 hari, Indonesia).
+  Tiap kartu menampilkan perkiraan total per orang termasuk tiket pesawat termurah, dan filter yang aktif tampil
+  sebagai label yang bisa dihapus satu per satu
+- Halaman detail punya navigasi isi yang menempel di atas (Ringkasan, Rencana harian, Biaya, Tiket & hotel, Peta,
+  Persiapan, Tips) dan ringkasan total biaya di bawah layar yang membuka rincian perencana biaya
 - Bila bandara utama belum punya harga, harga ke bandara alternatif di teks gateway dipakai (misalnya Kualanamu
   untuk Danau Toba) dengan keterangan bahwa perjalanan lanjutan belum termasuk
 - Perencana biaya: pilih lama liburan, jumlah orang, dan gaya (hemat, sedang, nyaman), lalu lihat rincian lengkap:

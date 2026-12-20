@@ -50,7 +50,7 @@
       tripFields +
       '</div>' +
       '<div class="ticket" aria-live="polite">' +
-        '<p class="ticket-head"><span id="calc-total-label">Total sekitar</span>' + App.route(d) + '</p>' +
+        '<p class="ticket-head"><span id="calc-total-label">Total sekitar</span><span id="calc-route">' + App.route(d, '', t.from) + '</span></p>' +
         '<p class="calc-total" id="calc-total"></p>' +
         '<p class="calc-breakdown" id="calc-breakdown"></p>' +
         '<ul class="calc-lines" id="calc-lines"></ul>' +
@@ -124,6 +124,12 @@
       label.textContent = flightOk || !q ? 'Total sekitar' : 'Total sekitar, belum termasuk tiket pesawat';
       total.textContent = App.rupiah(b.total);
       sub.textContent = 'Untuk ' + who + (t.people > 1 ? ' · ' + App.rupiah(Math.round(b.total / t.people / 1000) * 1000) + ' per orang' : '');
+      document.getElementById('calc-route').innerHTML = App.route(d, '', t.from);
+      var barTotal = document.getElementById('cost-bar-total');
+      if (barTotal) {
+        barTotal.textContent = App.rupiah(b.total);
+        document.getElementById('cost-bar-sub').textContent = who + (flightOk || !q ? '' : ', belum termasuk tiket');
+      }
 
       var meal = Pesan.mealSplit(perDay * sp.food);
       lines.innerHTML = flight +
@@ -235,7 +241,7 @@
 
   function prep(d) {
     if (!d.visa) return '';
-    return '<section><h2>Sebelum berangkat</h2><dl class="prep">' +
+    return '<section id="persiapan"><h2>Sebelum berangkat</h2><dl class="prep">' +
       '<div><dt>Visa (paspor Indonesia)</dt><dd>' + esc(d.visa) + '</dd></div>' +
       '<div><dt>Mata uang</dt><dd>' + esc(d.currency) + '</dd></div>' +
       '<div><dt>Penerbangan dari Jakarta</dt><dd>' + esc(d.flight) + '</dd></div>' +
@@ -263,7 +269,7 @@
       '<nav class="crumbs" aria-label="Navigasi"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Semua destinasi</a></nav>' +
       '<header class="dest-hero">' +
         '<div class="photo">' + App.photo(d, { alt: 'Foto ' + d.name, widths: [960, 1280, 1920], sizes: '(min-width: 1240px) 1180px, 100vw', eager: true }) + '</div>' +
-        App.route(d, 'tag') +
+        '<span id="hero-route">' + App.route(d, 'tag', trip.get().from) + '</span>' +
         '<div class="dest-hero-text">' +
           '<p class="dest-place">' + esc(d.place) + (d.place.indexOf(region.name) === -1 ? ' · ' + esc(region.name) : '') + '</p>' +
           '<h1>' + esc(d.name) + '</h1>' +
@@ -276,31 +282,39 @@
         '<button type="button" class="btn btn-save" id="save" aria-pressed="' + isSaved + '">' + saveLabel(isSaved) + '</button>' +
       '</div>' +
       '<dl class="facts">' +
-        '<div><dt>Waktu terbaik</dt><dd>' + esc(d.bestTime) + '<span>' + esc(d.bestTimeNote) + '</span></dd></div>' +
-        '<div><dt>Durasi ideal</dt><dd>' + App.daysLabel(d.days) + '</dd></div>' +
-        '<div><dt>Biaya per hari</dt><dd>mulai ' + App.rupiahShort(d.cost.hemat) + '<span>per orang, gaya hemat</span></dd></div>' +
-        '<div><dt>Gerbang masuk</dt><dd class="dd-small">' + esc(d.gateway) + '</dd></div>' +
+        '<div><dt>' + App.icon('kalender') + 'Waktu terbaik</dt><dd>' + esc(d.bestTime) + '<span>' + esc(d.bestTimeNote) + '</span></dd></div>' +
+        '<div><dt>' + App.icon('jam') + 'Lama ideal</dt><dd>' + App.daysLabel(d.days) + '</dd></div>' +
+        '<div><dt>' + App.icon('dompet') + 'Biaya di tempat</dt><dd>mulai ' + App.rupiahShort(d.cost.hemat) + '<span>per orang per hari, gaya hemat, di luar tiket pesawat</span></dd></div>' +
+        '<div><dt>' + App.icon('pesawat') + 'Bandara terdekat</dt><dd class="dd-small">' + esc(d.gateway) + '</dd></div>' +
       '</dl>' +
+      '<nav class="toc" aria-label="Isi halaman"><div class="toc-inner">' +
+        '<a href="#tentang">Ringkasan</a><a href="#rencana">Rencana harian</a><a href="#calc">Biaya</a>' +
+        '<a href="#pesan">Tiket & hotel</a>' + (window.Peta && d.coords ? '<a href="#peta">Peta</a>' : '') +
+        (d.visa ? '<a href="#persiapan">Persiapan</a>' : '') + '<a href="#tips">Tips</a>' +
+      '</div></nav>' +
       '<div class="dest-layout">' +
         '<div class="dest-main">' +
-          '<section><h2>Tentang ' + esc(d.name) + '</h2><p class="summary">' + esc(d.summary) + '</p></section>' +
+          '<section id="tentang"><h2>Tentang ' + esc(d.name) + '</h2><p class="summary">' + esc(d.summary) + '</p></section>' +
           '<section><h2>Yang jangan dilewatkan</h2><ul class="highlights">' +
-            d.highlights.map(function (h) { return '<li><h3>' + esc(h.title) + '</h3><p>' + esc(h.text) + '</p></li>'; }).join('') +
+            d.highlights.map(function (h, i) { return '<li><span class="hl-num" aria-hidden="true">' + (i + 1) + '</span><div><h3>' + esc(h.title) + '</h3><p>' + esc(h.text) + '</p></div></li>'; }).join('') +
           '</ul></section>' +
           '<section id="rencana" aria-labelledby="rencana-title"><h2 id="rencana-title"></h2>' +
             '<p class="itin-intro">Mengikuti lama liburan di <a href="#calc">perencana biaya</a>.</p>' +
             '<ol class="itinerary" id="itinerary"></ol><div id="itinerary-more"></div></section>' +
-          '<section><h2>Cara ke sana</h2><p>' + esc(d.access) + '</p></section>' +
+          '<section id="cara"><h2>Cara ke sana</h2><p>' + esc(d.access) + '</p></section>' +
           Pesan.section() +
           (window.Peta && d.coords ? Peta.section() : '') +
           prep(d) +
-          '<section><h2>Tips</h2><ul class="tips">' +
+          '<section id="tips"><h2>Tips</h2><ul class="tips">' +
             d.tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') +
           '</ul></section>' +
         '</div>' +
         '<aside class="dest-aside">' + calculator(d, trip.get()) + '</aside>' +
       '</div>' +
-      (more ? '<section class="more"><h2>Destinasi lain yang mirip</h2><ul class="mini-list">' + more + '</ul></section>' : '');
+      (more ? '<section class="more"><h2>Destinasi lain yang mirip</h2><ul class="mini-list">' + more + '</ul></section>' : '') +
+      '<div class="cost-bar" id="cost-bar" hidden><div class="cost-bar-text"><span class="cost-bar-label">Perkiraan total</span>' +
+        '<strong class="num" id="cost-bar-total"></strong><span class="cost-bar-sub" id="cost-bar-sub"></span></div>' +
+        '<a class="btn" href="#calc">Lihat rincian</a></div>';
 
     Pesan.mount(d, trip, App);
     if (window.Peta && d.coords) Peta.mount(d);
@@ -320,6 +334,47 @@
 
     bindItinerary(d, trip);
     bindCalculator(d, trip);
+    trip.on(function (t) { document.getElementById('hero-route').innerHTML = App.route(d, 'tag', t.from); });
+    bindToc();
+  }
+
+  /* Navigasi isi halaman: tandai bagian yang sedang dibaca, dan tampilkan ringkasan biaya
+   * di bawah layar ponsel saat perencana biaya tidak terlihat. */
+  function bindToc() {
+    var links = [].slice.call(document.querySelectorAll('.toc a'));
+    var targets = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+    function mark() {
+      // Di layar lebar perencana biaya ada di kolom samping, jadi tidak ikut menentukan bagian yang sedang dibaca.
+      var wide = window.innerWidth >= 980, current = 0, best = -Infinity;
+      targets.forEach(function (el, i) {
+        if (!el || (wide && el.id === 'calc')) return;
+        var top = el.getBoundingClientRect().top;
+        if (top <= 160 && top > best) { best = top; current = i; }
+      });
+      links.forEach(function (a, i) {
+        if (i === current) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+      var active = links[current], box = active && active.parentNode;
+      if (box && box.scrollWidth > box.clientWidth &&
+        (active.offsetLeft < box.scrollLeft || active.offsetLeft + active.offsetWidth > box.scrollLeft + box.clientWidth)) {
+        box.scrollTo({ left: active.offsetLeft - 24 });
+      }
+    }
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { ticking = false; mark(); });
+    }, { passive: true });
+    mark();
+
+    var bar = document.getElementById('cost-bar'), calc = document.getElementById('calc');
+    if (bar && calc && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        var e = entries[0];
+        bar.hidden = e.isIntersecting;
+      }).observe(calc);
+    }
   }
 
   document.addEventListener('DOMContentLoaded', function () {
