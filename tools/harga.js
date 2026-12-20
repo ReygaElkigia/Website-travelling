@@ -2,7 +2,8 @@
  * untuk setiap kota asal ke bandara gerbang semua destinasi, lalu menyimpannya di data/harga/<ASAL>.json.
  * Sumbernya tarif pulang pergi per tanggal, gabungan dua tiket sekali jalan, dan tiket terpisah lewat kota
  * transit besar (Pesan.HUBS) bila rute itu tidak tercatat langsung. Penerbangan transit ikut dihitung.
- * Bila tetap kosong, harga disusun dari dua tiket pulang pergi lewat kota besar terdekat dari tujuan (jenis 3),
+ * Bila tidak ada tarif pulang pergi, harga diperkirakan dari tarif arah sebaliknya atau dua kali tiket sekali jalan
+ * (jenis 4). Bila tetap kosong, harga disusun dari dua tiket pulang pergi lewat kota besar terdekat dari tujuan (jenis 3),
  * dari kota asal selain Jakarta lewat harga Jakarta, dan terakhir memakai bandara terdekat yang punya harga.
  * Dijalankan GitHub Actions setiap hari. Token tidak pernah ditulis ke berkas situs.
  *
@@ -29,7 +30,10 @@ const DESTS = [...new Set(T.DESTINATIONS.flatMap((d) => Pesan.airports(d).map((a
 const ADD = process.argv.includes('--tambah');
 // --tanpa-gabungan: hanya tarif yang tercatat langsung (lebih cepat, untuk uji).
 const NO_COMPOSE = process.argv.includes('--tanpa-gabungan');
+// --ulang=BTH,TNJ: ambil ulang bandara ini saja dan gabungkan ke berkas lama.
+const REDO = (process.argv.find((a) => a.startsWith('--ulang=')) || '').slice(8).split(',').filter(Boolean);
 const ARGS = process.argv.slice(2).filter((a) => !a.startsWith('--'));
+const MERGE = ADD || REDO.length > 0;
 const ORIGINS = ARGS.length ? ARGS : Pesan.PRICE_ORIGINS;
 const UA = 'SinggahTravelGuide/1.0 (static site build)';
 const API = 'https://api.travelpayouts.com';
@@ -66,7 +70,7 @@ const day = (s) => String(s || '').slice(0, 10);
  * 0 harga, 1 tgl pergi, 2 tgl pulang, 3 maskapai pergi, 4 transit pergi, 5 transit pulang,
  * 6 menit perjalanan pergi, 7 menit perjalanan pulang, 8 jenis (0 satu tiket pulang pergi,
  * 1 dua tiket sekali jalan, 2 tiket terpisah lewat kota transit), 9 maskapai pulang,
- * 10 kota transit pergi, 11 kota transit pulang. */
+ * 10 kota transit pergi, 11 kota transit pulang. Kolom 12-14 untuk jenis 3, kolom 15 untuk jenis 4 (lihat di bawah). */
 function fromRoundTrip(f) {
   return [Math.round(f.price), day(f.departure_at), day(f.return_at), f.airline || '', f.transfers || 0, f.return_transfers || 0,
     f.duration_to || 0, f.duration_back || 0, 0, f.airline || '', '', ''];
@@ -131,6 +135,26 @@ function pairUp(outs, backs) {
 
 // Tiket terpisah lewat kota transit lebih berisiko, jadi baru dipilih bila jelas lebih murah.
 const score = (f) => f[0] * (f[8] === 2 ? 1.15 : 1);
+
+/* ---- Jenis 4: perkiraan dari tarif satu arah ----
+ * Untuk sebagian rute domestik Aviasales hanya mencatat satu arah, misalnya Tanjung Pinang ke Jakarta ada tetapi
+ * Jakarta ke Tanjung Pinang tidak. Harga satu tiket pulang pergi arah sebaliknya hampir sama, dan dua kali tiket
+ * sekali jalan cukup dekat. Ini jauh lebih masuk akal daripada dua tiket lewat Kuala Lumpur. Kolom 15 mencatat
+ * dasarnya: 0 pulang pergi arah sebaliknya, 1 sekali jalan ke tujuan, 2 sekali jalan dari tujuan. Hanya tarif
+ * langsung atau satu transit yang dipakai, dan tanggal pulangnya contoh (3 malam) kecuali dasar 0. */
+const ESTIMATE = 4, EST_NIGHTS = 3;
+async function estimates(a, b, today) {
+  const months = {};
+  const keep = (f) => { if (f[1] < today || f[2] <= f[1]) return; const m = f[1].slice(0, 7); if (!months[m] || f[0] < months[m][0]) months[m] = f; };
+  const back = await dates(b, a, false);
+  ((back && back.data) || []).filter((x) => (x.transfers || 0) <= 1 && (x.return_transfers || 0) <= 1)
+    .forEach((x) => { const f = fromRoundTrip(x); f[8] = ESTIMATE; keep(f.concat([1, '', '', 0])); });
+  const oneWay = (l, basis) => [Math.round(l.price * 2), l.day, addDays(l.day, EST_NIGHTS), l.airline, l.transfers, l.transfers, l.dur, l.dur,
+    ESTIMATE, l.airline, '', '', 1, '', '', basis];
+  (await legs(a, b)).filter((l) => l.transfers <= 1).forEach((l) => keep(oneWay(l, 1)));
+  (await legs(b, a)).filter((l) => l.transfers <= 1).forEach((l) => keep(oneWay(l, 2)));
+  return months;
+}
 
 /* ---- Jenis 3: gabungan dua tiket pulang pergi ----
  * Data Aviasales untuk rute jauh dari Indonesia jarang lengkap, sedangkan rute pendek dari kota besar di dekat
@@ -248,7 +272,8 @@ async function main() {
     const oc = city(origin);
     // Cari per kota, jadi penerbangan ke semua bandara di kota itu ikut terhitung (misalnya Tokyo: HND dan NRT).
     const file = path.join(outDir, origin + '.json');
-    const prev = ADD && fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
+    const prev = MERGE && fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
+    if (prev) REDO.forEach((c) => { delete prev.routes[c]; });
     const byCity = {};
     for (const dest of DESTS) {
       if (prev && prev.routes[dest]) continue;
@@ -256,7 +281,7 @@ async function main() {
       (byCity[city(dest)] = byCity[city(dest)] || []).push(dest);
     }
     const hubNames = (prev && prev.hubs) || {};
-    const routes = prev ? prev.routes : {}, used = prev ? prev.airlines : {}, kinds = [0, 0, 0, 0];
+    const routes = prev ? prev.routes : {}, used = prev ? prev.airlines : {}, kinds = [0, 0, 0, 0, 0];
     let found = 0;
     const cities = Object.keys(byCity);
     // Beberapa kota diproses bersamaan; laju tetap dijaga oleh get().
@@ -276,7 +301,16 @@ async function main() {
           const m = f[1].slice(0, 7);
           if (!months[m] || score(f) < score(months[m])) months[m] = f;
         }
-        if (!Object.keys(months).length && !NO_COMPOSE) {
+        // Perkiraan satu arah bila belum ada tarif, dan untuk rute dalam negeri juga bila yang ada hanya tiket terpisah
+        // lewat kota transit (Jakarta ke Batam lewat Singapura). Bulan yang lebih murah dengan perkiraan memakainya.
+        const domestic = countryOf[oc] && countryOf[oc] === countryOf[dc];
+        const fares0 = Object.values(months);
+        let est = {};
+        if (!fares0.length || (domestic && fares0.every((f) => f[8] === 2))) {
+          est = await estimates(oc, dc, today);
+          for (const m of Object.keys(est)) if (!months[m] || est[m][0] < score(months[m])) months[m] = est[m];
+        }
+        if (Object.values(months).every((f) => f[8] === 4) && !NO_COMPOSE) {
           const pick = (add) => Object.keys(add).forEach((m) => {
             const f = add[m], g = months[m];
             if (!g || f[0] * (f[APPROX] ? 1.1 : 1) < g[0] * (g[APPROX] ? 1.1 : 1)) months[m] = f;
@@ -296,8 +330,13 @@ async function main() {
             const outer = await rawFares(oc, h);
             if (outer.length) pick(compose(outer, Object.values(via).filter((f) => f[8] < 3 || f[10] !== h), h, today, true));
           }
-          if (Object.keys(months).length) kinds[3]++;
         }
+        // Rute dalam negeri lewat luar negeri (Singapura, Kuala Lumpur) dibuang bila jauh lebih mahal dari perkiraan satu arah.
+        const estMin = Math.min(...Object.values(est).map((f) => f[0]));
+        const abroad = (f) => [f[10], f[11]].some((h) => h && countryOf[h] && countryOf[h] !== countryOf[oc]);
+        if (domestic) Object.keys(months).forEach((m) => { const f = months[m]; if ((f[8] === 2 || f[8] === 3) && abroad(f) && f[0] > estMin * 1.5) delete months[m]; });
+        if (Object.values(months).some((f) => f[8] === 3)) kinds[3]++;
+        if (Object.values(months).some((f) => f[8] === 4)) kinds[4]++;
         if (!Object.keys(months).length) continue;
         for (const f of Object.values(months)) {
           if (f[8] < 3) kinds[f[8]]++;
@@ -325,7 +364,7 @@ async function main() {
     const out = { origin, updated: prev ? prev.updated : new Date().toISOString(), airlines: used, hubs: hubNames, near, routes: sorted };
     fs.writeFileSync(file, JSON.stringify(out));
     console.log(origin + ': ' + (prev ? 'tambah ' : '') + found + ' dari ' + DESTS.length + ' bandara punya harga. Bulan per jenis tarif: pulang pergi ' +
-      kinds[0] + ', dua sekali jalan ' + kinds[1] + ', lewat kota transit ' + kinds[2] + '. Kota tujuan dari gabungan dua tiket: ' + kinds[3] +
+      kinds[0] + ', dua sekali jalan ' + kinds[1] + ', lewat kota transit ' + kinds[2] + '. Kota tujuan dari perkiraan satu arah: ' + kinds[4] + ', dari gabungan dua tiket: ' + kinds[3] +
       ', memakai bandara terdekat: ' + Object.keys(near).length);
   }
 }

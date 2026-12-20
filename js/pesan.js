@@ -145,7 +145,7 @@
         month: m, price: f[0], depart: f[1], ret: f[2], airline: f[3], transfers: f[4],
         transfersBack: f[5] == null ? f[4] : f[5], durTo: f[6] || 0, durBack: f[7] || 0,
         kind: f[8] || 0, airlineBack: f[9] || f[3], hubTo: f[10] || '', hubBack: f[11] || '',
-        approx: !!f[12], airline2: f[13] || '', airline2Back: f[14] || f[13] || ''
+        approx: !!f[12], airline2: f[13] || '', airline2Back: f[14] || f[13] || '', basis: f[15] || 0
       };
     }).filter(function (f) { return f.price > 0 && f.depart >= today && f.ret > f.depart; });
     var min = Math.min.apply(null, list.map(function (f) { return f.price; }));
@@ -158,6 +158,8 @@
     return null;
   }
 
+  // Jenis 2 dan 3 disusun dari tiket terpisah lewat kota transit.
+  function split(f) { return f.kind === 2 || f.kind === 3; }
   function hubName(c, data) { return HUBS[c] || (data && data.hubs && data.hubs[c]) || c; }
   /* Ringkasan satu baris, misalnya "Lion Air · 1 transit · lewat Dubai". */
   function fareSummary(f, data) {
@@ -180,6 +182,13 @@
         : 'Tiket kedua berangkat 0 sampai 3 hari setelah tiba di ' + hub + ' dan kembali sebelum penerbangan pulang.');
       out.push('Dengan tiket terpisah kamu perlu ambil bagasi dan check-in ulang di ' + hub + '. Bila penerbangan pertama terlambat, penerbangan berikutnya tidak menunggu, jadi sisakan waktu singgah yang longgar dan cek aturan visa transit.');
     }
+    else if (f.kind === 4) {
+      out.push(f.basis === 0
+        ? 'Belum ada data tiket dari kota asal ke sini, jadi harganya diperkirakan dari tiket pulang pergi arah sebaliknya (dari tujuan ke kota asal) dengan ' + a + '. Tanggal di atas mengikuti tiket itu.'
+        : 'Belum ada data tiket pulang pergi untuk rute ini, jadi harganya diperkirakan dari dua kali harga tiket sekali jalan ' +
+          (f.basis === 1 ? 'ke tujuan' : 'dari tujuan ke kota asal') + ' dengan ' + a + '. Tanggal pulang hanya contoh.');
+      out.push('Harga sebenarnya bisa berbeda. Cek jadwal dan harganya di situs pemesanan di bawah.');
+    }
     else {
       var legs = [];
       if (f.hubTo) legs.push('pergi lewat ' + hubName(f.hubTo, data));
@@ -189,7 +198,7 @@
     }
     if (f.transfers || f.transfersBack) {
       out.push('Ada transit (' + transfersLabel(f.transfers, f.transfersBack).toLowerCase() + '). Waktu tempuh lebih lama dari penerbangan langsung; cek lama singgah' +
-        (f.kind >= 2 ? '.' : ' dan apakah bagasi langsung diteruskan ke tujuan.'));
+        (split(f) ? '.' : ' dan apakah bagasi langsung diteruskan ke tujuan.'));
     }
     var d = [];
     if (f.durTo) d.push('pergi sekitar ' + hoursLabel(f.durTo));
@@ -479,12 +488,13 @@
           '<ul class="harga-months" aria-labelledby="harga-sub">' + list.map(function (f) {
             var h = max === min ? 60 : Math.round(30 + 70 * (f.price - min) / (max - min));
             return '<li><button type="button" data-dep="' + f.depart + '" aria-pressed="' + (f.month === chosen) + '"' +
-              (f.cheapest ? ' class="is-cheapest"' : '') + ' aria-label="' + monthLabel(f.month, true) + ', ' + App.rupiah(f.price) + (f.cheapest ? ', termurah' : '') + (f.kind >= 2 ? ', tiket terpisah' : '') + '">' +
+              (f.cheapest ? ' class="is-cheapest"' : '') + ' aria-label="' + monthLabel(f.month, true) + ', ' + App.rupiah(f.price) + (f.cheapest ? ', termurah' : '') + (split(f) ? ', tiket terpisah' : f.kind === 4 ? ', perkiraan' : '') + '">' +
               '<span class="harga-bar" style="height:' + h + '%"></span>' +
               '<span class="harga-mp">' + App.rupiahShort(f.price) + '</span>' +
               '<span class="harga-mm">' + monthLabel(f.month) + (f.kind >= 2 ? '<span class="harga-sep" aria-hidden="true">*</span>' : '') + '</span></button></li>';
           }).join('') + '</ul>' +
-          (list.some(function (f) { return f.kind >= 2; }) ? '<p class="harga-foot">* Disusun dari tiket terpisah lewat kota transit' + (list.some(function (f) { return f.approx; }) ? '; sebagian perkiraan kasar karena tanggal tiketnya belum tentu cocok' : '') + '.</p>' : '') +
+          (list.some(split) ? '<p class="harga-foot">* Disusun dari tiket terpisah lewat kota transit' + (list.some(function (f) { return split(f) && f.approx; }) ? '; sebagian perkiraan kasar karena tanggal tiketnya belum tentu cocok' : '') + '.</p>' : '') +
+          (list.some(function (f) { return f.kind === 4; }) ? '<p class="harga-foot">* Perkiraan dari harga tiket satu arah karena rute pulang pergi ini belum tercatat.</p>' : '') +
           '<p class="harga-foot">Perkiraan per orang, kelas ekonomi, termasuk penerbangan transit, dari harga yang ditemukan pengguna Aviasales beberapa hari terakhir, diperbarui ' +
             dateLabel(String(q.data.updated).slice(0, 10)) + '. Singgah tidak bisa membaca harga Traveloka atau tiket.com secara langsung, dan di sana sering ada promo atau tiket sekali jalan yang lebih murah, jadi bandingkan dulu sebelum memesan.</p>';
         if (focusCard) { focusCard = false; box.querySelector('.harga-card').focus({ preventScroll: true }); }
