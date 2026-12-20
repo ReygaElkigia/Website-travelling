@@ -140,24 +140,87 @@
     '</div>';
   }
 
+  /* Stiker syarat masuk dari kalimat pertama teks visa, supaya pemula langsung tahu perlu repot atau tidak. */
+  function entrySticker(d) {
+    if (!d.visa) return { kind: 'ok', text: 'Tanpa paspor' };
+    var v = d.visa.split(/\.\s/)[0];
+    if (/^Bebas visa|tidak mewajibkan visa/i.test(v)) return { kind: 'ok', text: 'Bebas visa' };
+    if (/visa waiver/i.test(v)) return { kind: 'ok', text: 'Bebas visa e-paspor' };
+    if (/visa on arrival|visa saat (tiba|kedatangan)|(izin masuk|izin kunjungan) saat tiba/i.test(v)) return { kind: 'easy', text: 'Visa saat tiba' };
+    if (/e-Visa|\beTA\b|\bETA\b|Electronic Travel/i.test(v)) return { kind: 'easy', text: 'Visa daring' };
+    if (/^Ketentuan visa|^Cek ke/i.test(v)) return { kind: 'ask', text: 'Cek visa' };
+    return { kind: 'need', text: 'Perlu visa' };
+  }
+
   function card(d, compact) {
     var isSaved = App.saved.has(d.id);
     var best = d.bestTime.split(',')[0];
-    return '<article class="card' + (compact ? ' card-compact' : '') + '">' +
-      '<div class="card-media photo">' + App.photo(d, { alt: '', widths: [500, 960], sizes: compact ? '300px' : '(min-width: 960px) 400px, (min-width: 640px) 50vw, 100vw' }) +
-        App.route(d, 'tag', plan.from) + '</div>' +
-      '<button type="button" class="save-btn" data-id="' + d.id + '" aria-pressed="' + isSaved + '" aria-label="Simpan ' + esc(d.name) + '" title="' + (isSaved ? 'Hapus dari tersimpan' : 'Simpan') + '">' + App.SAVE_ICON + '</button>' +
-      '<div class="card-body">' +
-        '<p class="card-place">' + esc(d.place) + '</p>' +
-        '<h3 class="card-title"><a href="destinasi.html?id=' + d.id + '">' + esc(d.name) + '</a></h3>' +
-        (compact ? '' : '<p class="card-tagline">' + esc(d.tagline) + '</p>') +
-        '<ul class="card-meta">' +
-          '<li>' + App.icon('kalender') + '<span class="visually-hidden">Waktu terbaik: </span>' + esc(best) + '</li>' +
-          '<li>' + App.icon('jam') + '<span class="visually-hidden">Durasi ideal: </span>' + App.daysLabel(d.days) + '</li>' +
-        '</ul>' +
-        priceBlock(d) +
+    var cat = App.byId(T.CATEGORIES, d.categories[0]) || { id: 'semua', name: '' };
+    var st = entrySticker(d);
+    var tip = d.tips && d.tips[0] ? d.tips[0] : '';
+    var url = 'destinasi.html?id=' + d.id;
+    return '<article class="card' + (compact ? ' card-compact' : '') + '" data-cat="' + cat.id + '">' +
+      '<div class="card-inner">' +
+      '<div class="card-face card-front">' +
+        '<div class="card-media photo">' + App.photo(d, { alt: '', widths: [500, 960], sizes: compact ? '300px' : '(min-width: 960px) 400px, (min-width: 640px) 50vw, 100vw' }) +
+          '<span class="card-sticker" data-kind="' + st.kind + '">' + (st.kind === 'ok' ? App.icon('paspor') : '') + esc(st.text) + '</span>' +
+          App.route(d, 'tag', plan.from) +
+        '</div>' +
+        '<button type="button" class="save-btn" data-id="' + d.id + '" aria-pressed="' + isSaved + '" aria-label="Simpan ' + esc(d.name) + '" title="' + (isSaved ? 'Hapus dari tersimpan' : 'Simpan') + '">' + App.SAVE_ICON + '</button>' +
+        '<div class="card-body">' +
+          '<p class="card-kicker"><span class="card-cat">' + App.icon(cat.id) + esc(cat.name) + '</span><span class="card-place">' + esc(d.place) + '</span></p>' +
+          '<h3 class="card-title"><a href="' + url + '">' + esc(d.name) + '</a></h3>' +
+          (compact ? '' : '<p class="card-tagline">' + esc(d.tagline) + '</p>') +
+          '<ul class="card-meta">' +
+            '<li>' + App.icon('kalender') + '<span class="visually-hidden">Waktu terbaik: </span>' + esc(best) + '</li>' +
+            '<li>' + App.icon('jam') + '<span class="visually-hidden">Durasi ideal: </span>' + App.daysLabel(d.days) + '</li>' +
+          '</ul>' +
+          '<div class="card-foot">' + priceBlock(d) +
+            '<button type="button" class="card-flip" aria-expanded="false" aria-label="Lihat sekilas ' + esc(d.name) + '">' + App.icon('balik') + '<span>Sekilas</span></button>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="card-face card-back" aria-hidden="true" inert>' +
+        '<div class="card-back-head"><p class="card-back-title">' + esc(d.name) + '</p>' +
+          '<button type="button" class="card-unflip" aria-label="Kembali ke depan kartu">' + App.icon('tutup') + '</button></div>' +
+        '<p class="card-back-label">Jangan dilewatkan</p>' +
+        '<ol class="card-back-list">' + d.highlights.slice(0, 3).map(function (h) { return '<li>' + esc(h.title) + '</li>'; }).join('') + '</ol>' +
+        (compact ? '' : '<dl class="card-facts"><div><dt>Waktu terbaik</dt><dd>' + esc(d.bestTime) + '</dd></div>' +
+          '<div><dt>Biaya di tempat</dt><dd class="num">' + App.rupiahShort(d.cost.hemat) + ' /hari</dd></div></dl>') +
+        (tip ? '<div class="card-tip"><span class="card-tip-maskot"></span><p><strong>Tips dari Lala</strong>' + esc(tip) + '</p></div>' : '') +
+        '<a class="card-back-go" href="' + url + '">Lihat rencana lengkap' + App.icon('panah') + '</a>' +
+      '</div>' +
       '</div>' +
     '</article>';
+  }
+
+  /* Balik kartu untuk melihat sekilas tanpa pindah halaman. Hanya satu kartu terbalik pada satu waktu. */
+  function flipCard(c, on) {
+    if (!c) return;
+    c.classList.toggle('is-flipped', on);
+    var front = c.querySelector('.card-front'), back = c.querySelector('.card-back');
+    c.querySelector('.card-flip').setAttribute('aria-expanded', String(on));
+    back.setAttribute('aria-hidden', String(!on));
+    var slot = back.querySelector('.card-tip-maskot:empty');
+    if (on && slot) slot.innerHTML = App.maskot('is-lively');
+    if (on) { back.removeAttribute('inert'); front.setAttribute('inert', ''); }
+    else { back.setAttribute('inert', ''); front.removeAttribute('inert'); }
+    (on ? back.querySelector('.card-unflip') : c.querySelector('.card-flip')).focus({ preventScroll: true });
+  }
+
+  /* Pesan kecil di bawah layar setelah menyimpan destinasi. */
+  var toastTimer = null;
+  function toast(html) {
+    var el = document.getElementById('toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'toast'; el.className = 'toast'; el.setAttribute('role', 'status');
+      document.body.appendChild(el);
+    }
+    el.innerHTML = App.maskot('toast-maskot is-lively') + '<span>' + html + '</span>';
+    el.classList.add('is-shown');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('is-shown'); }, 3200);
   }
 
   /* ---- Hero: slideshow foto destinasi sebagai latar ----
@@ -541,14 +604,26 @@
     });
 
     function onSave(e) {
+      var f = e.target.closest('.card-flip, .card-unflip');
+      if (f) {
+        var c = f.closest('.card'), on = f.classList.contains('card-flip');
+        if (on) document.querySelectorAll('.card.is-flipped').forEach(function (x) { if (x !== c) flipCard(x, false); });
+        flipCard(c, on);
+        return;
+      }
       var b = e.target.closest('.save-btn'); if (!b) return;
-      var now = App.saved.toggle(b.getAttribute('data-id'));
-      document.querySelectorAll('.save-btn[data-id="' + b.getAttribute('data-id') + '"]').forEach(function (x) {
+      var id = b.getAttribute('data-id'), now = App.saved.toggle(id), d = App.byId(T.DESTINATIONS, id);
+      document.querySelectorAll('.save-btn[data-id="' + id + '"]').forEach(function (x) {
         x.setAttribute('aria-pressed', String(now));
         x.title = now ? 'Hapus dari tersimpan' : 'Simpan';
+        x.classList.remove('is-pop'); void x.offsetWidth; if (now) x.classList.add('is-pop');
       });
+      toast(now ? '<strong>' + esc(d.name) + '</strong> disimpan. Lihat di menu Tersimpan.' : esc(d.name) + ' dihapus dari Tersimpan.');
       if (state.simpan && !now) render();
     }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { var c = document.querySelector('.card.is-flipped'); if (c) flipCard(c, false); }
+    });
     els.grid.addEventListener('click', onSave);
     els.rows.addEventListener('click', onSave);
     document.addEventListener('saved-change', function (e) { if (!e.detail.id) render(); });
