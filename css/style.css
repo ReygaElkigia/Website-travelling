@@ -824,6 +824,18 @@ input.input::-webkit-calendar-picker-indicator { cursor: pointer; opacity: .6; }
 .harga-actions a { border: 1px solid var(--line-strong); color: var(--ink); }
 .harga-actions a:hover { background: var(--raised); color: var(--ink); }
 .harga-actions svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.harga-compare { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.dest-main .harga-compare-title { font-size: .875rem; color: var(--ink-2); }
+.harga-compare ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; }
+.harga-compare li { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 0 0 12px; border-radius: var(--r); background: var(--raised); }
+.harga-site { flex: 1; font-weight: 500; font-size: .9375rem; }
+.harga-compare a {
+  display: inline-flex; align-items: center; gap: 4px; height: 44px; padding: 0 12px; border-radius: var(--r);
+  color: var(--accent-text, var(--accent)); font: 500 .875rem var(--font); text-decoration: none; white-space: nowrap;
+  transition: background-color .15s var(--ease);
+}
+.harga-compare a:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.harga-compare svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .dest-main .harga-sub { margin-top: 20px; font-size: .8125rem; color: var(--muted); }
 .harga-months { list-style: none; margin: 8px 0 0; padding: 0 0 4px; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: thin; }
 .harga-months li { flex: 1 0 56px; max-width: 96px; }
