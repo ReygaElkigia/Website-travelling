@@ -18,6 +18,9 @@ Dibuat dengan HTML, CSS, dan JavaScript biasa — tanpa framework dan tanpa pros
 - Filter dan pencarian tersimpan di alamat halaman, jadi hasilnya bisa dibagikan
 - Simpan destinasi incaran (disimpan di browser) dan lihat daftarnya lewat menu **Tersimpan**
 - Kalkulator biaya: lama perjalanan × jumlah orang × gaya perjalanan (hemat, sedang, nyaman)
+- Tiket & penginapan: pilih kota asal, tanggal berangkat dan pulang, serta jumlah orang, lalu buka pencarian yang sudah
+  terisi di Google Flights, Skyscanner, Traveloka, dan tiket.com untuk tiket pesawat, serta Booking.com (hotel, guesthouse
+  dan homestay, hostel) dan Airbnb untuk penginapan di sekitar titik destinasi, diurutkan dari harga termurah
 - Peta interaktif di setiap halaman destinasi (Leaflet dan ubin OpenStreetMap) yang bisa digeser dan diperbesar,
   dengan fasilitas terdekat dari data OpenStreetMap: toilet, air minum, masjid dan musala, ATM dan tukar uang, apotek,
   rumah sakit dan klinik, polisi, serta kantor informasi wisata. Daftar diurutkan dari yang terdekat dengan tengah peta
@@ -105,6 +108,7 @@ node --test tests/
 | `js/data/*.js` | Destinasi per wilayah, atau per negara untuk negara yang destinasinya banyak |
 | `js/scene.js` | Ilustrasi lanskap SVG |
 | `js/peta.js` | Peta destinasi dan pencarian fasilitas terdekat (Overpass API) |
+| `js/pesan.js` | Tautan pencarian tiket pesawat dan penginapan sesuai tanggal |
 | `js/common.js` | Tema, penyimpanan di browser, format rupiah |
 | `css/style.css` | Semua gaya tampilan |
 
@@ -116,3 +120,7 @@ jadi selalu cek informasi resmi sebelum berangkat.
 
 Data fasilitas di peta berasal dari OpenStreetMap dan diambil langsung dari server Overpass publik saat pengunjung membuka peta.
 Kelengkapannya bergantung pada kontributor setempat, jadi bisa saja ada tempat yang belum tercatat.
+
+Bagian tiket dan penginapan tidak mengambil harga sendiri. Situs statis butuh kunci API dari penyedia harga untuk itu,
+jadi tautannya membuka pencarian di situs pemesanan, tempat harga termurah dan ketersediaan terbaru ditampilkan.
+Tautan tidak memakai kode afiliasi.

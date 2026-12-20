@@ -1,0 +1,84 @@
+/* Pemeriksaan tautan tiket dan penginapan. Jalankan: node --test tests/ */
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert');
+global.window = {};
+require('../js/pesan.js');
+const P = global.window.Pesan;
+
+const trip = { from: 'SUB', to: 'VCE', depart: '2027-02-10', ret: '2027-02-17', people: 2, coords: [45.4371, 12.3326] };
+const byId = (list, id) => list.find((x) => x.id === id);
+
+test('tanggal dihitung tanpa geser zona waktu', () => {
+  assert.strictEqual(P.addDays('2027-02-27', 3), '2027-03-02');
+  assert.strictEqual(P.addDays('2028-02-28', 1), '2028-02-29');
+  assert.strictEqual(P.nights('2027-02-10', '2027-02-17'), 7);
+  assert.strictEqual(P.dateLabel('2027-08-01'), '1 Agu 2027');
+  assert.strictEqual(P.isoDate(new Date(2027, 0, 5)), '2027-01-05');
+});
+
+test('bandara di kota yang sama dikenali', () => {
+  assert.ok(P.sameCity('CGK', 'HLP'));
+  assert.ok(P.sameCity('DPS', 'DPS'));
+  assert.ok(!P.sameCity('CGK', 'DPS'));
+});
+
+test('tautan pesawat membawa rute, tanggal, dan jumlah orang', () => {
+  const links = P.flightLinks(trip);
+  assert.deepStrictEqual(links.map((l) => l.id), ['google', 'skyscanner', 'traveloka', 'tiket']);
+
+  const g = new URL(byId(links, 'google').links[0].url);
+  assert.strictEqual(g.searchParams.get('q'), 'Flights to VCE from SUB on 2027-02-10 through 2027-02-17 for 2 adults');
+  assert.strictEqual(g.searchParams.get('curr'), 'IDR');
+
+  assert.strictEqual(byId(links, 'skyscanner').links[0].url,
+    'https://www.skyscanner.co.id/transport/flights/sub/vce/270210/270217/?adultsv2=2&cabinclass=economy&rtn=1');
+
+  const [go, back] = byId(links, 'traveloka').links.map((l) => new URL(l.url));
+  assert.strictEqual(go.searchParams.get('ap'), 'SUB.VCE');
+  assert.strictEqual(go.searchParams.get('dt'), '10-02-2027.NA');
+  assert.strictEqual(back.searchParams.get('ap'), 'VCE.SUB');
+  assert.strictEqual(back.searchParams.get('dt'), '17-02-2027.NA');
+  assert.strictEqual(go.searchParams.get('ps'), '2.0.0');
+
+  const t = new URL(byId(links, 'tiket').links[1].url);
+  assert.strictEqual(t.searchParams.get('d'), 'VCE');
+  assert.strictEqual(t.searchParams.get('date'), '2027-02-17');
+  assert.strictEqual(t.searchParams.get('adult'), '2');
+});
+
+test('satu orang memakai kata adult tunggal', () => {
+  const g = new URL(P.flightLinks({ ...trip, people: 1 })[0].links[0].url);
+  assert.match(g.searchParams.get('q'), /for 1 adult$/);
+});
+
+test('tautan penginapan mencari di sekitar koordinat destinasi', () => {
+  const s = P.stayLinks(trip);
+  const hotel = new URL(s.hotel[0].links[0].url);
+  assert.strictEqual(hotel.hostname, 'www.booking.com');
+  assert.strictEqual(hotel.searchParams.get('latitude'), '45.4371');
+  assert.strictEqual(hotel.searchParams.get('checkin'), '2027-02-10');
+  assert.strictEqual(hotel.searchParams.get('checkout'), '2027-02-17');
+  assert.strictEqual(hotel.searchParams.get('order'), 'price');
+  assert.strictEqual(hotel.searchParams.get('nflt'), 'ht_id=204');
+  assert.strictEqual(new URL(byId(s.other, 'booking-homestay').links[0].url).searchParams.get('nflt'), 'ht_id=216;ht_id=222');
+  assert.strictEqual(new URL(byId(s.other, 'booking-hostel').links[0].url).searchParams.get('nflt'), 'ht_id=203');
+
+  const a = new URL(byId(s.other, 'airbnb').links[0].url);
+  assert.ok(+a.searchParams.get('sw_lat') < 45.4371 && +a.searchParams.get('ne_lat') > 45.4371);
+  assert.ok(+a.searchParams.get('sw_lng') < 12.3326 && +a.searchParams.get('ne_lng') > 12.3326);
+  assert.strictEqual(a.searchParams.get('adults'), '2');
+});
+
+test('kamar Booking.com bertambah setiap dua orang', () => {
+  const rooms = (n) => new URL(P.stayLinks({ ...trip, people: n }).hotel[0].links[0].url).searchParams.get('no_rooms');
+  assert.strictEqual(rooms(1), '1');
+  assert.strictEqual(rooms(2), '1');
+  assert.strictEqual(rooms(5), '3');
+});
+
+test('semua kota asal punya kode bandara tiga huruf yang unik', () => {
+  const codes = P.ORIGINS.map((o) => o[0]);
+  codes.forEach((c) => assert.match(c, /^[A-Z]{3}$/));
+  assert.strictEqual(new Set(codes).size, codes.length);
+});
