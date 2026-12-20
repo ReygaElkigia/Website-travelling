@@ -25,7 +25,7 @@ test('bandara di kota yang sama dikenali', () => {
 
 test('tautan pesawat membawa rute, tanggal, dan jumlah orang', () => {
   const links = P.flightLinks(trip);
-  assert.deepStrictEqual(links.map((l) => l.id), ['google', 'skyscanner', 'traveloka', 'tiket']);
+  assert.deepStrictEqual(links.map((l) => l.id), ['traveloka', 'tiket', 'skyscanner', 'google']);
 
   const g = new URL(byId(links, 'google').links[0].url);
   assert.strictEqual(g.searchParams.get('q'), 'Flights to VCE from SUB on 2027-02-10 through 2027-02-17 for 2 adults');
@@ -48,7 +48,7 @@ test('tautan pesawat membawa rute, tanggal, dan jumlah orang', () => {
 });
 
 test('satu orang memakai kata adult tunggal', () => {
-  const g = new URL(P.flightLinks({ ...trip, people: 1 })[0].links[0].url);
+  const g = new URL(byId(P.flightLinks({ ...trip, people: 1 }), 'google').links[0].url);
   assert.match(g.searchParams.get('q'), /for 1 adult$/);
 });
 

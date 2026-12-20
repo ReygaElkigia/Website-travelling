@@ -44,7 +44,8 @@
     return Object.keys(params).map(function (k) { return k + '=' + encodeURIComponent(params[k]); }).join('&');
   }
 
-  /* Tautan tiket pesawat. t = { from, to, depart, ret, people } dengan tanggal YYYY-MM-DD. */
+  /* Tautan tiket pesawat. t = { from, to, depart, ret, people } dengan tanggal YYYY-MM-DD.
+   * Traveloka dan tiket.com didahulukan karena paling sering memberi harga termurah untuk pelancong dari Indonesia. */
   function flightLinks(t) {
     var from = t.from, to = t.to, n = t.people;
     var yymmdd = function (iso) { return iso.slice(2).replace(/-/g, ''); };
@@ -60,24 +61,24 @@
     var go = oneWay(from, to, t.depart), back = oneWay(to, from, t.ret);
     return [
       {
-        id: 'google', name: 'Google Flights', note: 'Pulang pergi. Ada tab Termurah dan grafik harga per tanggal.',
-        links: [{ label: 'Cari', url: 'https://www.google.com/travel/flights?' + qs({
-          q: 'Flights to ' + to + ' from ' + from + ' on ' + t.depart + ' through ' + t.ret + ' for ' + n + (n > 1 ? ' adults' : ' adult'),
-          hl: 'id', curr: 'IDR'
-        }) }]
-      },
-      {
-        id: 'skyscanner', name: 'Skyscanner', note: 'Pulang pergi, membandingkan banyak agen. Bisa diurutkan dari yang termurah.',
-        links: [{ label: 'Cari', url: 'https://www.skyscanner.co.id/transport/flights/' + from.toLowerCase() + '/' + to.toLowerCase() + '/' +
-          yymmdd(t.depart) + '/' + yymmdd(t.ret) + '/?' + qs({ adultsv2: n, cabinclass: 'economy', rtn: 1 }) }]
-      },
-      {
-        id: 'traveloka', name: 'Traveloka', note: 'Dicari per arah, harga per orang.',
+        id: 'traveloka', name: 'Traveloka', note: 'Sering ada promo maskapai dalam negeri dan Asia. Dicari per arah: dua tiket sekali jalan kadang lebih murah dari pulang pergi.',
         links: [{ label: 'Pergi', url: go.traveloka }, { label: 'Pulang', url: back.traveloka }]
       },
       {
         id: 'tiket', name: 'tiket.com', note: 'Dicari per arah, dengan kalender harga di atas hasil.',
         links: [{ label: 'Pergi', url: go.tiket }, { label: 'Pulang', url: back.tiket }]
+      },
+      {
+        id: 'skyscanner', name: 'Skyscanner', note: 'Pulang pergi, membandingkan banyak agen sekaligus. Bisa diurutkan dari yang termurah.',
+        links: [{ label: 'Cari', url: 'https://www.skyscanner.co.id/transport/flights/' + from.toLowerCase() + '/' + to.toLowerCase() + '/' +
+          yymmdd(t.depart) + '/' + yymmdd(t.ret) + '/?' + qs({ adultsv2: n, cabinclass: 'economy', rtn: 1 }) }]
+      },
+      {
+        id: 'google', name: 'Google Flights', note: 'Pulang pergi, dengan grafik harga per tanggal untuk mencari hari yang lebih murah.',
+        links: [{ label: 'Cari', url: 'https://www.google.com/travel/flights?' + qs({
+          q: 'Flights to ' + to + ' from ' + from + ' on ' + t.depart + ' through ' + t.ret + ' for ' + n + (n > 1 ? ' adults' : ' adult'),
+          hl: 'id', curr: 'IDR'
+        }) }]
       }
     ];
   }
@@ -436,20 +437,26 @@
         var shown = q.fare || list.filter(function (f) { return f.cheapest; })[0];
         var tripDays = nights(shown.depart, shown.ret) + 1;
         var canUse = tripDays >= 1 && tripDays <= 21 && !(shown.depart === t.depart && tripDays === t.days);
-        var gf = flightLinks({ from: t.from, to: q.code, depart: shown.depart, ret: shown.ret, people: t.people })[0].links[0].url;
+        var compare = flightLinks({ from: t.from, to: q.code, depart: shown.depart, ret: shown.ret, people: t.people });
         var max = Math.max.apply(null, list.map(function (f) { return f.price; }));
         var min = Math.min.apply(null, list.map(function (f) { return f.price; }));
         box.innerHTML =
           '<div class="harga-card" tabindex="-1">' +
-            '<p class="harga-label">' + (q.fare ? 'Termurah di ' + monthLabel(shown.month, true) : 'Belum ada harga untuk ' + monthLabel(chosen, true) + '. Termurah yang tercatat') + '</p>' +
+            '<p class="harga-label">' + (q.fare ? 'Perkiraan termurah di ' + monthLabel(shown.month, true) : 'Belum ada harga untuk ' + monthLabel(chosen, true) + '. Perkiraan termurah yang tercatat') + '</p>' +
             '<p class="harga-price">' + App.rupiah(shown.price) + '<span>per orang, pulang pergi</span></p>' +
             (q.alt ? '<p class="harga-alt">' + esc(altNote(q)) + '</p>' : '') +
             '<p class="harga-meta">' + (q.alt ? q.alt.code + ' · ' : '') + rangeLabel(shown.depart, shown.ret) + ' (' + tripDays + ' hari) · ' + esc(fareSummary(shown, q.data)) + '</p>' +
             '<ul class="harga-notes' + (shown.kind === 2 ? ' is-warn' : '') + '">' + fareNotes(shown, q.data).map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' +
             (t.people > 1 ? '<p class="harga-meta">Sekitar ' + App.rupiah(shown.price * t.people) + ' untuk ' + t.people + ' orang</p>' : '') +
-            '<div class="harga-actions">' +
-              (!canUse ? '' : '<button type="button" class="harga-use" data-dep="' + shown.depart + '" data-days="' + tripDays + '">Pakai tanggal ini</button>') +
-              '<a href="' + esc(gf) + '" target="_blank" rel="noopener noreferrer">Cek di Google Flights' + ARROW + '<span class="visually-hidden"> (tab baru)</span></a>' +
+            (!canUse ? '' : '<div class="harga-actions"><button type="button" class="harga-use" data-dep="' + shown.depart + '" data-days="' + tripDays + '">Pakai tanggal ini</button></div>') +
+            '<div class="harga-compare">' +
+              '<p class="harga-compare-title">Bandingkan harga tanggal ini, sering lebih murah di situs lain:</p>' +
+              '<ul>' + compare.map(function (it) {
+                return '<li><span class="harga-site">' + esc(it.name) + '</span>' + it.links.map(function (l) {
+                  return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + (it.links.length > 1 ? esc(l.label) : 'Cek harga') + ARROW +
+                    '<span class="visually-hidden"> di ' + esc(it.name) + ' (tab baru)</span></a>';
+                }).join('') + '</li>';
+              }).join('') + '</ul>' +
             '</div>' +
           '</div>' +
           '<p class="harga-sub" id="harga-sub">Termurah per bulan. Pilih bulan untuk berangkat di tanggal tarif itu.</p>' +
@@ -462,8 +469,8 @@
               '<span class="harga-mm">' + monthLabel(f.month) + (f.kind === 2 ? '<span class="harga-sep" aria-hidden="true">*</span>' : '') + '</span></button></li>';
           }).join('') + '</ul>' +
           (list.some(function (f) { return f.kind === 2; }) ? '<p class="harga-foot">* Disusun dari tiket terpisah lewat kota transit.</p>' : '') +
-          '<p class="harga-foot">Harga per orang, kelas ekonomi, termasuk penerbangan transit, dari pencarian pengguna Aviasales beberapa hari terakhir, diperbarui ' +
-            dateLabel(String(q.data.updated).slice(0, 10)) + '. Tanggal lain bisa berbeda harga, dan kursi bisa habis, jadi cek ulang sebelum memesan.</p>';
+          '<p class="harga-foot">Perkiraan per orang, kelas ekonomi, termasuk penerbangan transit, dari harga yang ditemukan pengguna Aviasales beberapa hari terakhir, diperbarui ' +
+            dateLabel(String(q.data.updated).slice(0, 10)) + '. Singgah tidak bisa membaca harga Traveloka atau tiket.com secara langsung, dan di sana sering ada promo atau tiket sekali jalan yang lebih murah, jadi bandingkan dulu sebelum memesan.</p>';
         if (focusCard) { focusCard = false; box.querySelector('.harga-card').focus({ preventScroll: true }); }
       });
     }
