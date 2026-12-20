@@ -290,6 +290,21 @@ test('gabungan dua tiket pulang pergi dijelaskan, termasuk perkiraan kasar', () 
   assert.doesNotMatch(P.fareNotes(exact, data).join(' '), /Perkiraan kasar/);
 });
 
+test('perkiraan dari tarif satu arah dijelaskan sesuai dasarnya', () => {
+  const data = { airlines: { QG: 'Citilink', IP: 'Pelita Air' } };
+  const oneWay = [2398042, '2027-01-06', '2027-01-09', 'QG', 0, 0, 100, 100, 4, 'QG', '', '', 1, '', '', 2];
+  const [f] = P.priceMonths({ '2027-01': oneWay }, '2026-12-20');
+  assert.strictEqual(f.kind, 4);
+  assert.strictEqual(f.basis, 2);
+  const notes = P.fareNotes(f, data).join(' ');
+  assert.match(notes, /dua kali harga tiket sekali jalan dari tujuan ke kota asal dengan Citilink/);
+  assert.match(notes, /Tanggal pulang hanya contoh/);
+  assert.doesNotMatch(notes, /tiket terpisah/);
+  const back = [3220976, '2026-12-21', '2027-01-02', 'IP', 0, 0, 105, 95, 4, 'IP', '', '', 1, '', '', 0];
+  const [r] = P.priceMonths({ '2026-12': back }, '2026-12-20');
+  assert.match(P.fareNotes(r, data).join(' '), /arah sebaliknya \(dari tujuan ke kota asal\) dengan Pelita Air/);
+});
+
 test('tanpa harga sama sekali memakai bandara terdekat yang dicatat', () => {
   const months = { '2027-01': [7000000, '2027-01-05', '2027-01-10', 'GA', 1] };
   const data = { routes: { ENE: months }, near: { ARD: { code: 'ENE', name: 'Ende', km: 318 } } };

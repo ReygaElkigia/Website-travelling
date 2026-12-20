@@ -154,11 +154,13 @@ Kelengkapannya bergantung pada kontributor setempat, jadi bisa saja ada tempat y
 Harga tiket berasal dari Travelpayouts (data pencarian pengguna Aviasales beberapa hari terakhir), bukan harga detik ini.
 GitHub Actions mengambilnya setiap hari memakai secret repositori `TRAVELPAYOUTS_TOKEN`, jadi token tidak ikut terbit di situs.
 Untuk mengambil manual: `TP_TOKEN=... node tools/harga.js [ASAL ...]`, atau tambah `--tambah` untuk hanya mengambil bandara
-yang belum ada di berkas lama. Pencarian memakai kode kota (Tokyo mencakup HND
+yang belum ada di berkas lama, atau `--ulang=BTH,TNJ` untuk mengambil ulang bandara tertentu saja. Pencarian memakai kode kota (Tokyo mencakup HND
 dan NRT) dan menggabungkan tiga sumber: tiket pulang pergi, dua tiket sekali jalan, dan tiket terpisah lewat kota transit
 (`Pesan.HUBS`, misalnya Singapura, Doha, Dubai) untuk rute yang tidak tercatat langsung. Penerbangan transit ikut
 dihitung, dan situs menampilkan keterangan jenis tiket, jumlah transit, serta lama perjalanannya. Tiket terpisah baru
-dipilih bila lebih dari 15% lebih murah. Rute yang tetap kosong diisi bertahap: (1) gabungan dua tiket pulang pergi lewat
+dipilih bila lebih dari 15% lebih murah. Rute yang tetap kosong diisi bertahap: (0) perkiraan dari
+tarif satu arah, yaitu tiket pulang pergi arah sebaliknya atau dua kali tiket sekali jalan (misalnya Jakarta–Tanjung Pinang
+yang hanya tercatat dari Tanjung Pinang); (1) gabungan dua tiket pulang pergi lewat
 kota besar terdekat dari tujuan (misalnya Jakarta–Los Angeles lalu Los Angeles–Hawaii), dengan tiket kedua 0–3 hari di dalam
 tanggal tiket pertama, atau ditandai perkiraan kasar bila tanggalnya belum tentu cocok; (2) dari kota asal selain Jakarta,
 tiket ke Jakarta ditambah harga Jakarta ke tujuan; (3) bandara terdekat di negara yang sama (maksimal 600 km) yang punya
