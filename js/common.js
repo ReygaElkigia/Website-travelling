@@ -127,18 +127,60 @@
     if (d && global.Scene) img.outerHTML = Scene.render(d, img.alt);
   }, true);
 
-  /* Label rute dari Jakarta ke bandara gerbang, mis. CGK → SOQ. */
+  /* Label rute dari kota asal ke bandara gerbang, dengan nama kota agar mudah dibaca, mis. Jakarta → Sorong. */
   var PLANE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   function airport(d) {
     var m = /\(([A-Z]{3})\)/.exec(d.gateway || '');
     return m ? m[1] : '';
   }
-  function route(d, cls) {
-    var code = airport(d);
-    // Jakarta adalah titik berangkat, jadi destinasi di Jakarta tidak diberi label rute.
-    if (!code || code === 'CGK' || code === 'HLP') return '';
-    return '<span class="route ' + (cls || '') + '" title="Penerbangan dari Jakarta (CGK) ke ' + esc(d.gateway.split(',')[0]) + '">' +
-      '<span class="visually-hidden">Rute penerbangan: </span>CGK' + PLANE + code + '</span>';
+  // Nama kota bandara gerbang dari teks gateway; kode bandara bila namanya terlalu panjang.
+  function gatewayCity(d) {
+    var m = /([^,(]+?)\s*\(([A-Z]{3})\)/.exec(d.gateway || '');
+    if (!m) return '';
+    var s = m[1].trim().replace(/^Bandar(a| Udara)\s+(Internasional\s+)?/i, '').replace(/\s+(International\s+)?Airport$/i, '');
+    return s.length > 16 ? m[2] : s;
+  }
+  // Nama kota asal dari kodenya, memakai daftar kota asal di pesan.js bila sudah dimuat.
+  function originName(code) {
+    var list = global.Pesan ? global.Pesan.ORIGINS : [['CGK', 'Jakarta']];
+    for (var i = 0; i < list.length; i++) if (list[i][0] === code) return list[i][1].split(',')[0];
+    return code;
+  }
+  function route(d, cls, fromCode) {
+    var from = fromCode || 'CGK', code = airport(d);
+    // Destinasi di kota asal tidak diberi label rute.
+    if (!code || code === from || (from === 'CGK' && code === 'HLP')) return '';
+    var name = originName(from);
+    return '<span class="route ' + (cls || '') + '" title="Terbang dari ' + esc(name) + ' (' + from + ') ke ' + esc(d.gateway.split(/,| atau /)[0]) + ' (' + code + ')">' +
+      '<span class="visually-hidden">Rute penerbangan: </span>' + esc(name) + PLANE + esc(gatewayCity(d) || code) + '</span>';
+  }
+
+  /* Ikon garis 24px satu gaya (stroke 1.5) untuk jenis wisata dan keterangan. */
+  var ICONS = {
+    semua: '<path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+    pantai: '<path d="M4 12a8 8 0 0 1 16 0z"/><path d="M12 12v8"/><path d="M3 20h18"/>',
+    laut: '<path d="M3 12c3-4.5 7.5-5.5 11.5-3L19 6v12l-4.5-3C10.5 17.5 6 16.5 3 12z"/><path d="M8 11.5h.01"/>',
+    gunung: '<path d="m2 20 7-12 4 7 2.5-3.5L22 20z"/><path d="m7.5 10.5 1.5 1 1.5-1"/>',
+    danau: '<path d="M3 9c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M3 14c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M3 19c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>',
+    gurun: '<circle cx="16.5" cy="7" r="2.5"/><path d="M2 19c3.5-4.5 7.5-5 11.5-2.5S19.5 18.5 22 17"/>',
+    budaya: '<path d="M3 10.5 12 4l9 6.5z"/><path d="M5 10.5V18M9.5 10.5V18M14.5 10.5V18M19 10.5V18M3 20h18"/>',
+    kota: '<path d="M3 20h18M5 20V9l5-3v14M10 20v-9h5v9M15 20V5l4 2.5V20"/>',
+    satwa: '<circle cx="6.5" cy="10" r="1.6"/><circle cx="10" cy="6" r="1.6"/><circle cx="14" cy="6" r="1.6"/><circle cx="17.5" cy="10" r="1.6"/><path d="M8 17.5c0-2.8 1.8-5.5 4-5.5s4 2.7 4 5.5c0 1.6-1.6 2.5-4 2.5s-4-.9-4-2.5z"/>',
+    kalender: '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    jam: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+    dompet: '<path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3"/><rect x="4" y="8" width="16" height="11" rx="2"/><path d="M16 13.5h.01"/>',
+    pesawat: '<path d="M10.5 13.5 4 11l1-2 7 1 4.5-5c1-1 2.5-1 3 0 .5.5 0 2-1 3l-5 4.5 1 7-2 1-2.5-6.5L7 16v3l-1.5 1L4.5 17 2 15.5 3 14h3z"/>',
+    peta: '<path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/>',
+    cari: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+    panah: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    kiri: '<path d="m15 6-6 6 6 6"/>',
+    kanan: '<path d="m9 6 6 6-6 6"/>',
+    tutup: '<path d="M6 6l12 12M18 6 6 18"/>',
+    simpan: '<path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.5L5 21V4.5a1 1 0 0 1 1-1z"/>',
+    paspor: '<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10.5" r="3"/><path d="M9 16.5h6"/>'
+  };
+  function icon(name, cls) {
+    return '<svg class="ic ' + (cls || '') + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + (ICONS[name] || '') + '</svg>';
   }
 
   function initShell() {
@@ -176,7 +218,8 @@
   global.App = {
     store: store, saved: saved, rupiah: rupiah, rupiahShort: rupiahShort, daysLabel: daysLabel,
     esc: esc, normalize: normalize, byId: byId, SAVE_ICON: SAVE_ICON,
-    photo: photo, photoUrl: photoUrl, photoPage: photoPage, photoCredit: photoCredit, route: route, airport: airport
+    photo: photo, photoUrl: photoUrl, photoPage: photoPage, photoCredit: photoCredit, route: route, airport: airport,
+    gatewayCity: gatewayCity, originName: originName, icon: icon
   };
   document.addEventListener('DOMContentLoaded', initShell);
 })(this);

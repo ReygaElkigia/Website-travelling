@@ -119,7 +119,7 @@
       return '<button type="button" class="chip peta-chip" data-type="' + t.id + '" aria-pressed="' + (t.id === 'toilet' || t.id === 'air' || t.id === 'ibadah' ? 'true' : 'false') + '">' +
         '<span class="peta-dot" style="background:' + t.color + '"></span>' + esc(t.name) + '</button>';
     }).join('');
-    return '<section class="peta" aria-labelledby="peta-title">' +
+    return '<section class="peta" id="peta" aria-labelledby="peta-title">' +
       '<h2 id="peta-title">Peta dan fasilitas terdekat</h2>' +
       '<p class="peta-intro">Geser dan perbesar peta, lalu pilih fasilitas yang dicari. Data dari OpenStreetMap, jadi bisa saja ada tempat yang belum tercatat.</p>' +
       '<div class="chips peta-chips" role="group" aria-label="Jenis fasilitas">' + chips + '</div>' +
