@@ -274,3 +274,31 @@ test('perkiraan beranda: biaya di tujuan ditambah tiket termurah, atau tanpa tik
   assert.strictEqual(P.estimate(d, style, 4, null, 'CGK', '2026-12-20').status, 'none');
   assert.strictEqual(P.estimate(d, style, 4, data, 'DPS', '2026-12-20').status, 'same');
 });
+
+test('gabungan dua tiket pulang pergi dijelaskan, termasuk perkiraan kasar', () => {
+  const data = { airlines: { JT: 'Lion Air', AS: 'Alaska Airlines' }, hubs: { LAX: 'Los Angeles' } };
+  const row = [22600000, '2027-01-05', '2027-01-20', 'JT', 2, 2, 0, 0, 3, 'JT', 'LAX', 'LAX', 1, 'AS', 'AS'];
+  const [f] = P.priceMonths({ '2027-01': row }, '2026-12-20');
+  assert.strictEqual(f.kind, 3);
+  assert.ok(f.approx);
+  assert.match(P.fareSummary(f, data), /lewat Los Angeles/);
+  const notes = P.fareNotes(f, data).join(' ');
+  assert.match(notes, /dua tiket pulang pergi/);
+  assert.match(notes, /Alaska Airlines/);
+  assert.match(notes, /Perkiraan kasar/);
+  const [exact] = P.priceMonths({ '2027-01': row.slice(0, 12).concat([0, 'AS', 'AS']) }, '2026-12-20');
+  assert.doesNotMatch(P.fareNotes(exact, data).join(' '), /Perkiraan kasar/);
+});
+
+test('tanpa harga sama sekali memakai bandara terdekat yang dicatat', () => {
+  const months = { '2027-01': [7000000, '2027-01-05', '2027-01-10', 'GA', 1] };
+  const data = { routes: { ENE: months }, near: { ARD: { code: 'ENE', name: 'Ende', km: 318 } } };
+  const r = P.pickRoute(data, [{ code: 'ARD', name: 'Mali, Kalabahi' }], 'CGK', '2026-12-20');
+  assert.strictEqual(r.code, 'ENE');
+  assert.strictEqual(r.list.length, 1);
+  assert.match(P.altNote(r), /Ende \(ENE\), bandara terdekat sekitar 320 km/);
+  // Bandara utama yang punya harga tidak memakai bandara terdekat.
+  const own = P.pickRoute({ routes: { ARD: months, ENE: months }, near: data.near }, [{ code: 'ARD', name: 'Alor' }], 'CGK', '2026-12-20');
+  assert.strictEqual(own.code, 'ARD');
+  assert.strictEqual(own.alt, null);
+});
