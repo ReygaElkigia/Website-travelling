@@ -188,6 +188,7 @@
     kiri: '<path d="m15 6-6 6 6 6"/>',
     kanan: '<path d="m9 6 6 6-6 6"/>',
     tutup: '<path d="M6 6l12 12M18 6 6 18"/>',
+    play: '<circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5z"/>',
     simpan: '<path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.5L5 21V4.5a1 1 0 0 1 1-1z"/>',
     paspor: '<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10.5" r="3"/><path d="M9 16.5h6"/>'
   };

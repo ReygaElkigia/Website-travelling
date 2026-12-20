@@ -277,7 +277,6 @@
         '</div>' +
         credit +
       '</header>' +
-      '<div class="slide-thumbs" id="slide-thumbs" hidden></div>' +
       '<div class="dest-actions">' +
         '<ul class="tags" aria-label="Jenis wisata">' + cats + '</ul>' +
         '<button type="button" class="btn btn-save" id="save" aria-pressed="' + isSaved + '">' + saveLabel(isSaved) + '</button>' +
@@ -289,7 +288,7 @@
         '<div><dt>' + App.icon('pesawat') + 'Bandara terdekat</dt><dd class="dd-small">' + esc(d.gateway) + '</dd></div>' +
       '</dl>' +
       '<nav class="toc" aria-label="Isi halaman"><div class="toc-inner">' +
-        '<a href="#tentang">Ringkasan</a><a href="#rencana">Rencana harian</a><a href="#calc">Biaya</a>' +
+        '<a href="#tentang">Ringkasan</a>' + (d.photo ? '<a href="#galeri">Foto & video</a>' : '') + '<a href="#rencana">Rencana harian</a><a href="#calc">Biaya</a>' +
         '<a href="#pesan">Tiket & hotel</a>' + (window.Peta && d.coords ? '<a href="#peta">Peta</a>' : '') +
         (d.visa ? '<a href="#persiapan">Persiapan</a>' : '') + '<a href="#tips">Tips</a>' +
       '</div></nav>' +
@@ -299,6 +298,9 @@
           '<section><h2>Yang jangan dilewatkan</h2><ul class="highlights">' +
             d.highlights.map(function (h, i) { return '<li><span class="hl-num" aria-hidden="true">' + (i + 1) + '</span><div><h3>' + esc(h.title) + '</h3><p>' + esc(h.text) + '</p></div></li>'; }).join('') +
           '</ul></section>' +
+          (d.photo ? '<section id="galeri" class="galeri" aria-labelledby="galeri-title"><div class="galeri-head"><h2 id="galeri-title">Foto & video</h2><span class="galeri-count num"></span></div>' +
+            '<ul class="galeri-grid" id="galeri-grid"></ul>' +
+            '<h3 class="video-head">Video</h3><div class="video" id="video"></div></section>' : '') +
           '<section id="rencana" aria-labelledby="rencana-title"><h2 id="rencana-title"></h2>' +
             '<p class="itin-intro">Mengikuti lama liburan di <a href="#calc">perencana biaya</a>.</p>' +
             '<ol class="itinerary" id="itinerary"></ol><div id="itinerary-more"></div></section>' +
@@ -337,7 +339,7 @@
     bindCalculator(d, trip);
     trip.on(function (t) { document.getElementById('hero-route').innerHTML = App.route(d, 'tag', t.from); });
     bindToc();
-    if (d.photo) bindSlides(d);
+    if (d.photo) { bindSlides(d); bindVideos(d); }
   }
 
   /* ---- Galeri foto dari Wikimedia Commons ----
@@ -365,8 +367,8 @@
   }
   function stripHtml(h) { var el = document.createElement('div'); el.innerHTML = String(h || ''); return el.textContent.replace(/\s+/g, ' ').trim(); }
   // Satu pencarian Commons; mengembalikan foto yang lolos saringan, yang berlabel Quality image didahulukan.
-  function commonsSearch(q, key, used, caption) {
-    var url = 'https://commons.wikimedia.org/w/api.php?origin=*&format=json&action=query&generator=search&gsrnamespace=6&gsrlimit=20' +
+  function commonsSearch(q, key, used, caption, limit) {
+    var url = 'https://commons.wikimedia.org/w/api.php?origin=*&format=json&action=query&generator=search&gsrnamespace=6&gsrlimit=' + (limit || 20) +
       '&gsrsearch=' + encodeURIComponent(q + ' filetype:bitmap') + '&prop=imageinfo|categories&clcategories=Category:Quality_images|Category:Featured_pictures_on_Wikimedia_Commons' +
       '&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|LicenseUrl|Artist';
     function attempt(left) {
@@ -391,47 +393,183 @@
     return attempt(1);
   }
   // Foto untuk satu tempat: cari dengan nama destinasi dulu, lalu tanpa nama destinasi bila tidak ketemu.
-  function searchPhoto(h, place, used) {
+  function searchPhotos(h, place, used) {
     var ts = terms(h.title), key = ts.filter(function (w) { return GENERIC.indexOf(w) === -1; });
-    if (!key.length) return Promise.resolve(null);
+    if (!key.length) return Promise.resolve([]);
     var extra = place.filter(function (w) { return ts.indexOf(w) === -1; });
     return commonsSearch(ts.concat(extra).join(' '), key, used, h.title).then(function (list) {
-      if (list.length || !extra.length) return list[0] || null;
-      return commonsSearch(ts.join(' '), key, used, h.title).then(function (l2) { return l2[0] || null; });
+      if (list.length || !extra.length) return list;
+      return commonsSearch(ts.join(' '), key, used, h.title);
     });
   }
+  // Nama berkas tanpa angka dan tanda baca, agar foto berurutan dari satu sesi ("X 01", "X 02") tidak tampil dua kali.
+  function stem(path) {
+    return fold(decodeURIComponent(path.split('/').pop())).replace(/\.[a-z]+$/, '').replace(/[\d_().,\s-]+/g, ' ').trim();
+  }
+  var GALLERY_MAX = 11; // ditambah foto utama, paling banyak 12 foto
   function loadGallery(d) {
     var key = 'galeri:' + d.id, cached = App.store.get(key);
-    if (cached && cached.v === 3 && cached.t > Date.now() - GALLERY_DAYS * 864e5) return Promise.resolve(cached.list);
+    if (cached && cached.v === 4 && cached.t > Date.now() - GALLERY_DAYS * 864e5) return Promise.resolve(cached.list);
     var nameTerms = terms(d.name).filter(function (w) { return GENERIC.indexOf(w) === -1; });
     var place = nameTerms.slice(0, 1);
     var used = [d.photo.path];
-    return Promise.all(d.highlights.map(function (h) { return searchPhoto(h, place, used); })).then(function (found) {
-      var list = [], seen = used.slice();
-      found.forEach(function (x) { if (x && seen.indexOf(x.path) === -1) { seen.push(x.path); list.push(x); } });
-      if (list.length >= 3 || !nameTerms.length) return list;
-      // Masih sedikit: tambah foto destinasi itu secara umum, hanya yang berlabel Quality image di Commons.
-      return commonsSearch(nameTerms.slice(0, 2).join(' '), nameTerms.slice(0, 1), seen, d.name).then(function (more) {
-        more.filter(function (x) { return x.quality; }).slice(0, 4 - list.length).forEach(function (x) { if (seen.indexOf(x.path) === -1) { seen.push(x.path); list.push(x); } });
+    var list = [], seen = used.slice(), stems = [stem(d.photo.path)];
+    function add(x) {
+      if (!x || list.length >= GALLERY_MAX || seen.indexOf(x.path) !== -1 || stems.indexOf(stem(x.path)) !== -1) return false;
+      seen.push(x.path); stems.push(stem(x.path)); list.push(x);
+      return true;
+    }
+    return Promise.all(d.highlights.map(function (h) { return searchPhotos(h, place, used); })).then(function (found) {
+      // Satu foto per tempat dulu, lalu foto kedua tiap tempat.
+      found.forEach(function (r) { r.some(add); });
+      found.forEach(function (r) { r.some(add); });
+      if (list.length >= GALLERY_MAX || !nameTerms.length) return list;
+      // Ditambah foto destinasi itu secara umum, hanya yang berlabel Quality image atau Featured picture di Commons.
+      return commonsSearch(nameTerms.slice(0, 2).join(' '), nameTerms.slice(0, 1), seen, d.name, 40).then(function (more) {
+        more.filter(function (x) { return x.quality; }).forEach(add);
         return list;
       });
     }).then(function (list) {
       // Hasil kosong (mis. server sibuk) tidak disimpan agar dicoba lagi di kunjungan berikutnya.
-      if (list.length) App.store.set(key, { v: 3, t: Date.now(), list: list });
+      if (list.length) App.store.set(key, { v: 4, t: Date.now(), list: list });
       return list;
     });
   }
 
-  /* Slideshow foto di hero: foto utama lalu foto galeri. Berganti sendiri tiap 6 detik sampai pengguna
-   * menyentuhnya; bisa digeser, diklik panahnya, dipilih dari gambar kecil, atau dengan tombol panah keyboard. */
+  /* ---- Video dari Wikimedia Commons ----
+   * Dicari hanya saat bagian Foto & video mulai terlihat. Saringannya ketat karena pencarian video Commons
+   * juga memuat animasi ilmiah dan berita lama: nama destinasi harus ada di judul berkas, lisensinya bebas,
+   * resolusi minimal 720p, dan durasinya 15 detik sampai 15 menit. Tautan pencarian YouTube selalu tersedia. */
+  var NOT_TRAVEL = /\b(regulation|protein|cell|cells|molecul|simulation|journal|study|patients|experiment|lecture|interview|conference|webinar|nieuws|customs|bea cukai|pidato|rapat)\b/;
+  function loadVideos(d) {
+    var key = 'video:' + d.id, cached = App.store.get(key);
+    if (cached && cached.v === 1 && cached.t > Date.now() - GALLERY_DAYS * 864e5) return Promise.resolve(cached.list);
+    var nameTerms = terms(d.name).filter(function (w) { return GENERIC.indexOf(w) === -1; });
+    if (!nameTerms.length) return Promise.resolve([]);
+    var keyWord = nameTerms[0];
+    var url = 'https://commons.wikimedia.org/w/api.php?origin=*&format=json&action=query&generator=search&gsrnamespace=6&gsrlimit=20' +
+      '&gsrsearch=' + encodeURIComponent(nameTerms.slice(0, 2).join(' ') + ' filetype:video') +
+      '&prop=videoinfo&viprop=url|size|extmetadata|derivatives&viurlwidth=960&viextmetadatafilter=LicenseShortName|LicenseUrl|Artist';
+    function attempt(left) {
+      return fetch(url).then(function (r) { return r.json(); }).then(function (j) {
+        if (j.error && left) return new Promise(function (res) { setTimeout(res, 1500); }).then(function () { return attempt(left - 1); });
+        var pages = Object.keys((j.query && j.query.pages) || {}).map(function (k) { return j.query.pages[k]; }).sort(function (a, b) { return a.index - b.index; });
+        var out = [];
+        pages.forEach(function (p) {
+          var v = p.videoinfo && p.videoinfo[0]; if (!v) return;
+          var m = v.extmetadata || {}, lic = stripHtml(m.LicenseShortName && m.LicenseShortName.value);
+          var title = fold(p.title.replace(/^File:/, '')).replace(/\.[a-z0-9]+$/, '');
+          var dur = v.duration || 0, big = Math.max(v.width, v.height);
+          if (!LICENSE_OK.test(lic) || big < 1280 || dur < 15 || dur > 900) return;
+          if (!new RegExp('\\b' + keyWord + '\\b').test(title) || NOT_TRAVEL.test(title) || (title.match(/-/g) || []).length > 4) return;
+          var srcs = (v.derivatives || []).filter(function (x) { return /(720p|480p)\.vp9\.webm|360p\.mpeg4\.mov|480p\.mpeg4|720p\.mpeg4/.test(x.transcodekey || ''); })
+            .sort(function (a, b) { return (b.height || 0) - (a.height || 0); }).map(function (x) { return { src: x.src, type: x.type }; });
+          if (!srcs.length) return;
+          out.push({ title: p.title.replace(/^File:/, '').replace(/\.[a-z0-9]+$/i, '').replace(/_/g, ' '), page: v.descriptionurl, poster: v.thumburl,
+            srcs: srcs.slice(0, 3), portrait: v.height > v.width, dur: Math.round(dur),
+            by: stripHtml(m.Artist && m.Artist.value).replace(/\s*\(talk\)$/i, '').slice(0, 60) || 'Wikimedia Commons',
+            license: lic.replace(/^(Public domain|PD)$/i, 'Domain publik'),
+            licenseUrl: /^CC BY/i.test(lic) && m.LicenseUrl ? m.LicenseUrl.value.replace(/^http:/, 'https:') : '' });
+        });
+        // Video mendatar didahulukan.
+        return out.sort(function (a, b) { return a.portrait - b.portrait; }).slice(0, 2);
+      }).catch(function () { return null; });
+    }
+    return attempt(1).then(function (list) {
+      if (list) App.store.set(key, { v: 1, t: Date.now(), list: list });
+      return list || [];
+    });
+  }
+  function youtubeUrl(d) {
+    var q = d.country ? d.name + ' ' + d.country + ' travel' : d.name + ' wisata';
+    return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
+  }
+  function durLabel(s) { return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+  function bindVideos(d) {
+    var box = document.getElementById('video'); if (!box) return;
+    var yt = '<p class="video-yt"><a href="' + esc(youtubeUrl(d)) + '" target="_blank" rel="noopener noreferrer">' + App.icon('play') +
+      'Tonton video di YouTube<span class="visually-hidden">: ' + esc(d.name) + ' (tab baru)</span></a></p>';
+    box.innerHTML = '<p class="video-status">Mencari video…</p>' + yt;
+    function run() {
+      loadVideos(d).then(function (list) {
+        box.innerHTML = list.map(function (v) {
+          return '<figure class="video-item' + (v.portrait ? ' is-portrait' : '') + '">' +
+            '<video controls preload="none" playsinline' + (v.poster ? ' poster="' + esc(v.poster) + '"' : '') + '>' +
+              v.srcs.map(function (x) { return '<source src="' + esc(x.src) + '" type="' + esc(x.type) + '">'; }).join('') +
+            '</video>' +
+            '<figcaption><span class="video-title">' + esc(v.title) + '</span> <span class="num">' + durLabel(v.dur) + '</span><br>Video: <a href="' + esc(v.page) + '" target="_blank" rel="noopener noreferrer">' + esc(v.by) + '</a> · ' +
+              (v.licenseUrl ? '<a href="' + esc(v.licenseUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(v.license) + '</a>' : esc(v.license)) + '</figcaption>' +
+          '</figure>';
+        }).join('') + (list.length ? '' : '<p class="video-status">Belum ada video berlisensi bebas untuk ' + esc(d.name) + ' di Wikimedia Commons.</p>') + yt;
+      });
+    }
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); run(); } }, { rootMargin: '400px' });
+      io.observe(box);
+    } else run();
+  }
+
+  /* ---- Penampil foto layar penuh ---- */
+  function viewer(d, slides) {
+    var dlg = document.createElement('dialog');
+    dlg.className = 'viewer';
+    dlg.setAttribute('aria-label', 'Foto ' + d.name);
+    dlg.innerHTML = '<div class="viewer-stage"></div>' +
+      '<button type="button" class="viewer-close" aria-label="Tutup">' + App.icon('tutup') + '</button>' +
+      '<button type="button" class="slide-nav slide-prev" aria-label="Foto sebelumnya">' + App.icon('kiri') + '</button>' +
+      '<button type="button" class="slide-nav slide-next" aria-label="Foto berikutnya">' + App.icon('kanan') + '</button>' +
+      '<p class="viewer-info"><span class="viewer-count num"></span> <span class="viewer-cap"></span></p>';
+    document.body.appendChild(dlg);
+    var stage = dlg.querySelector('.viewer-stage'), at = 0;
+    function show(i) {
+      at = (i + slides.length) % slides.length;
+      var x = slides[at];
+      stage.innerHTML = App.photo(x, { alt: 'Foto ' + x.caption + ', ' + d.name, widths: [1280, 1920], sizes: '100vw', eager: true });
+      dlg.querySelector('.viewer-count').textContent = (at + 1) + ' / ' + slides.length;
+      dlg.querySelector('.viewer-cap').innerHTML = '<strong>' + esc(x.caption) + '</strong> · Foto: ' + App.photoCredit(x);
+    }
+    dlg.querySelector('.viewer-close').addEventListener('click', function () { dlg.close(); });
+    dlg.querySelector('.slide-prev').addEventListener('click', function () { show(at - 1); });
+    dlg.querySelector('.slide-next').addEventListener('click', function () { show(at + 1); });
+    dlg.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') show(at - 1);
+      else if (e.key === 'ArrowRight') show(at + 1);
+    });
+    var startX = null;
+    stage.addEventListener('pointerdown', function (e) { startX = e.clientX; });
+    stage.addEventListener('pointerup', function (e) {
+      if (startX === null) return;
+      var dx = e.clientX - startX; startX = null;
+      if (Math.abs(dx) > 40) show(at + (dx < 0 ? 1 : -1));
+      else if (e.target === stage) dlg.close();
+    });
+    return { open: function (i) { show(i); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); } };
+  }
+
+  /* Slideshow foto di hero dan galeri Foto & video. Slideshow berganti sendiri tiap 6 detik sampai pengguna
+   * menyentuhnya; bisa digeser, diklik panahnya, atau dengan tombol panah keyboard. Ketuk foto untuk layar penuh. */
   function bindSlides(d) {
+    var grid = document.getElementById('galeri-grid');
+    var first = [{ id: d.id, name: d.name, caption: d.name, photo: d.photo, scene: d.scene }];
+    function renderGrid(slides, view) {
+      grid.innerHTML = slides.map(function (x, i) {
+        return '<li><button type="button" data-i="' + i + '" aria-label="Lihat foto ' + esc(x.caption) + ' layar penuh">' +
+          '<span class="photo">' + App.photo(x, { alt: '', widths: [500, 960], sizes: i === 0 ? '(min-width: 980px) 480px, 100vw' : '(min-width: 980px) 240px, 50vw' }) + '</span>' +
+          '<span class="galeri-cap">' + esc(x.caption) + '</span></button></li>';
+      }).join('');
+      grid.parentNode.querySelector('.galeri-count').textContent = slides.length + ' foto';
+      grid.onclick = function (e) { var b = e.target.closest('button[data-i]'); if (b) view.open(+b.getAttribute('data-i')); };
+    }
+    renderGrid(first, viewer(d, first));
     loadGallery(d).then(function (list) {
       if (!list || !list.length) return;
-      var slides = [{ id: d.id, name: d.name, caption: d.name, photo: d.photo, scene: d.scene }].concat(list.map(function (g) {
+      var slides = first.concat(list.map(function (g) {
         return { id: d.id, name: g.caption, caption: g.caption, photo: g, scene: d.scene };
       }));
+      var view = viewer(d, slides);
+      renderGrid(slides, view);
       var hero = document.querySelector('.dest-hero'), box = document.getElementById('slides');
-      var credit = document.getElementById('slide-credit'), thumbs = document.getElementById('slide-thumbs');
+      var credit = document.getElementById('slide-credit');
       slides.slice(1).forEach(function (x) {
         var el = document.createElement('div');
         el.className = 'slide';
@@ -443,21 +581,14 @@
       hero.insertAdjacentHTML('beforeend',
         '<button type="button" class="slide-nav slide-prev" aria-label="Foto sebelumnya">' + App.icon('kiri') + '</button>' +
         '<button type="button" class="slide-nav slide-next" aria-label="Foto berikutnya">' + App.icon('kanan') + '</button>' +
-        '<p class="slide-count num" aria-live="polite"></p>');
-      thumbs.innerHTML = slides.map(function (x, i) {
-        return '<button type="button" class="slide-thumb" data-i="' + i + '" aria-label="Lihat foto ' + esc(x.caption) + '">' +
-          '<span class="photo">' + App.photo(x, { alt: '', widths: [500], sizes: '120px' }) + '</span>' +
-          '<span class="slide-thumb-name">' + esc(x.caption) + '</span></button>';
-      }).join('');
-      thumbs.hidden = false;
+        '<a class="slide-count num" href="#galeri" aria-live="polite"></a>');
       var els = box.children, count = hero.querySelector('.slide-count'), at = 0, timer = null, stopped = false;
       function show(i) {
         at = (i + slides.length) % slides.length;
         [].forEach.call(els, function (el, j) { el.classList.toggle('is-active', j === at); });
-        [].forEach.call(thumbs.children, function (el, j) { el.setAttribute('aria-current', j === at ? 'true' : 'false'); });
         var x = slides[at];
         credit.innerHTML = (at ? '<span class="slide-caption">' + esc(x.caption) + '</span> · ' : '') + 'Foto: ' + App.photoCredit(x);
-        count.textContent = (at + 1) + ' / ' + slides.length;
+        count.innerHTML = (at + 1) + ' / ' + slides.length + '<span class="visually-hidden"> foto, lihat semua</span>';
         // Muat foto berikutnya lebih dulu agar pergantian mulus.
         var next = els[(at + 1) % slides.length].querySelector('img');
         if (next) next.loading = 'eager';
@@ -466,23 +597,21 @@
       function go(step) { stop(); show(at + step); }
       hero.querySelector('.slide-prev').addEventListener('click', function () { go(-1); });
       hero.querySelector('.slide-next').addEventListener('click', function () { go(1); });
-      thumbs.addEventListener('click', function (e) {
-        var b = e.target.closest('.slide-thumb'); if (!b) return;
-        stop(); show(+b.getAttribute('data-i'));
-      });
       hero.tabIndex = -1;
       hero.addEventListener('keydown', function (e) {
         if (e.key === 'ArrowLeft') go(-1);
         else if (e.key === 'ArrowRight') go(1);
       });
-      // Geser dengan jari atau tetikus.
+      // Geser dengan jari atau tetikus; ketukan biasa membuka layar penuh.
       var startX = null;
       box.addEventListener('pointerdown', function (e) { startX = e.clientX; });
       box.addEventListener('pointerup', function (e) {
         if (startX === null) return;
         var dx = e.clientX - startX; startX = null;
         if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+        else if (Math.abs(dx) < 6) { stop(); view.open(at); }
       });
+      box.style.cursor = 'zoom-in';
       var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       function tick() { if (!stopped && !document.hidden && !hero.matches(':hover, :focus-within')) show(at + 1); }
       if (!calm) timer = setInterval(tick, 6000);
