@@ -53,10 +53,15 @@
     { id: 'satwa', name: 'Satwa liar' }
   ];
 
+  // split: pembagian biaya harian per orang untuk rincian di perencana biaya.
+  // stay dihitung per malam, sisanya per hari. Jumlah keempatnya 1.
   var STYLES = [
-    { id: 'hemat', name: 'Hemat', note: 'Homestay, makan di warung, transport umum atau berbagi.' },
-    { id: 'sedang', name: 'Sedang', note: 'Hotel atau guesthouse nyaman, sesekali sewa kendaraan dan tur.' },
-    { id: 'nyaman', name: 'Nyaman', note: 'Resor atau hotel berbintang, sopir pribadi, tur privat.' }
+    { id: 'hemat', name: 'Hemat', note: 'Homestay, makan di warung, transport umum atau berbagi.',
+      split: { stay: 0.35, food: 0.30, transport: 0.15, activity: 0.20 } },
+    { id: 'sedang', name: 'Sedang', note: 'Hotel atau guesthouse nyaman, sesekali sewa kendaraan dan tur.',
+      split: { stay: 0.45, food: 0.25, transport: 0.15, activity: 0.15 } },
+    { id: 'nyaman', name: 'Nyaman', note: 'Resor atau hotel berbintang, sopir pribadi, tur privat.',
+      split: { stay: 0.55, food: 0.20, transport: 0.12, activity: 0.13 } }
   ];
 
   var DESTINATIONS = [];

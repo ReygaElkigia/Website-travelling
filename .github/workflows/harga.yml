@@ -1,0 +1,53 @@
+# Memperbarui harga tiket termurah (data/harga/*.json) setiap hari dari Travelpayouts.
+# Butuh secret repositori TRAVELPAYOUTS_TOKEN. Token hanya dipakai di sini, tidak ikut terbit di situs.
+name: Perbarui harga tiket
+
+on:
+  schedule:
+    - cron: '0 20 * * *'   # 03.00 WIB
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: harga
+  cancel-in-progress: false
+
+jobs:
+  harga:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Ambil harga
+        env:
+          TP_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
+        run: node tools/harga.js
+
+      - name: Simpan perubahan
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/harga
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Perbarui harga tiket"
+            git pull --rebase origin main
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Terbitkan ulang situs
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true

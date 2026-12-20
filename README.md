@@ -17,10 +17,14 @@ Dibuat dengan HTML, CSS, dan JavaScript biasa — tanpa framework dan tanpa pros
 - Urutkan menurut pilihan, nama, biaya termurah, atau durasi tersingkat
 - Filter dan pencarian tersimpan di alamat halaman, jadi hasilnya bisa dibagikan
 - Simpan destinasi incaran (disimpan di browser) dan lihat daftarnya lewat menu **Tersimpan**
-- Kalkulator biaya: lama perjalanan × jumlah orang × gaya perjalanan (hemat, sedang, nyaman)
-- Tiket & penginapan: pilih kota asal, tanggal berangkat dan pulang, serta jumlah orang, lalu buka pencarian yang sudah
-  terisi di Google Flights, Skyscanner, Traveloka, dan tiket.com untuk tiket pesawat, serta Booking.com (hotel, guesthouse
+- Perencana biaya: pilih lama liburan, jumlah orang, dan gaya (hemat, sedang, nyaman), lalu lihat rincian lengkap:
+  tiket pesawat pulang pergi termurah bulan itu dari kota asal, akomodasi per malam, makan, transport lokal, serta tiket
+  masuk dan aktivitas. Di HP perencana tampil sebelum isi panduan
+- Tiket & penginapan: mengikuti rencana di perencana biaya, buka pencarian yang sudah terisi di Google Flights, Skyscanner, Traveloka, dan tiket.com untuk tiket pesawat, serta Booking.com (hotel, guesthouse
   dan homestay, hostel) dan Airbnb untuk penginapan di sekitar titik destinasi, diurutkan dari harga termurah
+- Harga tiket pesawat termurah (pulang pergi, per orang) untuk bulan yang dipilih, dengan maskapai, jumlah transit,
+  dan grafik harga termurah per bulan. Pilih bulan atau tombol **Pakai tanggal ini** untuk memakai tanggal tarif itu.
+  Tersedia dari Jakarta, Surabaya, Denpasar, Medan, Makassar, Yogyakarta, Balikpapan, dan Batam
 - Peta interaktif di setiap halaman destinasi (Leaflet dan ubin OpenStreetMap) yang bisa digeser dan diperbesar,
   dengan fasilitas terdekat dari data OpenStreetMap: toilet, air minum, masjid dan musala, ATM dan tukar uang, apotek,
   rumah sakit dan klinik, polisi, serta kantor informasi wisata. Daftar diurutkan dari yang terdekat dengan tengah peta
@@ -103,24 +107,29 @@ node --test tests/
 | Berkas | Isi |
 |---|---|
 | `index.html`, `js/home.js` | Halaman depan: daftar, pencarian, filter |
-| `destinasi.html`, `js/destinasi.js` | Halaman detail dan kalkulator biaya |
+| `destinasi.html`, `js/destinasi.js` | Halaman detail dan perencana biaya |
 | `js/data.js` | Daftar wilayah, daerah, jenis wisata, gaya perjalanan |
 | `js/data/*.js` | Destinasi per wilayah, atau per negara untuk negara yang destinasinya banyak |
 | `js/scene.js` | Ilustrasi lanskap SVG |
 | `js/peta.js` | Peta destinasi dan pencarian fasilitas terdekat (Overpass API) |
-| `js/pesan.js` | Tautan pencarian tiket pesawat dan penginapan sesuai tanggal |
+| `js/pesan.js` | Rencana perjalanan bersama, rincian biaya, harga tiket termurah, tautan tiket dan penginapan |
+| `tools/harga.js`, `data/harga/*.json` | Pengambil harga tiket dari Travelpayouts dan hasilnya per kota asal |
+| `.github/workflows/harga.yml` | Jadwal harian (03.00 WIB) yang memperbarui `data/harga` |
 | `js/common.js` | Tema, penyimpanan di browser, format rupiah |
 | `css/style.css` | Semua gaya tampilan |
 
 ## Catatan isi
 
-Biaya adalah perkiraan kasar per orang per hari, di luar tiket pesawat atau kapal ke daerah tujuan.
+Biaya harian adalah perkiraan kasar per orang, di luar tiket pesawat atau kapal ke daerah tujuan. Perencana membaginya
+menurut `split` tiap gaya di `js/data.js` (akomodasi per malam; makan, transport, dan aktivitas per hari).
 Harga, jadwal, aturan visa, dan aturan masuk (misalnya kuota naik Candi Borobudur atau biaya masuk Raja Ampat) bisa berubah,
 jadi selalu cek informasi resmi sebelum berangkat.
 
 Data fasilitas di peta berasal dari OpenStreetMap dan diambil langsung dari server Overpass publik saat pengunjung membuka peta.
 Kelengkapannya bergantung pada kontributor setempat, jadi bisa saja ada tempat yang belum tercatat.
 
-Bagian tiket dan penginapan tidak mengambil harga sendiri. Situs statis butuh kunci API dari penyedia harga untuk itu,
-jadi tautannya membuka pencarian di situs pemesanan, tempat harga termurah dan ketersediaan terbaru ditampilkan.
+Harga tiket berasal dari Travelpayouts (data pencarian pengguna Aviasales beberapa hari terakhir), bukan harga detik ini.
+GitHub Actions mengambilnya setiap hari memakai secret repositori `TRAVELPAYOUTS_TOKEN`, jadi token tidak ikut terbit di situs.
+Untuk mengambil manual: `TP_TOKEN=... node tools/harga.js [ASAL ...]`. Rute jarak jauh dari Indonesia sering belum punya data;
+di rute seperti itu hanya tautan pencarian yang tampil. Harga penginapan tetap berupa tautan ke situs pemesanan.
 Tautan tidak memakai kode afiliasi.
