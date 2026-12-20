@@ -14,10 +14,11 @@ Dibuat dengan HTML, CSS, dan JavaScript biasa — tanpa framework dan tanpa pros
 - Foto destinasi dari Wikimedia Commons berlisensi CC0, domain publik, CC BY, atau CC BY-SA, lengkap dengan kredit pemotret
   dan tautan lisensi di halaman detail serta di halaman Kredit foto (`kredit.html`).
   Jika foto gagal dimuat, halaman memakai ilustrasi lanskap SVG sebagai gantinya
-- Slideshow foto di halaman detail: foto utama lalu satu foto untuk setiap tempat yang jangan dilewatkan, dicari
-  langsung dari Wikimedia Commons di browser pengunjung (hanya CC0, domain publik, CC BY, atau CC BY-SA) dan disimpan
-  7 hari di perangkat. Bisa digeser, diklik panahnya, dipilih dari gambar kecil, atau dengan tombol panah keyboard;
-  nama tempat, pemotret, dan lisensi tampil di setiap foto
+- Foto & video di halaman detail: hingga 12 foto (foto utama, dua foto untuk setiap tempat yang jangan dilewatkan,
+  dan foto berlabel Quality image), dicari langsung dari Wikimedia Commons di browser pengunjung (hanya CC0, domain
+  publik, CC BY, atau CC BY-SA) dan disimpan 7 hari di perangkat. Tampil sebagai slideshow di atas, galeri, dan penampil
+  layar penuh. Video berlisensi bebas dari Commons tampil bila ada yang cocok, dengan tautan pencarian YouTube untuk
+  semua destinasi. Nama pembuat dan lisensi tampil di setiap foto dan video
 - Maskot Lala, burung layang-layang yang berkedip dan mengepakkan sayap, menjadi logo dan menyapa di panduan
   pemula (animasi mati otomatis bila pengguna memilih gerakan dikurangi)
 - Pencarian (nama tempat, negara, kegiatan) serta filter wilayah, daerah, negara, dan jenis wisata
