@@ -105,13 +105,11 @@
       else if (fare) {
         var fd = Pesan.nights(fare.depart, fare.ret) + 1;
         flight = line('flight', title,
-          'Termurah ' + Pesan.monthLabel(fare.month) + ' · ' + App.esc(Pesan.airlineName(q.data, fare.airline)) + ' · ' + Pesan.transfersLabel(fare.transfers),
+          'Termurah ' + Pesan.monthLabel(fare.month) + ' · ' + App.esc(Pesan.fareSummary(fare, q.data)),
           App.rupiah(b.flight),
           '<p>Harga termurah yang tercatat untuk berangkat di ' + Pesan.monthLabel(fare.month, true) + ': ' + Pesan.rangeLabel(fare.depart, fare.ret) +
-            ' (' + fd + ' hari), ' + App.esc(Pesan.airlineName(q.data, fare.airline)) + ', ' + Pesan.transfersLabel(fare.transfers).toLowerCase() + ', kelas ekonomi.</p>' +
-          ul([App.rupiah(fare.price) + ' per orang pulang pergi' + (t.people > 1 ? ' × ' + t.people + ' orang' : ''),
-            'Tanggal dan lama perjalanan lain bisa berbeda harga',
-            'Bagasi dan pilihan kursi mengikuti aturan tarif maskapai']) +
+            ' (' + fd + ' hari), ' + App.rupiah(fare.price) + ' per orang pulang pergi' + (t.people > 1 ? ' × ' + t.people + ' orang' : '') + ', kelas ekonomi.</p>' +
+          ul(Pesan.fareNotes(fare, q.data).map(App.esc).concat(['Tanggal lain bisa berbeda harga. Bagasi dan kursi mengikuti aturan tarif maskapai.'])) +
           '<p><a href="#pesan">Lihat harga per bulan dan pesan</a></p>');
       } else {
         var why = q.kind === 'missing'

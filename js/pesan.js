@@ -16,6 +16,11 @@
   var PRICE_ORIGINS = ['CGK', 'SUB', 'DPS', 'KNO', 'UPG', 'YIA', 'BPN', 'BTH'];
   // Bandara yang melayani kota yang sama.
   var SAME_CITY = { HLP: 'CGK' };
+  // Kota transit untuk tiket terpisah bila rute tidak tercatat langsung (dipakai tools/harga.js).
+  var HUBS = {
+    JKT: 'Jakarta', DPS: 'Denpasar', SUB: 'Surabaya', UPG: 'Makassar', KNO: 'Medan',
+    SIN: 'Singapura', KUL: 'Kuala Lumpur', BKK: 'Bangkok', DOH: 'Doha', DXB: 'Dubai', IST: 'Istanbul'
+  };
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -119,14 +124,27 @@
     if (da.getFullYear() === db.getFullYear()) return da.getDate() + ' ' + MONTHS[da.getMonth()] + ' – ' + dateLabel(b);
     return dateLabel(a) + ' – ' + dateLabel(b);
   }
-  function transfersLabel(n) { return n ? n + ' transit' : 'Langsung'; }
+  function transfersLabel(n, back) {
+    var one = function (x) { return x ? x + ' transit' : 'langsung'; };
+    if (back == null || back === n) return n ? n + ' transit' : 'Langsung';
+    return 'Pergi ' + one(n) + ', pulang ' + one(back);
+  }
+  function hoursLabel(min) {
+    if (!min) return '';
+    var h = Math.floor(min / 60), m = min % 60;
+    return (h ? h + ' jam' : '') + (m ? (h ? ' ' : '') + m + ' menit' : '');
+  }
 
-  /* months: { 'YYYY-MM': [harga, tgl pergi, tgl pulang, maskapai, transit] } menjadi daftar bulan berurutan.
+  /* months: { 'YYYY-MM': [...] } menjadi daftar bulan berurutan. Urutan isi larik ada di tools/harga.js.
    * Tarif yang tanggal perginya sudah lewat dibuang; tarif terendah diberi tanda cheapest. */
   function priceMonths(months, today) {
     var list = Object.keys(months || {}).sort().map(function (m) {
       var f = months[m];
-      return { month: m, price: f[0], depart: f[1], ret: f[2], airline: f[3], transfers: f[4] };
+      return {
+        month: m, price: f[0], depart: f[1], ret: f[2], airline: f[3], transfers: f[4],
+        transfersBack: f[5] == null ? f[4] : f[5], durTo: f[6] || 0, durBack: f[7] || 0,
+        kind: f[8] || 0, airlineBack: f[9] || f[3], hubTo: f[10] || '', hubBack: f[11] || ''
+      };
     }).filter(function (f) { return f.price > 0 && f.depart >= today && f.ret > f.depart; });
     var min = Math.min.apply(null, list.map(function (f) { return f.price; }));
     list.forEach(function (f) { f.cheapest = f.price === min; });
@@ -136,6 +154,37 @@
     var m = depart.slice(0, 7);
     for (var i = 0; i < list.length; i++) if (list[i].month === m) return list[i];
     return null;
+  }
+
+  function hubName(c) { return HUBS[c] || c; }
+  /* Ringkasan satu baris, misalnya "Lion Air · 1 transit · lewat Dubai". */
+  function fareSummary(f, data) {
+    var a = airlineName(data, f.airline), b = airlineName(data, f.airlineBack);
+    var hubs = [f.hubTo, f.hubBack].filter(function (h, i, all) { return h && all.indexOf(h) === i; });
+    return (a === b ? a : a + ' / ' + b) + ' · ' + transfersLabel(f.transfers, f.transfersBack) +
+      (hubs.length ? ' · lewat ' + hubs.map(hubName).join(' dan ') : '');
+  }
+  /* Keterangan lengkap: jenis tiket, transit, dan lama perjalanan, sebagai daftar kalimat. */
+  function fareNotes(f, data) {
+    var a = airlineName(data, f.airline), b = airlineName(data, f.airlineBack), out = [];
+    if (f.kind === 0) out.push('Satu tiket pulang pergi dengan ' + a + '.');
+    else if (f.kind === 1) out.push('Dua tiket sekali jalan: pergi dengan ' + a + ', pulang dengan ' + b + '. Dipesan terpisah.');
+    else {
+      var legs = [];
+      if (f.hubTo) legs.push('pergi lewat ' + hubName(f.hubTo));
+      if (f.hubBack) legs.push('pulang lewat ' + hubName(f.hubBack));
+      out.push('Rute ini belum tercatat sebagai satu tiket, jadi harganya disusun dari tiket terpisah: ' + legs.join(', ') + '. Penerbangan pergi dimulai dengan ' + a + ', pulang dengan ' + b + '.');
+      out.push('Dengan tiket terpisah kamu perlu ambil bagasi dan check-in ulang di kota transit. Bila penerbangan pertama terlambat, penerbangan berikutnya tidak menunggu, jadi sisakan waktu singgah minimal 3 jam dan cek aturan visa transit.');
+    }
+    if (f.transfers || f.transfersBack) {
+      out.push('Ada transit (' + transfersLabel(f.transfers, f.transfersBack).toLowerCase() + '). Waktu tempuh lebih lama dari penerbangan langsung; cek lama singgah' +
+        (f.kind === 2 ? '.' : ' dan apakah bagasi langsung diteruskan ke tujuan.'));
+    }
+    var d = [];
+    if (f.durTo) d.push('pergi sekitar ' + hoursLabel(f.durTo));
+    if (f.durBack) d.push('pulang sekitar ' + hoursLabel(f.durBack));
+    if (d.length) out.push('Lama perjalanan termasuk singgah: ' + d.join(', ') + '.');
+    return out;
   }
 
   var priceCache = {};
@@ -346,7 +395,8 @@
           '<div class="harga-card" tabindex="-1">' +
             '<p class="harga-label">' + (q.fare ? 'Termurah di ' + monthLabel(shown.month, true) : 'Belum ada harga untuk ' + monthLabel(chosen, true) + '. Termurah yang tercatat') + '</p>' +
             '<p class="harga-price">' + App.rupiah(shown.price) + '<span>per orang, pulang pergi</span></p>' +
-            '<p class="harga-meta">' + rangeLabel(shown.depart, shown.ret) + ' (' + tripDays + ' hari) · ' + esc(airlineName(q.data, shown.airline)) + ' · ' + transfersLabel(shown.transfers) + '</p>' +
+            '<p class="harga-meta">' + rangeLabel(shown.depart, shown.ret) + ' (' + tripDays + ' hari) · ' + esc(fareSummary(shown, q.data)) + '</p>' +
+            '<ul class="harga-notes' + (shown.kind === 2 ? ' is-warn' : '') + '">' + fareNotes(shown, q.data).map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' +
             (t.people > 1 ? '<p class="harga-meta">Sekitar ' + App.rupiah(shown.price * t.people) + ' untuk ' + t.people + ' orang</p>' : '') +
             '<div class="harga-actions">' +
               (!canUse ? '' : '<button type="button" class="harga-use" data-dep="' + shown.depart + '" data-days="' + tripDays + '">Pakai tanggal ini</button>') +
@@ -357,12 +407,13 @@
           '<ul class="harga-months" aria-labelledby="harga-sub">' + list.map(function (f) {
             var h = max === min ? 60 : Math.round(30 + 70 * (f.price - min) / (max - min));
             return '<li><button type="button" data-dep="' + f.depart + '" aria-pressed="' + (f.month === chosen) + '"' +
-              (f.cheapest ? ' class="is-cheapest"' : '') + ' aria-label="' + monthLabel(f.month, true) + ', ' + App.rupiah(f.price) + (f.cheapest ? ', termurah' : '') + '">' +
+              (f.cheapest ? ' class="is-cheapest"' : '') + ' aria-label="' + monthLabel(f.month, true) + ', ' + App.rupiah(f.price) + (f.cheapest ? ', termurah' : '') + (f.kind === 2 ? ', tiket terpisah' : '') + '">' +
               '<span class="harga-bar" style="height:' + h + '%"></span>' +
               '<span class="harga-mp">' + App.rupiahShort(f.price) + '</span>' +
-              '<span class="harga-mm">' + monthLabel(f.month) + '</span></button></li>';
+              '<span class="harga-mm">' + monthLabel(f.month) + (f.kind === 2 ? '<span class="harga-sep" aria-hidden="true">*</span>' : '') + '</span></button></li>';
           }).join('') + '</ul>' +
-          '<p class="harga-foot">Harga per orang, kelas ekonomi, dari pencarian pengguna Aviasales beberapa hari terakhir, diperbarui ' +
+          (list.some(function (f) { return f.kind === 2; }) ? '<p class="harga-foot">* Disusun dari tiket terpisah lewat kota transit.</p>' : '') +
+          '<p class="harga-foot">Harga per orang, kelas ekonomi, termasuk penerbangan transit, dari pencarian pengguna Aviasales beberapa hari terakhir, diperbarui ' +
             dateLabel(String(q.data.updated).slice(0, 10)) + '. Tanggal lain bisa berbeda harga, dan kursi bisa habis, jadi cek ulang sebelum memesan.</p>';
         if (focusCard) { focusCard = false; box.querySelector('.harga-card').focus({ preventScroll: true }); }
       });
@@ -382,6 +433,7 @@
 
   global.Pesan = {
     ORIGINS: ORIGINS, PRICE_ORIGINS: PRICE_ORIGINS, section: section, mount: mount,
+    HUBS: HUBS, fareSummary: fareSummary, fareNotes: fareNotes, hoursLabel: hoursLabel,
     createTrip: createTrip, breakdown: breakdown, planItinerary: planItinerary, mealSplit: mealSplit, quote: quote, airlineName: airlineName,
     priceOriginNames: priceOriginNames, originOptions: originOptions, transfersLabel: transfersLabel,
     flightLinks: flightLinks, stayLinks: stayLinks, loadPrices: loadPrices,

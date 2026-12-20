@@ -673,3 +673,9 @@ input.input::-webkit-calendar-picker-indicator { cursor: pointer; opacity: .6; }
 .dest-main .itin-note { margin-top: 12px; font-size: .875rem; color: var(--ink-2); }
 .itin-skip { margin: 6px 0 0; padding-left: 1.1em; display: grid; gap: 4px; font-size: .9375rem; color: var(--ink-2); }
 .itin-skip li::marker { color: var(--muted); }
+
+/* Keterangan tarif: jenis tiket, transit, lama perjalanan */
+.harga-notes { margin: 8px 0 0; padding-left: 1.1em; display: grid; gap: 4px; font-size: .8125rem; color: var(--ink-2); line-height: 1.5; }
+.harga-notes li::marker { color: var(--muted); }
+.harga-notes.is-warn li:nth-child(2) { color: var(--ink); }
+.harga-sep { margin-left: 1px; color: var(--accent); }

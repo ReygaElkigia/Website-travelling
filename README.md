@@ -130,6 +130,10 @@ Kelengkapannya bergantung pada kontributor setempat, jadi bisa saja ada tempat y
 
 Harga tiket berasal dari Travelpayouts (data pencarian pengguna Aviasales beberapa hari terakhir), bukan harga detik ini.
 GitHub Actions mengambilnya setiap hari memakai secret repositori `TRAVELPAYOUTS_TOKEN`, jadi token tidak ikut terbit di situs.
-Untuk mengambil manual: `TP_TOKEN=... node tools/harga.js [ASAL ...]`. Rute jarak jauh dari Indonesia sering belum punya data;
-di rute seperti itu hanya tautan pencarian yang tampil. Harga penginapan tetap berupa tautan ke situs pemesanan.
+Untuk mengambil manual: `TP_TOKEN=... node tools/harga.js [ASAL ...]`. Pencarian memakai kode kota (Tokyo mencakup HND
+dan NRT) dan menggabungkan tiga sumber: tiket pulang pergi, dua tiket sekali jalan, dan tiket terpisah lewat kota transit
+(`Pesan.HUBS`, misalnya Singapura, Doha, Dubai) untuk rute yang tidak tercatat langsung. Penerbangan transit ikut
+dihitung, dan situs menampilkan keterangan jenis tiket, jumlah transit, serta lama perjalanannya. Tiket terpisah baru
+dipilih bila lebih dari 15% lebih murah. Rute yang tetap tanpa data hanya menampilkan tautan pencarian. Harga penginapan
+tetap berupa tautan ke situs pemesanan.
 Tautan tidak memakai kode afiliasi.
