@@ -418,6 +418,7 @@
         'Coba sundubu jjamppong, tahu lembut pedas khas Chodang.',
         'Gangneung bisa digabung dengan Sokcho dalam satu perjalanan pantai timur.'
       ],
+      photo: { path: '8/8a/Gyeongpo_Lake_Cherry_Blossoms.JPG', w: 2592, by: 'Scroozle', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/' },
       scene: { type: 'pantai', palette: ['#9fc8e6', '#e3eef6', '#fff3dc', '#8f9fa8', '#4f7a5a', '#2f4a36', '#2f7fb0'], sun: [80, 60], palms: false }
     },
     {
@@ -568,6 +569,7 @@
         'Minum obat antimabuk sebelum naik kapal.',
         'Coba bibimbap sanchae dari sayuran gunung khas pulau.'
       ],
+      photo: { path: '9/91/KOCIS_Port_Taeha%2C_Ulleungdo_%284925990346%29.jpg', w: 1936, by: 'Korea.net / Korean Culture and Information Service', license: 'CC BY-SA 2.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/' },
       scene: { type: 'granit', palette: ['#8fc3e2', '#e2f0f6', '#fff6dc', '#5f6a5a', '#4a5248', '#e9dcc0', '#1f7fb0'], sun: [300, 56] }
     },
     {
@@ -605,6 +607,7 @@
         'Banyak resor punya kelas ski untuk pemula dengan instruktur berbahasa Inggris.',
         'Suhu bisa jauh di bawah nol; pakai lapisan pakaian hangat.'
       ],
+      photo: { path: 'b/ba/Korea-Gangwon-Woljeongsa_Worship_Halls_1732%263-07.jpg', w: 1802, by: 'Steve46814', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/' },
       scene: { type: 'alpen', palette: ['#a9c7e2', '#e6eef6', '#fff6e8', '#eef2f6', '#e8eef2', '#9fb0b8', '#7f9fb8'], sun: [300, 50], chalet: false }
     }
   ]);

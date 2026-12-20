@@ -353,6 +353,7 @@
         'Pakai tabir surya ramah terumbu karang dan jangan menginjak karang.',
         'Cek peringatan topan saat bepergian Juli–September.'
       ],
+      photo: { path: '6/6f/Furuzamami_beach_Okinawa_Zamami.jpg', w: 3872, by: 'Hashi photo', license: 'CC BY 3.0', licenseUrl: 'https://creativecommons.org/licenses/by/3.0/' },
       scene: { type: 'lagun', palette: ['#8fd3ea', '#e6f6f4', '#fff6dc', '#4f8a5a', '#45c3c9', '#f6eed8', '#1f9fb6'], sun: [300, 52] }
     },
     {
@@ -541,6 +542,7 @@
         'Ramen Hakata dipesan dengan tingkat kekenyalan mi; tambah mi (kaedama) kalau masih lapar.',
         'Fukuoka cocok sebagai awal perjalanan Kyushu yang lebih murah daripada Tokyo.'
       ],
+      photo: { path: '3/3a/20100718_Fukuoka_2870.jpg', w: 4288, by: 'Jakub Hałun', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
       scene: { type: 'skyline', palette: ['#9cc8e6', '#e4f0f5', '#fff4da', '#b4b8c2', '#5f6a7a', '#3a4252', '#2f8fb8'], sun: [80, 56], water: true }
     },
     {

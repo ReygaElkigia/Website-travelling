@@ -673,6 +673,7 @@
         'Arizona tidak memakai waktu musim panas, tetapi Bangsa Navajo memakainya; cek jam tur.',
         'Hormati aturan Navajo: jangan memotret warga tanpa izin.'
       ],
+      photo: { path: '9/95/Lower_Antelope_Canyon_November_2018_017.jpg', w: 5000, by: 'King of Hearts', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
       scene: { type: 'canyon', palette: ['#9cc4e2', '#e4eff6', '#fff2d8', '#e8904a', '#c86a3a', '#8a4a32', '#d98a5a'], sun: [300, 56] }
     },
     {

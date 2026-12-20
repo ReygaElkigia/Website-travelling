@@ -86,8 +86,9 @@
   var SAVE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.5L5 21V4.5a1 1 0 0 1 1-1z"/></svg>';
 
   /* ---- Foto ----
-   * Foto berasal dari Wikimedia Commons dengan lisensi CC0 atau domain publik.
+   * Foto berasal dari Wikimedia Commons dengan lisensi CC0, domain publik, CC BY, atau CC BY-SA.
    * d.photo = { path: '9/9e/Nama_berkas.jpg', w: 4032, by: 'Pemotret', license: 'CC0' }  (w = lebar asli dalam piksel)
+   * CC BY dan CC BY-SA juga punya licenseUrl, dan kreditnya tampil di halaman detail serta kredit.html.
    * Ukuran thumbnail memakai lebar standar Wikimedia agar cepat dimuat dari cache mereka. */
   var COMMONS = 'https://upload.wikimedia.org/wikipedia/commons/';
   function photoUrl(d, w) {
@@ -99,6 +100,13 @@
     return d.photo ? 'https://commons.wikimedia.org/wiki/File:' + d.photo.path.split('/').pop() : '';
   }
   /* Gambar destinasi. Jika foto tidak ada atau gagal dimuat, ilustrasi SVG dipakai sebagai cadangan. */
+  /* Kredit foto: nama pemotret ke halaman berkas, lisensi ke teks lisensinya bila ada. */
+  function photoCredit(d) {
+    if (!d.photo) return '';
+    var lic = d.photo.licenseUrl ? '<a href="' + esc(d.photo.licenseUrl) + '" rel="license">' + esc(d.photo.license) + '</a>' : esc(d.photo.license);
+    return '<a href="' + photoPage(d) + '">' + esc(d.photo.by || 'Wikimedia Commons') + '</a> · ' + lic;
+  }
+
   function photo(d, opts) {
     opts = opts || {};
     var alt = opts.alt != null ? opts.alt : 'Foto ' + d.name;
@@ -168,7 +176,7 @@
   global.App = {
     store: store, saved: saved, rupiah: rupiah, rupiahShort: rupiahShort, daysLabel: daysLabel,
     esc: esc, normalize: normalize, byId: byId, SAVE_ICON: SAVE_ICON,
-    photo: photo, photoUrl: photoUrl, photoPage: photoPage, route: route, airport: airport
+    photo: photo, photoUrl: photoUrl, photoPage: photoPage, photoCredit: photoCredit, route: route, airport: airport
   };
   document.addEventListener('DOMContentLoaded', initShell);
 })(this);

@@ -312,6 +312,7 @@
         'Coba banh trang nuong, "pizza Vietnam", di pasar malam.',
         'Da Lat ramai di akhir pekan dan libur Tet.'
       ],
+      photo: { path: '0/0f/Xuan_Huong_Lake_13.jpg', w: 3072, by: 'Diane Selwyn', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/' },
       scene: { type: 'danau', palette: ['#b9cad6', '#e8eef2', '#fff6ea', '#7f9a7a', '#4f6a4a', '#2f4a36', '#6f9aa8'], sun: [80, 56] }
     },
     {
@@ -348,6 +349,7 @@
         'Bawa topi dan tabir surya; perahu terbuka.',
         'Pasar terapung paling ramai sebelum pukul 7 pagi.'
       ],
+      photo: { path: 'c/c3/Kan_Tao_Mekong_Delta_Vietnam.jpg', w: 5184, by: 'MoriCher', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
       scene: { type: 'sawah', palette: ['#f6c29a', '#fde2c8', '#fff2d6', '#a8b87a', '#6f8a4a', '#4a5a2a', '#8a7a4a'], sun: [80, 70] }
     },
     {

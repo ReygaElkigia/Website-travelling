@@ -277,6 +277,7 @@
         'Chiang Rai bisa dikunjungi sebagai perjalanan sehari dari Chiang Mai, tapi menginap lebih santai.',
         'Pakaian sopan wajib di semua kuil.'
       ],
+      photo: { path: 'a/a6/Chiang_Rai_-_Wat_Rong_Khun_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%A3%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%82%E0%B8%B8%E0%B9%88%E0%B8%99_%282026%29_-_img_11.jpg', w: 5621, by: 'Chainwit', license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/' },
       scene: { type: 'wat', palette: ['#b9d9e2', '#eef4f4', '#fff6ea', '#9fb0a8', '#e8eef2', '#b8c4cc', '#7f9a84'], sun: [80, 70] }
     },
     {
@@ -315,6 +316,7 @@
         'Jika tidak terbiasa naik skuter, pilih tur; jalan di sekitar Pai menanjak dan berpasir.',
         'Bawa jaket untuk pagi dan malam di musim dingin.'
       ],
+      photo: { path: '3/3b/Pai_Canyon_%2823686107201%29.jpg', w: 2500, by: 'Visions of Domino', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/' },
       scene: { type: 'gunung', palette: ['#c9d6e2', '#eef2f4', '#fff6ea', '#9fb0a8', '#7f9a6a', '#4f6a42', '#e8eef2'], sun: [80, 56], calm: true }
     },
     {
@@ -392,6 +394,7 @@
         'Banyak usaha tutup di musim hujan; cek sebelum datang Mei–Oktober.',
         'Hormati adat setempat dengan berpakaian sopan di luar area pantai.'
       ],
+      photo: { path: '7/7c/2016_Prowincja_Krabi%2C_Ko_Lanta_Yai%2C_Pla%C5%BCa_Klong_Khong_%2816%29.jpg', w: 4681, by: 'Marcin Konsek', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
       scene: { type: 'pantai', palette: ['#f6c29a', '#fde2c8', '#fff2d6', '#e0cfa8', '#4f7a5a', '#2f4a36', '#2f8fb0'], sun: [300, 70] }
     },
     {
@@ -430,6 +433,7 @@
         'Pakai obat nyamuk di hutan dan pantai saat senja.',
         'Pulau Koh Kood dan Koh Mak di dekatnya lebih sepi bila ingin menyendiri.'
       ],
+      photo: { path: '6/6d/Klong_Prao_Beach%2C_west_coast_of_Ko_Chang_Island%2C_Thailand.jpg', w: 4032, by: 'Vyacheslav Argenberg', license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/' },
       scene: { type: 'lagun', palette: ['#8fd3ea', '#e6f6f4', '#fff6dc', '#2f5a3a', '#45b7c4', '#f6eed8', '#1f9fb6'], sun: [300, 52], peak: true }
     },
     {
