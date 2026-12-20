@@ -240,6 +240,38 @@
     }).join('');
   }
 
+  /* Rencana harian sesuai lama liburan. Hari pertama (tiba) dan hari terakhir bila berisi kepulangan dipertahankan.
+   * Bila hari lebih sedikit, hari tengah yang tidak muat dikembalikan di skipped.
+   * Bila lebih banyak, hari tambahan disisipkan sebelum hari pulang dan diisi tempat unggulan. */
+  var DEPART_DAY = /pulang|kembali|bandara|berangkat|terbang|check-out|perjalanan balik/i;
+  function planItinerary(itin, highlights, days) {
+    var n = itin.length, endsHome = n > 1 && DEPART_DAY.test(itin[n - 1]);
+    var plan = itin.map(function (text) { return { text: text }; }), skipped = [];
+    if (days < n) {
+      if (endsHome && days >= 2) {
+        skipped = itin.slice(days - 1, n - 1);
+        plan = plan.slice(0, days - 1).concat(plan[n - 1]);
+      } else {
+        skipped = itin.slice(days, endsHome ? n - 1 : n);
+        plan = plan.slice(0, days);
+      }
+    } else if (days > n) {
+      var extra = [];
+      for (var i = 0; i < days - n; i++) {
+        var h = highlights && highlights[i];
+        extra.push({ extra: true, text: h ? 'Waktu lebih untuk ' + h.title + ': ' + h.text : 'Hari santai: kembali ke tempat favorit, cari oleh-oleh, atau istirahat.' });
+      }
+      plan = endsHome ? plan.slice(0, n - 1).concat(extra, plan[n - 1]) : plan.concat(extra);
+    }
+    return { plan: plan, skipped: skipped };
+  }
+
+  /* Perkiraan biaya makan per orang per hari dibagi sarapan, makan siang, dan makan malam. */
+  function mealSplit(perDay) {
+    var r = function (v) { return Math.round(v / 1000) * 1000; };
+    return { breakfast: r(perDay * 0.25), lunch: r(perDay * 0.35), dinner: r(perDay * 0.4) };
+  }
+
   /* ---------- Tampilan bagian Tiket & penginapan ---------- */
   var ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
   var PLANE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
@@ -350,7 +382,7 @@
 
   global.Pesan = {
     ORIGINS: ORIGINS, PRICE_ORIGINS: PRICE_ORIGINS, section: section, mount: mount,
-    createTrip: createTrip, breakdown: breakdown, quote: quote, airlineName: airlineName,
+    createTrip: createTrip, breakdown: breakdown, planItinerary: planItinerary, mealSplit: mealSplit, quote: quote, airlineName: airlineName,
     priceOriginNames: priceOriginNames, originOptions: originOptions, transfersLabel: transfersLabel,
     flightLinks: flightLinks, stayLinks: stayLinks, loadPrices: loadPrices,
     priceMonths: priceMonths, fareFor: fareFor, monthLabel: monthLabel, rangeLabel: rangeLabel,
