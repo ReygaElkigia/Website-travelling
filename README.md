@@ -24,6 +24,8 @@ Dibuat dengan HTML, CSS, dan JavaScript biasa — tanpa framework dan tanpa pros
 - Urutkan menurut pilihan, nama, biaya termurah, atau durasi tersingkat
 - Filter dan pencarian tersimpan di alamat halaman, jadi hasilnya bisa dibagikan
 - Simpan destinasi incaran (disimpan di browser) dan lihat daftarnya lewat menu **Tersimpan**
+- Latar beranda berupa slideshow foto 14 destinasi yang berganti tiap 7 detik (bisa dipilih lewat titik di bawahnya),
+  berhenti saat pengguna mengisi kotak pencarian
 - Beranda untuk pemula: kotak pencarian berlabel (mau ke mana, berangkat dari, budget per orang, gaya liburan),
   panduan tiga langkah, pilihan suasana berikon, ubin foto "Jelajahi per negara" untuk 14 negara dengan destinasi
   terbanyak, dan deretan rekomendasi (paling hemat, Jepang, cukup 2–3 hari, Korea Selatan, Indonesia, Eropa, pantai).

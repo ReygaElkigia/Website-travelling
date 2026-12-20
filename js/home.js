@@ -160,19 +160,64 @@
     '</article>';
   }
 
-  /* ---- Hero: satu foto pilihan sebagai latar, berganti setiap hari ---- */
+  /* ---- Hero: slideshow foto destinasi sebagai latar ----
+   * Berganti tiap 7 detik dengan transisi memudar, mulai dari foto yang berbeda setiap hari. Foto berikutnya
+   * baru dimuat tepat sebelum tampil, jadi beranda tetap ringan. Berhenti saat hero tidak terlihat, tab
+   * disembunyikan, atau pengguna sedang mengisi kotak pencarian; tidak berganti sendiri bila gerakan dikurangi. */
   // Foto lanskap yang tenang agar judul dan kotak pencarian tetap terbaca.
-  var HERO_IDS = ['raja-ampat', 'labuan-bajo', 'kyoto', 'danau-toba', 'cappadocia', 'bromo', 'santorini', 'belitung',
-    'queenstown', 'kelimutu', 'dolomit', 'sapporo-otaru', 'machu-picchu', 'maladewa'];
+  var HERO_IDS = ['raja-ampat', 'kyoto', 'cappadocia', 'labuan-bajo', 'santorini', 'danau-toba', 'queenstown', 'bromo',
+    'dolomit', 'sapporo-otaru', 'belitung', 'machu-picchu', 'kelimutu', 'maladewa'];
+  var HERO_MS = 7000;
   function renderHero() {
-    var withPhoto = HERO_IDS.map(function (id) { return App.byId(T.DESTINATIONS, id); }).filter(function (d) { return d && d.photo; });
-    if (!withPhoto.length) return;
+    var list = HERO_IDS.map(function (id) { return App.byId(T.DESTINATIONS, id); }).filter(function (d) { return d && d.photo; });
+    if (!list.length) return;
+    var media = document.getElementById('hero-media'), credit = document.getElementById('hero-credit');
+    var hero = media.parentNode;
     var day = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 864e5);
-    var d = withPhoto[day % withPhoto.length];
-    document.getElementById('hero-media').innerHTML = App.photo(d, { alt: '', widths: [1280, 1920], sizes: '100vw', eager: true });
-    var credit = document.getElementById('hero-credit');
-    credit.href = 'destinasi.html?id=' + d.id;
-    credit.innerHTML = '<span class="hero-credit-label">Di foto</span> ' + esc(d.name) + ', ' + esc(d.place) + App.icon('panah');
+    var at = day % list.length, timer = null, visible = true;
+    media.innerHTML = list.map(function () { return '<div class="hero-slide"></div>'; }).join('');
+    var slides = media.children;
+    function fill(i) {
+      var el = slides[i];
+      if (!el.firstChild) el.innerHTML = App.photo(list[i], { alt: '', widths: [1280, 1920], sizes: '100vw', eager: true });
+    }
+    var dots = document.createElement('div');
+    dots.className = 'hero-dots';
+    dots.setAttribute('role', 'group');
+    dots.setAttribute('aria-label', 'Pilih foto latar');
+    dots.innerHTML = list.map(function (d, i) {
+      return '<button type="button" data-i="' + i + '" aria-label="Foto ' + (i + 1) + ': ' + esc(d.name) + '"><span></span></button>';
+    }).join('');
+    var foot = document.createElement('div');
+    foot.className = 'hero-foot';
+    credit.parentNode.insertBefore(foot, credit);
+    foot.appendChild(credit);
+    foot.appendChild(dots);
+    function show(i) {
+      at = (i + list.length) % list.length;
+      fill(at);
+      [].forEach.call(slides, function (el, j) { el.classList.toggle('is-active', j === at); });
+      [].forEach.call(dots.children, function (el, j) { el.setAttribute('aria-current', j === at ? 'true' : 'false'); });
+      var d = list[at];
+      credit.href = 'destinasi.html?id=' + d.id;
+      credit.innerHTML = '<span class="hero-credit-label">Di foto</span> ' + esc(d.name) + ', ' + esc(d.place) + App.icon('panah');
+      // Siapkan foto berikutnya di latar agar pergantian tidak berkedip.
+      setTimeout(function () { fill((at + 1) % list.length); }, 1500);
+      restart();
+    }
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function tick() {
+      if (!visible || document.hidden || hero.contains(document.activeElement) && document.activeElement.matches('input, select')) return restart();
+      show(at + 1);
+    }
+    function restart() { clearTimeout(timer); if (!calm) timer = setTimeout(tick, HERO_MS); }
+    dots.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (b) show(+b.getAttribute('data-i'));
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(hero);
+    }
+    show(at);
   }
 
   /* ---- Pilihan suasana (jenis wisata) dengan ikon ---- */

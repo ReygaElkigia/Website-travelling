@@ -203,6 +203,13 @@ button, input, select { font: inherit; color: inherit; }
 /* Hero: foto destinasi selebar layar, judul di bagian atas, kotak pencarian berlabel di bawahnya */
 .hero { position: relative; isolation: isolate; color: #fff; background: #1d2a26; overflow: hidden; }
 .hero-media { position: absolute; inset: 0; z-index: -1; background: #1d2a26; }
+.hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s var(--ease); }
+.hero-slide.is-active { opacity: 1; }
+.hero-slide img, .hero-slide svg { width: 100%; height: 100%; object-fit: cover; }
+/* Gerak perbesaran pelan pada foto yang tampil, agar latar terasa hidup tanpa mengganggu. */
+.hero-slide.is-active img { animation: hero-zoom 8s linear both; }
+@keyframes hero-zoom { from { transform: scale(1.06); } to { transform: scale(1); } }
+.hero-media::after { z-index: 1; }
 .hero-media::after {
   content: ""; position: absolute; inset: 0;
   background:
@@ -278,6 +285,18 @@ button, input, select { font: inherit; color: inherit; }
 .hero-credit:hover { color: #fff; text-decoration: underline; }
 .hero-credit .ic { width: 14px; height: 14px; }
 .hero-credit-label { color: rgba(255, 255, 255, .62); }
+.hero-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 8px; }
+.hero-foot .hero-credit { margin-top: 0; }
+.hero-dots { display: flex; gap: 2px; margin-right: -10px; }
+.hero-dots button { display: grid; place-items: center; width: 24px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+.hero-dots span { width: 8px; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .45); transition: width .3s var(--ease), background-color .2s var(--ease); }
+.hero-dots button:hover span { background: rgba(255, 255, 255, .8); }
+.hero-dots button[aria-current="true"] span { width: 20px; background: #fff; }
+.hero-dots button[aria-current="true"] { width: 36px; }
+.hero-dots button:focus-visible { outline: none; }
+.hero-dots button:focus-visible span { outline: 2px solid #fff; outline-offset: 3px; }
+@media (max-width: 639px) { .hero-dots button { width: 18px; } .hero-dots button[aria-current="true"] { width: 30px; } }
+@media (prefers-reduced-motion: reduce) { .hero-slide.is-active img { animation: none; } .hero-slide { transition: none; } }
 
 /* Judul bagian */
 .section-title { font-family: var(--font-display); font-size: clamp(1.625rem, 2.6vw, 2.125rem); font-weight: 400; line-height: 1.15; letter-spacing: -.01em; }
