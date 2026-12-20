@@ -14,6 +14,9 @@ Dibuat dengan HTML, CSS, dan JavaScript biasa — tanpa framework dan tanpa pros
 - Foto destinasi dari Wikimedia Commons berlisensi CC0, domain publik, CC BY, atau CC BY-SA, lengkap dengan kredit pemotret
   dan tautan lisensi di halaman detail serta di halaman Kredit foto (`kredit.html`).
   Jika foto gagal dimuat, halaman memakai ilustrasi lanskap SVG sebagai gantinya
+- Kartu destinasi bergaya kartu pos: stiker syarat masuk (tanpa paspor, bebas visa, visa saat tiba, visa daring,
+  perlu visa, atau cek visa), label kategori berwarna, dan tombol Sekilas yang membalik kartu untuk melihat tempat
+  unggulan, waktu terbaik, biaya harian, serta tips dari Lala. Menyimpan destinasi memunculkan animasi dan pesan singkat
 - Foto & video di halaman detail: hingga 12 foto (foto utama, dua foto untuk setiap tempat yang jangan dilewatkan,
   dan foto berlabel Quality image), dicari langsung dari Wikimedia Commons di browser pengunjung (hanya CC0, domain
   publik, CC BY, atau CC BY-SA) dan disimpan 7 hari di perangkat. Tampil sebagai slideshow di atas, galeri, dan penampil
