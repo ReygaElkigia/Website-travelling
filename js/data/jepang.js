@@ -622,6 +622,313 @@
       ],
       photo: { path: 'a/af/Shiratani_Unsuikyo_Ravine-_Part_II_-_ShirataniUnsuikyo340.jpg', w: 5184, by: 'lumoplank', license: 'CC0' },
       scene: { type: 'hutan', palette: ['#a9c3c6', '#e2ece8', '#f4f2e4', '#5f7a52', '#3f5a36', '#26402a', '#7f9a6a'], sun: [300, 56] }
+    },
+    {
+      id: 'nagoya',
+      name: 'Nagoya',
+      place: 'Aichi, Jepang',
+      country: 'Jepang',
+      region: 'asia-timur',
+      coords: [35.1709, 136.8815],
+      categories: ['kota', 'budaya'],
+      tagline: 'Kota kastel dan industri di antara Tokyo dan Osaka, dengan kuliner yang khas.',
+      summary: 'Nagoya adalah kota terbesar keempat di Jepang dan pusat industri otomotif, terletak di tengah jalur Shinkansen Tokyo–Osaka. Kastel Nagoya dengan hiasan ikan emas di atapnya, kuil Atsuta Jingu yang menyimpan salah satu pusaka kekaisaran, dan museum Toyota serta SCMaglev menjadi daya tariknya. Kotanya juga dikenal dengan hidangan sendiri seperti hitsumabushi (belut panggang di atas nasi), miso katsu, dan tebasaki.',
+      bestTime: 'Maret–Mei, Oktober–November',
+      bestTimeNote: 'Sakura di Kastel Nagoya akhir Maret–awal April, daun merah akhir November. Juni–Juli musim hujan; Juli–Agustus sangat panas dan lembap.',
+      days: [2, 3],
+      gateway: 'Bandara Chubu Centrair, Nagoya (NGO)',
+      access: 'Kereta Meitetsu μSKY dari Centrair ke Stasiun Nagoya sekitar 30 menit. Dari Tokyo, Shinkansen Nozomi sekitar 1 jam 40 menit; dari Osaka sekitar 50 menit. Di dalam kota, kereta bawah tanah dan bus Me-guru menjangkau tempat wisata utama.',
+      visa: JAPAN,
+      currency: 'Yen Jepang (JPY)',
+      flight: 'Transit lewat Tokyo, Taipei, atau Bangkok, atau langsung ke Tokyo/Osaka lalu Shinkansen; total sekitar 9–13 jam',
+      cost: { hemat: 1000000, sedang: 2100000, nyaman: 4800000 },
+      highlights: [
+        { title: 'Kastel Nagoya', text: 'Kastel dengan shachihoko emas di atap dan Istana Honmaru yang direkonstruksi dengan lukisan dinding berlapis emas.' },
+        { title: 'Atsuta Jingu', text: 'Kuil Shinto besar di hutan kota, tempat pedang pusaka Kusanagi disimpan.' },
+        { title: 'Museum Toyota dan SCMaglev', text: 'Sejarah tenun hingga mobil di Museum Peringatan Toyota, dan deretan Shinkansen serta kereta maglev di SCMaglev and Railway Park.' },
+        { title: 'Osu', text: 'Kawasan belanja beratap di sekitar kuil Osu Kannon, penuh jajanan, barang bekas, dan toko elektronik.' }
+      ],
+      itinerary: [
+        'Tiba, Kastel Nagoya dan Istana Honmaru, malam makan hitsumabushi di Sakae.',
+        'Atsuta Jingu pagi hari, Museum Toyota atau SCMaglev, sore di Osu.',
+        'Perjalanan sehari ke Inuyama: kastel asli di tepi Sungai Kiso dan kota tuanya, lalu kembali atau lanjut.'
+      ],
+      tips: [
+        'Menara utama Kastel Nagoya ditutup untuk dibangun ulang dengan kayu; Istana Honmaru dan taman tetap bisa dikunjungi.',
+        'Sarapan ala Nagoya di kafe: pesan kopi pagi dan dapat roti panggang serta telur gratis (morning service).',
+        'Kalau tertarik Ghibli Park di Nagakute, beli tiket daring jauh hari; tiket tidak dijual di lokasi.'
+      ],
+      photo: { path: 'd/d1/%28with_Sakura%29_Nagoya_Castle_Keep_Tower.JPG', w: 4800, by: 'Alpsdake', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'pagoda', palette: ['#f4c0a8', '#fde4d6', '#fff4e4', '#a9b39d', '#6f7d63', '#f4f2ee', '#d9a640'], sun: [300, 64], torii: false }
+    },
+    {
+      id: 'yokohama-kamakura',
+      name: 'Yokohama & Kamakura',
+      place: 'Kanagawa, Jepang',
+      country: 'Jepang',
+      region: 'asia-timur',
+      coords: [35.4437, 139.6380],
+      categories: ['kota', 'budaya', 'pantai'],
+      tagline: 'Pelabuhan modern dengan pecinan besar, dan kota samurai dengan Buddha raksasa di tepi laut.',
+      summary: 'Yokohama adalah kota pelabuhan yang dibuka untuk dunia luar pada 1859, kini dengan kawasan tepi laut Minato Mirai, gudang bata merah, dan pecinan terbesar di Jepang. Setengah jam ke selatan, Kamakura pernah menjadi pusat pemerintahan samurai pada abad ke-12 hingga ke-14 dan menyimpan patung Buddha perunggu raksasa, kuil-kuil di lereng bukit, serta pantai dan Pulau Enoshima. Keduanya mudah dijangkau sebagai perjalanan sehari dari Tokyo.',
+      bestTime: 'Maret–Mei, Juni untuk hortensia, Oktober–November',
+      bestTimeNote: 'Sakura awal April dan hortensia di kuil-kuil Kamakura pada Juni meski sudah musim hujan. Akhir pekan dan liburan Golden Week sangat ramai di Kamakura.',
+      days: [2, 3],
+      gateway: 'Bandara Haneda, Tokyo (HND)',
+      access: 'Kereta Keikyu dari Haneda ke Stasiun Yokohama sekitar 30 menit. Yokohama ke Kamakura sekitar 25 menit dengan JR Yokosuka Line. Di Kamakura, kereta kecil Enoden menghubungkan Hase dan Enoshima.',
+      visa: JAPAN,
+      currency: 'Yen Jepang (JPY)',
+      flight: 'Sekitar 7–7,5 jam penerbangan langsung ke Tokyo',
+      cost: { hemat: 1100000, sedang: 2200000, nyaman: 5000000 },
+      highlights: [
+        { title: 'Minato Mirai dan Gudang Bata Merah', text: 'Kawasan tepi laut dengan Landmark Tower, bianglala Cosmo Clock 21, dan gudang tua yang kini berisi toko dan kafe.' },
+        { title: 'Pecinan Yokohama', text: 'Ratusan restoran dan kedai bakpao di sekitar kuil Kanteibyo yang berwarna-warni.' },
+        { title: 'Daibutsu Kamakura', text: 'Buddha perunggu setinggi sekitar 11 meter di Kotoku-in, duduk di udara terbuka sejak abad ke-15.' },
+        { title: 'Tsurugaoka Hachimangu dan Enoshima', text: 'Kuil utama Kamakura di ujung jalan Wakamiya Oji, lalu pulau kecil dengan kuil, gua, dan pemandangan Fuji saat cerah.' }
+      ],
+      itinerary: [
+        'Tiba, Minato Mirai, Gudang Bata Merah, malam di Pecinan Yokohama.',
+        'Kamakura: Tsurugaoka Hachimangu, Jalan Komachi, lalu Enoden ke Hase untuk Daibutsu dan Hase-dera.',
+        'Taman Sankeien atau Museum Cup Noodles pagi hari, sore ke Enoshima, lalu kembali ke Tokyo.'
+      ],
+      tips: [
+        'Enoshima Kamakura Free Pass dari Odakyu mencakup Enoden dan kereta dari Fujisawa, hemat bila ke Kamakura dan Enoshima sehari.',
+        'Datang ke Kamakura pagi pada hari kerja; Enoden dan jalan sempit di Hase penuh di akhir pekan.',
+        'Menginap di Yokohama biasanya lebih murah dan lega daripada di pusat Tokyo.'
+      ],
+      photo: { path: '3/38/20250105_Minato_Mirai_21_%28Landmark_Tower%2C_Queen%27s_Square_Yokohama%2C_Cosmo_Clock_21%29_080219.jpg', w: 4032, by: 'Matthide127', license: 'CC0' },
+      scene: { type: 'skyline', palette: ['#9cc8e6', '#e4f0f5', '#fff4da', '#b4b8c2', '#5f6a7a', '#3a4252', '#2f7fa8'], sun: [300, 60], water: true }
+    },
+    {
+      id: 'hakodate',
+      name: 'Hakodate',
+      place: 'Hokkaido, Jepang',
+      country: 'Jepang',
+      region: 'asia-timur',
+      coords: [41.7687, 140.7288],
+      categories: ['kota', 'budaya', 'laut'],
+      tagline: 'Pemandangan malam dari gunung, pasar cumi pagi, dan benteng berbentuk bintang.',
+      summary: 'Hakodate adalah kota pelabuhan di ujung selatan Hokkaido dan salah satu pelabuhan pertama Jepang yang dibuka untuk kapal asing pada 1859. Dari puncak Gunung Hakodate, kota terlihat menyempit di antara dua teluk, salah satu pemandangan malam paling terkenal di Jepang. Di bawahnya ada gereja-gereja tua di lereng Motomachi, pasar pagi dengan cumi dan kepiting segar, dan benteng Goryokaku berbentuk bintang.',
+      bestTime: 'Mei–Oktober, Desember–Februari',
+      bestTimeNote: 'Sakura di Goryokaku akhir April–awal Mei; musim panas sejuk. Musim dingin bersalju dengan iluminasi di lereng Motomachi, tapi angin di puncak gunung sangat dingin.',
+      days: [2, 3],
+      gateway: 'Bandara Hakodate, Hakodate (HKD) atau New Chitose, Sapporo (CTS)',
+      access: 'Bus dari Bandara Hakodate ke Stasiun Hakodate sekitar 20 menit. Dari Sapporo, kereta ekspres terbatas Hokuto sekitar 3 jam 40 menit. Dari Tokyo, Hokkaido Shinkansen ke Shin-Hakodate-Hokuto sekitar 4 jam, lalu kereta Hakodate Liner sekitar 20 menit. Di kota, trem menjangkau hampir semua tempat.',
+      visa: JAPAN,
+      currency: 'Yen Jepang (JPY)',
+      flight: 'Transit lewat Tokyo (Haneda–Hakodate sekitar 1 jam 20 menit), total sekitar 10–13 jam',
+      cost: { hemat: 1000000, sedang: 2100000, nyaman: 4800000 },
+      highlights: [
+        { title: 'Gunung Hakodate', text: 'Kereta gantung ke puncak setinggi 334 meter, dengan lampu kota yang diapit dua teluk.' },
+        { title: 'Pasar Pagi Hakodate', text: 'Pasar dekat stasiun dengan donburi seafood, kepiting, dan memancing cumi hidup.' },
+        { title: 'Goryokaku', text: 'Benteng bergaya Barat berbentuk bintang, paling jelas terlihat dari menara setinggi 107 meter di sebelahnya.' },
+        { title: 'Motomachi dan Gudang Kanemori', text: 'Lereng dengan gereja Ortodoks, bangunan konsulat lama, dan gudang bata merah di tepi pelabuhan.' }
+      ],
+      itinerary: [
+        'Tiba, Gudang Kanemori dan tepi pelabuhan, malam ke puncak Gunung Hakodate.',
+        'Pasar pagi untuk sarapan donburi, Goryokaku dan menaranya, sore di lereng Motomachi.',
+        'Berendam di Yunokawa Onsen atau ke Biara Trappistine, lalu lanjut ke Sapporo atau pulang.'
+      ],
+      tips: [
+        'Naik ke gunung sekitar 30 menit sebelum matahari terbenam untuk melihat senja dan lampu kota; kereta gantung sangat ramai setelah gelap.',
+        'Bila langit berkabut, pemandangan malam bisa tertutup sama sekali; cek kamera langsung di situs kereta gantung.',
+        'Tiket trem harian murah dan praktis untuk berpindah antara stasiun, Motomachi, dan Goryokaku.'
+      ],
+      photo: { path: '4/4c/Aerial_view_of_Hakodate_at_night.jpg', w: 5568, by: 'Fumikas Sagisavas', license: 'CC0' },
+      scene: { type: 'skyline', palette: ['#b9c7d6', '#e8eef4', '#f6f2ea', '#c6ced8', '#6f7a8a', '#3f4a5a', '#4f7fa8'], sun: [300, 60], water: true }
+    },
+    {
+      id: 'nagasaki',
+      name: 'Nagasaki',
+      place: 'Kyushu, Jepang',
+      country: 'Jepang',
+      region: 'asia-timur',
+      coords: [32.7503, 129.8779],
+      categories: ['kota', 'budaya', 'laut'],
+      tagline: 'Kota pelabuhan berbukit dengan sejarah perdagangan asing dan pesan perdamaian.',
+      summary: 'Selama masa isolasi Jepang, Nagasaki adalah satu-satunya pelabuhan tempat pedagang Belanda dan Tiongkok boleh berdagang, sehingga kota ini punya gereja, rumah bergaya Barat, dan pecinan. Pada 9 Agustus 1945 kota ini dijatuhi bom atom kedua, dan Taman serta Museum Perdamaian kini mengenang peristiwa itu. Dari Gunung Inasa, lampu kota yang memenuhi lembah di sekitar teluk menjadi salah satu pemandangan malam terbaik di Jepang.',
+      bestTime: 'Maret–Mei, Oktober–November',
+      bestTimeNote: 'Cuaca sejuk dan cerah. Juni–Juli musim hujan; Agustus–September panas dengan risiko topan. Festival Lentera Tionghoa digelar sekitar Imlek, Januari–Februari.',
+      days: [2, 3],
+      gateway: 'Bandara Nagasaki, Nagasaki (NGS) atau Bandara Fukuoka, Fukuoka (FUK)',
+      access: 'Bus dari Bandara Nagasaki ke pusat kota sekitar 45 menit. Dari Fukuoka, kereta ekspres ke Takeo-Onsen lalu Nishi-Kyushu Shinkansen ke Nagasaki, total sekitar 1,5 jam. Di kota, trem bertarif datar menjangkau hampir semua tempat wisata.',
+      visa: JAPAN,
+      currency: 'Yen Jepang (JPY)',
+      flight: 'Transit lewat Tokyo atau Osaka ke Nagasaki, atau transit ke Fukuoka lalu kereta; total sekitar 10–13 jam',
+      cost: { hemat: 900000, sedang: 1900000, nyaman: 4300000 },
+      highlights: [
+        { title: 'Taman dan Museum Perdamaian', text: 'Patung Perdamaian, titik hiposentrum ledakan, dan museum yang menceritakan dampak bom atom.' },
+        { title: 'Glover Garden dan Gereja Oura', text: 'Rumah kayu bergaya Barat tertua di Jepang di lereng bukit menghadap pelabuhan, di samping gereja Warisan Dunia.' },
+        { title: 'Gunkanjima', text: 'Pulau tambang batu bara yang ditinggalkan, berbentuk seperti kapal perang, dikunjungi dengan tur kapal.' },
+        { title: 'Gunung Inasa', text: 'Kereta gantung ke puncak untuk pemandangan malam kota dan teluk.' }
+      ],
+      itinerary: [
+        'Tiba, Dejima dan Pecinan Shinchi, malam ke Gunung Inasa.',
+        'Taman dan Museum Perdamaian pagi hari, sore di Glover Garden, Gereja Oura, dan jalan Dutch Slope.',
+        'Tur kapal ke Gunkanjima, makan champon, lalu lanjut ke Fukuoka atau pulang.'
+      ],
+      tips: [
+        'Tur Gunkanjima bisa batal atau tidak bisa merapat bila ombak tinggi; jangan jadwalkan di hari terakhir.',
+        'Kota ini berbukit; pakai sepatu nyaman untuk tangga dan tanjakan di sekitar Glover Garden.',
+        'Coba champon dan sara udon di pecinan, serta kue castella sebagai oleh-oleh.'
+      ],
+      photo: { path: 'c/ce/Nagasaki_City_view_from_Hamahira01s3.jpg', w: 4560, by: '663highland', license: 'CC BY 2.5', licenseUrl: 'https://creativecommons.org/licenses/by/2.5/' },
+      scene: { type: 'skyline', palette: ['#9cc8e6', '#e4f0f5', '#fff4da', '#9fb0a0', '#5f7a6a', '#3a4a42', '#2f8fb8'], sun: [300, 56], water: true }
+    },
+    {
+      id: 'beppu-yufuin',
+      name: 'Beppu & Yufuin',
+      place: 'Oita, Jepang',
+      country: 'Jepang',
+      region: 'asia-timur',
+      coords: [33.2846, 131.4914],
+      categories: ['gunung', 'budaya', 'danau'],
+      tagline: 'Kota uap panas dengan kolam neraka berwarna, dan desa onsen di kaki gunung.',
+      summary: 'Beppu punya lebih banyak sumber air panas daripada kota mana pun di Jepang, dan uap putih membubung dari atap rumah di distrik Kannawa. Tujuh kolam jigoku (neraka) yang biru, merah, dan berlumpur hanya untuk dilihat, sementara pengunjung berendam di onsen umum atau dikubur dalam pasir panas. Sekitar satu jam ke pegunungan, Yufuin adalah kota onsen yang lebih tenang di kaki Gunung Yufu, dengan Danau Kinrin yang berkabut di pagi hari.',
+      bestTime: 'Oktober–April',
+      bestTimeNote: 'Udara sejuk sampai dingin paling enak untuk berendam, dan kabut di Danau Kinrin paling tebal di pagi hari musim dingin. Juni–Juli musim hujan; musim panas gerah.',
+      days: [2, 3],
+      gateway: 'Bandara Oita, Oita (OIT) atau Bandara Fukuoka, Fukuoka (FUK)',
+      access: 'Bus bandara dari Oita ke Beppu sekitar 45 menit. Dari Fukuoka, kereta ekspres terbatas Sonic ke Beppu sekitar 2 jam; kereta Yufuin no Mori atau bus ke Yufuin sekitar 2–2,5 jam. Bus Beppu–Yufuin sekitar 50 menit.',
+      visa: JAPAN,
+      currency: 'Yen Jepang (JPY)',
+      flight: 'Transit lewat Tokyo ke Oita, atau transit ke Fukuoka lalu kereta; total sekitar 10–13 jam',
+      cost: { hemat: 1000000, sedang: 2200000, nyaman: 5500000 },
+      highlights: [
+        { title: 'Tur jigoku Kannawa', text: 'Kolam air panas Umi Jigoku yang biru, Chinoike Jigoku yang merah, dan geiser Tatsumaki Jigoku.' },
+        { title: 'Mandi pasir', text: 'Berbaring dikubur pasir hangat di Takegawara Onsen yang berdiri sejak era Meiji, atau di tepi pantai Beppu.' },
+        { title: 'Danau Kinrin', text: 'Danau kecil yang dialiri mata air panas, berkabut di pagi yang dingin.' },
+        { title: 'Yufuin', text: 'Jalan Yunotsubo dengan galeri, kafe, dan ryokan berpemandian terbuka menghadap Gunung Yufu.' }
+      ],
+      itinerary: [
+        'Tiba di Beppu, tur jigoku Kannawa dan makan siang jigoku mushi (dikukus uap panas), malam berendam.',
+        'Mandi pasir di Takegawara, lalu bus ke Yufuin dan menginap di ryokan.',
+        'Danau Kinrin pagi-pagi saat berkabut, Jalan Yunotsubo, lalu ke Fukuoka atau pulang.'
+      ],
+      tips: [
+        'Tiket terusan jigoku mencakup tujuh kolam dan lebih hemat daripada membayar satu per satu.',
+        'Bawa handuk kecil dan uang receh untuk onsen umum yang murah; mandi bersih dulu sebelum masuk kolam.',
+        'Ryokan di Yufuin cepat penuh di akhir pekan dan musim daun gugur; pesan jauh hari.'
+      ],
+      photo: { path: 'a/af/Beppu_Umi-jigoku04n4272.jpg', w: 4272, by: '663highland', license: 'CC BY 2.5', licenseUrl: 'https://creativecommons.org/licenses/by/2.5/' },
+      scene: { type: 'kawah', palette: ['#9cc4e2', '#e4eff6', '#fff5dc', '#c9b48a', '#8a7a5a', '#4a5a3e', '#3fb0c0'], sun: [300, 56] }
+    },
+    {
+      id: 'matsumoto-nagano',
+      name: 'Matsumoto & Nagano',
+      place: 'Nagano, Jepang',
+      country: 'Jepang',
+      region: 'asia-timur',
+      coords: [36.2380, 137.9720],
+      categories: ['gunung', 'budaya', 'satwa'],
+      tagline: 'Kastel hitam asli, kuil tua, dan monyet salju yang berendam di air panas.',
+      summary: 'Prefektur Nagano berada di jantung Pegunungan Alpen Jepang. Matsumoto punya kastel kayu asli abad ke-16 berdinding hitam yang dijuluki Kastel Gagak, salah satu dari lima kastel berstatus Harta Nasional. Di utara, kota Nagano tumbuh di sekitar kuil Zenko-ji, dan di lembah dekatnya monyet salju berendam di kolam air panas Jigokudani. Prefektur ini juga punya jalur kuno Nakasendo di Lembah Kiso dan resor ski Hakuba.',
+      bestTime: 'Januari–Februari untuk salju dan monyet, April, Oktober–November',
+      bestTimeNote: 'Monyet paling sering berendam di musim dingin Desember–Maret, juga musim ski Hakuba. Sakura di Kastel Matsumoto pertengahan April; daun gugur Oktober–awal November.',
+      days: [3, 4],
+      gateway: 'Bandara Haneda, Tokyo (HND) atau Narita, Tokyo (NRT)',
+      access: 'Dari Tokyo, Hokuriku Shinkansen ke Nagano sekitar 1,5 jam, atau kereta ekspres terbatas Azusa dari Shinjuku ke Matsumoto sekitar 2 jam 40 menit. Nagano–Matsumoto sekitar 50 menit dengan kereta Shinano. Ke Jigokudani naik bus dari Nagano sekitar 45 menit lalu jalan kaki sekitar 30 menit di jalur hutan.',
+      visa: JAPAN,
+      currency: 'Yen Jepang (JPY)',
+      flight: 'Sekitar 7–7,5 jam penerbangan langsung ke Tokyo, lalu kereta',
+      cost: { hemat: 1000000, sedang: 2100000, nyaman: 4800000 },
+      highlights: [
+        { title: 'Kastel Matsumoto', text: 'Menara kayu hitam asli dengan tangga curam, dikelilingi parit dan latar Pegunungan Alpen.' },
+        { title: 'Zenko-ji', text: 'Kuil Buddha besar di Nagano dengan lorong gelap di bawah altar untuk mencari kunci keberuntungan.' },
+        { title: 'Monyet salju Jigokudani', text: 'Kawanan kera Jepang liar yang berendam di kolam air panas di lembah bersalju.' },
+        { title: 'Tsumago dan Magome atau Hakuba', text: 'Jalan kaki 8 km di jalur Nakasendo antara dua kota pos Edo, atau bermain ski di bekas lokasi Olimpiade 1998.' }
+      ],
+      itinerary: [
+        'Kereta dari Tokyo ke Matsumoto, Kastel Matsumoto, jalan Nakamachi dan Nawate.',
+        'Ke Nagano, Zenko-ji dan jalan Omotesando, malam di Yudanaka atau Shibu Onsen.',
+        'Monyet salju Jigokudani pagi hari, lalu kembali ke Nagano.',
+        'Jalan kaki Magome–Tsumago di Lembah Kiso, atau sehari bermain ski di Hakuba, lalu kembali ke Tokyo.'
+      ],
+      tips: [
+        'Jalur ke Jigokudani licin bersalju di musim dingin; pakai sepatu berpegangan kuat atau alas antiselip.',
+        'Jangan menatap, menyentuh, atau memberi makan monyet, dan simpan makanan di dalam tas.',
+        'Layanan antar koper antara Magome dan Tsumago memudahkan jalan kaki Nakasendo; cek jam layanannya karena tidak tersedia sepanjang tahun.'
+      ],
+      photo: { path: '3/38/Matsumoto_Castle05s5s4592.jpg', w: 4592, by: '663highland', license: 'CC BY 2.5', licenseUrl: 'https://creativecommons.org/licenses/by/2.5/' },
+      scene: { type: 'alpen', palette: ['#8ec3ea', '#e1f0f8', '#fff6df', '#e9eef3', '#5f7a56', '#2a2a30', '#4fb0c4'], sun: [80, 54], chalet: false }
+    },
+    {
+      id: 'sendai-matsushima',
+      name: 'Sendai & Matsushima',
+      place: 'Miyagi, Jepang',
+      country: 'Jepang',
+      region: 'asia-timur',
+      coords: [38.2601, 140.8822],
+      categories: ['kota', 'laut', 'gunung'],
+      tagline: 'Kota pepohonan di utara, teluk berpulau pinus, dan monster salju di gunung.',
+      summary: 'Sendai adalah kota terbesar di wilayah Tohoku, didirikan oleh panglima bermata satu Date Masamune dan dikenal sebagai kota pepohonan dengan jalan-jalan berderet zelkova. Setengah jam dari kota, Teluk Matsushima dengan lebih dari 200 pulau kecil berpohon pinus termasuk tiga pemandangan terindah Jepang. Di musim dingin, pohon-pohon di lereng Gunung Zao terbungkus es dan salju menjadi juhyo, monster salju.',
+      bestTime: 'April–Mei, Agustus, Oktober–November, Januari–Februari untuk Zao',
+      bestTimeNote: 'Festival Tanabata Sendai 6–8 Agustus dengan hiasan kertas raksasa; juhyo Zao terbentuk paling baik Januari–Februari. Musim panas Tohoku lebih sejuk daripada Tokyo.',
+      days: [3, 4],
+      gateway: 'Bandara Sendai, Sendai (SDJ)',
+      access: 'Kereta Sendai Airport Access dari bandara ke Stasiun Sendai sekitar 25 menit. Dari Tokyo, Tohoku Shinkansen sekitar 1,5 jam. Sendai ke Matsushima-Kaigan sekitar 40 menit dengan JR Senseki Line. Ke Zao Onsen naik bus lewat Yamagata, total sekitar 1,5–2 jam.',
+      visa: JAPAN,
+      currency: 'Yen Jepang (JPY)',
+      flight: 'Transit lewat Tokyo, Taipei, atau Seoul, atau langsung ke Tokyo lalu Shinkansen; total sekitar 9–13 jam',
+      cost: { hemat: 900000, sedang: 1900000, nyaman: 4300000 },
+      highlights: [
+        { title: 'Teluk Matsushima', text: 'Kapal wisata sekitar 50 menit di antara pulau-pulau berbatu berpohon pinus.' },
+        { title: 'Zuigan-ji dan Godaido', text: 'Kuil Zen keluarga Date dengan ruang berlukis emas, dan paviliun kayu kecil di pulau mungil yang disambung jembatan pendek.' },
+        { title: 'Monster salju Zao', text: 'Kereta gantung ke lereng tempat pohon-pohon beku menjadi juhyo, dengan penerangan malam di hari tertentu.' },
+        { title: 'Zuihoden dan Aobayama', text: 'Makam Date Masamune berukir warna-warni dan reruntuhan Kastel Sendai dengan pemandangan kota.' }
+      ],
+      itinerary: [
+        'Tiba, Zuihoden dan Aobayama, malam makan gyutan (lidah sapi panggang) di Sendai.',
+        'Matsushima: kapal wisata teluk, Zuigan-ji, Godaido, dan jembatan Fukuurajima.',
+        'Ke Gunung Zao untuk monster salju di musim dingin, atau kuil gunung Yamadera di musim lain; malam di Zao Onsen.',
+        'Berendam pagi di Zao Onsen, kembali ke Sendai, lalu pulang.'
+      ],
+      tips: [
+        'Coba gyutan dan zunda mochi (mochi isi pasta kedelai hijau manis), dua makanan khas Sendai.',
+        'Lereng atas Zao bisa di bawah minus 10 derajat dengan angin kencang; pakai jaket tebal, sarung tangan, dan topi.',
+        'Penginapan saat Festival Tanabata dan di Zao Onsen pada Januari–Februari cepat penuh; pesan lebih awal.'
+      ],
+      photo: { path: 'e/e5/Kanejima_20201227.jpg', w: 5184, by: 'Suicasmo', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'laut', palette: ['#8fd0e6', '#e2f4f4', '#fff6da', '#5f6a5c', '#3d6a5a', '#123c52', '#1f8fb0'], sun: [80, 46] }
+    },
+    {
+      id: 'takamatsu-naoshima',
+      name: 'Takamatsu & Naoshima',
+      place: 'Kagawa, Jepang',
+      country: 'Jepang',
+      region: 'asia-timur',
+      coords: [34.3428, 134.0466],
+      categories: ['budaya', 'laut'],
+      tagline: 'Taman klasik, udon kenyal, dan pulau-pulau seni di Laut Pedalaman Seto.',
+      summary: 'Takamatsu adalah kota pelabuhan di Pulau Shikoku dan pintu ke pulau-pulau seni di Laut Pedalaman Seto. Naoshima, kurang dari satu jam dengan feri, punya museum karya Tadao Ando seperti Chichu Art Museum dan labu kuning Yayoi Kusama di dermaga, sementara Teshima punya museum berbentuk tetesan air. Di kota, Ritsurin Koen adalah salah satu taman berlanskap terluas di Jepang, dan Kagawa dikenal sebagai prefektur udon Sanuki.',
+      bestTime: 'Maret–Mei, Oktober–November',
+      bestTimeNote: 'Cuaca sejuk untuk bersepeda di pulau. Juni–Juli musim hujan; Agustus panas. Sebagian besar museum Naoshima tutup Senin, sedangkan Teshima Art Museum tutup Selasa; cek kalendernya sebelum berangkat.',
+      days: [3, 4],
+      gateway: 'Bandara Takamatsu, Takamatsu (TAK)',
+      access: 'Bus dari Bandara Takamatsu ke Stasiun Takamatsu sekitar 45 menit. Dari Osaka, Shinkansen ke Okayama lalu kereta Marine Liner sekitar 2 jam. Feri dari Pelabuhan Takamatsu ke Naoshima sekitar 50 menit, kapal cepat sekitar 30 menit; ke Teshima sekitar 35–50 menit.',
+      visa: JAPAN,
+      currency: 'Yen Jepang (JPY)',
+      flight: 'Transit lewat Seoul, Taipei, atau Tokyo, atau langsung ke Osaka lalu kereta; total sekitar 10–13 jam',
+      cost: { hemat: 1000000, sedang: 2200000, nyaman: 5500000 },
+      highlights: [
+        { title: 'Chichu Art Museum', text: 'Museum bawah tanah karya Tadao Ando dengan lukisan teratai Monet dan ruang cahaya James Turrell.' },
+        { title: 'Labu Kusama dan Benesse House', text: 'Labu kuning dan merah di tepi laut Naoshima, serta museum hotel yang memadukan seni dan alam.' },
+        { title: 'Teshima Art Museum', text: 'Cangkang beton putih tanpa tiang tempat tetesan air bergerak di lantai, di tengah sawah terasering.' },
+        { title: 'Ritsurin Koen', text: 'Taman tuan tanah feodal dengan kolam, jembatan, dan pinus berbentuk, berlatar Gunung Shiun.' }
+      ],
+      itinerary: [
+        'Tiba, Ritsurin Koen dan makan udon Sanuki, sore di Taman Tamamo.',
+        'Feri ke Naoshima, sewa sepeda, Chichu Art Museum, Benesse House, dan labu kuning.',
+        'Naoshima: Art House Project di Honmura, lalu kapal ke Teshima untuk Teshima Art Museum.',
+        'Kotohira-gu di Gunung Zozu atau Yashima, lalu pulang.'
+      ],
+      tips: [
+        'Chichu Art Museum dan Teshima Art Museum memakai tiket berjam masuk; pesan daring sebelum berangkat.',
+        'Sepeda listrik di Naoshima dan Teshima cepat habis di akhir pekan; datang dengan feri pertama.',
+        'Kedai udon terbaik biasanya swalayan dan murah, dan banyak yang tutup begitu mi habis siang hari.'
+      ],
+      photo: { path: '7/7b/Ritsurin_Garden.jpg', w: 6240, by: 'Mason tang photography', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'laut', palette: ['#8fd0e6', '#e2f4f4', '#fff6da', '#e9c94a', '#3d6a5a', '#123c52', '#1fb0c8'], sun: [300, 46] }
     }
   ]);
 })(typeof module !== 'undefined' && module.exports ? require('../data.js') : this.TRAVEL);

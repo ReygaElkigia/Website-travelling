@@ -819,6 +819,45 @@
       ],
       photo: { path: '2/2b/Puerta_del_Reloj%2C_Cartagena_03.jpg', w: 4800, by: 'Bernard Gagnon', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
       scene: { type: 'havana', palette: ['#8fcde8', '#e4f4f6', '#fff4d8', '#f2c46a', '#e8806a', '#5fa8c8', '#2f9fbf'], sun: [80, 56], car: false }
+    },
+    {
+      id: 'oaxaca',
+      name: 'Oaxaca',
+      place: 'Oaxaca, Meksiko',
+      country: 'Meksiko',
+      region: 'amerika-tengah',
+      coords: [17.0732, -96.7266],
+      categories: ['budaya', 'kota', 'gunung'],
+      tagline: 'Kota kolonial berwarna, reruntuhan Zapotek, dan dapur mole.',
+      summary: 'Oaxaca de Juárez adalah kota kolonial di lembah pegunungan Meksiko selatan, terkenal dengan masakan, mezcal, dan kerajinannya. Di bukit dekat kota berdiri Monte Albán, ibu kota Zapotek kuno, dan sekitar 1,5–2 jam ke timur, mata air Hierve el Agua membentuk tebing mineral yang tampak seperti air terjun membatu. Setiap awal November, kota ini merayakan Día de Muertos dengan altar dan parade.',
+      bestTime: 'Oktober–April',
+      bestTimeNote: 'Musim kemarau dan hari cerah. Akhir Oktober–awal November ramai karena Día de Muertos, jadi pesan penginapan jauh hari. Juni–September sering hujan sore.',
+      days: [3, 4],
+      gateway: 'Bandara Internasional Oaxaca, Oaxaca (OAX)',
+      access: 'Biasanya lewat Mexico City, lalu penerbangan sekitar 1 jam ke Oaxaca. Dari bandara ke pusat kota sekitar 20–30 menit dengan taksi atau van bertiket. Monte Albán dicapai dengan bus wisata sekitar 30 menit; ke Hierve el Agua dan Mitla, ikut tur atau sewa mobil.',
+      visa: MEXICO,
+      currency: 'Peso Meksiko (MXN)',
+      flight: 'Transit dua kali, total sekitar 30–34 jam',
+      cost: { hemat: 700000, sedang: 1400000, nyaman: 3500000 },
+      highlights: [
+        { title: 'Monte Albán', text: 'Ibu kota Zapotek di puncak bukit yang diratakan, dengan alun-alun luas dan pemandangan tiga lembah.' },
+        { title: 'Hierve el Agua', text: 'Kolam mineral di tepi tebing dan endapan putih yang menggantung seperti air terjun membatu.' },
+        { title: 'Pasar dan mole', text: 'Mercado 20 de Noviembre dan Benito Juárez untuk tlayuda, mole negro, cokelat, dan chapulines.' },
+        { title: 'Santo Domingo de Guzmán', text: 'Gereja barok berlapis emas dan bekas biara yang kini menjadi museum budaya Oaxaca.' }
+      ],
+      itinerary: [
+        'Tiba, jalan kaki di pusat kota bersejarah, Zócalo, dan Santo Domingo, malam di pasar.',
+        'Monte Albán pagi, sore kelas memasak mole atau mencicipi mezcal.',
+        'Hierve el Agua, Mitla, dan pohon raksasa Árbol del Tule dalam satu hari.',
+        'Desa perajin seperti Teotitlán del Valle untuk tenun wol, lalu pulang.'
+      ],
+      tips: [
+        'Oaxaca berada di ketinggian sekitar 1.550 m; siang terik, malam sejuk, jadi bawa jaket tipis dan tabir surya.',
+        'Datang ke Monte Albán saat buka untuk menghindari terik; hampir tidak ada naungan di situs.',
+        'Minum air kemasan, dan pastikan jadwal penerbangan lanjutan dari Mexico City tidak terlalu mepet.'
+      ],
+      photo: { path: 'b/bb/Monte_Alban_West_Side_Platform.jpg', w: 4160, by: 'nsaum75', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/' },
+      scene: { type: 'piramida', palette: ['#9ec7e4', '#e6f0f2', '#fff3d8', '#b8a88f', '#9a7f5f', '#6f5a40', '#7f9a5a'], sun: [300, 60] }
     }
   ]);
 })(typeof module !== 'undefined' && module.exports ? require('../data.js') : this.TRAVEL);

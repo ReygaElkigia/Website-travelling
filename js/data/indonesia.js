@@ -974,6 +974,634 @@
       ],
       photo: { path: 'a/aa/Bandaneira-0039.JPG', w: 3537, by: 'Anton Leddin', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/' },
       scene: { type: 'gunung', palette: ['#9fcbe4', '#e4f0f2', '#fff4dc', '#6f7f6a', '#4a5a46', '#2f3a2c', '#2f9fb6'], sun: [80, 60] }
+    },
+    {
+      id: 'bali-selatan',
+      name: 'Bali Selatan',
+      place: 'Badung, Bali',
+      region: 'bali-nusa',
+      coords: [-8.7400, 115.1680],
+      categories: ['pantai', 'budaya'],
+      tagline: 'Pantai senja, pura di ujung tebing, dan kecak saat matahari turun.',
+      summary: 'Bali Selatan adalah kawasan Kuta, Seminyak, Canggu, Jimbaran, dan Semenanjung Bukit dengan Uluwatu di ujungnya. Pantainya beragam, dari pasir panjang Kuta yang ramai peselancar pemula hingga teluk-teluk kecil di bawah tebing kapur. Senja di sini biasanya ditutup dengan tari kecak di Pura Uluwatu atau makan ikan bakar di pasir Jimbaran.',
+      bestTime: 'April–Oktober',
+      bestTimeNote: 'Musim kemarau, langit cerah dan ombak bagus di pantai barat. Juli–Agustus dan akhir tahun paling ramai dan mahal; Desember–Maret sering hujan dan sampah kiriman bisa terdampar di Kuta.',
+      days: [3, 4],
+      gateway: 'Bandara I Gusti Ngurah Rai, Denpasar (DPS)',
+      access: 'Bandara ada di tengah kawasan ini: Kuta sekitar 15–20 menit, Seminyak 30–45 menit, Jimbaran 20 menit, Uluwatu dan Canggu sekitar 1 jam, tergantung macet. Untuk berkeliling, sewa motor atau mobil dengan sopir, atau pakai taksi dan ojek daring.',
+      cost: { hemat: 450000, sedang: 1000000, nyaman: 2500000 },
+      highlights: [
+        { title: 'Pura Luhur Uluwatu dan kecak', text: 'Pura di bibir tebing setinggi sekitar 70 meter; tari kecak digelar di panggung terbuka setiap sore menjelang matahari terbenam.' },
+        { title: 'Pantai Melasti dan Padang Padang', text: 'Melasti dicapai lewat jalan yang membelah tebing kapur; Padang Padang adalah teluk kecil yang dimasuki lewat celah batu.' },
+        { title: 'Jimbaran', text: 'Teluk berpasir tempat warung-warung menata meja di pantai untuk makan ikan bakar saat senja.' },
+        { title: 'Canggu dan Tanah Lot', text: 'Pantai berpasir hitam untuk berselancar dan kafe, lalu pura di atas batu karang laut di Tabanan, sekitar 30–45 menit dari Canggu.' }
+      ],
+      itinerary: [
+        'Tiba, menginap di Kuta atau Seminyak, sore jalan di pantai sampai senja.',
+        'Semenanjung Bukit: Pantai Melasti dan Padang Padang, sore ke Pura Uluwatu dan menonton kecak.',
+        'Canggu pagi untuk kelas selancar atau kafe, sore ke Tanah Lot.',
+        'Pagi santai di Sanur atau belanja oleh-oleh, makan ikan bakar di Jimbaran, lalu pulang.'
+      ],
+      tips: [
+        'Di Kuta dan Seminyak, berenang hanya di antara bendera merah-kuning; arus balik di pantai barat kuat.',
+        'Kera di Pura Uluwatu suka merebut kacamata, topi, dan ponsel; simpan di tas tertutup.',
+        'Jalan di Canggu dan Uluwatu sempit dan sering macet sore hari; atur rute per kawasan, jangan bolak-balik utara–selatan dalam sehari.'
+      ],
+      photo: { path: 'a/ae/Pura_Luhur_Uluwatu%2C_Bali%2C_20220826_0939_0983.jpg', w: 6016, by: 'Jakub Hałun', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'pantai', palette: ['#f2a679', '#fbd8bc', '#fff0d6', '#d9c49a', '#6f8a5a', '#3f5a36', '#2f8fb0'], sun: [300, 70] }
+    },
+    {
+      id: 'semarang',
+      name: 'Semarang',
+      place: 'Jawa Tengah',
+      region: 'jawa',
+      coords: [-6.9840, 110.4150],
+      categories: ['kota', 'budaya'],
+      tagline: 'Kota pelabuhan dengan gedung kolonial, klenteng Cheng Ho, dan lumpia.',
+      summary: 'Semarang tumbuh sebagai kota pelabuhan, dan jejaknya masih terlihat di Kota Lama yang penuh gedung abad ke-18 dan 19 serta di Lawang Sewu, bekas kantor perusahaan kereta api Hindia Belanda. Klenteng Sam Poo Kong mengenang persinggahan Laksamana Cheng Ho, sementara udara sejuk Bandungan dan Ambarawa hanya sekitar satu jam ke selatan.',
+      bestTime: 'Mei–September',
+      bestTimeNote: 'Musim kemarau, meski siang di pusat kota panas. Desember–Februari hujan deras dan sebagian kawasan pesisir rawan banjir dan rob.',
+      days: [2, 3],
+      gateway: 'Bandara Jenderal Ahmad Yani, Semarang (SRG)',
+      access: 'Bandara sekitar 15–20 menit dari pusat kota. Semarang juga dilalui kereta dari Jakarta (sekitar 5–6 jam) dan Surabaya; Stasiun Tawang ada di tepi Kota Lama. Di dalam kota, bus Trans Semarang dan taksi daring menjangkau tempat wisata utama.',
+      cost: { hemat: 250000, sedang: 550000, nyaman: 1200000 },
+      highlights: [
+        { title: 'Kota Lama', text: 'Kawasan gedung kolonial yang sudah dipugar, dengan Gereja Blenduk berkubah dari abad ke-18 di tengahnya.' },
+        { title: 'Lawang Sewu', text: 'Gedung bekas kantor kereta api awal 1900-an dengan ratusan pintu dan jendela tinggi, serta pameran sejarah perkeretaapian.' },
+        { title: 'Sam Poo Kong', text: 'Kompleks klenteng merah di sekitar gua batu yang dikaitkan dengan persinggahan Cheng Ho pada abad ke-15.' },
+        { title: 'Ambarawa dan Bandungan', text: 'Museum Kereta Api Ambarawa dengan lokomotif uap, lalu Candi Gedong Songo di lereng Gunung Ungaran.' }
+      ],
+      itinerary: [
+        'Kota Lama dan Gereja Blenduk pagi hari, siang ke Lawang Sewu, malam kuliner di Simpang Lima.',
+        'Ke selatan: Museum Kereta Api Ambarawa, lalu Candi Gedong Songo dan pasar sayur Bandungan.',
+        'Sam Poo Kong pagi, belanja lumpia dan bandeng presto di Jalan Pandanaran, lalu pulang.'
+      ],
+      tips: [
+        'Datang ke Kota Lama pagi atau sore; siang hari terik dan gedung-gedungnya lebih cantik dengan cahaya miring.',
+        'Kereta wisata uap di Ambarawa hanya beroperasi pada jadwal tertentu; cek dan pesan lebih dulu.',
+        'Cicipi tahu gimbal, lumpia, dan wingko babat; banyak toko oleh-oleh berkumpul di Jalan Pandanaran.'
+      ],
+      photo: { path: '2/2f/Semarang_-_Lawang_Sewu_01.jpg', w: 6048, by: 'P. Hughes', license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/' },
+      scene: { type: 'kota', palette: ['#f0b98a', '#fbe2c6', '#fff3da', '#b8a48c', '#8a6f5a', '#5a4436', '#c9b59a'], sun: [80, 80] }
+    },
+    {
+      id: 'solo',
+      name: 'Solo',
+      place: 'Surakarta, Jawa Tengah',
+      region: 'jawa',
+      coords: [-7.5705, 110.8280],
+      categories: ['budaya', 'kota', 'gunung'],
+      tagline: 'Dua istana Jawa, pasar batik, dan candi kuno di lereng Lawu.',
+      summary: 'Solo atau Surakarta punya dua istana yang masih dihuni keluarga bangsawan, Keraton Kasunanan dan Pura Mangkunegaran, dan suasananya lebih tenang daripada Yogyakarta. Kota ini juga pusat batik dengan kampung-kampung perajin di Laweyan dan Kauman. Sekitar 1–2 jam ke timur, Candi Sukuh dan Candi Cetho berdiri di lereng Gunung Lawu yang sejuk.',
+      bestTime: 'Mei–September',
+      bestTimeNote: 'Musim kemarau, jalan ke lereng Lawu lebih aman dan pemandangan dari Cetho lebih jernih. Musim hujan kabut sering turun di candi sejak siang.',
+      days: [2, 3],
+      gateway: 'Bandara Adi Soemarmo, Solo (SOC)',
+      access: 'Bandara sekitar 30 menit dari pusat kota, dan ada kereta bandara ke Stasiun Solo Balapan. Dari Yogyakarta, KRL ke Solo sekitar 1 jam. Untuk ke Sukuh, Cetho, dan Tawangmangu, sewa mobil atau motor karena jalannya menanjak dan angkutan umum jarang.',
+      cost: { hemat: 220000, sedang: 500000, nyaman: 1100000 },
+      highlights: [
+        { title: 'Keraton Kasunanan dan Pura Mangkunegaran', text: 'Dua istana dengan pendapa besar, museum pusaka, dan tur berpemandu tentang tradisi istana Jawa.' },
+        { title: 'Pasar Gede dan kampung batik', text: 'Pasar tradisional berarsitektur 1930-an untuk jajan dawet dan tahok, lalu perajin batik di Laweyan dan Kauman.' },
+        { title: 'Candi Sukuh dan Candi Cetho', text: 'Candi Hindu abad ke-15 berbentuk teras berundak di lereng Lawu, dengan pemandangan lembah dan awan.' },
+        { title: 'Tawangmangu', text: 'Kawasan sejuk dengan air terjun Grojogan Sewu dan kebun sayur di kaki Gunung Lawu.' }
+      ],
+      itinerary: [
+        'Keraton Kasunanan dan Pura Mangkunegaran, sore ke Pasar Gede, malam kuliner di Galabo.',
+        'Ke lereng Lawu: Candi Sukuh, Candi Cetho, lalu Grojogan Sewu di Tawangmangu.',
+        'Kampung Batik Laweyan pagi, makan selat solo atau nasi liwet, lalu pulang.'
+      ],
+      tips: [
+        'Kenakan pakaian sopan saat masuk keraton dan candi; di Cetho pengunjung biasanya diminta memakai kain poleng yang disediakan.',
+        'Jalan ke Cetho sangat menanjak; pastikan kendaraan dan rem dalam kondisi baik.',
+        'Coba serabi Notosuman, timlo, dan tengkleng; banyak warung legendaris buka sejak pagi.'
+      ],
+      photo: { path: '0/01/Candi_Ceto_Terraces%2C_Surakarta_1281.jpg', w: 3072, by: 'Michael Gunther', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'candi', palette: ['#e8b48a', '#f6dcc4', '#fff0d8', '#94a08a', '#677560', '#3d4a38', '#c6bca8'], sun: [100, 95] }
+    },
+    {
+      id: 'bogor-puncak',
+      name: 'Bogor & Puncak',
+      place: 'Kabupaten dan Kota Bogor, Jawa Barat',
+      region: 'jawa',
+      coords: [-6.5975, 106.7990],
+      categories: ['gunung', 'kota', 'satwa'],
+      tagline: 'Kebun raya dua abad dan kebun teh berkabut di selatan Jakarta.',
+      summary: 'Bogor adalah tujuan akhir pekan klasik warga Jakarta. Kebun Raya Bogor yang dibuka pada 1817 menyimpan ribuan jenis tanaman di samping Istana Bogor, sementara jalan menanjak ke Puncak melewati kebun teh, curug, dan Taman Safari Indonesia di Cisarua.',
+      bestTime: 'Juni–September',
+      bestTimeNote: 'Paling kering, meski Bogor dijuluki Kota Hujan dan hujan sore tetap bisa turun. Hindari akhir pekan panjang; jalur Puncak sangat macet dan sering diberlakukan sistem satu arah.',
+      days: [2, 3],
+      gateway: 'Bandara Soekarno-Hatta, Jakarta (CGK)',
+      access: 'Dari Soekarno-Hatta, bus bandara ke Bogor sekitar 2 jam, atau kereta bandara lalu KRL dari Manggarai. Dari Jakarta, KRL ke Stasiun Bogor sekitar 1–1,5 jam. Dari Bogor ke kawasan Puncak sekitar 1–2 jam berkendara, tergantung macet.',
+      cost: { hemat: 250000, sedang: 600000, nyaman: 1400000 },
+      highlights: [
+        { title: 'Kebun Raya Bogor', text: 'Kebun botani seluas sekitar 87 hektare dengan pohon-pohon raksasa, kolam teratai, dan rumah anggrek.' },
+        { title: 'Istana Bogor', text: 'Istana putih bergaya kolonial dengan rusa di halamannya; tur ke dalam hanya dibuka pada waktu tertentu.' },
+        { title: 'Kebun teh Puncak', text: 'Hamparan teh di perbukitan Gunung Mas dan Telaga Warna, sejuk dan sering berkabut.' },
+        { title: 'Taman Safari dan curug', text: 'Taman satwa yang dijelajahi dengan kendaraan di Cisarua, serta air terjun seperti Curug Cilember.' }
+      ],
+      itinerary: [
+        'KRL ke Bogor, seharian di Kebun Raya dan melihat Istana dari luar, malam kuliner soto mie dan toge goreng.',
+        'Berangkat pagi ke Puncak: kebun teh Gunung Mas dan Telaga Warna, menginap di Cisarua.',
+        'Taman Safari atau Curug Cilember pagi, lalu kembali ke Jakarta sebelum macet sore.'
+      ],
+      tips: [
+        'Datang ke Puncak di hari kerja atau berangkat sebelum pukul 07.00 pada akhir pekan.',
+        'Bawa payung atau jas hujan meski di musim kemarau.',
+        'Pendaftaran tur Istana Bogor dibuka pada periode tertentu; cek pengumuman resmi jika ingin masuk.'
+      ],
+      photo: { path: 'e/e4/Istana_Kepresidenan_Bogor_%28Photos_by_Apri_DAV%29.jpg', w: 4160, by: 'Apri DAV', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'sawah', palette: ['#b9d4e2', '#eaf2ee', '#fff4dc', '#8fb46a', '#5f8f4a', '#3a6434', '#6fa88a'], sun: [80, 62] }
+    },
+    {
+      id: 'pangandaran',
+      name: 'Pangandaran',
+      place: 'Kabupaten Pangandaran, Jawa Barat',
+      region: 'jawa',
+      coords: [-7.6990, 108.6530],
+      categories: ['pantai', 'laut', 'satwa'],
+      tagline: 'Pantai dua sisi, cagar alam berkera, dan sungai hijau di antara tebing.',
+      summary: 'Pangandaran terletak di tanah genting yang diapit dua pantai: sisi barat untuk senja dan berenang, sisi timur untuk kapal nelayan dan pasar ikan. Di ujungnya ada Cagar Alam Pananjung dengan hutan, gua, dan rusa. Sekitar satu jam ke barat, perahu menyusuri Green Canyon di Cijulang dan ombak landai Batu Karas cocok untuk belajar berselancar.',
+      bestTime: 'Mei–September',
+      bestTimeNote: 'Musim kemarau, air Green Canyon lebih jernih. Setelah hujan deras sungainya keruh dan wisata perahu bisa ditutup. Libur Lebaran dan akhir tahun sangat ramai.',
+      days: [2, 3],
+      gateway: 'Bandara Nusawiru, Pangandaran (CJN) atau Kertajati, Majalengka (KJT)',
+      access: 'Penerbangan ke Nusawiru di Cijulang sangat terbatas dan tidak selalu ada; cek jadwal lebih dulu. Dari Kertajati sekitar 4–5 jam berkendara. Cara paling umum adalah bus atau travel dari Bandung (sekitar 6 jam) atau Jakarta (8–10 jam), atau kereta ke Banjar lalu bus sekitar 2 jam. Di Pangandaran, sewa motor untuk ke Green Canyon dan Batu Karas.',
+      cost: { hemat: 250000, sedang: 550000, nyaman: 1200000 },
+      highlights: [
+        { title: 'Pantai Barat dan Pantai Timur', text: 'Pasir panjang untuk senja di sisi barat, kapal nelayan dan pasar ikan segar di sisi timur.' },
+        { title: 'Cagar Alam Pananjung', text: 'Semenanjung berhutan dengan rusa, kera, gua bekas peninggalan Jepang, dan Pantai Pasir Putih.' },
+        { title: 'Green Canyon', text: 'Perahu menyusuri sungai hijau di antara tebing batu, berakhir di gua dengan tetesan air.' },
+        { title: 'Batu Karas', text: 'Desa nelayan dengan ombak landai, tempat populer untuk kelas selancar pemula.' }
+      ],
+      itinerary: [
+        'Tiba, sore di Pantai Barat sampai senja, makan seafood di pasar ikan Pantai Timur.',
+        'Pagi ke Cagar Alam Pananjung dan Pantai Pasir Putih, siang ke Green Canyon.',
+        'Kelas selancar di Batu Karas, lalu perjalanan pulang.'
+      ],
+      tips: [
+        'Pantai selatan Jawa berombak dan berarus kuat; berenang hanya di area yang dijaga.',
+        'Di pasar ikan, pilih ikan sendiri dan tanyakan harga masak per kilo sebelum memesan.',
+        'Ke Green Canyon pagi hari untuk menghindari antrean perahu, dan bawa kantong kedap air.'
+      ],
+      photo: { path: '3/36/Pangandaran_beach.jpg', w: 3072, by: 'Kondephy', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/' },
+      scene: { type: 'pantai', palette: ['#f2b07f', '#fbdcc2', '#fff2d8', '#dcc8a0', '#5f8a4a', '#2f5a2e', '#2f8fb0'], sun: [300, 66] }
+    },
+    {
+      id: 'kepulauan-seribu',
+      name: 'Kepulauan Seribu',
+      place: 'Kabupaten Kepulauan Seribu, DKI Jakarta',
+      region: 'jawa',
+      coords: [-5.7960, 106.5050],
+      categories: ['pantai', 'laut'],
+      tagline: 'Pulau berpasir putih dan snorkeling, beberapa jam naik kapal dari Jakarta.',
+      summary: 'Kepulauan Seribu adalah gugusan lebih dari seratus pulau kecil di Teluk Jakarta, sebagian masuk taman nasional laut. Pulau berpenduduk seperti Tidung, Pari, dan Harapan punya homestay murah, pantai pasir putih, dan perahu untuk snorkeling ke pulau-pulau tak berpenghuni di sekitarnya.',
+      bestTime: 'April–Oktober',
+      bestTimeNote: 'Laut lebih tenang. Desember–Februari angin barat membuat ombak tinggi dan kapal sering batal. Akhir pekan dan libur sekolah kapal cepat penuh.',
+      days: [2, 2],
+      gateway: 'Bandara Soekarno-Hatta, Jakarta (CGK)',
+      access: 'Dari bandara ke Dermaga Kali Adem, Muara Angke, sekitar 45 menit–1 jam. Kapal dari Muara Angke ke Tidung atau Pari sekitar 2–3 jam; kapal cepat dari Marina Ancol sekitar 1–1,5 jam. Kapal umumnya berangkat pagi dan kembali siang, jadi datang ke dermaga sebelum pukul 07.00.',
+      cost: { hemat: 300000, sedang: 650000, nyaman: 1500000 },
+      highlights: [
+        { title: 'Pulau Tidung', text: 'Jembatan Cinta yang menghubungkan Tidung Besar dan Tidung Kecil, tempat warga dan wisatawan melompat ke laut.' },
+        { title: 'Pulau Pari', text: 'Pantai Pasir Perawan dengan air dangkal, hutan bakau, dan laguna yang bisa disusuri dengan kano.' },
+        { title: 'Pulau Harapan', text: 'Gerbang ke pulau-pulau taman nasional di utara, dengan snorkeling di karang yang lebih sehat.' },
+        { title: 'Pulau Pramuka', text: 'Pusat pemerintahan kabupaten dengan penangkaran penyu sisik dan penanaman bakau.' }
+      ],
+      itinerary: [
+        'Kapal pagi ke Tidung atau Pari, sewa sepeda keliling pulau, senja di dermaga atau Jembatan Cinta.',
+        'Snorkeling pagi ke pulau sekitar, lalu kapal siang kembali ke Jakarta.'
+      ],
+      tips: [
+        'Bawa kartu identitas; nama penumpang dicatat di manifes kapal.',
+        'Paket homestay biasanya sudah termasuk makan, sepeda, dan alat snorkeling; bandingkan sebelum memesan.',
+        'Pergi di hari kerja jika bisa; akhir pekan pulau dan kapal sangat padat.'
+      ],
+      photo: { path: 'f/f2/East_side_of_Pari_Island%2C_Kepulauan_Seribu_National_Park.jpg', w: 3968, by: 'Lucky Christiawan', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'laut', palette: ['#8fd3ea', '#e4f5f6', '#fff6dc', '#6fa878', '#2f9fb6', '#f2c14e', '#0f7f9a'], sun: [80, 50], turtle: true }
+    },
+    {
+      id: 'bangka',
+      name: 'Bangka',
+      place: 'Kepulauan Bangka Belitung',
+      region: 'sumatra',
+      coords: [-1.8550, 106.1200],
+      categories: ['pantai', 'budaya'],
+      tagline: 'Pantai granit, pagoda di tepi laut, dan semangkuk mie Bangka.',
+      summary: 'Bangka adalah pulau timah yang lebih besar dan lebih jarang dikunjungi daripada tetangganya, Belitung. Pantai-pantainya di sekitar Sungailiat juga dihiasi batu granit, dan budaya Tionghoa terasa di vihara serta kedai-kedai kopi tuanya. Jejak tambang timah terlihat di danau-danau kaolin dan Museum Timah di Pangkalpinang.',
+      bestTime: 'April–Oktober',
+      bestTimeNote: 'Lebih kering dan laut tenang. November–Februari sering hujan. Saat Imlek dan Cap Go Meh, vihara ramai dengan perayaan.',
+      days: [3, 3],
+      gateway: 'Bandara Depati Amir, Pangkalpinang (PGK)',
+      access: 'Penerbangan sekitar 1 jam dari Jakarta. Bandara sekitar 15 menit dari pusat Pangkalpinang dan 45 menit dari pantai-pantai Sungailiat. Sewa mobil atau motor, karena angkutan umum ke pantai hampir tidak ada.',
+      cost: { hemat: 300000, sedang: 650000, nyaman: 1400000 },
+      highlights: [
+        { title: 'Pantai Parai Tenggiri', text: 'Teluk berpasir putih dengan batu granit besar dan air tenang, di utara Sungailiat.' },
+        { title: 'Pagoda Puri Tri Agung', text: 'Pagoda bertingkat di kompleks vihara tepi Pantai Tikus Emas, berlatar laut.' },
+        { title: 'Danau Kaolin', text: 'Bekas galian tambang dengan air biru kehijauan di antara tanah putih.' },
+        { title: 'Pangkalpinang', text: 'Museum Timah Indonesia, Kelenteng Kwan Tie Miaw, dan kedai mie Bangka serta otak-otak.' }
+      ],
+      itinerary: [
+        'Tiba di Pangkalpinang, Museum Timah, sore kuliner mie Bangka dan martabak.',
+        'Pantai-pantai Sungailiat: Parai Tenggiri, Pantai Tikus, dan Pagoda Puri Tri Agung saat senja.',
+        'Danau Kaolin pagi, belanja kemplang dan getas untuk oleh-oleh, lalu pulang.'
+      ],
+      tips: [
+        'Sebagian pantai seperti Parai berada di area resor dan memungut tiket masuk.',
+        'Danau kaolin adalah bekas tambang yang bisa dalam dan curam; nikmati dari tepi.',
+        'Bangka dan Belitung bisa digabung dalam satu perjalanan; kapal cepat dari Pelabuhan Pangkalbalam ke Tanjung Pandan berangkat hampir setiap hari, cek jadwalnya lebih dulu.'
+      ],
+      photo: { path: '8/8a/Pantai_Parai_Tenggiri_Bangka.jpg', w: 3264, by: '02Wahyudi', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/' },
+      scene: { type: 'granit', palette: ['#8fd0ea', '#e2f4f6', '#fff6da', '#c9c1b4', '#9b9286', '#6f675d', '#2fb0c4'], sun: [80, 60] }
+    },
+    {
+      id: 'bintan-batam',
+      name: 'Bintan & Batam',
+      place: 'Kepulauan Riau',
+      region: 'sumatra',
+      coords: [1.0650, 104.2200],
+      categories: ['pantai', 'laut', 'budaya'],
+      tagline: 'Jembatan Barelang, resor pantai Lagoi, dan gonggong di tepi laut.',
+      summary: 'Batam dan Bintan berhadapan dengan Singapura dan dihubungkan kapal feri sekitar satu jam. Batam terkenal dengan Jembatan Barelang dan restoran seafood di atas laut, sedangkan Bintan menawarkan pantai berbatu granit di Trikora, kawasan resor Lagoi, dan sejarah Melayu di Pulau Penyengat.',
+      bestTime: 'Maret–Oktober',
+      bestTimeNote: 'Laut lebih tenang. November–Februari angin utara membawa ombak besar ke pantai timur Bintan seperti Trikora.',
+      days: [3, 4],
+      gateway: 'Bandara Hang Nadim, Batam (BTH) atau Raja Haji Fisabilillah, Tanjung Pinang (TNJ)',
+      access: 'Penerbangan ke Batam sekitar 1,5 jam dari Jakarta. Dari Pelabuhan Telaga Punggur di Batam, feri ke Tanjung Pinang sekitar 1 jam atau ke Tanjung Uban sekitar 45 menit. Dari Tanjung Pinang ke Trikora sekitar 1 jam dan ke Lagoi sekitar 1–1,5 jam. Sewa mobil karena jarak antarobjek jauh.',
+      cost: { hemat: 400000, sedang: 850000, nyaman: 2000000 },
+      highlights: [
+        { title: 'Jembatan Barelang', text: 'Rangkaian enam jembatan yang menghubungkan Batam, Rempang, dan Galang, paling cantik saat senja.' },
+        { title: 'Pantai Trikora dan Lagoi', text: 'Pantai panjang dengan batu granit di timur Bintan, dan kawasan resor di utara dengan pantai berpasir putih.' },
+        { title: 'Pulau Penyengat', text: 'Pulau kecil di depan Tanjung Pinang dengan Masjid Raya Sultan Riau yang kuning dan makam raja-raja Riau-Lingga.' },
+        { title: 'Gurun Pasir Busung', text: 'Hamparan pasir putih bekas tambang dengan danau biru di tengahnya.' }
+      ],
+      itinerary: [
+        'Tiba di Batam, sore ke Jembatan Barelang, makan seafood di restoran atas laut.',
+        'Feri ke Tanjung Pinang, pompong ke Pulau Penyengat, malam kuliner gonggong dan otak-otak.',
+        'Pantai Trikora dan Gurun Pasir Busung, menginap di Trikora atau Lagoi.',
+        'Pagi di pantai Lagoi, lalu feri atau penerbangan pulang dari Tanjung Pinang atau Batam.'
+      ],
+      tips: [
+        'Cek jadwal feri terakhir antarpulau; umumnya tidak ada kapal setelah sore.',
+        'Lagoi adalah kawasan resor dengan harga lebih mahal; penginapan di Trikora atau Tanjung Pinang jauh lebih hemat.',
+        'Sisihkan waktu untuk Gurun Pasir Busung pagi atau sore; siang pasirnya sangat panas dan silau.'
+      ],
+      photo: { path: '8/89/Barelang_Bridge_in_Indonesia.jpg', w: 5184, by: 'Cabajar', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'granit', palette: ['#f2b48c', '#fbe0c8', '#fff3dc', '#c9b8a6', '#9a8676', '#6a5a4e', '#2f9fb8'], sun: [290, 60] }
+    },
+    {
+      id: 'banyuwangi-baluran',
+      name: 'Banyuwangi & Baluran',
+      place: 'Banyuwangi dan Situbondo, Jawa Timur',
+      region: 'jawa',
+      coords: [-8.2190, 114.3690],
+      categories: ['satwa', 'pantai'],
+      tagline: 'Savana dengan banteng dan rusa, hutan trembesi, dan pantai di selatan.',
+      summary: 'Di ujung timur Jawa, Taman Nasional Baluran punya savana Bekol yang dijuluki Africa van Java, tempat banteng, rusa, dan merak merumput dengan Gunung Baluran di latarnya. Ke selatan, Banyuwangi menyimpan hutan trembesi De Djawatan, pantai berombak Pulau Merah, dan Teluk Hijau di Taman Nasional Meru Betiri. Kawah Ijen bisa ditambahkan sebagai pendakian dini hari.',
+      bestTime: 'Juli–Oktober',
+      bestTimeNote: 'Puncak kemarau, savana menguning dan satwa berkumpul di sekitar kubangan sehingga lebih mudah terlihat. Desember–Maret savana menghijau tetapi jalan ke pantai selatan bisa licin.',
+      days: [3, 4],
+      gateway: 'Bandara Banyuwangi (BWX)',
+      access: 'Bandara di Blimbingsari sekitar 30–40 menit dari kota Banyuwangi. Kota ini juga dilalui kereta dari Surabaya dan Malang. Gerbang Baluran di Batangan sekitar 1–1,5 jam ke utara, lalu 12 km jalan di dalam taman ke Bekol. Pulau Merah dan Teluk Hijau sekitar 2–3 jam ke selatan. Sewa mobil dengan sopir paling praktis.',
+      cost: { hemat: 280000, sedang: 600000, nyaman: 1300000 },
+      highlights: [
+        { title: 'Savana Bekol', text: 'Padang rumput luas di Baluran dengan banteng, rusa, kerbau liar, dan merak, terbaik pagi atau sore.' },
+        { title: 'De Djawatan', text: 'Hutan pohon trembesi tua dengan cabang lebar berselimut tanaman paku di Cluring.' },
+        { title: 'Pantai Pulau Merah', text: 'Pantai pasir putih dengan bukit kecil berbatu di depannya, populer untuk selancar dan senja.' },
+        { title: 'Teluk Hijau', text: 'Teluk berair hijau di Meru Betiri, dicapai lewat jalan setapak di hutan atau perahu dari Rajegwesi.' }
+      ],
+      itinerary: [
+        'Tiba di Banyuwangi, sore ke Desa Kemiren untuk mengenal budaya Osing dan kopi lokal.',
+        'Berangkat subuh ke Baluran: savana Bekol dan Pantai Bama, kembali ke kota sore hari.',
+        'Ke selatan: De Djawatan, Teluk Hijau, lalu senja di Pantai Pulau Merah.',
+        'Opsional mendaki Kawah Ijen dini hari, atau pagi santai di kota lalu pulang.'
+      ],
+      tips: [
+        'Masuk Baluran sepagi mungkin; satwa paling aktif sebelum pukul 09.00 dan siang savana sangat panas.',
+        'Kera di Pantai Bama suka mengambil makanan dan tas; jangan tinggalkan barang tanpa penjagaan.',
+        'Jalan ke Teluk Hijau dan Pulau Merah panjang; berangkat pagi dan bawa air serta uang tunai.'
+      ],
+      photo: { path: '5/5c/Africa_Van_Java_di_Savana_Baluran%2C_Situbondo%2C_Jawa_Timur.jpg', w: 4000, by: 'EkoKintokoKusumo', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'sabana', palette: ['#f5c38a', '#fbe8c8', '#fff0cc', '#8f9a7a', '#c9a560', '#6f5a32', '#5f7a3a'], sun: [80, 70], horse: true }
+    },
+    {
+      id: 'medan-berastagi',
+      name: 'Medan & Berastagi',
+      place: 'Sumatera Utara',
+      region: 'sumatra',
+      coords: [3.5952, 98.6722],
+      categories: ['kota', 'budaya', 'gunung'],
+      tagline: 'Istana Melayu, kuliner kota, lalu udara sejuk di kaki Sibayak.',
+      summary: 'Medan adalah kota terbesar di Sumatera, dengan Istana Maimun dan Masjid Raya Al-Mashun peninggalan Kesultanan Deli serta deretan rumah makan dari banyak suku. Sekitar 2–3 jam ke selatan, Berastagi di dataran tinggi Karo menawarkan pasar buah, pendakian subuh ke kawah Gunung Sibayak, dan Air Terjun Sipiso-piso di tepi utara Danau Toba.',
+      bestTime: 'Mei–Agustus',
+      bestTimeNote: 'Relatif lebih kering. September–Desember curah hujan paling tinggi dan jalur Sibayak licin.',
+      days: [3, 4],
+      gateway: 'Bandara Kualanamu, Medan (KNO)',
+      access: 'Kereta bandara dari Kualanamu ke Stasiun Medan sekitar 30–45 menit. Dari Medan ke Berastagi sekitar 2–3 jam lewat jalan berkelok, dengan travel, bus, atau mobil sewaan.',
+      cost: { hemat: 250000, sedang: 550000, nyaman: 1300000 },
+      highlights: [
+        { title: 'Istana Maimun dan Masjid Raya', text: 'Istana Kesultanan Deli dari 1888 dan masjid berkubah hitam di dekatnya, keduanya di pusat kota.' },
+        { title: 'Kuliner Medan', text: 'Soto Medan, mi Aceh, bika ambon, dan durian, ditambah jajanan malam di sekitar Kesawan.' },
+        { title: 'Gunung Sibayak', text: 'Pendakian sekitar 2–3 jam dari Berastagi ke kawah berasap, biasanya dimulai sebelum subuh.' },
+        { title: 'Air Terjun Sipiso-piso', text: 'Air terjun setinggi sekitar 120 meter yang jatuh ke ngarai di ujung utara Danau Toba.' }
+      ],
+      itinerary: [
+        'Tiba di Medan: Istana Maimun, Masjid Raya, dan Rumah Tjong A Fie, malam berburu kuliner.',
+        'Perjalanan ke Berastagi, sore di Pasar Buah dan Bukit Gundaling.',
+        'Mendaki Gunung Sibayak saat subuh, siang berendam air panas di kaki gunung.',
+        'Air Terjun Sipiso-piso dan Desa Dokan, lalu kembali ke Medan atau lanjut ke Danau Toba.'
+      ],
+      tips: [
+        'Pendakian Sibayak sebaiknya bersama pemandu lokal; jalur bercabang dan kabut sering turun.',
+        'Gunung Sinabung di dekat Berastagi masih aktif; patuhi radius aman yang diumumkan.',
+        'Medan–Berastagi–Sipiso-piso bisa disambung ke Danau Toba lewat Tongging atau Kabanjahe.'
+      ],
+      photo: { path: 'e/e8/Sipiso-piso_Waterfalls.jpg', w: 4208, by: 'Hendypernando', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'gunung', palette: ['#a9cbe0', '#e6f0ee', '#fff4da', '#7f8f6a', '#56704a', '#34502e', '#8fae7a'], sun: [80, 62] }
+    },
+    {
+      id: 'padang-mentawai',
+      name: 'Padang & Mentawai',
+      place: 'Sumatera Barat',
+      region: 'sumatra',
+      coords: [-0.9471, 100.4172],
+      categories: ['pantai', 'laut', 'budaya'],
+      tagline: 'Kota rendang di pesisir barat dan ombak panjang di Kepulauan Mentawai.',
+      summary: 'Padang adalah pintu masuk Sumatera Barat dan tempat terbaik untuk makan masakan Minang langsung di asalnya. Di sekitarnya ada Pantai Air Manis dengan legenda Malin Kundang dan pulau-pulau kecil seperti Pasumpahan. Sekitar 3–4 jam naik kapal cepat ke barat, Kepulauan Mentawai dikenal di kalangan peselancar, dan di Siberut masyarakat adat masih tinggal di rumah panjang uma.',
+      bestTime: 'Mei–September',
+      bestTimeNote: 'Ombak selancar paling konsisten April–Oktober. Oktober–Desember hujan lebat dan laut bisa berbahaya untuk kapal kecil.',
+      days: [3, 5],
+      gateway: 'Bandara Internasional Minangkabau, Padang (PDG)',
+      access: 'Dari bandara ke pusat Padang sekitar 45 menit. Kapal cepat dari Pelabuhan Muaro Padang ke Tuapejat (Sipora) atau Siberut sekitar 3–4 jam, beberapa kali seminggu. Ke Pasumpahan, perahu dari Sungai Pisang atau Bungus sekitar 30 menit.',
+      cost: { hemat: 300000, sedang: 700000, nyaman: 2500000 },
+      highlights: [
+        { title: 'Pantai Air Manis', text: 'Pantai landai di selatan kota dengan batu yang dikisahkan sebagai Malin Kundang dan Pulau Pisang Kecil di depannya.' },
+        { title: 'Jembatan Siti Nurbaya', text: 'Jembatan di atas muara Batang Arau, ramai saat senja dengan pemandangan kota tua dan perahu nelayan.' },
+        { title: 'Pulau Pasumpahan', text: 'Pulau kecil berpasir putih dengan snorkeling di karang dangkal, sekitar setengah jam dari pesisir selatan Padang.' },
+        { title: 'Mentawai', text: 'Selancar di titik-titik ombak kelas dunia, atau tinggal beberapa hari bersama keluarga adat di pedalaman Siberut.' }
+      ],
+      itinerary: [
+        'Tiba di Padang, Jembatan Siti Nurbaya dan kota tua, malam makan rendang dan sate Padang.',
+        'Pantai Air Manis dan Bukit Gado-Gado, sore di Pantai Padang.',
+        'Perahu ke Pulau Pasumpahan dan Sirandah untuk snorkeling.',
+        'Kapal cepat ke Mentawai, sore di pantai Tuapejat atau Siberut.',
+        'Selancar, atau kunjungan ke kampung adat Siberut bersama pemandu.'
+      ],
+      tips: [
+        'Mentawai butuh waktu lebih panjang dari jadwal; kapal bisa batal karena cuaca, jadi sisakan hari cadangan di Padang.',
+        'Kunjungan ke uma di Siberut sebaiknya lewat pemandu lokal yang mengatur izin dan buah tangan.',
+        'Di rumah makan Padang, kamu hanya membayar lauk yang disentuh atau dimakan.'
+      ],
+      photo: { path: 'e/e4/View_of_the_Batang_Arau_River_and_the_Siti_Nurbaya_Bridge.jpg', w: 8064, by: 'Afdhal Sy', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'pantai', palette: ['#8fd3ea', '#e4f5f6', '#fff6dc', '#7fae7a', '#4f8a5a', '#2f6040', '#1fa3be'], sun: [300, 56] }
+    },
+    {
+      id: 'makassar-bira',
+      name: 'Makassar & Tanjung Bira',
+      place: 'Sulawesi Selatan',
+      region: 'sulawesi',
+      coords: [-5.1477, 119.4327],
+      categories: ['kota', 'pantai', 'budaya'],
+      tagline: 'Benteng tua, karst Maros, dan pantai tempat kapal pinisi dibuat.',
+      summary: 'Makassar adalah kota pelabuhan terbesar di Indonesia timur, dengan Fort Rotterdam di tepi laut dan Pantai Losari yang ramai saat senja. Di Maros, perahu menyusuri sungai di antara menara karst Rammang-Rammang. Sekitar 5 jam ke selatan, Tanjung Bira punya pantai pasir putih, dan di Tana Beru di dekatnya perajin masih membangun kapal pinisi dari kayu.',
+      bestTime: 'Juni–Oktober',
+      bestTimeNote: 'Musim kemarau, laut tenang untuk ke pulau. Desember–Februari hujan deras dan ombak di Bira lebih besar.',
+      days: [3, 5],
+      gateway: 'Bandara Sultan Hasanuddin, Makassar (UPG)',
+      access: 'Dari bandara ke pusat kota sekitar 30–45 menit lewat tol. Rammang-Rammang sekitar 30 menit dari bandara. Ke Tanjung Bira sekitar 5 jam lewat darat dengan mobil sewaan atau travel.',
+      cost: { hemat: 300000, sedang: 650000, nyaman: 1500000 },
+      highlights: [
+        { title: 'Fort Rotterdam', text: 'Benteng Kerajaan Gowa yang dibangun ulang Belanda pada abad ke-17, kini berisi museum.' },
+        { title: 'Rammang-Rammang', text: 'Naik perahu di Sungai Pute di antara tebing karst menuju Kampung Berua yang dikelilingi sawah.' },
+        { title: 'Pantai Losari', text: 'Tepi laut tempat warga menunggu matahari terbenam sambil makan pisang epe.' },
+        { title: 'Tanjung Bira dan Tana Beru', text: 'Pantai pasir putih, snorkeling di Pulau Liukang Loe, dan galangan pinisi di tepi pantai.' }
+      ],
+      itinerary: [
+        'Tiba di Makassar, Fort Rotterdam, sore di Pantai Losari, malam coto Makassar atau konro.',
+        'Rammang-Rammang pagi, lalu gua prasejarah Leang-Leang di Maros.',
+        'Perjalanan ke Bira, mampir galangan pinisi Tana Beru.',
+        'Perahu ke Pulau Liukang Loe untuk snorkeling, sore di Pantai Bira.',
+        'Kembali ke Makassar, belanja oleh-oleh di Jalan Somba Opu.'
+      ],
+      tips: [
+        'Datang ke Rammang-Rammang pagi hari, sebelum panas dan saat air sungai tenang.',
+        'Tana Toraja bisa disambung dari Makassar dengan bus malam sekitar 8–9 jam.',
+        'Galangan pinisi adalah tempat kerja; minta izin sebelum masuk dan memotret.'
+      ],
+      photo: { path: 'c/cc/Tanjung_Bira_Beach.jpg', w: 4608, by: 'Superhickish', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'karst', palette: ['#9fcbe4', '#e4f2f2', '#fff4da', '#6f8f6a', '#4a6a4a', '#2f4a32', '#8fb46a'], sun: [80, 60] }
+    },
+    {
+      id: 'ambon-lease',
+      name: 'Ambon & Kepulauan Lease',
+      place: 'Maluku',
+      region: 'papua',
+      coords: [-3.6954, 128.1814],
+      categories: ['laut', 'pantai', 'budaya'],
+      tagline: 'Kota musik di teluk dalam, benteng rempah, dan pulau-pulau Lease.',
+      summary: 'Ambon adalah ibu kota Maluku, kota di tepi teluk yang dikenal dengan tradisi musiknya. Pulau Ambon menyimpan pantai berpasir putih, benteng dari masa perdagangan cengkih, dan Teluk Ambon yang terkenal di kalangan penyelam makro. Satu jam naik kapal cepat, Saparua dan pulau-pulau Lease lain menyimpan kisah perlawanan Pattimura.',
+      bestTime: 'Oktober–Maret',
+      bestTimeNote: 'Pola musim Ambon terbalik dari Jawa: Mei–Agustus justru puncak hujan dan laut berombak, sedangkan akhir tahun lebih kering.',
+      days: [3, 5],
+      gateway: 'Bandara Pattimura, Ambon (AMQ)',
+      access: 'Bandara berada di seberang teluk; ke pusat kota sekitar 30–45 menit lewat Jembatan Merah Putih. Kapal cepat dari Pelabuhan Tulehu ke Saparua sekitar 1 jam. Di pulau, sewa mobil atau motor.',
+      cost: { hemat: 350000, sedang: 750000, nyaman: 1600000 },
+      highlights: [
+        { title: 'Pantai Liang', text: 'Pantai pasir putih berair dangkal dan jernih di pesisir timur laut Pulau Ambon.' },
+        { title: 'Pintu Kota', text: 'Lengkungan batu karang besar yang menjorok ke laut di selatan pulau.' },
+        { title: 'Benteng Amsterdam', text: 'Benteng di Hila dari abad ke-17, dekat Gereja Tua Immanuel dan Masjid Wapauwe.' },
+        { title: 'Saparua', text: 'Benteng Duurstede yang direbut Pattimura pada 1817, kampung tua, dan pantai yang sepi.' }
+      ],
+      itinerary: [
+        'Tiba di Ambon, Gong Perdamaian Dunia, sore rujak di Pantai Natsepa.',
+        'Pintu Kota dan Pantai Santai, sore menyusuri pesisir selatan.',
+        'Benteng Amsterdam, Masjid Wapauwe, lalu berenang di Pantai Liang.',
+        'Kapal cepat ke Saparua: Benteng Duurstede dan kampung sekitar.',
+        'Menyelam atau snorkeling di Teluk Ambon, lalu pulang.'
+      ],
+      tips: [
+        'Coba papeda dengan ikan kuah kuning, makanan sehari-hari orang Maluku.',
+        'Teluk Ambon dikenal untuk selam makro; pilih operator yang punya pemandu lokal berpengalaman.',
+        'Kapal ke Banda Neira berangkat dari Ambon, jadi kedua tempat ini mudah disambung.'
+      ],
+      photo: { path: 'd/d0/Dermaga_Desa_Liang.jpg', w: 4272, by: 'Sitanalarenny', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'pantai', palette: ['#8fd0ea', '#e2f4f6', '#fff6dc', '#5f9a6a', '#3f7a4f', '#2a5a3a', '#1aa3be'], sun: [80, 56] }
+    },
+    {
+      id: 'ternate-tidore',
+      name: 'Ternate & Tidore',
+      place: 'Maluku Utara',
+      region: 'papua',
+      coords: [0.7893, 127.3770],
+      categories: ['gunung', 'budaya', 'danau'],
+      tagline: 'Dua pulau gunung api, dua kesultanan, dan pemandangan uang seribu.',
+      summary: 'Ternate dan Tidore adalah pulau kerucut yang dulu menjadi pusat perdagangan cengkih dan diperebutkan Portugis, Spanyol, dan Belanda. Ternate dikelilingi jalan lingkar sekitar 45 km, sehingga Gunung Gamalama, Danau Tolire, benteng tua, dan bekas aliran lava bisa dijelajahi dalam sehari. Tidore hanya sekitar 10 menit naik speedboat, lebih tenang, dengan kedaton kesultanannya sendiri.',
+      bestTime: 'September–November',
+      bestTimeNote: 'Umumnya lebih kering dan laut tenang. Hujan bisa turun sepanjang tahun, dan Desember–Februari angin utara membuat penyeberangan lebih berombak.',
+      days: [3, 4],
+      gateway: 'Bandara Sultan Babullah, Ternate (TTE)',
+      access: 'Bandara berada di pinggir kota; ke pusat Ternate sekitar 15 menit. Speedboat dari Pelabuhan Bastiong ke Rum di Tidore sekitar 10 menit. Di kedua pulau, sewa mobil atau motor untuk keliling.',
+      cost: { hemat: 300000, sedang: 650000, nyaman: 1400000 },
+      highlights: [
+        { title: 'Gunung Gamalama', text: 'Gunung api aktif setinggi sekitar 1.715 meter yang mendominasi Ternate; kebun cengkih tua di lerengnya.' },
+        { title: 'Danau Tolire', text: 'Danau kawah hijau di kaki Gamalama dengan dinding curam dan legenda kampung yang tenggelam.' },
+        { title: 'Benteng Tolukko dan Kedaton', text: 'Benteng Portugis kecil di atas tebing dan istana Kesultanan Ternate yang kini jadi museum.' },
+        { title: 'Panorama Maitara', text: 'Pemandangan Pulau Maitara dengan Tidore di belakangnya, gambar yang dipakai di uang seribu rupiah lama.' }
+      ],
+      itinerary: [
+        'Tiba di Ternate, Kedaton Kesultanan dan Benteng Oranje, sore di tepi laut kota.',
+        'Keliling pulau: Benteng Tolukko, Batu Angus, Danau Tolire, dan Pantai Sulamadaha.',
+        'Speedboat ke Tidore: Kedaton Kesultanan Tidore, Benteng Tahula, dan pantai sekitarnya.',
+        'Panorama Maitara dari Pantai Fitu, lalu pulang.'
+      ],
+      tips: [
+        'Pendakian Gamalama hanya dibuka bila status gunung aman; cek informasi terbaru dan naik bersama pemandu.',
+        'Coba gohu ikan, ikan mentah berbumbu jeruk dan kenari khas Maluku Utara.',
+        'Jaga kesopanan di kedaton; tanyakan jam buka dan aturan berpakaian sebelum datang.'
+      ],
+      photo: { path: '3/39/Ternate%2C_Maluku_Islands%2C_Indonesia_2.jpg', w: 2042, by: 'Eustaquio Santimano', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/' },
+      scene: { type: 'gunung', palette: ['#9fcbe4', '#e4f0f2', '#fff4dc', '#6f7f6a', '#4a5a46', '#2f3a2c', '#2f9fb6'], sun: [300, 60] }
+    },
+    {
+      id: 'kepulauan-kei',
+      name: 'Kepulauan Kei',
+      place: 'Maluku Tenggara, Maluku',
+      region: 'papua',
+      coords: [-5.6540, 132.7340],
+      categories: ['pantai', 'laut', 'budaya'],
+      tagline: 'Pasir putih yang sangat halus dan laguna biru di tenggara Maluku.',
+      summary: 'Kepulauan Kei terletak di Laut Banda bagian tenggara, jauh dari jalur wisata utama. Pantai Ngurbloat di Kei Kecil membentang beberapa kilometer dengan pasir putih yang terasa seperti tepung, dan di utara, Pulau Bair menyimpan laguna berair hijau toska di antara tebing karang. Kehidupan desa masih diatur hukum adat Larvul Ngabal.',
+      bestTime: 'Oktober–Desember dan Maret–April',
+      bestTimeNote: 'Masa peralihan; laut paling tenang. Juni–Agustus angin timur membuat laut berombak tinggi dan banyak perahu tidak berangkat.',
+      days: [4, 5],
+      gateway: 'Bandara Karel Sadsuitubun, Langgur (LUV)',
+      access: 'Terbang lewat Ambon, sekitar 1,5 jam. Dari bandara ke Langgur atau Tual sekitar 20–30 menit. Di Kei Kecil, sewa mobil dengan sopir; ke Pulau Bair dan Ngurtafur dengan perahu sewaan.',
+      cost: { hemat: 450000, sedang: 900000, nyaman: 1800000 },
+      highlights: [
+        { title: 'Pantai Ngurbloat', text: 'Pantai panjang berpasir putih sangat halus dengan air jernih yang landai.' },
+        { title: 'Pulau Bair', text: 'Laguna sempit berair tenang di antara tebing karang berhutan, bagus untuk berenang dan snorkeling.' },
+        { title: 'Ohoidertawun', text: 'Desa dengan hamparan pasir luas saat surut dan lukisan cadas kuno di tebing di dekatnya.' },
+        { title: 'Goa Hawang', text: 'Gua kapur dengan kolam air tawar biru jernih di dalamnya.' }
+      ],
+      itinerary: [
+        'Tiba di Langgur, sore di Pantai Ngurbloat.',
+        'Perahu ke Pulau Bair dan gosong pasir Ngurtafur.',
+        'Goa Hawang, lalu Ohoidertawun saat air surut dan lukisan cadasnya.',
+        'Pantai Ngursarnadan atau menyeberang ke Kei Besar untuk melihat desa dan tebingnya.',
+        'Terbang kembali lewat Ambon.'
+      ],
+      tips: [
+        'Jadwal penerbangan ke Langgur terbatas; pesan pesawat lebih dulu, baru penginapan.',
+        'Tanyakan jadwal pasang surut ke penginapan; Ohoidertawun dan Ngurtafur bergantung pada air surut.',
+        'Bawa uang tunai yang cukup; ATM hanya ada di Langgur dan Tual.'
+      ],
+      photo: { path: 'd/d4/Clouds_At_Ngurbloat.jpg', w: 4928, by: 'Miranda Rachellina', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'lagun', palette: ['#8fd3ea', '#e4f5f6', '#fff6dc', '#4f8a5a', '#3fb7c4', '#f4ead2', '#1aa3c4'], sun: [80, 52] }
+    },
+    {
+      id: 'alor',
+      name: 'Alor',
+      place: 'Alor, Nusa Tenggara Timur',
+      region: 'bali-nusa',
+      coords: [-8.2186, 124.5181],
+      categories: ['laut', 'budaya'],
+      tagline: 'Arus deras dan karang sehat di Selat Pantar, kampung adat di perbukitan.',
+      summary: 'Alor adalah gugusan pulau di ujung timur Nusa Tenggara Timur, berhadapan dengan Timor Leste. Arus di Selat Pantar membawa air dingin yang kaya nutrien, sehingga karangnya rapat dan ikannya melimpah. Di darat, Desa Takpala menjaga rumah adat suku Abui, dan moko, nekara perunggu kecil, masih dipakai sebagai mas kawin.',
+      bestTime: 'April–November',
+      bestTimeNote: 'Musim kemarau dan musim selam utama. Desember–Maret hujan, angin kencang, dan penerbangan lebih sering terganggu.',
+      days: [4, 5],
+      gateway: 'Bandara Mali, Kalabahi (ARD)',
+      access: 'Terbang lewat Kupang, sekitar 1 jam. Dari bandara ke Kalabahi sekitar 20 menit. Feri dari Kupang juga ada, sekitar 15–18 jam. Operator selam biasanya menjemput di bandara.',
+      cost: { hemat: 400000, sedang: 900000, nyaman: 2500000 },
+      highlights: [
+        { title: 'Menyelam di Selat Pantar', text: 'Dinding karang dan arus kuat di titik seperti Kal’s Dream dan The Boardroom, cocok untuk penyelam berpengalaman.' },
+        { title: 'Desa Takpala', text: 'Kampung adat Abui di bukit dengan rumah beratap ilalang dan tarian lego-lego.' },
+        { title: 'Museum Seribu Moko', text: 'Museum di Kalabahi tentang moko, kain tenun ikat, dan budaya Alor.' },
+        { title: 'Pulau Kepa', text: 'Pulau kecil di depan Alor Kecil dengan pantai putih dan snorkeling.' }
+      ],
+      itinerary: [
+        'Tiba di Kalabahi, Museum Seribu Moko, sore di tepi teluk.',
+        'Desa Takpala, lalu pantai di sekitar Alor Kecil.',
+        'Hari selam atau snorkeling di Selat Pantar.',
+        'Hari selam kedua, atau Pulau Kepa dan desa penenun ikat.',
+        'Kembali ke Kalabahi dan terbang pulang lewat Kupang.'
+      ],
+      tips: [
+        'Air di Selat Pantar bisa sangat dingin dan arusnya kuat; pakai wetsuit tebal dan selam bersama operator setempat.',
+        'Di Takpala, beri sumbangan dan minta izin sebelum memotret; tarian biasanya perlu diatur lebih dulu.',
+        'Penerbangan Kupang–Alor kecil dan sedikit; sisakan hari cadangan sebelum penerbangan pulang.'
+      ],
+      photo: { path: '2/23/Wonderful_Indonesia_-_Alor.jpg', w: 4032, by: 'Sims8899', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'laut', palette: ['#8fd3ea', '#e2f4f6', '#fff6dc', '#3fa58a', '#1f9fb6', '#f28c6a', '#0f7f9a'], sun: [300, 50] }
+    },
+    {
+      id: 'lampung-way-kambas',
+      name: 'Lampung & Way Kambas',
+      place: 'Lampung',
+      region: 'sumatra',
+      coords: [-5.4292, 105.2610],
+      categories: ['satwa', 'pantai', 'laut'],
+      tagline: 'Gajah sumatra, snorkeling di Pahawang, dan lumba-lumba di Teluk Kiluan.',
+      summary: 'Lampung adalah ujung selatan Sumatera, dekat dari Jakarta lewat udara atau jalan darat dan feri. Taman Nasional Way Kambas melindungi gajah dan badak sumatra, dan pusat latihan gajahnya bisa dikunjungi. Di pesisir, pulau-pulau kecil di Teluk Lampung seperti Pahawang punya karang dangkal, sementara di Teluk Kiluan kawanan lumba-lumba muncul di pagi hari.',
+      bestTime: 'Mei–September',
+      bestTimeNote: 'Musim kemarau, laut tenang untuk snorkeling dan mencari lumba-lumba. Desember–Februari hujan deras dan ombak tinggi.',
+      days: [3, 4],
+      gateway: 'Bandara Radin Inten II, Bandar Lampung (TKG)',
+      access: 'Dari bandara ke Bandar Lampung sekitar 45 menit. Way Kambas sekitar 2,5–3 jam ke arah timur. Ke Pahawang, sekitar 1 jam ke Dermaga Ketapang lalu perahu 20–30 menit. Teluk Kiluan sekitar 3 jam lewat jalan pesisir. Dari Jakarta juga bisa lewat tol dan feri Merak–Bakauheni.',
+      cost: { hemat: 300000, sedang: 650000, nyaman: 1400000 },
+      highlights: [
+        { title: 'Way Kambas', text: 'Pusat Latihan Gajah di taman nasional dataran rendah, tempat melihat gajah sumatra dan pawangnya.' },
+        { title: 'Pulau Pahawang', text: 'Snorkeling di karang dangkal Pahawang Kecil dan Pahawang Besar dengan perahu sewaan.' },
+        { title: 'Teluk Kiluan', text: 'Perahu jukung keluar teluk saat pagi untuk melihat kawanan lumba-lumba.' },
+        { title: 'Bandar Lampung', text: 'Menara Siger, kopi robusta Lampung, dan keripik pisang untuk oleh-oleh.' }
+      ],
+      itinerary: [
+        'Tiba di Bandar Lampung, lanjut ke Way Kambas, menginap di dekat taman nasional.',
+        'Pusat Latihan Gajah pagi, lalu kembali ke Bandar Lampung.',
+        'Tur perahu ke Pulau Pahawang untuk snorkeling.',
+        'Teluk Kiluan: lumba-lumba saat fajar, lalu kembali ke kota dan pulang.'
+      ],
+      tips: [
+        'Untuk Teluk Kiluan, menginap semalam di sana; perahu berangkat sekitar pukul 06.00 dan lumba-lumba tidak muncul setiap hari.',
+        'Suaka Rhino Sumatera di Way Kambas tidak terbuka untuk pengunjung umum.',
+        'Hindari menunggang gajah; lihat gajah dari jarak aman dan ikuti arahan pawang.'
+      ],
+      photo: { path: '4/4c/Elephant_bath_time.jpg', w: 2937, by: 'Jinda Zain', license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/' },
+      scene: { type: 'pantai', palette: ['#8fd3ea', '#e4f5f6', '#fff6dc', '#7fae7a', '#4f8a5a', '#2f6040', '#1fa3be'], sun: [90, 60] }
+    },
+    {
+      id: 'gorontalo',
+      name: 'Gorontalo',
+      place: 'Gorontalo',
+      region: 'sulawesi',
+      coords: [0.5435, 123.0568],
+      categories: ['laut', 'pantai', 'satwa'],
+      tagline: 'Hiu paus dekat pantai, pulau pasir putih, dan benteng di atas danau.',
+      summary: 'Gorontalo adalah provinsi kecil di lengan utara Sulawesi, berhadapan dengan Teluk Tomini di selatan dan Laut Sulawesi di utara. Di Desa Botubarani, hiu paus sering datang dekat pantai, cukup dekat untuk dilihat dengan snorkel. Pantai utara punya Pulau Saronde berpasir putih, dan di atas bukit, Benteng Otanaha menghadap Danau Limboto.',
+      bestTime: 'Agustus–November',
+      bestTimeNote: 'Gorontalo termasuk kering dibanding wilayah Sulawesi lain, dan laut paling tenang di bulan-bulan ini. Kemunculan hiu paus tidak menentu, jadi tanyakan kabar terbaru ke warga.',
+      days: [3, 4],
+      gateway: 'Bandara Djalaluddin, Gorontalo (GTO)',
+      access: 'Dari bandara di Isimu ke kota sekitar 45–60 menit. Botubarani sekitar 20 menit dari kota. Ke Pulau Saronde, sekitar 2–3 jam ke Kwandang lalu perahu 30–45 menit. Sewa mobil dengan sopir paling praktis.',
+      cost: { hemat: 300000, sedang: 650000, nyaman: 1400000 },
+      highlights: [
+        { title: 'Hiu paus Botubarani', text: 'Snorkeling atau naik perahu kecil untuk melihat hiu paus yang mendekat ke pantai desa.' },
+        { title: 'Pulau Saronde', text: 'Pulau kecil berpasir putih di pantai utara dengan air jernih untuk berenang.' },
+        { title: 'Benteng Otanaha', text: 'Benteng batu di puncak bukit dengan pemandangan Danau Limboto dan kota.' },
+        { title: 'Taman Laut Olele', text: 'Karang dan spons di perairan Teluk Tomini, untuk snorkeling atau menyelam.' }
+      ],
+      itinerary: [
+        'Tiba, Benteng Otanaha dan Danau Limboto, malam binte biluhuta.',
+        'Pagi ke Botubarani melihat hiu paus, siang snorkeling di Olele.',
+        'Perjalanan ke Kwandang dan perahu ke Pulau Saronde, menginap atau kembali sore.',
+        'Kembali ke kota, belanja kain karawo, lalu pulang.'
+      ],
+      tips: [
+        'Hiu paus paling sering terlihat pagi hari; jangan menyentuh, mengejar, atau memakai lampu kilat.',
+        'Kepulauan Togean bisa disambung dengan feri malam dari Gorontalo ke Wakai.',
+        'Bawa uang tunai untuk retribusi desa dan sewa perahu di pantai.'
+      ],
+      photo: { path: 'e/e6/Pantai_Pulau_Saronde.jpg', w: 3264, by: 'Ridwan Djafar', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'laut', palette: ['#6cbde0', '#d6eef6', '#fff6dc', '#3f6f63', '#1d4f63', '#0b3350', '#1a8fb5'], sun: [80, 46] }
     }
   ]);
 })(typeof module !== 'undefined' && module.exports ? require('../data.js') : this.TRAVEL);
