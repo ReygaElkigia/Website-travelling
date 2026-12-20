@@ -124,6 +124,7 @@
         'Pub desa adalah tempat makan utama; menu ikan dan sayur selalu ada.',
         'Pesan penginapan di desa jauh hari untuk akhir pekan musim panas.'
       ],
+      photo: { path: '6/6f/Arlington_Row_Bibury.jpg', w: 4113, by: 'Saffron Blaze', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/' },
       scene: { type: 'toskana', palette: ['#b9cfe4', '#e8eef4', '#fff6e4', '#e0c08a', '#7f9a5a', '#4f6a42', '#c8a86a'], sun: [300, 60], village: false }
     },
     {
@@ -314,6 +315,7 @@
         'Jalan pesisir sangat sempit; parkir di pinggir desa.',
         'Pasty tersedia dengan isian sayur dan keju.'
       ],
+      photo: { path: '5/5f/St_Michael%27s_Mount_July_2026_11.jpg', w: 8111, by: 'ArildV', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
       scene: { type: 'pantai', palette: ['#a9c4e2', '#e9eef4', '#fff2dc', '#e8d8b0', '#7f8f7a', '#55684f', '#2f8fb0'], sun: [300, 60], palms: false }
     },
     {
@@ -350,6 +352,7 @@
         'York adalah persinggahan bagus antara London dan Edinburgh.',
         'Teh sore di Bettys adalah tradisi lokal; antre panjang di akhir pekan.'
       ],
+      photo: { path: '6/6f/York_Minster_from_M%26S.JPG', w: 2048, by: 'MatzeTrier', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/' },
       scene: { type: 'lisbon', palette: ['#b9c6d2', '#e6ecf0', '#fff4e2', '#9aa59a', '#6f7a6a', '#5a4a40', '#a8b4b8'], sun: [300, 60], bridge: false, tram: false, houses: ['#cbbfa8', '#b9ad96', '#d6cbb6', '#c2b49a', '#ad9f88', '#d1c4ac', '#bfb29c'] }
     },
     {
@@ -463,6 +466,7 @@
         'Brighton bisa dikunjungi sehari dari London.',
         'Fish and chips menggunakan ikan, cocok bagi yang menghindari babi.'
       ],
+      photo: { path: '0/0e/Seven_Sisters_March_2017_01.jpg', w: 6016, by: 'Arild Vågen', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
       scene: { type: 'santorini', palette: ['#a9c4e2', '#e9eef4', '#fff2dc', '#f6f2ea', '#c8c0b0', '#7f9a6a', '#4f8fb0'], sun: [300, 64] }
     }
   ]);

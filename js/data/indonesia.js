@@ -347,6 +347,7 @@
         'Pengunjung membayar tiket masuk taman nasional; simpan bukti bayar.',
         'Hindari musim angin barat (sekitar Desember–Februari) jika ingin laut tenang.'
       ],
+      photo: { path: '5/5a/Sunset_at_Bunaken_Island%2C_Sulawesi%2C_2016.jpg', w: 5456, by: 'Niek van Son', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/' },
       scene: { type: 'laut', palette: ['#6cbde0', '#d6eef6', '#fff6dc', '#3f6f63', '#1d4f63', '#0b3350', '#1a8fb5'], sun: [330, 40], turtle: true }
     },
     {
@@ -414,6 +415,7 @@
         'Coba mie Belitung dan kopi di kedai-kedai tua Tanjung Pandan.',
         'Danau Kaolin adalah bekas tambang: nikmati dari tepi, jangan berenang.'
       ],
+      photo: { path: '4/40/Rocks%2C_Aerial_View_Lengkuas.jpg', w: 4912, by: 'Ayufib', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
       scene: { type: 'granit', palette: ['#86cbe6', '#e0f3f6', '#fff7db', '#c9c1b4', '#9b9286', '#6f675d', '#3ab0c4'], sun: [90, 65] }
     },
     {
@@ -448,6 +450,7 @@
         'Biaya terbesar adalah sewa speedboat; berbagi dengan rombongan lain.',
         'Penerbangan ke Berau terbatas; pesan jauh hari.'
       ],
+      photo: { path: 'c/c5/Aerial_of_Derawan_2017-09-16.jpg', w: 4000, by: 'consigliere ivan from Bontang, Indonesia', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/' },
       scene: { type: 'laut', palette: ['#8fd3e6', '#e4f6f4', '#fff8dc', '#4f7f5c', '#2a6a5a', '#0f4744', '#2bb3a8'], sun: [70, 40], jelly: true }
     },
     {
@@ -583,6 +586,7 @@
         'Malam di Batu bisa dingin, bawa jaket.',
         'Bila ingin ke Bromo, pesan tur jip dengan jemputan dari Malang.'
       ],
+      photo: { path: 'b/bd/Malang_-_Kampung_Warna-Warni_Jodipan_-_Dec_2024.jpg', w: 4451, by: 'Dominic Nelson', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
       scene: { type: 'airterjun', palette: ['#b4cfe0', '#eaf2ee', '#fff4da', '#8f9c7a', '#5e7048', '#3c4c30', '#6f9c94'], sun: [80, 56], kota: false }
     },
     {
@@ -652,6 +656,7 @@
         'Di pantai, pakaian renang terbuka sebaiknya hanya di area penginapan; di tempat umum gunakan pakaian renang yang tertutup.',
         'Beli tiket kapal lebih awal saat libur panjang; antrean di Ulee Lheue bisa panjang.'
       ],
+      photo: { path: 'b/b9/Pulau_rubiah%2C_sabang%2C_Aceh%2C_Sumatra_Utara.jpg', w: 3456, by: 'Dewicilay', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
       scene: { type: 'laut', palette: ['#8fd0ea', '#e2f4f6', '#fff6dc', '#3f8f6f', '#1f9fb6', '#f2c14e', '#0f7f9a'], sun: [320, 50], turtle: true }
     },
     {
@@ -719,6 +724,7 @@
         'Listrik dan sinyal di pulau-pulau kecil terbatas; bawa uang tunai.',
         'Jangan menginjak atau memegang karang saat snorkeling.'
       ],
+      photo: { path: '1/18/Paradise_island_of_Karimunjawa%2C_Indonesia.jpg', w: 2134, by: 'Tiket2.com', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/' },
       scene: { type: 'pantai', palette: ['#8fd3ea', '#e4f5f6', '#fff6dc', '#7fae7a', '#4f8a5a', '#2f6040', '#1fa3be'], sun: [90, 60] }
     },
     {
@@ -788,6 +794,7 @@
         'Jarak antarobjek jauh dan jalan sepi; isi bensin dan bawa makanan.',
         'Kartu ATM dan sinyal terbatas di luar kota; siapkan uang tunai.'
       ],
+      photo: { path: '9/97/Rumah_Kampung_Adat_Ratenggaro_-_Sumba_Barat_Daya.jpg', w: 5184, by: 'Allwyn Wawyn', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
       scene: { type: 'sabana', palette: ['#f5c38a', '#fbe8c8', '#fff0cc', '#b9a36e', '#d2b06a', '#7f6a3a', '#5f7a3a'], sun: [300, 76], horse: true }
     },
     {
@@ -821,6 +828,7 @@
         'Jangan melewati pagar pembatas danau; tebingnya curam dan gembur.',
         'Kelimutu bisa disambung jalan darat lintas Flores sampai Labuan Bajo dalam 4–5 hari.'
       ],
+      photo: { path: '8/83/Kelimutu_sunrise.jpg', w: 3648, by: 'Spencer Weart', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/' },
       scene: { type: 'danau', palette: ['#f0b08a', '#fbdcc4', '#fff2dc', '#8a8f7a', '#5c6a50', '#3a4636', '#4fbfb0'], sun: [80, 70] }
     },
     {
@@ -892,6 +900,7 @@
         'Pakai pemandu lokal; ia membantu soal izin, bahasa, dan tata krama di kampung.',
         'Harga barang tinggi karena semua dikirim lewat udara; minta izin dan sepakati tarif sebelum memotret warga.'
       ],
+      photo: { path: 'e/ed/Vall%C3%A9e_de_Baliem_en_Papouasie_%28Indon%C3%A9sie%29_Village_le_matin.JPG', w: 4224, by: 'Philomène Martinelli Globe-Trotting.com', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
       scene: { type: 'danau', palette: ['#b4c8d8', '#e6eef0', '#fff4dc', '#6f8a6a', '#4f6a4a', '#304a32', '#8fae7a'], sun: [300, 64] }
     },
     {
@@ -963,6 +972,7 @@
         'Pendakian Gunung Api curam dan berpasir; mulai sebelum terang dan bawa air.',
         'Sinyal dan ATM terbatas; siapkan uang tunai.'
       ],
+      photo: { path: 'a/aa/Bandaneira-0039.JPG', w: 3537, by: 'Anton Leddin', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/' },
       scene: { type: 'gunung', palette: ['#9fcbe4', '#e4f0f2', '#fff4dc', '#6f7f6a', '#4a5a46', '#2f3a2c', '#2f9fb6'], sun: [80, 60] }
     }
   ]);

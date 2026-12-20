@@ -83,6 +83,7 @@
         'Datang di hari kerja dan pagi hari untuk menghindari antrean shuttle.',
         'Pasang Alipay atau WeChat Pay dan siapkan aplikasi peta lokal.'
       ],
+      photo: { path: '7/77/1_tianzishan_wulingyuan_zhangjiajie_2012.jpg', w: 8841, by: 'chensiyuan', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
       scene: { type: 'karst', palette: ['#c4d4dc', '#eef2f0', '#fff4dc', '#7f9a84', '#55745c', '#34503c', '#8fae9a'], sun: [300, 60] }
     },
     {
@@ -505,6 +506,7 @@
         'Baterai ponsel cepat habis dalam dingin; bawa power bank di saku dalam.',
         'Pesan hotel jauh hari untuk musim festival.'
       ],
+      photo: { path: 'b/b7/Snow_and_Ice_World_festival_in_Harbin%2C_China_%283237641193%29.jpg', w: 2622, by: 'Rincewind42 from China', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/' },
       scene: { type: 'skyline', palette: ['#b9c7d6', '#e8eef4', '#f6f2ea', '#d6dde4', '#7f8a99', '#4f5a6a', '#9fb2c6'], sun: [80, 60] }
     },
     {
@@ -582,6 +584,7 @@
         'Memotret di dalam gua dilarang.',
         'Gansu punya banyak makanan halal, termasuk mi daging sapi Lanzhou.'
       ],
+      photo: { path: '3/3f/Dunhuang_Mogao_Ku_2013.12.31_12-30-18.jpg', w: 5472, by: 'Zhangzhugang', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
       scene: { type: 'gurun', palette: ['#9cc4e2', '#e4eff6', '#fff2d8', '#e2b47a', '#c98f52', '#a06a3a', '#d9a46a'], sun: [300, 56] }
     },
     {

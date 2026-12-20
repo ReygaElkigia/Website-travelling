@@ -258,7 +258,7 @@
     }).join('');
 
     var trip = Pesan.createTrip(d, App, T.STYLES);
-    var credit = d.photo ? '<p class="photo-credit">Foto: <a href="' + App.photoPage(d) + '">' + esc(d.photo.by || 'Wikimedia Commons') + '</a> · ' + esc(d.photo.license) + '</p>' : '';
+    var credit = d.photo ? '<p class="photo-credit">Foto: ' + App.photoCredit(d) + '</p>' : '';
     main.innerHTML =
       '<nav class="crumbs" aria-label="Navigasi"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Semua destinasi</a></nav>' +
       '<header class="dest-hero">' +

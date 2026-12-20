@@ -67,7 +67,7 @@ test('setiap daerah dan jenis wisata punya minimal satu destinasi', () => {
 
 test('halaman memuat semua berkas data dengan versi yang sama', () => {
   const dataFiles = fs.readdirSync(path.join(__dirname, '../js/data')).filter((f) => f.endsWith('.js'));
-  ['index.html', 'destinasi.html'].forEach((page) => {
+  ['index.html', 'destinasi.html', 'kredit.html'].forEach((page) => {
     const html = fs.readFileSync(path.join(__dirname, '..', page), 'utf8');
     const refs = [...html.matchAll(/(?:src|href)="((?:js|css)\/[^"?]+)\?v=(\d+)"/g)];
     assert.ok(refs.length > 0, `${page} tanpa nomor versi`);
@@ -77,10 +77,12 @@ test('halaman memuat semua berkas data dengan versi yang sama', () => {
   });
 });
 
-test('foto destinasi berasal dari Wikimedia Commons dengan lisensi bebas (CC0 atau domain publik)', () => {
+test('foto destinasi berasal dari Wikimedia Commons dengan lisensi bebas dan kredit lengkap', () => {
   DESTINATIONS.filter((d) => d.photo).forEach((d) => {
     assert.match(d.photo.path, /^[0-9a-f]\/[0-9a-f]{2}\/[^/]+\.(jpe?g|png|webp)$/i, `${d.id}: path foto tidak sesuai format Commons`);
-    assert.match(d.photo.license, /^(CC0|Domain publik)$/, `${d.id}: lisensi foto harus CC0 atau domain publik`);
+    assert.match(d.photo.license, /^(CC0|Domain publik|CC BY(-SA)? \d\.\d)$/, `${d.id}: lisensi foto harus CC0, domain publik, CC BY, atau CC BY-SA`);
+    // CC BY dan CC BY-SA wajib menyebut lisensi dengan tautannya.
+    if (/^CC BY/.test(d.photo.license)) assert.match(d.photo.licenseUrl || '', /^https:\/\/creativecommons\.org\/licenses\/by(-sa)?\/\d\.\d\/$/, `${d.id}: tautan lisensi`);
     assert.ok(typeof d.photo.by === 'string' && d.photo.by.length > 0, `${d.id}: kredit foto kosong`);
   });
 });

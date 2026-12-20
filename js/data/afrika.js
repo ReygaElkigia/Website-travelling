@@ -165,6 +165,7 @@
         'Datang ke situs saat buka untuk menghindari panas dan rombongan tur.',
         'Pilih operator balon dengan catatan keselamatan yang baik.'
       ],
+      photo: { path: '0/0f/Pylons_and_obelisk_Luxor_temple.JPG', w: 3604, by: 'Ad Meskens', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/' },
       scene: { type: 'luxor', palette: ['#f2b98a', '#f8e2c4', '#fff0d0', '#c9a06a', '#b38450', '#8a6238', '#5f8fa0'], sun: [310, 62] }
     },
     {
@@ -328,6 +329,7 @@
         'Usia minimal peserta 15 tahun, dan jangan ikut jika sedang flu karena gorila bisa tertular.',
         'Bawa sarung tangan berkebun, sepatu mendaki tahan air, dan jas hujan.'
       ],
+      photo: { path: 'd/dc/Mountain_gorilla_%28Gorilla_beringei_beringei%29_female_2.jpg', w: 5172, by: 'Charles J. Sharp', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
       scene: { type: 'virunga', palette: ['#b7c9cf', '#e6ecea', '#fff4dc', '#7d8f88', '#4f6f52', '#2f4f36', '#6f9a5a'], sun: [310, 60] }
     },
     {
@@ -571,6 +573,7 @@
         'Sewa pemandu lokal di taman nasional; ini wajib di banyak tempat dan membantu menemukan lemur.',
         'Tanyakan ke dokter soal obat malaria sebelum berangkat.'
       ],
+      photo: { path: '8/8a/Baobabs_Avenue_Sunset_4.jpg', w: 3264, by: 'Zigomar', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/' },
       scene: { type: 'baobab', palette: ['#f2a76a', '#fbd9a8', '#ffe2b0', '#c98a5a', '#a8643a', '#4a2f22', '#d9a066'], sun: [200, 120] }
     },
     {

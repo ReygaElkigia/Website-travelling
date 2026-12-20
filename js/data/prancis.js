@@ -164,6 +164,7 @@
         'Jangan berjalan di dataran pasir tanpa pemandu; pasang naik sangat cepat.',
         'Coba omelet La Mère Poulard dan crêpe dengan sari apel Normandia (bersoda tanpa alkohol tersedia).'
       ],
+      photo: { path: '0/0d/Mont_St_Michel_at_sunrise.jpg', w: 6000, by: 'Lynx1211', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
       scene: { type: 'cermin', palette: ['#b7c3cf', '#e6e9ec', '#fff3de', '#a7acb4', '#6b6f7a', '#3f434d', '#8a9aa8'], sun: [300, 64] }
     },
     {
@@ -240,6 +241,7 @@
         'Penyakit ketinggian bisa terasa di atas 3.800 m; jangan berlari.',
         'Kartu Mont Blanc Multipass menghemat biaya kereta gantung.'
       ],
+      photo: { path: '1/1f/Chamonix_valley_from_la_Fl%C3%A9g%C3%A8re%2C2010_07.JPG', w: 3750, by: 'Ximonic, Simo Räsänen', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/' },
       scene: { type: 'alpen', palette: ['#8ec3ea', '#e1f0f8', '#fff6df', '#e9eef3', '#6f8a6a', '#3f5a42', '#9fc3d6'], sun: [80, 56] }
     },
     {
@@ -353,6 +355,7 @@
         'Coba tarte flambée dengan isian keju dan bawang bila menghindari babi.',
         'Alsace mudah digabung dengan Swiss atau Jerman selatan.'
       ],
+      photo: { path: '4/49/Strasbourg_Petite-France_place_Benjamin-Zix_septembre_2015.jpg', w: 3200, by: 'Claude Truong-Ngoc', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/' },
       scene: { type: 'kanal', palette: ['#b9cfe4', '#e8eef4', '#fff6e4', '#e8b48a', '#c8865a', '#8a5a3a', '#6f8aa8'], sun: [300, 60] }
     },
     {
@@ -393,6 +396,7 @@
         'Pesan feri dan mobil sewaan jauh hari untuk musim panas.',
         'Kafe di desa sering tutup di musim sepi.'
       ],
+      photo: { path: '2/25/Corse_Ota_Porto_tour_genoise.jpg', w: 3979, by: 'Myrabella', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/' },
       scene: { type: 'granit', palette: ['#8ec5e8', '#e0f0f6', '#fff3d8', '#c8865a', '#8a5a3a', '#4f6a42', '#2f9fc4'], sun: [300, 60] }
     },
     {
@@ -504,6 +508,7 @@
         'Coba cassoulet versi bebek atau ayam.',
         'Carcassonne mudah digabung dengan Toulouse atau Provence.'
       ],
+      photo: { path: 'a/a9/Cit%C3%A9_de_Carcassonne_et_%C3%89glise_Saint-Gimer_%282%29.jpg', w: 4492, by: 'Lynx1211', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
       scene: { type: 'toskana', palette: ['#a9c4e2', '#e9eef4', '#fff2dc', '#c8b08a', '#a88a5a', '#6a8a4a', '#d9b48a'], sun: [80, 64], village: false }
     }
   ]);

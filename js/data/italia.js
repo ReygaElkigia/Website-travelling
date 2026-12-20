@@ -199,6 +199,7 @@
         'Milan adalah gerbang ke danau-danau Italia utara dan Swiss.',
         'Waspadai penjual gelang dan biji jagung burung di depan Duomo.'
       ],
+      photo: { path: 'f/f8/Milano%2C_Duomo%2C_2016-06_CN-04.jpg', w: 3340, by: 'Steffen Schmitz', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
       scene: { type: 'skyline', palette: ['#b7c3cf', '#e6e9ec', '#fff3de', '#c8c4bc', '#7d7f8c', '#4a4c58', '#8a9aa8'], sun: [300, 64] }
     },
     {
@@ -591,6 +592,7 @@
         'Pisa sering hanya disinggahi setengah hari; Lucca layak diinapi.',
         'Waspadai pedagang suvenir dan pencopet di sekitar menara.'
       ],
+      photo: { path: '4/42/Piazza_dei_Miracoli_%28Pisa%29_2023.jpg', w: 10153, by: 'PaestumPaestum', license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/' },
       scene: { type: 'toskana', palette: ['#a9c4e2', '#e9eef4', '#fff2dc', '#e8e0d0', '#b8a88a', '#6a8a4a', '#d9b48a'], sun: [300, 64] }
     },
     {

@@ -164,6 +164,7 @@
         'Hindari Agustus bila tidak suka keramaian.',
         'Mallorca juga punya jalur sepeda balap terkenal di Tramuntana.'
       ],
+      photo: { path: '7/7e/Strand_004_2017_11_10.jpg', w: 4052, by: 'Friedrich Haag', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
       scene: { type: 'lagun', palette: ['#8ec5e8', '#e0f0f6', '#fff3d8', '#b8a88a', '#3fb0c4', '#f0ece0', '#1f8fb8'], sun: [300, 60], peak: true, palms: false, dhow: false }
     },
     {
@@ -201,6 +202,7 @@
         'Paella biasanya dimakan siang, bukan malam.',
         'Sewa sepeda lewat Valenbisi atau toko sewa untuk menjelajah Turia.'
       ],
+      photo: { path: 'e/ef/El_Hemisf%C3%A9rico%2C_Ciudad_de_las_Artes_y_las_Ciencias%2C_Valencia%2C_Espa%C3%B1a%2C_2014-06-29%2C_DD_60-62_HDR.JPG', w: 5532, by: 'Diego Delso', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/' },
       scene: { type: 'skyline', palette: ['#8ec5e8', '#e0f0f6', '#fff3d8', '#e8e0d0', '#a3a8b0', '#6e7885', '#3e9cc4'], sun: [80, 65], water: true }
     },
     {
@@ -358,6 +360,7 @@
         'Untuk mengikuti Camino, rute Portugis atau Prancis 100 km terakhir butuh sekitar 5–7 hari.',
         'Bawa payung sepanjang tahun.'
       ],
+      photo: { path: 'f/f2/2010-Catedral_de_Santiago_de_Compostela-Galicia_%28Spain%29_3.jpg', w: 5456, by: 'Luis Miguel Bugallo Sánchez', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/' },
       scene: { type: 'lisbon', palette: ['#b9c9d6', '#e8eef2', '#fff4e2', '#9aa59a', '#6f7a6a', '#7a5a46', '#a8b4b8'], sun: [80, 64], bridge: false, tram: false, houses: ['#cbbfa8', '#b9ad96', '#d6cbb6', '#c2b49a', '#ad9f88', '#d1c4ac', '#bfb29c'] }
     },
     {

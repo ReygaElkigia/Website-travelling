@@ -691,3 +691,17 @@ input.input::-webkit-calendar-picker-indicator { cursor: pointer; opacity: .6; }
   background-repeat: no-repeat; background-position: right 10px center; background-size: 14px;
 }
 .mini-select select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Halaman kredit foto */
+.kredit { padding-top: 48px; padding-bottom: 64px; max-width: 760px; }
+.kredit h1 { margin: 0 0 12px; }
+.kredit .lede { color: var(--ink-2); margin: 0 0 24px; }
+.kredit-count { font-size: .875rem; color: var(--muted); margin: 0 0 8px; }
+.kredit-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.kredit-list li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: .875rem; }
+.kredit-name { color: var(--ink); text-decoration: none; }
+.kredit-name:hover { color: var(--accent); }
+.kredit-by { color: var(--muted); text-align: right; min-width: 0; overflow-wrap: anywhere; }
+.kredit-by a { color: inherit; }
+.kredit-by a:hover { color: var(--accent); }
+@media (max-width: 560px) { .kredit-list li { flex-direction: column; gap: 2px; } .kredit-by { text-align: left; } }

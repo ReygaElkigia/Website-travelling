@@ -817,6 +817,7 @@
         'Sepakati harga dengan pedagang dan pemandu sebelum memakai jasanya.',
         'Biaya masuk dermaga dan pulau sering dibayar terpisah dari harga tur; tanyakan sebelum memesan.'
       ],
+      photo: { path: '2/2b/Puerta_del_Reloj%2C_Cartagena_03.jpg', w: 4800, by: 'Bernard Gagnon', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
       scene: { type: 'havana', palette: ['#8fcde8', '#e4f4f6', '#fff4d8', '#f2c46a', '#e8806a', '#5fa8c8', '#2f9fbf'], sun: [80, 56], car: false }
     }
   ]);

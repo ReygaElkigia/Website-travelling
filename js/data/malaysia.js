@@ -235,6 +235,7 @@
         'Pemandu wajib untuk mendaki gunung.',
         'Sabah adalah gerbang ke Sipadan dan Sepilok.'
       ],
+      photo: { path: '2/27/Morning_view_of_Mount_Kinabalu_in_Malaysia%2C_with_its_peak_clearly_visible.jpg', w: 3543, by: 'Anton Zelenov', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
       scene: { type: 'gunung', palette: ['#f6c29a', '#fde2c8', '#fff2d6', '#8a9aa8', '#5f7a6a', '#3a5a42', '#4fa0b0'], sun: [300, 64], calm: true }
     },
     {
@@ -274,6 +275,7 @@
         'Penyelam perlu sertifikat Advanced atau pengalaman cukup untuk Sipadan.',
         'Cek imbauan perjalanan terbaru untuk pesisir timur Sabah.'
       ],
+      photo: { path: '0/01/Jack_fish_and_reef_sharks.jpg', w: 7359, by: 'Avoini', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/' },
       scene: { type: 'laut', palette: ['#8fd3ea', '#e6f6f4', '#fff6dc', '#2f8aa8', '#1f6a8a', '#0f4a6a', '#45c3c9'], sun: [80, 52] }
     },
     {
@@ -312,6 +314,7 @@
         'Perahu ke Bako bergantung pasang surut; berangkat pagi.',
         'Coba laksa Sarawak dan kolo mee.'
       ],
+      photo: { path: '1/1c/Kuching_Sarawak_Dewan-Undangan-Negeri-Sarawak-01.jpg', w: 6556, by: 'CEphoto, Uwe Aranas', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
       scene: { type: 'hutan', palette: ['#b9d0c6', '#e6eee8', '#f6f2e4', '#5f7a52', '#3f5a36', '#26402a', '#7f9a6a'], sun: [80, 56] }
     },
     {
@@ -503,6 +506,7 @@
         'Pendakian Pinnacles sangat curam dan perlu kebugaran baik.',
         'Kursi pesawat ke Mulu terbatas; pesan jauh hari.'
       ],
+      photo: { path: '8/88/Deer_Cave_Entrance.jpg', w: 4000, by: 'Bernard Dupont', license: 'CC BY-SA 2.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/' },
       scene: { type: 'karst', palette: ['#b9d0c6', '#e6eee8', '#f6f2e4', '#4f7a52', '#3f6a42', '#26402a', '#5f9a8a'], sun: [80, 56] }
     },
     {
@@ -541,6 +545,7 @@
         'Bawa teropong dan obat nyamuk.',
         'Jangan memakai parfum di dekat orang utan; jaga jarak.'
       ],
+      photo: { path: '1/1a/Sukau_Sabah_Malaysia_Kinabatangan-River-at-Sukau-01.jpg', w: 5434, by: 'CEphoto, Uwe Aranas', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/' },
       scene: { type: 'hutan', palette: ['#c9c6b0', '#eeead8', '#fff4e0', '#6f8a52', '#4f6a36', '#2f4a26', '#9a8a5a'], sun: [300, 64] }
     }
   ]);

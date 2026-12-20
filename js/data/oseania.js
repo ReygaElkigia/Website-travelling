@@ -405,6 +405,7 @@
         'Bawa kava kering (sevusevu) sebagai tanda hormat jika diajak ke desa.',
         'Banyak pulau tidak punya ATM; bawa uang tunai secukupnya.'
       ],
+      photo: { path: 'f/fa/Nacula_beach_oarsman.JPG', w: 3072, by: 'Tobias Kierk', license: 'CC BY 2.5', licenseUrl: 'https://creativecommons.org/licenses/by/2.5/' },
       scene: { type: 'lagun', palette: ['#8fd3ea', '#e6f6f4', '#fff6dc', '#7fbf9a', '#3fb7c4', '#f4ead2', '#1f9fb6'], sun: [300, 52] }
     },
     {
@@ -569,6 +570,7 @@
         'Banyak pantai dan kolam dimiliki desa dan memungut biaya masuk kecil.',
         'Berpakaian sopan di luar area pantai, terutama saat melewati desa.'
       ],
+      photo: { path: 'd/d4/To_Sua_Ocean_Trench%2C_Upolu%2C_Samoa_-_August_2016.jpg', w: 4608, by: 'Rickard Törnblad', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
       scene: { type: 'pantai', palette: ['#8fd3ea', '#e6f6f4', '#fff6da', '#3f7a52', '#2f6a46', '#1f4f34', '#2bb6c0'], sun: [80, 52] }
     },
     {
@@ -1087,6 +1089,7 @@
         'Pesan tur paus berbulan-bulan sebelumnya; jumlah perenang per paus dibatasi.',
         'Berpakaian sopan, menutup bahu dan lutut, saat di desa dan kota.'
       ],
+      photo: { path: 'd/d4/Seascape_in_Tonga2.jpg', w: 3648, by: 'Sarah Kelemen Garber', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/' },
       scene: { type: 'pantai', palette: ['#8fd3ea', '#e6f6f4', '#fff6da', '#ece2c4', '#3f7a52', '#1f4f34', '#2bb6c0'], sun: [300, 52] }
     },
     {

@@ -11,7 +11,8 @@ Dibuat dengan HTML, CSS, dan JavaScript biasa — tanpa framework dan tanpa pros
 ## Fitur
 
 - 304 destinasi di 89 negara: 28 di Indonesia, 108 di Asia, 72 di Eropa, 40 di Amerika, dan masing-masing 28 di Afrika dan Oseania. Negara dengan destinasi terbanyak: Amerika Serikat (20), Jepang, Korea Selatan, Tiongkok, Thailand, dan Italia (masing-masing 16), Vietnam dan Malaysia (masing-masing 14), Prancis (13), serta Spanyol dan Inggris (masing-masing 12)
-- Foto destinasi dari Wikimedia Commons, hanya yang berlisensi CC0 atau domain publik, lengkap dengan kredit pemotret.
+- Foto destinasi dari Wikimedia Commons berlisensi CC0, domain publik, CC BY, atau CC BY-SA, lengkap dengan kredit pemotret
+  dan tautan lisensi di halaman detail serta di halaman Kredit foto (`kredit.html`).
   Jika foto gagal dimuat, halaman memakai ilustrasi lanskap SVG sebagai gantinya
 - Pencarian (nama tempat, negara, kegiatan) serta filter wilayah, daerah, dan jenis wisata
 - Urutkan menurut pilihan, nama, biaya termurah, atau durasi tersingkat
@@ -78,7 +79,8 @@ Tambahkan satu objek baru ke daftar `TRAVEL.add([...])` di berkas wilayah atau n
   visa: 'Ketentuan visa untuk paspor Indonesia.',
   currency: 'Yen Jepang (JPY)',
   flight: 'Sekitar 7 jam penerbangan langsung',
-  // Foto dari Wikimedia Commons, hanya CC0 atau domain publik. path = bagian alamat setelah /wikipedia/commons/
+  // Foto dari Wikimedia Commons: CC0, domain publik, CC BY, atau CC BY-SA. path = bagian alamat setelah /wikipedia/commons/
+  // CC BY dan CC BY-SA wajib punya licenseUrl, misalnya 'https://creativecommons.org/licenses/by-sa/4.0/'
   photo: { path: '9/9e/Nama_berkas.jpg', w: 4032, by: 'Nama pemotret', license: 'CC0' }, // w = lebar asli foto
   // Ilustrasi cadangan bila foto gagal dimuat:
   scene: {
