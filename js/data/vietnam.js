@@ -234,6 +234,7 @@
         'Pakaian sopan saat masuk ke makam dan pagoda.',
         'Coba bun bo Hue dan kue-kue istana kecil seperti banh beo.'
       ],
+      photo: { path: '7/7e/Hue_Imperial_City_-_Hue1576.jpg', w: 5184, by: 'lumoplank', license: 'CC0' },
       scene: { type: 'pagoda', palette: ['#c9d6d2', '#eef2ee', '#fff6ea', '#8fa39a', '#6f8a7a', '#6a3a2a', '#7fa8a0'], sun: [300, 64], torii: false }
     },
     {
@@ -273,6 +274,7 @@
         'Pantai utara lebih sepi daripada area resor di selatan.',
         'Beberapa atraksi besar dimiliki satu grup; beli tiket gabungan bila hemat.'
       ],
+      photo: { path: '6/63/1_Phu_Quoc_sunset.jpg', w: 4080, by: 'Elmschrat', license: 'CC0' },
       scene: { type: 'pantai', palette: ['#f6c29a', '#fde2c8', '#fff2d6', '#e8d8b0', '#4f7a5a', '#2f4a36', '#2fa0b8'], sun: [300, 70] }
     },
     {
@@ -461,6 +463,7 @@
         'Pastikan asuransi perjalanan menanggung perjalanan sepeda motor.',
         'Bawa jaket tahan angin; udara di celah gunung dingin.'
       ],
+      photo: { path: '4/45/Ha_Giang%2C_Vietnam.jpg', w: 7574, by: 'Quangpraha', license: 'CC0' },
       scene: { type: 'gunung', palette: ['#c9d6e2', '#eef2f4', '#fff6ea', '#8fa3a8', '#6f8a6a', '#4a5a42', '#3fb0a0'], sun: [80, 56], calm: true }
     },
     {
@@ -498,6 +501,7 @@
         'Tolak tawaran naik quad bike yang mahal bila tidak ingin.',
         'Mui Ne bisa digabung dengan Da Lat lewat jalan pegunungan.'
       ],
+      photo: { path: '3/38/Sunset_on_the_Sand_dunes..JPG', w: 1600, by: 'Rudolph.A.Furtado', license: 'CC0' },
       scene: { type: 'gurun', palette: ['#9cc4e2', '#e4eff6', '#fff2d8', '#f0dcb8', '#d9a46a', '#b8743a', '#d9b48a'], sun: [80, 56] }
     },
     {

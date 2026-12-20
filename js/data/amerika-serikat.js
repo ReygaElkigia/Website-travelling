@@ -365,6 +365,7 @@
         'CityPASS menghemat biaya beberapa atraksi utama.',
         'Bawa jaket bahkan di musim panas; angin dari danau bisa dingin.'
       ],
+      photo: { path: '7/72/Chicago_at_sunset_from_Willis_Tower.jpg', w: 5760, by: 'Kevin Young', license: 'CC0' },
       scene: { type: 'skyline', palette: ['#8fb8de', '#dbe8f2', '#fff3da', '#a7b4c6', '#4d5d74', '#2f3c52', '#3f7fb0'], sun: [300, 60], water: true }
     },
     {
@@ -403,6 +404,7 @@
         'Banyak minum air saat ke gurun dan jangan mendaki siang hari di musim panas.',
         'Wisata kasino tidak wajib; banyak hiburan keluarga dan alam.'
       ],
+      photo: { path: '6/69/The_Strip_%2844239202551%29.jpg', w: 5472, by: 'Daniel Lobo', license: 'CC0' },
       scene: { type: 'skyline', palette: ['#f6b98a', '#fde4c8', '#fff2d6', '#d9a46a', '#8a5a6a', '#4a3a4a', '#c8865a'], sun: [300, 70] }
     },
     {
@@ -440,6 +442,7 @@
         'Simpan makanan di loker antiberuang; beruang hitam aktif di taman.',
         'Penginapan di dalam taman habis berbulan-bulan sebelumnya.'
       ],
+      photo: { path: 'd/d5/Green_Yosemite_floor_%28Unsplash%29.jpg', w: 4000, by: 'Preston Pownell', license: 'CC0' },
       scene: { type: 'alpen', palette: ['#9fc6e4', '#e6f0f6', '#fff4dc', '#c9c6be', '#6f8a5a', '#3f5a3a', '#8fb0b8'], sun: [300, 56], chalet: false }
     },
     {
@@ -478,6 +481,7 @@
         'Hati-hati di jalanan sepi pada malam hari; tetap di kawasan ramai.',
         'Pesan hotel jauh hari untuk Mardi Gras dan Jazz Fest.'
       ],
+      photo: { path: '9/9d/Aerial_photograph_of_Jackson_Square%2C_New_Orleans%2C_Louisiana.jpg', w: 3872, by: 'Mark Westguard', license: 'CC0' },
       scene: { type: 'havana', palette: ['#f6c29a', '#fde2c8', '#fff2d6', '#e8b48a', '#7fa38a', '#5a3a2a', '#c8865a'], sun: [300, 64], car: false }
     },
     {
@@ -515,6 +519,7 @@
         'Musim gugur ramai wisatawan daun; pesan hotel lebih awal.',
         'Boston mudah digabung dengan New York lewat kereta.'
       ],
+      photo: { path: 'f/fe/2010_BowdoinSt_Boston2.jpg', w: 3648, by: 'M2545', license: 'Domain publik' },
       scene: { type: 'skyline', palette: ['#b7c3cf', '#e6e9ec', '#fff3de', '#b8604a', '#6b6f7a', '#3f434d', '#6f8394'], sun: [80, 64], water: true }
     },
     {
@@ -553,6 +558,7 @@
         'Bawa jaket hujan ringan di luar musim panas.',
         'Vancouver di Kanada hanya 3–4 jam, tetapi butuh visa Kanada.'
       ],
+      photo: { path: '4/45/Pike_Place_Market_sign_and_downtown_towers_from_a_rooftop%2C_Seattle.jpg', w: 3932, by: 'Z3lvs', license: 'CC0' },
       scene: { type: 'skyline', palette: ['#9fb8d6', '#e2eaf2', '#fff4e0', '#e8eef4', '#4d5d74', '#2f3c52', '#4f7fa8'], sun: [80, 56], water: true }
     },
     {
@@ -591,6 +597,7 @@
         'The Narrows ditutup saat debit sungai tinggi atau risiko banjir bandang.',
         'America the Beautiful Pass hemat bila mengunjungi beberapa taman nasional.'
       ],
+      photo: { path: 'c/cb/Canyon_Overlook_Trail_%285946832741%29.jpg', w: 1600, by: 'ZionNPS', license: 'Domain publik' },
       scene: { type: 'canyon', palette: ['#8ec3ea', '#e1f0f8', '#fff6df', '#e0904a', '#c06a3a', '#8a4a2a', '#d9a46a'], sun: [300, 56] }
     },
     {
@@ -628,6 +635,7 @@
         'Bawa air minimal 3 liter per orang untuk pendakian.',
         'Moab dan Arches mudah digabung dengan Monument Valley dan Antelope Canyon.'
       ],
+      photo: { path: '7/7a/Arches_National_Park_-_HCP_-_November_10%2C_2022_-_050.jpg', w: 4032, by: 'Vulturesong', license: 'CC0' },
       scene: { type: 'canyon', palette: ['#9cc4e2', '#e4eff6', '#fff2d8', '#d9804a', '#b85a32', '#7a3a22', '#e0a06a'], sun: [80, 56] }
     },
     {
@@ -706,6 +714,7 @@
         'Gunung Denali sering tertutup awan; hanya terlihat jelas sekitar sepertiga waktu.',
         'Bawa pakaian berlapis dan obat nyamuk untuk musim panas.'
       ],
+      photo: { path: '6/6b/A_view_of_Denali_from_Stony_Dome%2C_about_35_miles_away._%28f5e006e8-864d-42d9-8a8f-6f659b5d157a%29.jpg', w: 6000, by: 'Mary Lewandowski', license: 'Domain publik' },
       scene: { type: 'fjord', palette: ['#9fc3e2', '#e2eef4', '#fff3dc', '#e8eef4', '#5f7a6a', '#2f4a42', '#3f7fa8'], sun: [300, 50] }
     },
     {
@@ -744,6 +753,7 @@
         'Old Town San Diego punya banyak restoran Meksiko.',
         'San Diego mudah digabung dengan Los Angeles lewat kereta Pacific Surfliner.'
       ],
+      photo: { path: 'a/a1/La_Jolla_Cove_2020.jpg', w: 4032, by: 'Mollymcc', license: 'CC0' },
       scene: { type: 'pantai', palette: ['#8ec5e8', '#e0f0f6', '#fff3d8', '#e8d8b0', '#b8a88a', '#5a7a5a', '#2f8fc4'], sun: [300, 60] }
     },
     {
@@ -782,6 +792,7 @@
         'Isi bensin sebelum masuk Big Sur; pom bensin langka dan mahal.',
         'Sinyal ponsel lemah; unduh peta luring.'
       ],
+      photo: { path: 'd/dc/Beachside_Bridge_%28Unsplash%29.jpg', w: 3861, by: 'James Besser', license: 'CC0' },
       scene: { type: 'pantai', palette: ['#9fc3e2', '#e2eef4', '#fff3dc', '#c8b89a', '#5f7a5a', '#3a4a36', '#2f7fa8'], sun: [300, 56], palms: false }
     }
   ]);

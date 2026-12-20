@@ -157,6 +157,7 @@
         'Pasar malam Jonker hanya buka Jumat hingga Minggu.',
         'Becak hias warna-warni ada di mana-mana; sepakati tarif lebih dulu.'
       ],
+      photo: { path: 'f/f5/A_Famosa_Melaka.JPG', w: 1600, by: 'T0lk', license: 'Domain publik' },
       scene: { type: 'kota', palette: ['#f6c29a', '#fde2c8', '#fff2d6', '#b8604a', '#8a3a2a', '#5a2a20', '#5f8a80'], sun: [300, 64], calm: true }
     },
     {
@@ -348,6 +349,7 @@
         'Bawa senter untuk jalur malam.',
         'Ambil perahu dari Kuala Tembeling untuk pengalaman sungai yang lebih seru.'
       ],
+      photo: { path: '8/8a/Teresek_Hill_-_Taman_Negara_National_Park_-_Malaysia.JPG', w: 2560, by: 'Ldc', license: 'Domain publik' },
       scene: { type: 'hutan', palette: ['#b9d0d6', '#e6eee8', '#f6f2e4', '#4f7a52', '#2f5a36', '#1f402a', '#6f9a7a'], sun: [300, 56] }
     },
     {
@@ -462,6 +464,7 @@
         'Bawa uang tunai; ATM hanya di Tekek.',
         'Pakai pakaian sopan di desa.'
       ],
+      photo: { path: 'f/f7/The_view_from_Air_Batang_Bay_jetty%2C_Tioman.jpg', w: 2592, by: 'Jake.sparrow22', license: 'Domain publik' },
       scene: { type: 'granit', palette: ['#8fd3ea', '#e6f6f4', '#fff6dc', '#9aa8a0', '#4f7a5a', '#2f4a36', '#1f9fb6'], sun: [300, 56] }
     },
     {
