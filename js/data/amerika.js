@@ -858,6 +858,914 @@
       ],
       photo: { path: 'b/bb/Monte_Alban_West_Side_Platform.jpg', w: 4160, by: 'nsaum75', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/' },
       scene: { type: 'piramida', palette: ['#9ec7e4', '#e6f0f2', '#fff3d8', '#b8a88f', '#9a7f5f', '#6f5a40', '#7f9a5a'], sun: [300, 60] }
+    },
+    {
+      id: 'mendoza',
+      name: 'Mendoza',
+      place: 'Mendoza, Argentina',
+      country: 'Argentina',
+      region: 'amerika-selatan',
+      coords: [-32.8895, -68.8458],
+      categories: ['gunung', 'kota', 'budaya'],
+      tagline: 'Kebun anggur Malbec di kaki Andes yang bersalju.',
+      summary: 'Mendoza adalah pusat anggur Argentina, penghasil sekitar dua pertiga anggur negeri itu dan terkenal dengan Malbec. Kotanya rapi, dengan jalan berpohon rindang dan saluran irigasi acequia di tepi trotoar. Dari sini mudah menjangkau kebun anggur Maipú, Luján de Cuyo, dan Lembah Uco, serta Aconcagua, puncak tertinggi di belahan bumi barat (6.961 m).',
+      bestTime: 'Maret–April, Oktober–November',
+      bestTimeNote: 'Maret–April musim panen dengan festival Vendimia di awal Maret; Oktober–November musim semi yang sejuk. Desember–Februari panas terik; Juni–Agustus dingin dan jalan ke Andes bisa tertutup salju.',
+      days: [3, 4],
+      gateway: 'Bandara El Plumerillo, Mendoza (MDZ)',
+      access: 'Terbang dari Buenos Aires sekitar 2 jam atau dari Santiago sekitar 1 jam melintasi Andes. Bandara sekitar 20–30 menit dari pusat kota dengan taksi. Kebun anggur Maipú bisa dijelajahi dengan sepeda sewaan; ke Lembah Uco dan Aconcagua, ikut tur atau sewa mobil.',
+      visa: ask('Argentina'),
+      currency: 'Peso Argentina (ARS)',
+      flight: 'Transit dua kali atau lebih, total sekitar 32–38 jam',
+      cost: { hemat: 850000, sedang: 1800000, nyaman: 4500000 },
+      highlights: [
+        { title: 'Bersepeda di Maipú', text: 'Bersepeda dari satu bodega ke bodega lain untuk mencicipi Malbec dan minyak zaitun.' },
+        { title: 'Lembah Uco', text: 'Kebun anggur di ketinggian 900–1.500 m dengan latar dinding Andes bersalju.' },
+        { title: 'Aconcagua', text: 'Jalur pendek ke Laguna Horcones dengan pemandangan sisi selatan puncak tertinggi Amerika.' },
+        { title: 'Puente del Inca', text: 'Jembatan batu alami berwarna jingga oleh endapan mineral air panas, di jalan menuju perbatasan Chile.' }
+      ],
+      itinerary: [
+        'Tiba, Plaza Independencia dan Taman San Martín, malam makan asado.',
+        'Bersepeda ke bodega-bodega di Maipú.',
+        'Jalan Andes: Potrerillos, Uspallata, Puente del Inca, dan Aconcagua.',
+        'Lembah Uco atau Luján de Cuyo dengan makan siang di bodega, lalu pulang.'
+      ],
+      tips: [
+        'Bodega di Lembah Uco dan Luján de Cuyo umumnya meminta reservasi untuk tur dan degustasi.',
+        'Jalan ke Aconcagua (Ruta 7) bisa ditutup saat salju; cek kondisi perlintasan Cristo Redentor sebelum berangkat.',
+        'Banyak toko tutup saat siesta sekitar pukul 13.00–17.00, dan makan malam baru ramai setelah pukul 21.00.'
+      ],
+      photo: { path: 'f/f4/Bodega_chakana_nieve_y_camino.jpg', w: 2048, by: 'Juan Pelizzatti', license: 'CC BY 3.0', licenseUrl: 'https://creativecommons.org/licenses/by/3.0/' },
+      scene: { type: 'toskana', palette: ['#b9cfe4', '#e8eef4', '#fff6e4', '#e8eef2', '#7f9a5a', '#4f6a42', '#c8a86a'], sun: [300, 60], village: false }
+    },
+    {
+      id: 'el-calafate',
+      name: 'El Calafate & El Chaltén',
+      place: 'Santa Cruz, Argentina',
+      country: 'Argentina',
+      region: 'amerika-selatan',
+      coords: [-50.3379, -72.2648],
+      categories: ['gunung', 'danau'],
+      tagline: 'Gletser Perito Moreno dan puncak granit Fitz Roy.',
+      summary: 'El Calafate, kota kecil di tepi Danau Argentino, adalah pintu masuk ke Taman Nasional Los Glaciares, situs warisan dunia UNESCO. Gletser Perito Moreno berakhir di dinding es setinggi sekitar 70 m yang bongkahannya sering runtuh ke danau. Sekitar 3 jam ke utara, desa El Chaltén menjadi pangkalan pendakian ke kaki Fitz Roy dan Cerro Torre.',
+      bestTime: 'November–Maret',
+      bestTimeNote: 'Musim panas belahan selatan, jalur pendakian terbuka dan hari panjang. Angin kencang bertiup sepanjang tahun; Mei–September banyak penginapan dan layanan di El Chaltén tutup.',
+      days: [5, 6],
+      gateway: 'Bandara Internasional Comandante Armando Tola, El Calafate (FTE)',
+      access: 'Terbang dari Buenos Aires sekitar 3 jam. Bandara sekitar 20 menit dari kota. Ke Gletser Perito Moreno sekitar 80 km atau 1,5 jam dengan bus atau tur. Ke El Chaltén, bus sekitar 3 jam (215 km).',
+      visa: ask('Argentina'),
+      currency: 'Peso Argentina (ARS)',
+      flight: 'Transit dua kali atau lebih, total sekitar 32–38 jam',
+      cost: { hemat: 1500000, sedang: 3000000, nyaman: 7500000 },
+      highlights: [
+        { title: 'Gletser Perito Moreno', text: 'Jalan papan berjenjang menghadap dinding es, dengan suara bongkahan runtuh yang bergemuruh.' },
+        { title: 'Berjalan di atas es', text: 'Trekking dengan crampon di permukaan gletser bersama pemandu.' },
+        { title: 'Laguna de los Tres', text: 'Pendakian sekitar 20 km pulang-pergi ke danau di kaki Fitz Roy; satu jam terakhir sangat curam.' },
+        { title: 'Laguna Torre', text: 'Jalur lebih landai ke danau gletser di bawah menara Cerro Torre.' }
+      ],
+      itinerary: [
+        'Tiba di El Calafate, sore di tepi Danau Argentino dan Laguna Nimez.',
+        'Gletser Perito Moreno: jalan papan dan perahu ke depan dinding es.',
+        'Bus ke El Chaltén, jalan pendek ke Mirador de los Cóndores.',
+        'Pendakian ke Laguna de los Tres di kaki Fitz Roy.',
+        'Pendakian ke Laguna Torre, sore kembali ke El Calafate.',
+        'Pulang lewat Buenos Aires.'
+      ],
+      tips: [
+        'Mulai pendakian pagi; puncak Fitz Roy sering tertutup awan menjelang siang.',
+        'Tur berjalan di atas gletser punya batas usia dan kuota, jadi pesan jauh hari.',
+        'Bawa uang tunai secukupnya; ATM di El Chaltén sedikit dan kadang kosong.'
+      ],
+      photo: { path: 'e/e0/%22Grandeur%22_-_The_Perito_Moreno_Glacier_%28Argentina%29_%288095666402%29.jpg', w: 4288, by: 'Jorge Láscar', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/' },
+      scene: { type: 'patagonia', palette: ['#9cc7e6', '#e6f1f6', '#fff5dc', '#8a8f99', '#5f6470', '#6b7f4f', '#7fc4d8'], sun: [300, 50] }
+    },
+    {
+      id: 'ushuaia',
+      name: 'Ushuaia',
+      place: 'Tierra del Fuego, Argentina',
+      country: 'Argentina',
+      region: 'amerika-selatan',
+      coords: [-54.8019, -68.3030],
+      categories: ['gunung', 'laut', 'satwa'],
+      tagline: 'Kota paling selatan di dunia, di tepi Selat Beagle.',
+      summary: 'Ushuaia terletak di pantai Selat Beagle dengan Pegunungan Martial di belakangnya, dan sering disebut kota paling selatan di dunia. Dari pelabuhannya, kapal berangkat ke pulau-pulau singa laut dan koloni penguin, dan sebagian besar kapal ekspedisi ke Antarktika juga berlayar dari sini. Taman Nasional Tierra del Fuego, dengan hutan, danau, dan teluknya, hanya sekitar 12 km dari kota.',
+      bestTime: 'November–Maret',
+      bestTimeNote: 'Musim panas dengan hari panjang; koloni penguin di Pulau Martillo ada sekitar Oktober–Maret. Juni–September musim ski, hari sangat pendek dan dingin.',
+      days: [3, 4],
+      gateway: 'Bandara Internasional Malvinas Argentinas, Ushuaia (USH)',
+      access: 'Terbang dari Buenos Aires sekitar 3,5 jam. Bandara hanya sekitar 10 menit dari pusat kota dengan taksi. Ke taman nasional naik shuttle atau kereta wisata Tren del Fin del Mundo; kapal ke Selat Beagle berangkat dari dermaga turis di pusat kota.',
+      visa: ask('Argentina'),
+      currency: 'Peso Argentina (ARS)',
+      flight: 'Transit dua kali atau lebih, total sekitar 32–38 jam',
+      cost: { hemat: 1400000, sedang: 2800000, nyaman: 6500000 },
+      highlights: [
+        { title: 'Selat Beagle', text: 'Kapal ke pulau singa laut, pulau burung kormoran, dan mercusuar Les Eclaireurs.' },
+        { title: 'Pulau Martillo', text: 'Koloni penguin Magellan dan gentoo; beberapa tur boleh turun dan berjalan di dekat mereka.' },
+        { title: 'Taman Nasional Tierra del Fuego', text: 'Jalur pesisir Senda Costera dan Bahía Lapataia di ujung jalan raya Ruta 3.' },
+        { title: 'Laguna Esmeralda', text: 'Pendakian sekitar 9 km pulang-pergi lewat hutan dan lahan gambut ke danau hijau di bawah gletser.' }
+      ],
+      itinerary: [
+        'Tiba, Museo Marítimo di bekas penjara dan jalan di tepi pelabuhan.',
+        'Taman Nasional Tierra del Fuego: Senda Costera dan Bahía Lapataia.',
+        'Kapal Selat Beagle ke mercusuar Les Eclaireurs dan Pulau Martillo.',
+        'Pendakian ke Laguna Esmeralda pagi, lalu pulang.'
+      ],
+      tips: [
+        'Cuaca berubah cepat bahkan di musim panas; bawa jaket tahan angin dan lapisan hangat.',
+        'Tur yang turun ke Pulau Martillo kuotanya kecil; pesan jauh hari.',
+        'Kapal ekspedisi Antarktika kadang menjual kursi sisa lebih murah, tapi perlu waktu luang sekitar 10 hari.'
+      ],
+      photo: { path: '9/92/AR-Ushuaia-einfahrt-hafen.jpg', w: 4928, by: 'Balou46', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'fjord', palette: ['#9fc3e2', '#e2eef4', '#fff3dc', '#e8eef4', '#5f7a6a', '#2f4a42', '#3f7fa8'], sun: [300, 50] }
+    },
+    {
+      id: 'salvador-bahia',
+      name: 'Salvador',
+      place: 'Bahia, Brasil',
+      country: 'Brasil',
+      region: 'amerika-selatan',
+      coords: [-12.9718, -38.5101],
+      categories: ['budaya', 'kota', 'pantai'],
+      tagline: 'Kota kolonial berwarna pastel dan jantung budaya Afro-Brasil.',
+      summary: 'Salvador adalah ibu kota pertama Brasil (1549–1763) dan pusat budaya Afro-Brasil. Pelourinho, kota atas yang bersejarah, dipenuhi rumah kolonial berwarna pastel dan gereja barok, dan terdaftar sebagai situs warisan dunia UNESCO. Capoeira, musik perkusi, acarajé, dan pantai di tepi Teluk Todos os Santos menjadi bagian dari kehidupan sehari-hari.',
+      bestTime: 'September–Maret',
+      bestTimeNote: 'Lebih kering dan cerah. Karnaval pada Februari atau Maret sangat ramai dan harga penginapan melonjak. April–Juli musim hujan.',
+      days: [3, 4],
+      gateway: 'Bandara Internasional Deputado Luís Eduardo Magalhães, Salvador (SSA)',
+      access: 'Biasanya lewat São Paulo, lalu penerbangan sekitar 2,5 jam. Dari bandara ke Pelourinho sekitar 40–60 menit dengan taksi atau taksi aplikasi; metro juga tersedia dari dekat bandara. Elevador Lacerda menghubungkan kota atas dan kota bawah.',
+      visa: ask('Brasil'),
+      currency: 'Real Brasil (BRL)',
+      flight: 'Transit dua kali atau lebih, total sekitar 30–36 jam',
+      cost: { hemat: 800000, sedang: 1700000, nyaman: 4200000 },
+      highlights: [
+        { title: 'Pelourinho', text: 'Alun-alun Largo do Pelourinho dan rumah pastel di jalan berbatu yang menurun.' },
+        { title: 'Igreja de São Francisco', text: 'Gereja barok dengan interior kayu berukir berlapis emas.' },
+        { title: 'Elevador Lacerda', text: 'Lift art deco setinggi sekitar 72 m ke kota bawah, dengan pasar kerajinan Mercado Modelo di dekatnya.' },
+        { title: 'Farol da Barra', text: 'Mercusuar dan benteng di ujung semenanjung, tempat warga menonton matahari terbenam.' }
+      ],
+      itinerary: [
+        'Tiba, sore di Farol da Barra.',
+        'Pelourinho: Igreja de São Francisco, Museu Afro-Brasileiro, malam pertunjukan capoeira atau perkusi.',
+        'Elevador Lacerda, Mercado Modelo, dan Gereja Nosso Senhor do Bonfim.',
+        'Berenang di Porto da Barra pagi, lalu pulang.'
+      ],
+      tips: [
+        'Pelourinho ramai dan dijaga polisi wisata di siang hari, tapi hindari gang sepi saat malam.',
+        'Coba acarajé dari penjual baiana; minta tanpa sambal (frio) bila tidak tahan pedas.',
+        'Pakai taksi atau taksi aplikasi untuk berpindah kawasan, terutama malam hari.'
+      ],
+      photo: { path: '2/24/Centro_Hist%C3%B3rico_Salvador_Vista_A%C3%A9rea_2021-0933.jpg', w: 5464, by: 'Paul R. Burley', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'havana', palette: ['#8fcde8', '#e4f4f6', '#fff4d8', '#f2b6a0', '#7fc4c0', '#e8d27a', '#3f8fb5'], sun: [300, 60], car: false }
+    },
+    {
+      id: 'manaus-amazon',
+      name: 'Manaus & Amazon',
+      place: 'Amazonas, Brasil',
+      country: 'Brasil',
+      region: 'amerika-selatan',
+      coords: [-3.1190, -60.0217],
+      categories: ['satwa', 'kota', 'budaya'],
+      tagline: 'Gerbang hutan hujan Amazon di pertemuan dua sungai.',
+      summary: 'Manaus adalah kota besar di tengah hutan Amazon yang tumbuh kaya saat demam karet akhir abad ke-19; peninggalan terkenalnya adalah gedung opera Teatro Amazonas. Di dekat kota, air hitam Rio Negro dan air cokelat Rio Solimões mengalir berdampingan beberapa kilometer tanpa bercampur. Dari sini perahu membawa pengunjung ke pondok di tengah hutan untuk melihat lumba-lumba merah muda, monyet, dan hutan yang tergenang.',
+      bestTime: 'Juni–November',
+      bestTimeNote: 'Musim lebih kering. Juni–Juli air masih tinggi sehingga kano bisa masuk ke hutan tergenang; September–November air surut dan pantai sungai muncul. Desember–Mei paling sering hujan.',
+      days: [4, 5],
+      gateway: 'Bandara Internasional Eduardo Gomes, Manaus (MAO)',
+      access: 'Biasanya lewat São Paulo atau Panama, lalu penerbangan lanjutan ke Manaus. Bandara sekitar 30 menit dari pusat kota. Pondok hutan biasanya menjemput dari hotel dengan mobil dan perahu, sekitar 2–4 jam perjalanan.',
+      visa: ask('Brasil'),
+      currency: 'Real Brasil (BRL)',
+      flight: 'Transit dua kali atau lebih, total sekitar 30–36 jam',
+      cost: { hemat: 1100000, sedang: 2400000, nyaman: 6000000 },
+      highlights: [
+        { title: 'Teatro Amazonas', text: 'Gedung opera tahun 1896 berkubah ubin hijau-kuning; ada tur ke dalamnya.' },
+        { title: 'Pertemuan Dua Sungai', text: 'Encontro das Águas, garis tegas antara air hitam Rio Negro dan air cokelat Solimões.' },
+        { title: 'Pondok di hutan', text: 'Kano saat fajar, jalan di hutan, memancing piranha, dan mencari kaiman di malam hari.' },
+        { title: 'Anavilhanas', text: 'Kepulauan sungai dengan ratusan pulau di Rio Negro, tempat lumba-lumba merah muda.' }
+      ],
+      itinerary: [
+        'Tiba di Manaus, Teatro Amazonas dan Largo de São Sebastião.',
+        'Perahu ke Pertemuan Dua Sungai, lalu ke pondok hutan.',
+        'Kano pagi, jalan di hutan, dan mencari kaiman malam hari.',
+        'Anavilhanas atau desa tepi sungai, melihat lumba-lumba merah muda.',
+        'Kembali ke Manaus, pasar Mercado Adolpho Lisboa, lalu pulang.'
+      ],
+      tips: [
+        'Vaksin demam kuning dianjurkan untuk kawasan Amazon; suntik minimal 10 hari sebelum berangkat.',
+        'Bawa baju lengan panjang berwarna terang dan losion antinyamuk.',
+        'Pondok di tepi Rio Negro umumnya lebih sedikit nyamuk karena airnya asam; pondok yang lebih jauh dari kota memberi peluang melihat lebih banyak satwa.'
+      ],
+      photo: { path: 'c/cc/Anavilhanas2.jpg', w: 3674, by: 'Jason Auch', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/' },
+      scene: { type: 'hutan', palette: ['#a9c3c6', '#e2ece8', '#f4f2e4', '#5f7a52', '#3f5a36', '#26402a', '#7f9a6a'], sun: [300, 56] }
+    },
+    {
+      id: 'lencois-maranhenses',
+      name: 'Lençóis Maranhenses',
+      place: 'Maranhão, Brasil',
+      country: 'Brasil',
+      region: 'amerika-selatan',
+      coords: [-2.4859, -43.1287],
+      categories: ['gurun', 'danau', 'pantai'],
+      tagline: 'Bukit pasir putih dengan laguna air hujan di antaranya.',
+      summary: 'Taman Nasional Lençóis Maranhenses di pesisir utara Brasil berisi hamparan bukit pasir putih seluas sekitar 1.500 km². Hujan di awal tahun mengisi cekungan di antara bukit pasir sehingga terbentuk ribuan laguna biru dan hijau yang jernih. Sejak 2024 taman ini terdaftar sebagai situs warisan dunia UNESCO.',
+      bestTime: 'Juni–September',
+      bestTimeNote: 'Laguna paling penuh sekitar Juni–Agustus, setelah musim hujan Januari–Mei. Oktober–Desember banyak laguna mengering.',
+      days: [3, 4],
+      gateway: 'Bandara Internasional Marechal Cunha Machado, São Luís (SLZ)',
+      access: 'Terbang ke São Luís lewat São Paulo atau Brasília. Dari São Luís ke Barreirinhas sekitar 4 jam dengan van atau bus. Dari Barreirinhas, jip 4x4 menyeberangi sungai dan jalan berpasir ke tepi bukit pasir, lalu dilanjutkan berjalan kaki.',
+      visa: ask('Brasil'),
+      currency: 'Real Brasil (BRL)',
+      flight: 'Transit dua kali atau lebih, total sekitar 32–38 jam',
+      cost: { hemat: 800000, sedang: 1600000, nyaman: 3800000 },
+      highlights: [
+        { title: 'Lagoa Azul', text: 'Kumpulan laguna biru yang paling mudah dicapai dari Barreirinhas dengan tur jip setengah hari.' },
+        { title: 'Lagoa Bonita', text: 'Laguna di balik bukit pasir tinggi, dengan pemandangan luas ke hamparan pasir.' },
+        { title: 'Sungai Preguiças', text: 'Perahu ke Vassouras, mercusuar Mandacaru, dan desa Caburé di antara sungai dan laut.' },
+        { title: 'Atins', text: 'Desa pantai yang tenang di muara sungai, pangkalan kitesurfing dan laguna yang lebih sepi.' }
+      ],
+      itinerary: [
+        'Terbang ke São Luís, keliling kota tua berubin azulejo.',
+        'Van ke Barreirinhas, sore tur jip ke Lagoa Bonita.',
+        'Perahu di Sungai Preguiças: Vassouras, Mandacaru, dan Caburé.',
+        'Lagoa Azul pagi, kembali ke São Luís, lalu pulang.'
+      ],
+      tips: [
+        'Kendaraan tidak boleh masuk ke bukit pasir; dari tepi taman perjalanan dilanjutkan berjalan tanpa alas kaki.',
+        'Bawa topi, kacamata hitam, dan tabir surya; sama sekali tidak ada naungan.',
+        'Pilih tur sore; pasir terlalu panas di tengah hari dan matahari terbenamnya indah.'
+      ],
+      photo: { path: '6/61/A_lagoa_e_as_dunas_do_Parque.jpg', w: 5456, by: 'Susi Becker', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'gurun', palette: ['#8fc8ea', '#e4f2f6', '#fff6e0', '#f6f2e8', '#ebe4d4', '#d9cfb8', '#3fb7c4'], sun: [300, 56] }
+    },
+    {
+      id: 'lima',
+      name: 'Lima',
+      place: 'Lima, Peru',
+      country: 'Peru',
+      region: 'amerika-selatan',
+      coords: [-12.0464, -77.0428],
+      categories: ['kota', 'budaya', 'pantai'],
+      tagline: 'Ibu kota kuliner di atas tebing Samudra Pasifik.',
+      summary: 'Lima, ibu kota Peru, berdiri di atas tebing di tepi Samudra Pasifik. Pusat sejarahnya, dengan Plaza Mayor, katedral, dan balkon kayu kolonial, terdaftar sebagai situs warisan dunia UNESCO. Kota ini juga dikenal sebagai pusat kuliner Amerika Selatan, dari ceviche di kedai sederhana sampai restoran yang masuk daftar terbaik dunia.',
+      bestTime: 'Desember–April',
+      bestTimeNote: 'Musim panas yang cerah. Juni–Oktober langit hampir selalu kelabu tertutup kabut garúa, meski jarang hujan.',
+      days: [2, 3],
+      gateway: 'Bandara Internasional Jorge Chávez, Lima (LIM)',
+      access: 'Dari bandara di Callao ke Miraflores sekitar 45–90 menit, tergantung macet; pakai taksi resmi atau bus bandara. Di kota, bus Metropolitano dan taksi aplikasi menghubungkan pusat sejarah, Miraflores, dan Barranco.',
+      visa: ask('Peru'),
+      currency: 'Sol Peru (PEN)',
+      flight: 'Transit, total sekitar 28–34 jam',
+      cost: { hemat: 800000, sedang: 1700000, nyaman: 4200000 },
+      highlights: [
+        { title: 'Pusat sejarah', text: 'Plaza Mayor, katedral, dan Biara San Francisco dengan katakombe di bawahnya.' },
+        { title: 'Malecón Miraflores', text: 'Jalan dan taman di tepi tebing, dengan paralayang dan pemandangan laut.' },
+        { title: 'Barranco', text: 'Kawasan bohemian dengan mural, galeri, dan jembatan Puente de los Suspiros.' },
+        { title: 'Huaca Pucllana', text: 'Piramida bata lumpur pra-Inka di tengah permukiman Miraflores.' }
+      ],
+      itinerary: [
+        'Tiba, sore di Malecón Miraflores dan Parque del Amor.',
+        'Pusat sejarah: Plaza Mayor dan Biara San Francisco, lalu Museo Larco.',
+        'Huaca Pucllana dan Barranco, ceviche untuk makan siang, lalu pulang atau lanjut ke Cusco.'
+      ],
+      tips: [
+        'Ceviche biasanya dimakan siang hari; banyak cevichería tutup sore.',
+        'Pesan restoran ternama seperti Central atau Maido berminggu-minggu sebelumnya.',
+        'Lalu lintas Lima sangat macet; sisakan waktu lebih untuk ke bandara.'
+      ],
+      photo: { path: 'a/a8/Plaza_de_Armas%2C_Lima.jpg', w: 3072, by: 'Art DiNo', license: 'CC BY-SA 2.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/' },
+      scene: { type: 'skyline', palette: ['#b9c8d6', '#e6ecf0', '#fff4e2', '#c9b8a8', '#8a7a6a', '#5a4c42', '#6f9ab0'], sun: [300, 64], water: true }
+    },
+    {
+      id: 'arequipa-colca',
+      name: 'Arequipa & Ngarai Colca',
+      place: 'Arequipa, Peru',
+      country: 'Peru',
+      region: 'amerika-selatan',
+      coords: [-16.3989, -71.5350],
+      categories: ['gunung', 'budaya', 'kota'],
+      tagline: 'Kota putih di bawah gunung api dan ngarai tempat kondor terbang.',
+      summary: 'Arequipa dibangun dari sillar, batu vulkanik putih, dengan gunung api El Misti (5.822 m) sebagai latarnya. Pusat sejarahnya, termasuk Biara Santa Catalina yang seperti kota kecil berwarna, terdaftar di UNESCO. Sekitar 3–4 jam ke utara, Ngarai Colca menurun lebih dari 3.000 m dan kondor Andes melayang di atasnya pada pagi hari.',
+      bestTime: 'Mei–November',
+      bestTimeNote: 'Musim kemarau dengan langit biru; malam di Colca sangat dingin. Desember–Maret musim hujan, kadang mengganggu jalan ke Colca.',
+      days: [4, 5],
+      gateway: 'Bandara Internasional Rodríguez Ballón, Arequipa (AQP)',
+      access: 'Terbang dari Lima sekitar 1,5 jam. Bandara sekitar 25 menit dari pusat kota dengan taksi. Ke Ngarai Colca, ikut tur 2 hari atau bus ke Chivay sekitar 3–4 jam, melewati titik pandang Patapampa di ketinggian sekitar 4.900 m.',
+      visa: ask('Peru'),
+      currency: 'Sol Peru (PEN)',
+      flight: 'Transit dua kali atau lebih, total sekitar 30–36 jam',
+      cost: { hemat: 700000, sedang: 1500000, nyaman: 3800000 },
+      highlights: [
+        { title: 'Biara Santa Catalina', text: 'Biara abad ke-16 seluas satu blok kota, dengan lorong berdinding merah dan biru.' },
+        { title: 'Plaza de Armas', text: 'Alun-alun dengan katedral sillar putih dan arkade, berlatar El Misti.' },
+        { title: 'Cruz del Cóndor', text: 'Titik pandang di tepi ngarai; kondor naik bersama udara hangat sekitar pukul 8–10 pagi.' },
+        { title: 'Lembah Colca', text: 'Teras pertanian pra-Inka, desa Yanque dan Chivay, dan kolam air panas La Calera.' }
+      ],
+      itinerary: [
+        'Tiba di Arequipa, Plaza de Armas dan katedral.',
+        'Biara Santa Catalina, Museo Santuarios Andinos, dan pasar San Camilo.',
+        'Jalan ke Colca lewat Patapampa, sore berendam di air panas dekat Chivay.',
+        'Cruz del Cóndor pagi, desa-desa di lembah, kembali ke Arequipa.',
+        'Distrik Yanahuara dengan pemandangan El Misti, lalu pulang.'
+      ],
+      tips: [
+        'Arequipa berada di sekitar 2.300 m dan Chivay di atas 3.600 m; tempat yang baik untuk menyesuaikan diri sebelum Cusco atau Puno.',
+        'Bawa jaket tebal untuk Colca; suhu malam bisa di bawah nol.',
+        'Tiket wisata Colca (boleto turístico) dibayar terpisah di pos masuk; siapkan uang tunai sol.'
+      ],
+      photo: { path: '1/13/Colca_Canyon_Puno.jpg', w: 2200, by: 'world-wide-gifts.com', license: 'CC BY-SA 2.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/' },
+      scene: { type: 'canyon', palette: ['#9cc4e2', '#e4eff6', '#fff5dc', '#a88a6a', '#8a6a4a', '#5a4a32', '#6f8a4a'], sun: [80, 55] }
+    },
+    {
+      id: 'titicaca-puno',
+      name: 'Danau Titicaca & Puno',
+      place: 'Puno, Peru',
+      country: 'Peru',
+      region: 'amerika-selatan',
+      coords: [-15.8402, -70.0219],
+      categories: ['danau', 'budaya'],
+      tagline: 'Pulau alang-alang terapung di danau setinggi 3.800 m.',
+      summary: 'Danau Titicaca di perbatasan Peru dan Bolivia terletak di ketinggian sekitar 3.810 m dan sering disebut danau yang bisa dilayari tertinggi di dunia. Dari kota Puno, perahu menuju pulau terapung Uros yang dibuat dari alang-alang totora, serta Pulau Taquile dan Amantaní yang penduduknya masih menenun dan bertani secara tradisional.',
+      bestTime: 'Mei–Oktober',
+      bestTimeNote: 'Musim kemarau, langit cerah tapi malam di bawah nol. Awal Februari ramai karena festival Virgen de la Candelaria; Desember–Maret sering hujan.',
+      days: [2, 3],
+      gateway: 'Bandara Inca Manco Cápac, Juliaca (JUL)',
+      access: 'Terbang dari Lima sekitar 1,5 jam ke Juliaca, lalu shuttle atau taksi sekitar 1 jam ke Puno. Dari Cusco, bus biasa sekitar 7 jam atau bus wisata sekitar 10 jam yang singgah di situs-situs di jalan. Perahu ke pulau-pulau berangkat dari pelabuhan Puno.',
+      visa: ask('Peru'),
+      currency: 'Sol Peru (PEN)',
+      flight: 'Transit dua kali atau lebih, total sekitar 30–36 jam',
+      cost: { hemat: 600000, sedang: 1300000, nyaman: 3200000 },
+      highlights: [
+        { title: 'Pulau Uros', text: 'Pulau buatan dari alang-alang totora yang terus ditambah lapisan baru oleh penghuninya.' },
+        { title: 'Pulau Taquile', text: 'Desa di bukit dengan tenun yang diakui UNESCO, tempat para lelaki merajut.' },
+        { title: 'Amantaní', text: 'Menginap di rumah keluarga setempat dan naik ke bukit Pachatata saat senja.' },
+        { title: 'Sillustani', text: 'Menara makam chullpa pra-Inka di semenanjung Danau Umayo.' }
+      ],
+      itinerary: [
+        'Tiba di Puno, istirahat, sore ke Sillustani.',
+        'Perahu ke Uros, lalu Amantaní dan menginap di rumah warga.',
+        'Pulau Taquile, kembali ke Puno, lalu pulang atau lanjut ke Bolivia.'
+      ],
+      tips: [
+        'Puno lebih tinggi dari Cusco; jika datang langsung dari Lima, istirahatlah di hari pertama.',
+        'Bawa oleh-oleh yang berguna seperti buah atau alat tulis untuk keluarga tempat menginap, bukan permen.',
+        'Sinar matahari di ketinggian ini sangat terik; pakai tabir surya meski udaranya dingin.'
+      ],
+      photo: { path: '2/2f/Iles_Flottantes_Titicaca_%28pixinn.net%29.jpg', w: 2560, by: 'Christophe Meneboeuf', license: 'CC BY-SA 2.5', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.5/' },
+      scene: { type: 'danau', palette: ['#8fbde6', '#e2eef6', '#fff4de', '#c9b88a', '#8a7f5a', '#5a5236', '#2f7fc0'], sun: [300, 60] }
+    },
+    {
+      id: 'atacama',
+      name: 'Gurun Atacama',
+      place: 'Antofagasta, Chile',
+      country: 'Chile',
+      region: 'amerika-selatan',
+      coords: [-22.9087, -68.1997],
+      categories: ['gurun', 'gunung', 'danau'],
+      tagline: 'Gurun terkering di dunia, dengan laguna asin dan langit penuh bintang.',
+      summary: 'Gurun Atacama di utara Chile adalah gurun nonkutub paling kering di dunia. Desa San Pedro de Atacama, di ketinggian sekitar 2.400 m, menjadi pangkalan ke Valle de la Luna, laguna dataran tinggi berflamingo, dan geyser El Tatio. Langitnya yang jernih membuat kawasan ini dipilih untuk observatorium besar dan menjadi salah satu tempat terbaik melihat bintang.',
+      bestTime: 'Maret–Mei, September–November',
+      bestTimeNote: 'Suhu siang nyaman. Januari–Februari kadang turun hujan musim panas dataran tinggi yang menutup jalan ke laguna; Juni–Agustus malam sangat dingin.',
+      days: [4, 5],
+      gateway: 'Bandara El Loa, Calama (CJC)',
+      access: 'Terbang dari Santiago sekitar 2 jam ke Calama, lalu shuttle sekitar 1,5 jam (100 km) ke San Pedro de Atacama. Desanya kecil dan bisa dijelajahi berjalan kaki; tempat wisata dicapai dengan tur, sepeda, atau mobil sewaan.',
+      visa: ask('Chile'),
+      currency: 'Peso Chile (CLP)',
+      flight: 'Transit dua kali atau lebih, total sekitar 30–36 jam',
+      cost: { hemat: 1200000, sedang: 2400000, nyaman: 6000000 },
+      highlights: [
+        { title: 'Valle de la Luna', text: 'Lembah batu garam dan bukit pasir yang berubah warna saat matahari terbenam.' },
+        { title: 'Geyser El Tatio', text: 'Medan geyser di ketinggian sekitar 4.300 m, paling aktif saat fajar yang membeku.' },
+        { title: 'Laguna Miscanti dan Miñiques', text: 'Laguna biru tua di dataran tinggi, berlatar gunung api.' },
+        { title: 'Tur astronomi', text: 'Melihat Bima Sakti dan planet lewat teleskop di malam tanpa bulan.' }
+      ],
+      itinerary: [
+        'Tiba di Calama, shuttle ke San Pedro, jalan kaki di desa.',
+        'Bersepeda ke Valle de la Luna pada sore hari, malam tur astronomi.',
+        'Geyser El Tatio saat fajar, singgah di desa Machuca.',
+        'Laguna Miscanti dan Miñiques, lalu flamingo di Laguna Chaxa.',
+        'Mengapung di Laguna Cejar pagi, lalu pulang.'
+      ],
+      tips: [
+        'Mulai dengan tur di ketinggian rendah sebelum ke El Tatio atau laguna di atas 4.000 m.',
+        'Pilih tur astronomi pada malam tanpa bulan; cek fase bulan sebelum memesan.',
+        'Siang terik dan malam dingin; bawa jaket tebal, topi, dan tabir surya.'
+      ],
+      photo: { path: '7/7d/Laguna_Miscanti_%28Antofagasta%2C_Chile%29_03.jpg', w: 4500, by: 'Godot13', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'gurun', palette: ['#5f9fd6', '#d8e8f2', '#fff2d8', '#d9a47a', '#b8805a', '#8a5a3a', '#efe6d6'], sun: [300, 56] }
+    },
+    {
+      id: 'santiago-valparaiso',
+      name: 'Santiago & Valparaíso',
+      place: 'Chile tengah, Chile',
+      country: 'Chile',
+      region: 'amerika-selatan',
+      coords: [-33.4489, -70.6693],
+      categories: ['kota', 'budaya', 'gunung'],
+      tagline: 'Ibu kota di kaki Andes dan kota pelabuhan berbukit penuh mural.',
+      summary: 'Santiago, ibu kota Chile, terhampar di lembah dengan dinding Andes bersalju di sisi timurnya. Sekitar 1,5–2 jam ke barat, kota pelabuhan Valparaíso berdiri di puluhan bukit yang dihubungkan funikular tua, dengan rumah warna-warni dan mural di setiap gang. Kawasan bersejarah Valparaíso terdaftar sebagai situs warisan dunia UNESCO.',
+      bestTime: 'September–November, Maret–Mei',
+      bestTimeNote: 'Musim semi dan gugur yang sejuk; Maret juga musim panen anggur di lembah sekitar Santiago. Desember–Februari panas dan kering; Juni–Agustus dingin dan Santiago sering berkabut asap.',
+      days: [4, 5],
+      gateway: 'Bandara Internasional Arturo Merino Benítez, Santiago (SCL)',
+      access: 'Dari bandara ke pusat Santiago sekitar 30–45 menit dengan bus bandara atau taksi resmi. Metro Santiago menjangkau sebagian besar tempat wisata. Ke Valparaíso, bus dari terminal di Santiago berangkat sering, sekitar 1,5–2 jam.',
+      visa: ask('Chile'),
+      currency: 'Peso Chile (CLP)',
+      flight: 'Transit, total sekitar 26–32 jam',
+      cost: { hemat: 900000, sedang: 1900000, nyaman: 4500000 },
+      highlights: [
+        { title: 'Cerro San Cristóbal', text: 'Funikular dan kereta gantung ke puncak bukit dengan patung Perawan Maria dan pemandangan Andes.' },
+        { title: 'Pusat kota Santiago', text: 'Plaza de Armas, Museo Chileno de Arte Precolombino, dan kafe di Barrio Lastarria.' },
+        { title: 'Cerro Alegre dan Concepción', text: 'Bukit-bukit Valparaíso dengan rumah berwarna, mural, dan ascensor (funikular) tua.' },
+        { title: 'La Sebastiana', text: 'Rumah penyair Pablo Neruda yang menghadap teluk Valparaíso.' }
+      ],
+      itinerary: [
+        'Tiba, Plaza de Armas dan Mercado Central.',
+        'Museo Chileno de Arte Precolombino, Lastarria, sore ke Cerro San Cristóbal.',
+        'Bus ke Valparaíso: Cerro Alegre, Concepción, dan ascensor.',
+        'La Sebastiana dan Viña del Mar, kembali ke Santiago lewat kebun anggur Lembah Casablanca.',
+        'Barrio Bellavista pagi, lalu pulang.'
+      ],
+      tips: [
+        'Kartu transportasi Bip berlaku untuk metro dan bus Santiago; isi saldo di stasiun metro.',
+        'Di Valparaíso, ikut tur jalan kaki untuk mengenal mural, dan jaga barang di kawasan pelabuhan.',
+        'Andes paling jelas terlihat setelah hujan; di musim dingin asap kota sering menutupi pegunungan.'
+      ],
+      photo: { path: '7/7f/Colorful_Valparaiso_houses.jpg', w: 5184, by: 'Gabrielinfante92', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'lisbon', palette: ['#9fd0ec', '#e6f4f8', '#fff4d8', '#d9b48a', '#e7b14a', '#a6473a', '#4f7fa0'], sun: [300, 60], bridge: false }
+    },
+    {
+      id: 'rapa-nui',
+      name: 'Rapa Nui (Pulau Paskah)',
+      place: 'Samudra Pasifik, Chile',
+      country: 'Chile',
+      region: 'amerika-selatan',
+      coords: [-27.1127, -109.3497],
+      categories: ['budaya', 'pantai', 'laut'],
+      tagline: 'Patung moai di pulau terpencil di tengah Pasifik.',
+      summary: 'Rapa Nui adalah pulau vulkanik kecil sekitar 3.500 km di lepas pantai Chile, salah satu tempat berpenghuni paling terpencil di dunia. Leluhur Polinesia penduduknya memahat hampir seribu patung moai dari batu tuf di tambang Rano Raraku. Sebagian besar pulau termasuk Taman Nasional Rapa Nui, situs warisan dunia UNESCO.',
+      bestTime: 'Desember–Maret',
+      bestTimeNote: 'Musim panas yang hangat untuk berenang di Anakena. Festival Tapati Rapa Nui biasanya awal Februari dan penginapan cepat penuh. April–Agustus lebih sejuk dan lebih sering hujan.',
+      days: [4, 5],
+      gateway: 'Bandara Mataveri, Hanga Roa (IPC)',
+      access: 'Penerbangan dari Santiago sekitar 5–5,5 jam. Bandara berada di tepi Hanga Roa, satu-satunya kota di pulau, dan penginapan biasanya menjemput. Keliling pulau dengan mobil sewaan, sepeda, atau tur berpemandu.',
+      visa: ask('Chile') + ' Ke Rapa Nui juga wajib mengisi formulir masuk FUI secara daring dan membeli tiket taman nasional.',
+      currency: 'Peso Chile (CLP)',
+      flight: 'Transit dua kali atau lebih, total sekitar 34–40 jam',
+      cost: { hemat: 1800000, sedang: 3500000, nyaman: 8000000 },
+      highlights: [
+        { title: 'Ahu Tongariki', text: 'Lima belas moai berdiri di satu panggung batu, tempat favorit menonton matahari terbit.' },
+        { title: 'Rano Raraku', text: 'Tambang moai di lereng kawah, dengan ratusan patung setengah jadi yang terkubur sampai leher.' },
+        { title: 'Orongo dan Rano Kau', text: 'Desa upacara manusia-burung di bibir kawah besar berisi danau alang-alang.' },
+        { title: 'Pantai Anakena', text: 'Pantai pasir putih berpohon kelapa dengan moai Ahu Nau Nau di belakangnya.' }
+      ],
+      itinerary: [
+        'Tiba, Hanga Roa dan matahari terbenam di Ahu Tahai.',
+        'Kawah Rano Kau, desa upacara Orongo, dan museum antropologi.',
+        'Matahari terbit di Ahu Tongariki, lalu Rano Raraku dan Pantai Anakena.',
+        'Ahu Akivi, gua Ana Te Pahu, sore snorkeling atau menyelam di Hanga Roa.',
+        'Pagi santai di Hanga Roa, lalu pulang.'
+      ],
+      tips: [
+        'Beli tiket taman nasional sebelum datang; Rano Raraku dan Orongo hanya bisa dimasuki sekali per tiket.',
+        'Sebagian besar situs arkeologi wajib dikunjungi bersama pemandu setempat berlisensi.',
+        'Jangan menyentuh moai atau menginjak ahu (panggung batunya); dendanya besar.'
+      ],
+      photo: { path: '4/41/Ahu-Tongariki-from-south-west-2013.jpg', w: 4608, by: 'Bjørn Christian Tørrissen', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/' },
+      scene: { type: 'pantai', palette: ['#8fd0ea', '#e2f4f6', '#fff6da', '#e9dcb8', '#5f9a5a', '#2f6a3e', '#1f9fc0'], sun: [80, 56] }
+    },
+    {
+      id: 'la-paz',
+      name: 'La Paz',
+      place: 'La Paz, Bolivia',
+      country: 'Bolivia',
+      region: 'amerika-selatan',
+      coords: [-16.4897, -68.1193],
+      categories: ['kota', 'budaya', 'gunung'],
+      tagline: 'Kota di cekungan Andes yang dijelajahi dengan kereta gantung.',
+      summary: 'La Paz, pusat pemerintahan Bolivia, memenuhi sebuah cekungan di ketinggian sekitar 3.600 m dengan puncak bersalju Illimani di latar belakangnya. Jaringan kereta gantung Mi Teleférico menghubungkannya dengan El Alto di dataran tinggi di atasnya. Pasar penyihir, perempuan cholita bertopi bowler, dan Valle de la Luna yang berbatu membuat kota ini berbeda dari ibu kota lain.',
+      bestTime: 'Mei–Oktober',
+      bestTimeNote: 'Musim kemarau dengan langit biru dan malam yang dingin. Desember–Maret musim hujan; jalan ke luar kota bisa terganggu.',
+      days: [3, 4],
+      gateway: 'Bandara Internasional El Alto, La Paz (LPB)',
+      access: 'Bandara berada di El Alto, sekitar 4.060 m, 30–45 menit dari pusat kota dengan taksi. Mi Teleférico menjadi cara paling mudah dan murah untuk berpindah antara pusat kota, Zona Sur, dan El Alto.',
+      visa: ask('Bolivia'),
+      currency: 'Boliviano (BOB)',
+      flight: 'Transit dua kali atau lebih, total sekitar 32–38 jam',
+      cost: { hemat: 600000, sedang: 1200000, nyaman: 3000000 },
+      highlights: [
+        { title: 'Mi Teleférico', text: 'Jaringan kereta gantung kota terbesar di dunia, dengan pemandangan cekungan dan Illimani.' },
+        { title: 'Calle Jaén dan Mercado de las Brujas', text: 'Jalan kolonial yang terawat dan pasar penyihir berisi ramuan dan jimat Aymara.' },
+        { title: 'Valle de la Luna', text: 'Lembah batu lempung yang terkikis menjadi menara-menara runcing, sekitar 30 menit dari pusat.' },
+        { title: 'El Alto', text: 'Pasar raksasa Feria 16 de Julio pada Kamis dan Minggu, dan pertunjukan gulat cholita.' }
+      ],
+      itinerary: [
+        'Tiba, istirahat untuk menyesuaikan diri dengan ketinggian.',
+        'Plaza Murillo, Calle Jaén, Mercado de las Brujas, dan Basilika San Francisco.',
+        'Naik Mi Teleférico ke El Alto, sore ke Valle de la Luna.',
+        'Reruntuhan Tiwanaku sekitar 1,5 jam dari kota, lalu pulang.'
+      ],
+      tips: [
+        'Hari pertama jangan banyak bergerak; teh daun koka (mate de coca) mudah ditemukan.',
+        'Bawa uang tunai boliviano; banyak tempat tidak menerima kartu.',
+        'Bersepeda di Jalan Yungas (Jalan Kematian) hanya dengan operator yang memakai sepeda dan helm berkualitas.'
+      ],
+      photo: { path: '3/3f/Vista_del_centro_de_La_Paz.jpg', w: 4096, by: 'Parallelepiped09', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'gunung', palette: ['#9fc3e2', '#e2eef4', '#fff3dc', '#e8eef2', '#a88a6a', '#6f5a40', '#c8a87a'], sun: [80, 56] }
+    },
+    {
+      id: 'guanajuato-san-miguel',
+      name: 'Guanajuato & San Miguel de Allende',
+      place: 'Guanajuato, Meksiko',
+      country: 'Meksiko',
+      region: 'amerika-tengah',
+      coords: [21.0190, -101.2574],
+      categories: ['budaya', 'kota'],
+      tagline: 'Dua kota kolonial berwarna di dataran tinggi tengah Meksiko.',
+      summary: 'Guanajuato adalah bekas kota tambang perak di lembah sempit, dengan rumah warna-warni yang bertumpuk di lereng dan jalan bawah tanah yang dulunya aliran sungai. Sekitar 1,5 jam ke timur, San Miguel de Allende dikenal dengan gereja Parroquia bermenara neo-Gotik merah muda dan jalan berbatu yang dipenuhi galeri. Keduanya masuk daftar Warisan Dunia UNESCO.',
+      bestTime: 'Oktober–April',
+      bestTimeNote: 'Musim kemarau dengan hari cerah dan malam sejuk. Oktober ada Festival Internacional Cervantino di Guanajuato, jadi pesan penginapan jauh hari. Juni–September sering hujan sore.',
+      days: [3, 4],
+      gateway: 'Bandara Internasional Bajío, León (BJX) atau Bandara Internasional Querétaro, Querétaro (QRO)',
+      access: 'Biasanya lewat Mexico City, lalu penerbangan sekitar 1 jam ke León (Bajío). Dari bandara ke Guanajuato sekitar 30–40 menit dengan taksi. Guanajuato–San Miguel de Allende sekitar 1,5 jam dengan bus antarkota seperti Primera Plus atau ETN. Di dalam kedua kota, cukup berjalan kaki; jalannya menanjak dan berbatu.',
+      visa: MEXICO,
+      currency: 'Peso Meksiko (MXN)',
+      flight: 'Transit dua kali, total sekitar 30–34 jam',
+      cost: { hemat: 750000, sedang: 1500000, nyaman: 3800000 },
+      highlights: [
+        { title: 'Pusat kota Guanajuato', text: 'Teatro Juárez, Basílica Colegiata, dan gang sempit Callejón del Beso, dijelajahi dengan berjalan kaki.' },
+        { title: 'Funicular dan El Pípila', text: 'Kereta kabel kecil naik ke bukit dengan pemandangan rumah warna-warni yang memenuhi lembah.' },
+        { title: 'Parroquia de San Miguel Arcángel', text: 'Gereja bermenara neo-Gotik merah muda yang menjadi ikon San Miguel de Allende.' },
+        { title: 'Santuario de Atotonilco', text: 'Gereja abad ke-18 dengan lukisan dinding yang memenuhi langit-langit, sekitar 20 menit dari San Miguel.' }
+      ],
+      itinerary: [
+        'Tiba di León, ke Guanajuato, sore di pusat kota dan malam ikut callejoneada, rombongan musisi yang bernyanyi sambil berjalan di gang.',
+        'Funicular ke El Pípila, Museo Casa Diego Rivera, Mercado Hidalgo, dan terowongan bawah tanah.',
+        'Bus ke San Miguel de Allende: Parroquia, Jardín Principal, dan galeri di Fábrica La Aurora.',
+        'Santuario de Atotonilco pagi, lalu ke bandara Querétaro atau León untuk pulang.'
+      ],
+      tips: [
+        'Guanajuato berada di ketinggian sekitar 2.000 m dan jalannya curam; pakai sepatu nyaman dan santai di hari pertama.',
+        'Tiket callejoneada dibeli langsung dari anggota rombongan berkostum di sekitar Teatro Juárez menjelang malam.',
+        'Desember–Februari malamnya bisa mendekati 5°C; bawa jaket meski siang terasa hangat.'
+      ],
+      photo: { path: 'e/ed/Panorama_Guanajuatoa.jpg', w: 5152, by: 'August Dominus', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'havana', palette: ['#8fcde8', '#e4f4f6', '#fff4d8', '#f2c46a', '#e8806a', '#7fb0d8', '#c9604a'], sun: [80, 58], car: false }
+    },
+    {
+      id: 'los-cabos',
+      name: 'Los Cabos',
+      place: 'Baja California Sur, Meksiko',
+      country: 'Meksiko',
+      region: 'amerika-tengah',
+      coords: [22.8905, -109.9167],
+      categories: ['pantai', 'laut'],
+      tagline: 'Gerbang batu di ujung Baja California, tempat gurun bertemu laut.',
+      summary: 'Los Cabos adalah kawasan di ujung selatan Semenanjung Baja California, mencakup kota Cabo San Lucas dan San José del Cabo yang dihubungkan koridor pantai sekitar 30 km. Ikonnya adalah El Arco, gerbang batu granit di Land’s End, tempat Laut Cortez bertemu Samudra Pasifik. Desember–April, paus bungkuk datang ke perairannya untuk berkembang biak.',
+      bestTime: 'November–April',
+      bestTimeNote: 'Kering dan hangat, sekaligus musim paus bungkuk (Desember–April). Juli–Oktober sangat panas dan rawan badai, dengan puncak Agustus–September.',
+      days: [3, 5],
+      gateway: 'Bandara Internasional Los Cabos, San José del Cabo (SJD)',
+      access: 'Bandara berada dekat San José del Cabo; ke Cabo San Lucas sekitar 45 menit dengan shuttle atau taksi bandara bertarif tetap. Bus umum melayani koridor antara kedua kota. Ke El Arco dan Playa del Amor, naik perahu taksi dari marina Cabo San Lucas.',
+      visa: MEXICO,
+      currency: 'Peso Meksiko (MXN)',
+      flight: 'Transit dua kali, total sekitar 28–34 jam',
+      cost: { hemat: 1300000, sedang: 2800000, nyaman: 7000000 },
+      highlights: [
+        { title: 'El Arco dan Land’s End', text: 'Gerbang batu di ujung semenanjung, dilihat dari perahu berlantai kaca atau kayak.' },
+        { title: 'Playa del Amor', text: 'Pantai kecil di balik bebatuan yang menghadap dua laut sekaligus, hanya bisa dicapai dengan perahu.' },
+        { title: 'Pengamatan paus', text: 'Perahu dari marina untuk melihat paus bungkuk melompat, Desember–April.' },
+        { title: 'San José del Cabo', text: 'Kota tua dengan gereja misi, distrik galeri, dan Art Walk setiap Kamis malam pada musim ramai.' }
+      ],
+      itinerary: [
+        'Tiba, menginap di Cabo San Lucas, senja di marina.',
+        'Perahu ke El Arco dan Playa del Amor, sore snorkeling di Pantai Chileno atau Santa María.',
+        'Perjalanan sehari ke Taman Nasional Cabo Pulmo untuk snorkeling di terumbu karang.',
+        'Tur pengamatan paus pagi (pada musimnya), sore ke San José del Cabo dan distrik galeri.',
+        'Pagi di Pantai Médano, lalu ke bandara dan pulang.'
+      ],
+      tips: [
+        'Banyak pantai di sisi Pasifik berarus kuat dan tidak aman untuk berenang; perhatikan bendera dan papan peringatan.',
+        'Abaikan penawaran tur gratis di bandara dan marina; biasanya itu promosi timeshare yang menyita setengah hari.',
+        'Rute transit lewat Amerika Serikat memerlukan visa AS, meski hanya transit.'
+      ],
+      photo: { path: '0/0f/TheArchCaboSanLucas07.JPG', w: 6016, by: 'Thelmadatter', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'granit', palette: ['#86cbe6', '#e0f3f6', '#fff7db', '#d9b48a', '#a8805a', '#6f5a42', '#2f9fc4'], sun: [300, 56] }
+    },
+    {
+      id: 'chiapas',
+      name: 'Chiapas: San Cristóbal & Palenque',
+      place: 'Chiapas, Meksiko',
+      country: 'Meksiko',
+      region: 'amerika-tengah',
+      coords: [16.7370, -92.6376],
+      categories: ['budaya', 'gunung'],
+      tagline: 'Kota pegunungan berbudaya Maya dan kuil di tengah hutan hujan.',
+      summary: 'San Cristóbal de las Casas adalah kota kolonial di dataran tinggi Chiapas pada ketinggian sekitar 2.200 m, dikelilingi desa-desa Maya Tzotzil seperti San Juan Chamula. Dari sana jalan turun ke dataran rendah berhutan menuju Palenque, kota Maya klasik yang kuil-kuilnya muncul dari balik hutan hujan. Di antara keduanya ada Ngarai Sumidero serta air terjun Agua Azul dan Misol-Ha.',
+      bestTime: 'November–April',
+      bestTimeNote: 'Musim kemarau; air terjun Agua Azul berwarna biru dan jalan lebih lancar. Mei–Oktober sering hujan dan air sungai keruh. Malam di San Cristóbal dingin sepanjang tahun.',
+      days: [4, 6],
+      gateway: 'Bandara Ángel Albino Corzo, Tuxtla Gutiérrez (TGZ) atau Bandara Internasional Villahermosa, Villahermosa (VSA)',
+      access: 'Terbang dari Mexico City ke Tuxtla Gutiérrez sekitar 1,5 jam, lalu sekitar 1 jam dengan taksi atau van ke San Cristóbal. San Cristóbal–Palenque sekitar 5–6 jam lewat jalan berkelok; paling mudah ikut tur yang singgah di Agua Azul dan Misol-Ha. Dari Palenque, bus ADO ke Villahermosa sekitar 2,5 jam.',
+      visa: MEXICO,
+      currency: 'Peso Meksiko (MXN)',
+      flight: 'Transit dua kali, total sekitar 30–34 jam',
+      cost: { hemat: 600000, sedang: 1200000, nyaman: 3000000 },
+      highlights: [
+        { title: 'San Cristóbal de las Casas', text: 'Jalan berbatu, Gereja Santo Domingo, dan pasar kerajinan tenun Maya.' },
+        { title: 'San Juan Chamula', text: 'Desa Tzotzil dengan gereja berlantai daun pinus, penuh lilin dan ritual penyembuhan tradisional.' },
+        { title: 'Ngarai Sumidero', text: 'Tebing setinggi hingga sekitar 1.000 m dilihat dari perahu di Sungai Grijalva.' },
+        { title: 'Palenque', text: 'Kuil Prasasti dan istana bermenara di kota Maya yang dikelilingi hutan hujan.' }
+      ],
+      itinerary: [
+        'Tiba di Tuxtla Gutiérrez, ke San Cristóbal, sore di jalan pedestrian Real de Guadalupe dan alun-alun.',
+        'Perahu di Ngarai Sumidero, lalu mampir ke kota kolonial Chiapa de Corzo.',
+        'Desa San Juan Chamula dan Zinacantán, sore di pasar dan Gereja Santo Domingo.',
+        'Perjalanan ke Palenque, singgah di Agua Azul dan Misol-Ha.',
+        'Reruntuhan Palenque pagi saat buka, sore bersantai di kawasan hutan El Panchán.',
+        'Ke Villahermosa untuk terbang pulang lewat Mexico City.'
+      ],
+      tips: [
+        'Memotret di dalam gereja San Juan Chamula dilarang keras; minta izin juga sebelum memotret warga desa.',
+        'Rute San Cristóbal–Palenque kadang ditutup blokade jalan; tanyakan kabar terbaru di penginapan dan pilih perjalanan siang hari.',
+        'Bawa jaket untuk malam di San Cristóbal, serta pakaian ringan dan losion antinyamuk untuk Palenque.'
+      ],
+      photo: { path: 'f/f5/Palenque_temple_1.jpg', w: 2000, by: 'Jan Harenburg', license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/' },
+      scene: { type: 'piramida', palette: ['#a9d0e2', '#e6f2ee', '#fff4da', '#8fae7a', '#a49a86', '#6e6656', '#2f6a3e'], sun: [80, 58], temple: true }
+    },
+    {
+      id: 'medellin',
+      name: 'Medellín',
+      place: 'Antioquia, Kolombia',
+      country: 'Kolombia',
+      region: 'amerika-selatan',
+      coords: [6.2442, -75.5812],
+      categories: ['kota', 'budaya'],
+      tagline: 'Kota lembah bersuhu sejuk dengan kereta gantung di lereng bukit.',
+      summary: 'Medellín terletak di Lembah Aburrá pada ketinggian sekitar 1.500 m, dengan suhu sejuk sepanjang tahun yang membuatnya dijuluki kota musim semi abadi. Kota ini dikenal dengan Metrocable yang menghubungkan permukiman di lereng, alun-alun berisi patung Fernando Botero, dan Comuna 13 yang kini penuh mural dan eskalator luar ruang. Sekitar 2 jam ke timur, batu raksasa El Peñol menjulang di atas waduk Guatapé.',
+      bestTime: 'Desember–Februari, Juli–Agustus',
+      bestTimeNote: 'Periode yang lebih kering. Awal Agustus ada Feria de las Flores dengan parade silleteros pembawa bunga. April–Mei dan Oktober–November paling sering hujan, meski suhu tetap sejuk.',
+      days: [3, 4],
+      gateway: 'Bandara José María Córdova, Medellín (MDE)',
+      access: 'Bandara berada di Rionegro, sekitar 45–60 menit dari kota dengan taksi atau bus bandara ke pusat. Di dalam kota, Metro dan Metrocable murah dan mudah dipakai. Ke Guatapé, bus dari Terminal del Norte sekitar 2 jam.',
+      visa: ask('Kolombia'),
+      currency: 'Peso Kolombia (COP)',
+      flight: 'Transit dua kali atau lebih, total sekitar 30–36 jam',
+      cost: { hemat: 750000, sedang: 1500000, nyaman: 3500000 },
+      highlights: [
+        { title: 'Comuna 13', text: 'Bekas kawasan rawan yang kini penuh mural dan eskalator luar ruang, paling baik dikunjungi bersama pemandu warga setempat.' },
+        { title: 'Metrocable dan Parque Arví', text: 'Kereta gantung dari stasiun Metro naik ke lereng bukit, lalu ke hutan Parque Arví.' },
+        { title: 'Plaza Botero', text: 'Alun-alun dengan 23 patung perunggu karya Fernando Botero di samping Museo de Antioquia.' },
+        { title: 'Guatapé dan El Peñol', text: 'Naik sekitar 700 anak tangga batu raksasa untuk melihat waduk berpulau, lalu menjelajahi kota berhias relief warna-warni.' }
+      ],
+      itinerary: [
+        'Tiba, sore di El Poblado dan Parque Lleras.',
+        'Pusat kota: Plaza Botero dan Museo de Antioquia, lalu Metrocable ke Santo Domingo dan Parque Arví.',
+        'Perjalanan sehari ke Guatapé dan El Peñol.',
+        'Tur Comuna 13 pagi, Pueblito Paisa di Cerro Nutibara, lalu pulang.'
+      ],
+      tips: [
+        'Jangan memamerkan ponsel dan barang berharga di jalan; warga menyebutnya "no dar papaya".',
+        'Gunakan taksi resmi atau aplikasi transportasi, terutama pada malam hari.',
+        'Tiket Metro sudah mencakup Metrocable jalur utama, tetapi jalur ke Parque Arví bertarif terpisah.'
+      ],
+      photo: { path: '7/79/Comuna_13%2C_Medell%C3%ADn_04.jpg', w: 5393, by: 'Bernard Gagnon', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'kota', palette: ['#9fc3e2', '#e2eef4', '#fff3dc', '#a8c49a', '#6f8a6a', '#b8664a', '#4f8f7a'], sun: [80, 56], calm: true }
+    },
+    {
+      id: 'bogota',
+      name: 'Bogotá',
+      place: 'Cundinamarca, Kolombia',
+      country: 'Kolombia',
+      region: 'amerika-selatan',
+      coords: [4.5981, -74.0758],
+      categories: ['kota', 'budaya'],
+      tagline: 'Ibu kota di dataran tinggi Andes, dengan museum emas dan bukit Monserrate.',
+      summary: 'Bogotá berada di dataran tinggi Andes pada ketinggian sekitar 2.640 m, sehingga udaranya sejuk dan sering berawan. Kawasan tua La Candelaria penuh rumah kolonial, mural, dan museum, termasuk Museo del Oro dengan puluhan ribu benda emas pra-Hispanik. Di atas kota, bukit Monserrate dicapai dengan kereta gantung, dan sekitar 1–1,5 jam ke utara terdapat Katedral Garam Zipaquirá di dalam bekas tambang.',
+      bestTime: 'Desember–Februari, Juli–Agustus',
+      bestTimeNote: 'Periode paling kering. Suhu siang sekitar 14–19°C sepanjang tahun; April–Mei dan Oktober–November paling sering hujan.',
+      days: [3, 4],
+      gateway: 'Bandara El Dorado, Bogotá (BOG)',
+      access: 'Dari El Dorado ke La Candelaria sekitar 30–45 menit dengan taksi resmi atau aplikasi; bus TransMilenio lebih murah tetapi padat. Ke Monserrate, naik funicular atau kereta gantung dari kaki bukit. Ke Zipaquirá, bus dari Portal Norte sekitar 1 jam.',
+      visa: ask('Kolombia'),
+      currency: 'Peso Kolombia (COP)',
+      flight: 'Transit sekali atau dua kali, total sekitar 28–34 jam',
+      cost: { hemat: 700000, sedang: 1400000, nyaman: 3500000 },
+      highlights: [
+        { title: 'La Candelaria', text: 'Kawasan kolonial dengan Plaza de Bolívar, rumah berbalkon, dan tur grafiti.' },
+        { title: 'Museo del Oro', text: 'Koleksi emas pra-Hispanik dalam jumlah sangat besar, termasuk rakit Muisca dari kisah El Dorado.' },
+        { title: 'Monserrate', text: 'Bukit setinggi lebih dari 3.100 m dengan gereja di puncak dan pemandangan seluruh kota.' },
+        { title: 'Katedral Garam Zipaquirá', text: 'Gereja bawah tanah yang dipahat di bekas tambang garam, sekitar 180 m di bawah permukaan.' }
+      ],
+      itinerary: [
+        'Tiba, sore santai di La Candelaria sambil menyesuaikan diri dengan ketinggian.',
+        'Museo del Oro, Museo Botero, Plaza de Bolívar, dan tur grafiti.',
+        'Monserrate pagi saat cerah, sore ke pasar Paloquemao atau kawasan Usaquén.',
+        'Perjalanan ke Katedral Garam Zipaquirá, lalu pulang.'
+      ],
+      tips: [
+        'Cuaca cepat berubah dari terik ke hujan; bawa jaket tahan air dan lapisan hangat.',
+        'Museo Botero gratis, dan Museo del Oro gratis pada hari Minggu; cek jadwal sebelum datang.',
+        'La Candelaria sepi setelah gelap; gunakan taksi aplikasi untuk pulang malam.'
+      ],
+      photo: { path: '1/10/Monserrate_y_centro_de_Bogota.jpg', w: 3791, by: 'Jos Cuevasc', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'kota', palette: ['#a9c3d6', '#e4ecf0', '#fff3dc', '#8fa88a', '#5f7a5a', '#a8604a', '#5f8aa0'], sun: [80, 60], calm: true }
+    },
+    {
+      id: 'eje-cafetero',
+      name: 'Kawasan Kopi Kolombia: Salento & Lembah Cocora',
+      place: 'Quindío, Kolombia',
+      country: 'Kolombia',
+      region: 'amerika-selatan',
+      coords: [4.6378, -75.5703],
+      categories: ['gunung', 'budaya'],
+      tagline: 'Palem lilin setinggi puluhan meter dan kebun kopi di lereng Andes.',
+      summary: 'Eje Cafetero adalah kawasan penghasil kopi di lereng Andes tengah yang lanskap budayanya masuk daftar Warisan Dunia UNESCO. Desa Salento dengan rumah berpintu warna-warni menjadi pangkalan ke Lembah Cocora, tempat palem lilin Quindío, pohon nasional Kolombia, tumbuh hingga sekitar 60 m. Di sekitarnya, banyak finca membuka tur kebun kopi dari biji hingga cangkir.',
+      bestTime: 'Desember–Februari, Juli–Agustus',
+      bestTimeNote: 'Lebih kering, jadi jalur Cocora tidak terlalu berlumpur. Hujan bisa turun kapan saja; April–Mei dan Oktober–November paling basah.',
+      days: [3, 4],
+      gateway: 'Bandara Matecaña, Pereira (PEI) atau Bandara El Edén, Armenia (AXM)',
+      access: 'Terbang dari Bogotá atau Medellín sekitar 1 jam. Dari Pereira ke Salento sekitar 1 jam dengan taksi atau bus; dari Armenia sekitar 45 menit. Ke Lembah Cocora, naik jip Willys dari alun-alun Salento sekitar 20–30 menit.',
+      visa: ask('Kolombia'),
+      currency: 'Peso Kolombia (COP)',
+      flight: 'Transit dua kali atau lebih, total sekitar 30–36 jam',
+      cost: { hemat: 600000, sedang: 1200000, nyaman: 2800000 },
+      highlights: [
+        { title: 'Lembah Cocora', text: 'Jalur melingkar sekitar 5–6 jam melewati hutan awan dan padang palem lilin yang menjulang.' },
+        { title: 'Tur kebun kopi', text: 'Memetik, mengolah, dan mencicipi kopi di finca sekitar Salento.' },
+        { title: 'Salento', text: 'Desa berbalkon warna-warni dengan Calle Real dan titik pandang Alto de la Cruz.' },
+        { title: 'Filandia', text: 'Desa tetangga yang lebih tenang, dengan menara pandang Colina Iluminada.' }
+      ],
+      itinerary: [
+        'Tiba di Pereira atau Armenia, ke Salento, sore di Calle Real dan Alto de la Cruz.',
+        'Jip ke Lembah Cocora pagi, jalur melingkar lewat hutan awan dan padang palem.',
+        'Tur kebun kopi pagi, sore ke desa Filandia.',
+        'Pagi mencoba tejo, permainan lempar khas Kolombia, atau belanja kerajinan, lalu pulang.'
+      ],
+      tips: [
+        'Berangkat ke Cocora pagi-pagi; kabut dan hujan biasanya datang sore hari.',
+        'Pakai sepatu tahan air atau sewa sepatu bot karet di Salento; jalurnya berlumpur dan menyeberangi sungai lewat jembatan gantung.',
+        'Bawa uang tunai; banyak finca dan warung di desa tidak menerima kartu.'
+      ],
+      photo: { path: '4/40/Valle_de_Cocora%2C_Colombia_03.jpg', w: 4804, by: 'Bernard Gagnon', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'sawah', palette: ['#a8cfe0', '#e6f0ee', '#fff5d8', '#8fbf6a', '#5f9a46', '#3d6f2e', '#7fa88a'], sun: [80, 64] }
+    },
+    {
+      id: 'quito',
+      name: 'Quito & Cotopaxi',
+      place: 'Pichincha, Ekuador',
+      country: 'Ekuador',
+      region: 'amerika-selatan',
+      coords: [-0.2201, -78.5123],
+      categories: ['kota', 'budaya', 'gunung'],
+      tagline: 'Kota tua kolonial di ketinggian 2.850 m, berlatar gunung api bersalju.',
+      summary: 'Quito adalah ibu kota Ekuador di lembah Andes pada ketinggian sekitar 2.850 m. Pusat sejarahnya termasuk yang terluas dan paling utuh di Amerika Latin, dan pada 1978 menjadi salah satu situs Warisan Dunia UNESCO pertama. Sekitar 1,5–2 jam ke selatan, Taman Nasional Cotopaxi mengelilingi gunung api bergletser setinggi 5.897 m, sedangkan monumen Mitad del Mundo di utara kota menandai garis khatulistiwa.',
+      bestTime: 'Juni–September',
+      bestTimeNote: 'Musim kemarau dengan peluang terbaik melihat puncak Cotopaxi tanpa awan. Oktober–Mei lebih sering hujan sore, terutama Maret–April.',
+      days: [3, 5],
+      gateway: 'Bandara Mariscal Sucre, Quito (UIO)',
+      access: 'Bandara berada di Tababela, sekitar 45–60 menit ke pusat kota dengan taksi bertarif tetap atau bus bandara. Di kota, gunakan taksi, aplikasi, atau Metro Quito. Ke Cotopaxi, ikut tur sehari atau sewa mobil dengan sopir, sekitar 1,5–2 jam.',
+      visa: ask('Ekuador'),
+      currency: 'Dolar Amerika Serikat (USD)',
+      flight: 'Transit dua kali, total sekitar 30–36 jam',
+      cost: { hemat: 700000, sedang: 1400000, nyaman: 3500000 },
+      highlights: [
+        { title: 'Centro Histórico', text: 'Gereja La Compañía berlapis emas, Plaza Grande, dan jalan La Ronda yang ramai pada malam hari.' },
+        { title: 'TelefériQo', text: 'Kereta gantung ke lereng Pichincha di ketinggian sekitar 3.900 m, dengan pemandangan kota dan gunung api.' },
+        { title: 'Taman Nasional Cotopaxi', text: 'Danau Limpiopungo dan pendakian dari tempat parkir ke pondok José Rivas di sekitar 4.800 m.' },
+        { title: 'Mitad del Mundo', text: 'Monumen garis khatulistiwa, dengan Museo Intiñan di dekatnya.' }
+      ],
+      itinerary: [
+        'Tiba, sore ringan di Plaza Grande sambil menyesuaikan diri dengan ketinggian.',
+        'Centro Histórico: Basílica del Voto Nacional, La Compañía, Plaza San Francisco, malam di La Ronda.',
+        'TelefériQo pagi saat cerah, sore ke Mitad del Mundo.',
+        'Tur sehari ke Taman Nasional Cotopaxi: Danau Limpiopungo dan pendakian ke pondok José Rivas.',
+        'Capilla del Hombre karya Oswaldo Guayasamín, lalu pulang.'
+      ],
+      tips: [
+        'Cotopaxi jauh lebih tinggi dari Quito; tunda pendakian ke sana sampai badan sudah menyesuaikan diri beberapa hari.',
+        'Matahari khatulistiwa di dataran tinggi sangat kuat; pakai tabir surya dan topi meski udara terasa sejuk.',
+        'Di kota tua, simpan barang berharga dan gunakan taksi resmi atau aplikasi pada malam hari.'
+      ],
+      photo: { path: '4/44/Quito_as_from_panecillo_Basilica.jpg', w: 4170, by: 'Cayambe', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/' },
+      scene: { type: 'gunung', palette: ['#8ec5e8', '#e0f0f6', '#fff3d8', '#e9eef4', '#7a8a6a', '#4f5f42', '#6fa0b8'], sun: [300, 58] }
+    },
+    {
+      id: 'trinidad-kuba',
+      name: 'Trinidad',
+      place: 'Sancti Spíritus, Kuba',
+      country: 'Kuba',
+      region: 'amerika-tengah',
+      coords: [21.8045, -79.9847],
+      categories: ['budaya', 'kota', 'pantai'],
+      tagline: 'Kota kolonial berbatu yang seakan berhenti di abad ke-19.',
+      summary: 'Trinidad adalah kota kolonial di pesisir selatan Kuba yang kaya dari perdagangan gula pada abad ke-18 dan ke-19. Rumah-rumah pastel, jalan berbatu, dan Plaza Mayor-nya masih terawat, dan bersama Valle de los Ingenios, lembah bekas perkebunan tebu, masuk daftar Warisan Dunia UNESCO. Pantai Ancón berjarak sekitar 15–20 menit, dan air terjun di pegunungan Topes de Collantes sekitar 45 menit.',
+      bestTime: 'November–April',
+      bestTimeNote: 'Kering dan lebih sejuk. Juni–November musim badai, dan Juli–Agustus panas serta lembap.',
+      days: [2, 3],
+      gateway: 'Bandara José Martí, Havana (HAV) atau Bandara Abel Santamaría, Santa Clara (SNU)',
+      access: 'Dari Havana sekitar 5–6 jam dengan bus Víazul atau taksi kolektif; dari Santa Clara sekitar 2 jam. Kota tua dijelajahi dengan berjalan kaki; ke Pantai Ancón naik taksi, sepeda, atau bus wisata.',
+      visa: 'Wajib memiliki kartu turis (tourist card) atau visa sesuai kewarganegaraan, serta mengisi formulir D’Viajeros sebelum tiba. ' + ask('Kuba'),
+      currency: 'Peso Kuba (CUP); bawa uang tunai dalam euro atau dolar, kartu sering tidak bisa dipakai',
+      flight: 'Transit dua kali atau lebih, total sekitar 30–36 jam',
+      cost: { hemat: 800000, sedang: 1600000, nyaman: 3500000 },
+      highlights: [
+        { title: 'Plaza Mayor', text: 'Alun-alun berbatu yang dikelilingi rumah bangsawan gula, kini museum, dan Iglesia de la Santísima Trinidad.' },
+        { title: 'Valle de los Ingenios', text: 'Lembah bekas perkebunan tebu dengan Menara Manaca Iznaga setinggi sekitar 45 m.' },
+        { title: 'Casa de la Música', text: 'Tangga di samping gereja tempat salsa dan son dimainkan setiap malam.' },
+        { title: 'Topes de Collantes', text: 'Taman alam pegunungan dengan jalur hutan menuju air terjun Salto del Caburní.' }
+      ],
+      itinerary: [
+        'Tiba dari Havana atau Santa Clara, sore di Plaza Mayor, malam musik di Casa de la Música.',
+        'Valle de los Ingenios dan Menara Manaca Iznaga pagi, sore di Pantai Ancón.',
+        'Pendakian ke Salto del Caburní di Topes de Collantes, lalu kembali ke Havana.'
+      ],
+      tips: [
+        'Menginap di casa particular, rumah warga berizin, memberi pengalaman lokal dan sarapan rumahan.',
+        'Batu jalanan besar dan tidak rata; pakai sepatu nyaman, bukan sandal tipis.',
+        'Pesan tiket bus Víazul atau taksi kolektif sehari sebelumnya, dan bawa uang tunai secukupnya.'
+      ],
+      photo: { path: 'a/ac/Trinidad_vue_centre.jpg', w: 4000, by: 'Velvet', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'havana', palette: ['#8fcde8', '#e4f4f6', '#fff4d8', '#f2d27a', '#e89a8a', '#7fc4c0', '#3f8fb5'], sun: [300, 56], car: false }
+    },
+    {
+      id: 'jasper',
+      name: 'Jasper',
+      place: 'Alberta, Kanada',
+      country: 'Kanada',
+      region: 'amerika-utara',
+      coords: [52.8737, -118.0814],
+      categories: ['gunung', 'danau', 'satwa'],
+      tagline: 'Taman nasional terluas di Rockies Kanada, dengan danau, gletser, dan langit gelap.',
+      summary: 'Taman Nasional Jasper adalah taman nasional terluas di Pegunungan Rocky Kanada, di ujung utara jalan Icefields Parkway. Kota kecil Jasper menjadi pangkalan ke Danau Maligne dengan Pulau Spirit, Ngarai Maligne yang sempit, dan Gletser Athabasca di Columbia Icefield. Taman ini juga cagar langit gelap, sehingga bintang dan kadang aurora terlihat jelas.',
+      bestTime: 'Juni–September',
+      bestTimeNote: 'Jalan dan jalur pendakian terbuka, kapal ke Pulau Spirit beroperasi. Juli–Agustus kadang berasap karena kebakaran hutan. Desember–Maret untuk ski di Marmot Basin.',
+      days: [3, 5],
+      gateway: 'Bandara Internasional Edmonton, Edmonton (YEG)',
+      access: 'Dari Edmonton sekitar 4 jam berkendara lewat Highway 16 ke kota Jasper; kereta VIA Rail The Canadian juga berhenti di Jasper. Dari Banff sekitar 3,5–4 jam lewat Icefields Parkway. Di dalam taman, mobil sewaan paling praktis.',
+      visa: CANADA,
+      currency: 'Dolar Kanada (CAD)',
+      flight: 'Transit, total sekitar 22–26 jam',
+      cost: { hemat: 1900000, sedang: 3700000, nyaman: 8000000 },
+      highlights: [
+        { title: 'Danau Maligne', text: 'Danau panjang di antara puncak bersalju, dengan kapal wisata ke Pulau Spirit.' },
+        { title: 'Gletser Athabasca', text: 'Lidah Columbia Icefield yang bisa dijelajahi dengan bus salju, ditambah jembatan kaca Skywalk.' },
+        { title: 'Air terjun Athabasca dan Sunwapta', text: 'Air terjun berarus deras di tepi Icefields Parkway.' },
+        { title: 'Jasper SkyTram', text: 'Kereta gantung ke Gunung Whistlers dengan pemandangan Lembah Athabasca.' }
+      ],
+      itinerary: [
+        'Tiba di Edmonton, berkendara ke Jasper.',
+        'Ngarai Maligne, Danau Medicine, lalu kapal ke Pulau Spirit di Danau Maligne.',
+        'Jasper SkyTram pagi, sore ke Danau Pyramid dan Patricia, malam melihat bintang.',
+        'Icefields Parkway ke selatan: air terjun Athabasca dan Sunwapta, Gletser Athabasca dan Skywalk.',
+        'Kembali ke Edmonton, pulang.'
+      ],
+      tips: [
+        'Kebakaran hutan 2024 merusak sebagian kota dan beberapa jalur; cek status jalur dan fasilitas di situs Parks Canada sebelum berangkat.',
+        'Jaga jarak dari satwa: minimal 30 m dari rusa elk dan 100 m dari beruang, dan jangan berhenti di tengah jalan untuk memotret.',
+        'Sinyal ponsel hilang di sebagian besar Icefields Parkway; isi bensin di Jasper dan unduh peta luring.'
+      ],
+      photo: { path: '4/49/Spirit_Island%2C_Maligne_Lake%2C_Jasper_NP.jpg', w: 2968, by: 'Christian Abend', license: 'CC BY-SA 2.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/' },
+      scene: { type: 'alpen', palette: ['#8ec3ea', '#e1f0f8', '#fff6df', '#e9eef3', '#4f7a5a', '#2a4a34', '#3fa8c0'], sun: [300, 52], chalet: false }
+    },
+    {
+      id: 'nova-scotia',
+      name: 'Halifax & Nova Scotia',
+      place: 'Nova Scotia, Kanada',
+      country: 'Kanada',
+      region: 'amerika-utara',
+      coords: [44.6488, -63.5752],
+      categories: ['laut', 'kota', 'budaya'],
+      tagline: 'Kota pelabuhan Atlantik, mercusuar di atas granit, dan lobster segar.',
+      summary: 'Nova Scotia adalah provinsi semenanjung di pesisir Atlantik Kanada. Ibu kotanya, Halifax, punya tepi pelabuhan yang panjang dan benteng Citadel di atas bukit. Sekitar 45 menit dari kota, mercusuar Peggy’s Cove berdiri di atas batu granit, sementara Lunenburg, kota pelabuhan berumah kayu warna cerah, masuk daftar Warisan Dunia UNESCO. Di Teluk Fundy, pasang surutnya termasuk yang tertinggi di dunia.',
+      bestTime: 'Juni–Oktober',
+      bestTimeNote: 'Musim panas sejuk dan semua atraksi buka; awal Oktober daun memerah di Cabot Trail. November–April dingin, berangin, dan banyak atraksi tutup. Kabut sering turun di pesisir pada pagi hari.',
+      days: [4, 6],
+      gateway: 'Bandara Internasional Stanfield, Halifax (YHZ)',
+      access: 'Dari bandara ke pusat Halifax sekitar 30–40 menit dengan bus MetroX 320 atau taksi. Halifax bisa dijelajahi dengan berjalan kaki; untuk Peggy’s Cove, Lunenburg, dan Cabot Trail, sewa mobil atau ikut tur.',
+      visa: CANADA,
+      currency: 'Dolar Kanada (CAD)',
+      flight: 'Transit, total sekitar 24–30 jam',
+      cost: { hemat: 1800000, sedang: 3400000, nyaman: 7000000 },
+      highlights: [
+        { title: 'Tepi pelabuhan Halifax', text: 'Boardwalk panjang dengan pasar, kapal bersejarah, dan Pier 21, museum imigrasi Kanada.' },
+        { title: 'Peggy’s Cove', text: 'Desa nelayan kecil dengan mercusuar putih-merah di atas hamparan batu granit.' },
+        { title: 'Lunenburg', text: 'Kota pelabuhan abad ke-18 berwarna cerah, rumah kapal sekunar Bluenose II.' },
+        { title: 'Cabot Trail', text: 'Jalan pesisir melingkar di Pulau Cape Breton, dengan tebing, paus, dan jalur Skyline.' }
+      ],
+      itinerary: [
+        'Tiba, sore di tepi pelabuhan Halifax.',
+        'Citadel Hill, Pier 21, dan Halifax Public Gardens, malam makan lobster.',
+        'Peggy’s Cove pagi, lanjut ke Mahone Bay dan menginap di Lunenburg.',
+        'Berkendara ke Pulau Cape Breton, menginap di Baddeck atau Chéticamp.',
+        'Cabot Trail dan jalur Skyline di Taman Nasional Cape Breton Highlands.',
+        'Kembali ke Halifax, pulang.'
+      ],
+      tips: [
+        'Harga di Kanada belum termasuk pajak; di Nova Scotia pajak penjualan (HST) sekitar 14%.',
+        'Di Peggy’s Cove, jangan turun ke batu hitam yang basah dekat ombak; ombak besar bisa menyeret pengunjung.',
+        'Bawa jaket berlapis meski musim panas; angin laut dan kabut membuat udara cepat dingin.'
+      ],
+      photo: { path: 'f/f9/Peggys_Cove_-_NS_-_Leuchtturm.jpg', w: 3685, by: 'Taxiarchos228', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/' },
+      scene: { type: 'pantai', palette: ['#8ec5e8', '#e0f0f6', '#fff3d8', '#b9b0a0', '#7a8a6a', '#3f5a42', '#2f7fc0'], sun: [300, 60], palms: false }
     }
   ]);
 })(typeof module !== 'undefined' && module.exports ? require('../data.js') : this.TRAVEL);

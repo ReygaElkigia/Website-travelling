@@ -510,6 +510,84 @@
       ],
       photo: { path: 'a/a9/Cit%C3%A9_de_Carcassonne_et_%C3%89glise_Saint-Gimer_%282%29.jpg', w: 4492, by: 'Lynx1211', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
       scene: { type: 'toskana', palette: ['#a9c4e2', '#e9eef4', '#fff2dc', '#c8b08a', '#a88a5a', '#6a8a4a', '#d9b48a'], sun: [80, 64], village: false }
+    },
+    {
+      id: 'normandia',
+      name: 'Pesisir Normandia',
+      place: 'Normandia, Prancis',
+      country: 'Prancis',
+      region: 'eropa-barat',
+      coords: [49.4194, 0.2330],
+      categories: ['pantai', 'budaya'],
+      tagline: 'Tebing kapur Étretat, pelabuhan para pelukis di Honfleur, dan pantai pendaratan D-Day.',
+      summary: 'Pesisir Normandia membentang dari tebing kapur putih Côte d’Albâtre sampai pantai-pantai datar tempat pasukan Sekutu mendarat pada 6 Juni 1944. Étretat terkenal dengan lengkung batu di atas laut yang dilukis Monet, Honfleur dengan pelabuhan tua berumah tinggi, dan Bayeux dengan permadani sepanjang 70 m dari abad ke-11. Rouen, ibu kota sejarah Normandia, menjadi pintu masuk dari Paris.',
+      bestTime: 'Mei–September',
+      bestTimeNote: 'Hari panjang dan cuaca lebih stabil; awal Juni ada peringatan D-Day dengan banyak acara dan hotel penuh. Musim dingin berangin, basah, dan cepat gelap.',
+      days: [3, 4],
+      gateway: 'Bandara Charles de Gaulle, Paris (CDG)',
+      access: 'Kereta dari Paris Saint-Lazare ke Rouen sekitar 1 jam 15 menit, ke Le Havre sekitar 2 jam, dan ke Bayeux sekitar 2–2,5 jam. Bus dari Le Havre ke Étretat sekitar 1 jam. Sewa mobil paling praktis untuk menghubungkan Étretat, Honfleur, dan pantai D-Day.',
+      visa: SCHENGEN + ' Cek aturan terbaru.',
+      currency: 'Euro (EUR)',
+      flight: TRANSIT + ' ke Paris, ditambah kereta',
+      cost: { hemat: 1200000, sedang: 2400000, nyaman: 5000000 },
+      highlights: [
+        { title: 'Tebing Étretat', text: 'Lengkung batu Porte d’Aval, pilar Aiguille, dan Manneporte, dilihat dari jalur di atas tebing.' },
+        { title: 'Honfleur', text: 'Vieux Bassin dengan rumah sempit beratap batu tulis dan Gereja Sainte-Catherine yang seluruhnya dari kayu.' },
+        { title: 'Pantai Omaha dan makam Amerika', text: 'Pantai pendaratan D-Day dan pemakaman militer di Colleville-sur-Mer dengan hampir 9.400 nisan putih.' },
+        { title: 'Permadani Bayeux', text: 'Kain bersulam yang menceritakan penaklukan Inggris oleh William Sang Penakluk pada 1066.' }
+      ],
+      itinerary: [
+        'Kereta ke Rouen: katedral yang dilukis Monet, kota tua berumah kayu, Place du Vieux-Marché.',
+        'Étretat: jalur tebing ke Porte d’Aval dan Manneporte, turun ke pantai kerikil.',
+        'Menyeberangi Jembatan Normandia ke Honfleur, lalu lanjut ke Bayeux.',
+        'Permadani Bayeux, Pantai Omaha, dan makam Amerika di Colleville-sur-Mer, lalu kereta kembali ke Paris.'
+      ],
+      tips: [
+        'Cek jadwal pasang surut sebelum menyusuri pantai di bawah tebing Étretat; air pasang bisa menutup jalan kembali.',
+        'Tanpa mobil, ikut tur D-Day berpemandu dari Bayeux; situs-situsnya tersebar puluhan kilometer.',
+        'Normandia terkenal dengan keju Camembert, apel, dan cidre; jus apel tanpa alkohol juga mudah ditemukan.'
+      ],
+      photo: { path: '2/27/Porte_d%27Aval_%28Vue_depuis_la_Manneporte%29.jpg', w: 9311, by: 'Jörg Braukmann', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'granit', palette: ['#a8c0d8', '#e4ebf2', '#fff3dc', '#e8e4d8', '#c8c0b0', '#7a8a6a', '#4f8fb0'], sun: [300, 60] }
+    },
+    {
+      id: 'dordogne',
+      name: 'Dordogne & Périgord',
+      place: 'Nouvelle-Aquitaine, Prancis',
+      country: 'Prancis',
+      region: 'eropa-barat',
+      coords: [44.8890, 1.2166],
+      categories: ['budaya'],
+      tagline: 'Kastel di atas tebing sungai, desa batu kuning, dan lukisan gua prasejarah.',
+      summary: 'Lembah Dordogne di barat daya Prancis adalah kawasan pedesaan dengan sungai berkelok di bawah tebing kapur, kastel abad pertengahan di puncaknya, dan desa-desa batu kuning seperti La Roque-Gageac dan Beynac. Lembah Vézère di dekatnya menyimpan gua-gua berlukis prasejarah, termasuk Lascaux, yang masuk daftar Warisan Dunia UNESCO. Sarlat-la-Canéda, kota tua abad pertengahan dengan pasar besar, menjadi pangkalan yang paling nyaman.',
+      bestTime: 'Mei–Juni, September–Oktober',
+      bestTimeNote: 'Hangat dan sungai cukup tenang untuk kano. Juli–Agustus ramai dan jalan desa macet; November–Maret banyak kastel dan penyewaan kano tutup.',
+      days: [3, 4],
+      gateway: 'Bandara Bordeaux-Mérignac, Bordeaux (BOD) atau Bandara Bergerac, Bergerac (EGC)',
+      access: 'Dari Bordeaux ke Sarlat sekitar 2,5–3 jam dengan mobil atau kereta. Sewa mobil hampir wajib; bus dan kereta antardesa jarang. Lascaux IV di Montignac sekitar 30 menit dan Rocamadour sekitar 1 jam dari Sarlat.',
+      visa: SCHENGEN + ' Cek aturan terbaru.',
+      currency: 'Euro (EUR)',
+      flight: TRANSIT + ' ke Paris, ditambah kereta atau penerbangan lanjutan ke Bordeaux',
+      cost: { hemat: 1000000, sedang: 2000000, nyaman: 4500000 },
+      highlights: [
+        { title: 'Sarlat-la-Canéda', text: 'Kota tua batu kuning dengan lorong abad pertengahan dan pasar besar setiap Rabu dan Sabtu.' },
+        { title: 'Lascaux IV', text: 'Replika lengkap gua Lascaux dengan lukisan kuda, banteng, dan rusa berumur sekitar 17.000 tahun.' },
+        { title: 'Kano di Dordogne', text: 'Mendayung dari Vitrac melewati La Roque-Gageac, Castelnaud, dan Beynac di bawah tebing berkastel.' },
+        { title: 'Rocamadour', text: 'Desa ziarah yang menempel di tebing ngarai, dengan kapel-kapel bertingkat di atasnya.' }
+      ],
+      itinerary: [
+        'Tiba dari Bordeaux, sore dan malam di kota tua Sarlat.',
+        'Lascaux IV di Montignac, lalu desa Saint-Léon-sur-Vézère dan museum prasejarah di Les Eyzies.',
+        'Kano di Sungai Dordogne dari Vitrac ke Beynac, lalu naik ke Château de Beynac.',
+        'Rocamadour pagi, lalu kembali ke Bordeaux dan pulang.'
+      ],
+      tips: [
+        'Pesan tiket Lascaux IV daring; untuk melihat lukisan gua asli, Font-de-Gaume di Les Eyzies menjual tiket sangat terbatas dan cepat habis.',
+        'Persewaan kano biasanya menyediakan antar-jemput ke titik awal; pilih ruas pendek 2–3 jam bila baru pertama mendayung.',
+        'Périgord terkenal dengan kenari, jamur truffle hitam (Desember–Februari), dan foie gras; banyak hidangannya memakai lemak bebek.'
+      ],
+      photo: { path: '9/9a/La_Roque-Gageac_-_01.jpg', w: 6531, by: 'Benjamin Smith', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'toskana', palette: ['#a9c4e2', '#e9eef4', '#fff2dc', '#d9c08a', '#b89a5a', '#5f7a4a', '#d9b48a'], sun: [300, 64], village: false }
     }
   ]);
 })(typeof module !== 'undefined' && module.exports ? require('../data.js') : this.TRAVEL);

@@ -1602,6 +1602,462 @@
       ],
       photo: { path: 'e/e6/Pantai_Pulau_Saronde.jpg', w: 3264, by: 'Ridwan Djafar', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
       scene: { type: 'laut', palette: ['#6cbde0', '#d6eef6', '#fff6dc', '#3f6f63', '#1d4f63', '#0b3350', '#1a8fb5'], sun: [80, 46] }
+    },
+    {
+      id: 'bali-utara',
+      name: 'Bali Utara: Lovina & Munduk',
+      place: 'Buleleng, Bali',
+      region: 'bali-nusa',
+      coords: [-8.1610, 115.0270],
+      categories: ['pantai', 'danau', 'satwa'],
+      tagline: 'Lumba-lumba saat fajar, air terjun berlapis, dan desa sejuk di atas danau kembar.',
+      summary: 'Pesisir utara Bali jauh lebih sepi daripada selatan. Lovina, deretan desa pantai berpasir gelap di dekat Singaraja, dikenal dengan jukung yang berangkat sebelum fajar untuk melihat lumba-lumba. Sekitar satu jam ke arah pegunungan, Munduk berdiri di punggung bukit berkebun cengkih dan kopi, di atas Danau Tamblingan dan Buyan, dengan air terjun di lembah-lembah sekitarnya.',
+      bestTime: 'April–Oktober',
+      bestTimeNote: 'Musim kemarau; laut Lovina paling tenang pada pagi hari. Desember–Februari jalur ke air terjun licin dan kabut sering menutup Munduk sejak siang.',
+      days: [3, 4],
+      gateway: 'Bandara I Gusti Ngurah Rai, Denpasar (DPS)',
+      access: 'Dari bandara ke Lovina sekitar 3 jam lewat Bedugul, atau lebih lama lewat pantai barat. Munduk sekitar 2,5 jam dari bandara dan 45–60 menit dari Lovina. Angkutan umum tidak praktis; sewa mobil dengan sopir atau motor.',
+      cost: { hemat: 300000, sedang: 700000, nyaman: 1600000 },
+      highlights: [
+        { title: 'Lumba-lumba Lovina', text: 'Jukung berangkat sekitar pukul 06.00 menuju kawanan lumba-lumba yang biasa muncul di lepas pantai.' },
+        { title: 'Air Terjun Sekumpul', text: 'Kumpulan air terjun di lembah hijau dekat Desa Sekumpul, dicapai lewat ratusan anak tangga dan jalan setapak menyeberangi sungai.' },
+        { title: 'Danau Tamblingan', text: 'Danau berhutan di bawah Munduk dengan pura tua di tepinya; warga setempat menyewakan perahu lesung untuk menyusurinya.' },
+        { title: 'Air terjun Munduk', text: 'Jalan kaki di antara kebun cengkih dan kopi ke Air Terjun Melanting dan Air Terjun Munduk.' }
+      ],
+      itinerary: [
+        'Perjalanan dari bandara lewat Bedugul, singgah di Air Terjun Gitgit, sore di pantai Lovina.',
+        'Lumba-lumba saat fajar, siang ke vihara Brahmavihara-Arama dan pemandian air panas Banjar.',
+        'Ke Sekumpul pagi hari, lalu pindah ke Munduk dan menikmati senja di atas danau kembar.',
+        'Trekking ke air terjun Munduk dan berperahu di Tamblingan, lalu kembali ke selatan.'
+      ],
+      tips: [
+        'Tur lumba-lumba ramai dan perahu sering berebut mendekat; pilih operator yang menjaga jarak dan tidak mengepung kawanan.',
+        'Jalur ke dasar Sekumpul curam dan licin; pakai sandal gunung, dan pemandu desa tersedia di loket masuk.',
+        'Munduk berada di atas 800 meter dan malamnya dingin; bawa jaket tipis.'
+      ],
+      photo: { path: '5/51/Dolphins_and_Sunrise_in_Lovina%2C_Indonesia_Bali_-_panoramio.jpg', w: 5184, by: 'Michelle Maria', license: 'CC BY 3.0', licenseUrl: 'https://creativecommons.org/licenses/by/3.0/' },
+      scene: { type: 'laut', palette: ['#c9b4dc', '#ecdff0', '#fff2dc', '#3f7f6a', '#2f6f9a', '#f2a07a', '#1f6fa0'], sun: [80, 40] }
+    },
+    {
+      id: 'flores-bajawa',
+      name: 'Bajawa & Riung, Flores',
+      place: 'Ngada, Nusa Tenggara Timur',
+      region: 'bali-nusa',
+      coords: [-8.7860, 120.9760],
+      categories: ['budaya', 'pantai', 'gunung'],
+      tagline: 'Kampung megalitik di kaki Inerie, sungai air panas, dan pulau-pulau Riung.',
+      summary: 'Bajawa adalah kota sejuk di dataran tinggi Flores tengah dan pusat budaya masyarakat Ngada. Di sekitarnya, kampung adat seperti Bena masih menyusun rumah beratap ilalang mengelilingi batu-batu megalitik, dengan kerucut Gunung Inerie menjulang di belakangnya. Sekitar dua jam ke utara, Taman Wisata Alam Laut 17 Pulau Riung menawarkan pulau pasir putih dan karang dangkal.',
+      bestTime: 'Mei–September',
+      bestTimeNote: 'Musim kemarau; jalan lintas Flores lebih lancar dan laut Riung tenang. Juli–Agustus malam di Bajawa sangat dingin. Desember–Maret jalan rawan longsor.',
+      days: [3, 4],
+      gateway: 'Bandara Turelelo Soa, Bajawa (BJW) atau H. Hasan Aroeboesman, Ende (ENE)',
+      access: 'Penerbangan ke Soa, sekitar 40 menit dari Bajawa, sedikit dan umumnya dari Kupang. Cara yang lebih umum: terbang ke Ende lalu 4–5 jam jalan darat, atau dari Labuan Bajo sekitar 9–10 jam lewat Ruteng. Bena sekitar 45 menit dari Bajawa, Riung 2–3 jam. Sewa mobil dengan sopir atau ojek.',
+      cost: { hemat: 300000, sedang: 650000, nyaman: 1400000 },
+      highlights: [
+        { title: 'Kampung Bena', text: 'Rumah adat beratap ilalang berjajar di teras batu, dengan ngadhu dan bhaga, lambang leluhur laki-laki dan perempuan, di tengah kampung.' },
+        { title: '17 Pulau Riung', text: 'Tur perahu ke pulau-pulau pasir putih seperti Pulau Rutong, snorkeling di karang dangkal, dan koloni kalong di Pulau Ontoloe.' },
+        { title: 'Air panas Soa dan Malanage', text: 'Kolam air panas Mengeruda di Soa, dan sungai Malanage dekat Bena tempat aliran panas dan dingin bertemu.' },
+        { title: 'Bukit Wolobobo', text: 'Bukit pandang dekat Bajawa untuk melihat Gunung Inerie dan lautan kabut saat matahari terbit.' }
+      ],
+      itinerary: [
+        'Tiba di Bajawa, sore berkeliling pasar dan kota yang sejuk.',
+        'Matahari terbit di Wolobobo, lalu Kampung Bena dan Luba, sore berendam di Malanage.',
+        'Ke Riung, tur perahu 17 Pulau dan snorkeling, menginap di Riung.',
+        'Kembali lewat Soa dan berendam di Mengeruda, lalu terbang dari Soa atau lanjut ke Ende.'
+      ],
+      tips: [
+        'Di kampung adat, isi buku tamu dan beri kontribusi masuk; minta izin sebelum memotret warga atau masuk ke rumah.',
+        'Bajawa berada di ketinggian sekitar 1.100 meter; bawa jaket hangat untuk malam dan pagi hari.',
+        'Wae Rebo di Manggarai bisa disinggahi dalam perjalanan darat ke Labuan Bajo; siapkan 2 hari tambahan karena harus mendaki sekitar 3–4 jam dari Denge.'
+      ],
+      photo: { path: 'f/fd/BTV_-_Panorama_of_Bena_traditional_village%2C_Flores%2C_Indonesia%2C_2019.jpg', w: 4288, by: 'Josep M. Gracia', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'rumah', palette: ['#b9d6df', '#eef2e8', '#fff5dc', '#7c9a6a', '#5a7a4d', '#33452c', '#a7b88c'], sun: [300, 80] }
+    },
+    {
+      id: 'sumbawa',
+      name: 'Sumbawa: Pulau Moyo & Lakey',
+      place: 'Sumbawa, Nusa Tenggara Barat',
+      region: 'bali-nusa',
+      coords: [-8.2500, 118.0000],
+      categories: ['pantai', 'laut', 'gunung'],
+      tagline: 'Air terjun di pulau berhutan, ombak karang, dan kaldera gunung yang meletus pada 1815.',
+      summary: 'Sumbawa lebih luas dari gabungan Bali dan Lombok tetapi jauh lebih jarang dikunjungi. Di lepas pantai utaranya, Pulau Moyo berhutan lebat dengan air terjun berundak yang jatuh ke kolam toska. Di timur, Gunung Tambora menyimpan kaldera selebar sekitar 6 kilometer sisa letusan 1815, sementara Pantai Lakey di Hu’u menjadi tujuan peselancar dari banyak negara.',
+      bestTime: 'Mei–September',
+      bestTimeNote: 'Musim kemarau; ombak Lakey paling konsisten dan jalur Tambora kering. Desember–Maret hujan deras membuat jalan dan pendakian berat.',
+      days: [5, 7],
+      gateway: 'Bandara Sultan Muhammad Kaharuddin, Sumbawa Besar (SWQ) atau Sultan Muhammad Salahuddin, Bima (BMU)',
+      access: 'Penerbangan ke Sumbawa Besar dan Bima umumnya lewat Lombok atau Denpasar. Dari Lombok juga bisa naik feri Kayangan–Poto Tano sekitar 2 jam. Ke Moyo, perahu dari pelabuhan dekat Sumbawa Besar sekitar 1–2 jam. Lakey sekitar 2,5–3 jam dari Bima, sedangkan Sumbawa Besar ke Dompu sekitar 5–6 jam. Sewa mobil dengan sopir untuk lintas pulau.',
+      cost: { hemat: 350000, sedang: 800000, nyaman: 2500000 },
+      highlights: [
+        { title: 'Air Terjun Mata Jitu', text: 'Air terjun berundak di hutan Pulau Moyo yang jatuh ke kolam-kolam toska, enak untuk berenang.' },
+        { title: 'Hiu paus Teluk Saleh', text: 'Hiu paus sering berkumpul di sekitar bagan nelayan di Labuhan Jambu dan bisa didekati dengan snorkel.' },
+        { title: 'Pantai Lakey', text: 'Teluk di Hu’u dengan beberapa titik ombak di atas karang, ramai peselancar pada musim kemarau.' },
+        { title: 'Kaldera Tambora', text: 'Mendaki dari Desa Pancasila, atau naik jip lewat savana Doro Ncanga hingga dekat bibir kaldera.' }
+      ],
+      itinerary: [
+        'Tiba di Sumbawa Besar, Istana Dalam Loka, malam mencicipi sepat ikan.',
+        'Perahu ke Pulau Moyo, Air Terjun Mata Jitu dan snorkeling, menginap di Moyo.',
+        'Pagi di Moyo, kembali ke daratan dan menyusuri pantai utara ke Labuhan Jambu.',
+        'Hiu paus pagi hari, lalu perjalanan ke savana Doro Ncanga di kaki Tambora.',
+        'Jip ke jalur atas dan mendaki ke bibir kaldera Tambora, turun sore.',
+        'Ke Pantai Lakey, berselancar atau menonton ombak sampai senja.',
+        'Ke Bima, mampir ke Museum Asi Mbojo, lalu terbang pulang.'
+      ],
+      tips: [
+        'Jarak antarlokasi jauh dan jalan sepi; isi bensin dan siapkan uang tunai sebelum meninggalkan kota.',
+        'Ombak Lakey pecah di atas karang dangkal dan lebih cocok untuk peselancar berpengalaman; pemula sebaiknya ikut pemandu.',
+        'Pendakian Tambora lewat jalur Pancasila biasanya 2–3 hari; daftar di pos pendakian dan gunakan pemandu atau porter lokal.'
+      ],
+      photo: { path: 'b/bb/Sumbawa_Adventour_-_Moyo_Island_Mata_Jitu_Waterfall.jpg', w: 3024, by: 'Egaryan Saadi', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'pantai', palette: ['#8fd3ea', '#e4f5f6', '#fff6dc', '#c9b48a', '#7f8a5a', '#4f5a36', '#1fa3be'], sun: [90, 60] }
+    },
+    {
+      id: 'kerinci',
+      name: 'Kerinci',
+      place: 'Kerinci, Jambi',
+      region: 'sumatra',
+      coords: [-1.9000, 101.3000],
+      categories: ['gunung', 'danau'],
+      tagline: 'Gunung api tertinggi di Indonesia, kebun teh tua, dan danau di kaldera berhutan.',
+      summary: 'Gunung Kerinci, setinggi 3.805 meter, adalah gunung api tertinggi di Indonesia dan jantung Taman Nasional Kerinci Seblat, rumah harimau Sumatra. Di kakinya terbentang kebun teh Kayu Aro yang dibuka pada masa kolonial. Di sekitar lembah ada Danau Gunung Tujuh di kaldera berhutan dan Danau Kaco yang airnya biru bening.',
+      bestTime: 'Mei–September',
+      bestTimeNote: 'Musim yang lebih kering; jalur pendakian tidak terlalu becek dan puncak lebih sering cerah. Oktober–Januari hujan deras dan jalur hutan licin.',
+      days: [4, 5],
+      gateway: 'Bandara Minangkabau, Padang (PDG)',
+      access: 'Dari Padang ke Kersik Tuo, desa di kaki Kerinci, sekitar 6–7 jam lewat Solok dan Muara Labuh dengan travel atau mobil sewa. Bandara Depati Parbo di Sungai Penuh pernah melayani penerbangan perintis dari Jambi; cek apakah rutenya sedang aktif. Di lembah, sewa mobil atau ojek.',
+      cost: { hemat: 250000, sedang: 550000, nyaman: 1200000 },
+      highlights: [
+        { title: 'Puncak Kerinci', text: 'Pendakian 2–3 hari dari Kersik Tuo melewati hutan lumut hingga puncak berpasir dengan kawah berasap.' },
+        { title: 'Kebun teh Kayu Aro', text: 'Hamparan teh di ketinggian sekitar 1.400–1.600 meter dengan latar Kerinci dan pabrik teh dari zaman Belanda.' },
+        { title: 'Danau Gunung Tujuh', text: 'Danau kaldera di ketinggian sekitar 1.950 meter, dicapai lewat pendakian hutan sekitar 3 jam dari Pelompek.' },
+        { title: 'Danau Kaco', text: 'Danau kecil berair biru bening di tengah hutan dekat Lempur, dicapai dengan berjalan kaki sekitar 3 jam.' }
+      ],
+      itinerary: [
+        'Perjalanan darat dari Padang ke Kersik Tuo, sore di kebun teh Kayu Aro.',
+        'Mulai mendaki Kerinci, berkemah di Shelter 2 atau 3.',
+        'Puncak saat fajar, lalu turun ke Kersik Tuo.',
+        'Pendakian ke Danau Gunung Tujuh, sore ke Air Terjun Telun Berasap.',
+        'Ke selatan lewat Sungai Penuh, jalan kaki ke Danau Kaco, lalu bermalam di Sungai Penuh sebelum pulang.'
+      ],
+      tips: [
+        'Daftar di pos Taman Nasional Kerinci Seblat dan gunakan pemandu atau porter; aktivitas gunung dan cuaca bisa membuat jalur puncak ditutup.',
+        'Puncak bisa mendekati titik beku dan berangin; bawa jaket tebal, sarung tangan, dan senter kepala.',
+        'Teh Kayu Aro dan kopi Kerinci lebih murah di toko dekat pabrik dan di pasar Sungai Penuh.'
+      ],
+      photo: { path: '5/56/Gunung_Kerinci_dari_kebun_teh_4.jpg', w: 5356, by: 'Muhamad Izzul Fiqih', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'gunung', palette: ['#a9cbe0', '#e6f0ee', '#fff4da', '#7f9a6a', '#4f7a4a', '#2f4f30', '#8fbf6a'], sun: [80, 64] }
+    },
+    {
+      id: 'palembang',
+      name: 'Palembang',
+      place: 'Sumatera Selatan',
+      region: 'sumatra',
+      coords: [-2.9917, 104.7631],
+      categories: ['kota', 'budaya'],
+      tagline: 'Kota sungai Sriwijaya dengan Jembatan Ampera, pagoda di pulau, dan pempek.',
+      summary: 'Palembang adalah salah satu kota tertua di Indonesia, pernah menjadi pusat Kerajaan Sriwijaya dan kemudian Kesultanan Palembang Darussalam. Kehidupannya berpusat di Sungai Musi, yang dibentangi Jembatan Ampera sejak 1965 dan dilayari perahu ketek menuju kampung tepi sungai dan Pulau Kemaro. Pempek, tekwan, dan pindang patin jadi alasan lain untuk datang.',
+      bestTime: 'Mei–Agustus',
+      bestTimeNote: 'Musim kemarau. Pada tahun-tahun kering, kabut asap dari kebakaran lahan bisa turun sekitar September–Oktober. November–Maret hujan deras. Lomba perahu bidar di Musi biasanya digelar sekitar 17 Agustus.',
+      days: [2, 3],
+      gateway: 'Bandara Sultan Mahmud Badaruddin II, Palembang (PLM)',
+      access: 'LRT Sumatera Selatan menghubungkan bandara dengan pusat kota dekat Jembatan Ampera dalam sekitar 40 menit. Di kota, naik LRT, bus Trans Musi, atau taksi daring. Untuk menyusuri sungai, sewa perahu ketek dari dermaga Benteng Kuto Besak.',
+      cost: { hemat: 250000, sedang: 550000, nyaman: 1200000 },
+      highlights: [
+        { title: 'Jembatan Ampera dan Benteng Kuto Besak', text: 'Jembatan merah di atas Musi, paling cantik saat lampunya menyala, dilihat dari pelataran benteng keraton abad ke-18.' },
+        { title: 'Pulau Kemaro', text: 'Pulau di hilir Musi dengan pagoda sembilan tingkat dan klenteng, terkait legenda Siti Fatimah dan Tan Bun An; paling ramai saat Cap Go Meh.' },
+        { title: 'Kampung Al-Munawar dan Kampung Kapitan', text: 'Dua permukiman tua di tepi sungai: kampung keturunan Arab dengan rumah panggung kayu, dan bekas kediaman kapitan Tionghoa.' },
+        { title: 'Museum Sultan Mahmud Badaruddin II', text: 'Gedung kolonial di bekas lokasi keraton, dengan koleksi peninggalan Sriwijaya dan kesultanan.' }
+      ],
+      itinerary: [
+        'Masjid Agung dan Museum Sultan Mahmud Badaruddin II, sore di Benteng Kuto Besak sampai lampu Ampera menyala.',
+        'Perahu ketek ke Pulau Kemaro, singgah di Kampung Al-Munawar dan Kampung Kapitan, malam pempek di kedai lama.',
+        'Bukit Siguntang dan Taman Purbakala Kerajaan Sriwijaya, belanja songket dan kemplang, lalu pulang.'
+      ],
+      tips: [
+        'Sepakati harga sewa ketek per jam atau per tujuan sebelum naik, dan pastikan ada jaket pelampung.',
+        'Pesan pempek kapal selam dan lenjer di kedai yang ramai warga; pempek beku berkemas vakum tahan dibawa pulang.',
+        'Bila datang September–Oktober, cek kualitas udara; kabut asap bisa mengganggu pandangan dan penerbangan.'
+      ],
+      photo: { path: '0/0e/Ampera_Bridge_at_Late_Afternoon%2C_Palembang.jpg', w: 1984, by: 'Gunawan Kartapranata', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/' },
+      scene: { type: 'kota', palette: ['#f0b98a', '#fbe2c6', '#fff3da', '#c98a6a', '#9a5a46', '#5a3a30', '#8a9aa0'], sun: [290, 70] }
+    },
+    {
+      id: 'singkawang-pontianak',
+      name: 'Pontianak & Singkawang',
+      place: 'Kalimantan Barat',
+      region: 'kalimantan',
+      coords: [-0.0263, 109.3425],
+      categories: ['kota', 'budaya'],
+      tagline: 'Kota di garis khatulistiwa dan kota seribu kelenteng di pesisir barat Kalimantan.',
+      summary: 'Pontianak dilintasi garis khatulistiwa dan dibelah Sungai Kapuas, yang bertemu Sungai Landak di dekat Keraton Kadriah. Sekitar 3–4 jam ke utara, Singkawang dikenal dengan masyarakat Tionghoa Hakka yang besar, ratusan kelenteng, dan perayaan Cap Go Meh dengan arak-arakan tatung. Pantai dan pulau kecil di sepanjang pesisir bisa disinggahi di antara keduanya.',
+      bestTime: 'Februari–Maret, Juni–Agustus',
+      bestTimeNote: 'Cap Go Meh jatuh 15 hari setelah Imlek; Singkawang sangat ramai dan penginapan harus dipesan jauh hari. Juni–Agustus lebih kering, tetapi pada tahun kering kabut asap bisa muncul sekitar Agustus–September. Sekitar 21–23 Maret dan September ada kulminasi matahari di Tugu Khatulistiwa.',
+      days: [3, 4],
+      gateway: 'Bandara Supadio, Pontianak (PNK)',
+      access: 'Bandara sekitar 30–40 menit dari pusat Pontianak. Ke Singkawang sekitar 3–4 jam lewat jalan pesisir dengan travel, bus, atau mobil sewa. Di Pontianak, menyeberang Kapuas dengan perahu tambang, dan gunakan taksi daring atau motor sewaan.',
+      cost: { hemat: 250000, sedang: 550000, nyaman: 1200000 },
+      highlights: [
+        { title: 'Tugu Khatulistiwa', text: 'Monumen penanda garis lintang nol di Siantan; saat kulminasi pada Maret dan September, benda tegak tidak berbayang di tengah hari.' },
+        { title: 'Keraton Kadriah dan Masjid Jami', text: 'Keraton kayu Kesultanan Pontianak dan masjid tertua di kota, di dekat pertemuan Kapuas dan Landak.' },
+        { title: 'Cap Go Meh Singkawang', text: 'Arak-arakan tatung, orang yang dipercaya dirasuki roh, di atas tandu berpaku atau bilah tajam di pusat kota.' },
+        { title: 'Vihara Tri Dharma Bumi Raya', text: 'Salah satu kelenteng tertua di pusat Singkawang, kota yang dijuluki Kota Seribu Kelenteng.' }
+      ],
+      itinerary: [
+        'Tiba di Pontianak, Tugu Khatulistiwa, sore di tepian Kapuas sampai senja.',
+        'Keraton Kadriah dan Masjid Jami dengan perahu tambang, lalu ke Singkawang lewat jalan pesisir.',
+        'Vihara Bumi Raya dan kelenteng-kelenteng sekitarnya pagi hari, sore ke Pantai Pasir Panjang.',
+        'Sarapan choi pan dan bakmi, lalu kembali ke Pontianak untuk terbang pulang.'
+      ],
+      tips: [
+        'Saat Cap Go Meh, cari tempat menonton sejak pagi; jangan menghalangi jalur tatung dan ikuti arahan panitia.',
+        'Cicipi kopi di warung tepi Kapuas, bubur pedas, dan choi pan; jeruk Pontianak dan lidah buaya jadi oleh-oleh khas.',
+        'Untuk snorkeling, perahu ke Pulau Lemukutan dan Randayan berangkat dari Teluk Suak di Bengkayang, di selatan Singkawang.'
+      ],
+      photo: { path: '3/31/Tugu_Khatulistiwa_Pontianak_2024_03.jpg', w: 6000, by: 'Zhilal Darma', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'kota', palette: ['#f0c08c', '#fbe6c8', '#fff4dc', '#c96a4a', '#9a4a36', '#5a3026', '#d8a84a'], sun: [80, 90] }
+    },
+    {
+      id: 'banjarmasin-loksado',
+      name: 'Banjarmasin & Loksado',
+      place: 'Kalimantan Selatan',
+      region: 'kalimantan',
+      coords: [-3.3194, 114.5908],
+      categories: ['budaya', 'kota'],
+      tagline: 'Pasar di atas perahu saat subuh dan rakit bambu di sungai Pegunungan Meratus.',
+      summary: 'Banjarmasin dijuluki Kota Seribu Sungai, dan kehidupan sungainya paling terasa di Pasar Terapung Lok Baintan, tempat pedagang berjualan dari jukung sejak subuh. Sekitar satu jam ke timur, Martapura dikenal dengan pasar intan dan batu permata. Lebih jauh ke pedalaman, di Pegunungan Meratus, Loksado menawarkan arung sungai dengan rakit bambu dan desa-desa masyarakat Dayak Meratus.',
+      bestTime: 'Mei–September',
+      bestTimeNote: 'Lebih kering dan jalan ke Loksado lebih mudah. Pada musim hujan Sungai Amandit bisa terlalu deras untuk rakit bambu, dan sebagian Banjarmasin tergenang.',
+      days: [3, 4],
+      gateway: 'Bandara Syamsudin Noor, Banjarmasin (BDJ)',
+      access: 'Bandara berada di Banjarbaru, sekitar 45–60 menit dari Banjarmasin dan sekitar 15 menit dari Martapura. Ke Loksado sekitar 4–5 jam lewat Kandangan dengan mobil sewa atau travel. Ke Lok Baintan, sewa perahu klotok dari dermaga Siring Menara Pandang sekitar pukul 05.00.',
+      cost: { hemat: 250000, sedang: 550000, nyaman: 1200000 },
+      highlights: [
+        { title: 'Pasar Terapung Lok Baintan', text: 'Pedagang bertopi tanggui menjual buah, sayur, dan kue dari jukung di Sungai Martapura, ramai sampai sekitar pukul 08.00.' },
+        { title: 'Rakit bambu Loksado', text: 'Rakit bambu panjang yang dikemudikan joki lokal menyusuri Sungai Amandit selama sekitar 2–3 jam.' },
+        { title: 'Pasar intan Martapura', text: 'Deretan toko intan, batu permata, dan perhiasan; pendulangan intan tradisional Cempaka di Banjarbaru ada di dekatnya.' },
+        { title: 'Masjid Sultan Suriansyah', text: 'Masjid kayu tertua di Kalimantan Selatan, dibangun pada masa raja Banjar pertama yang memeluk Islam.' }
+      ],
+      itinerary: [
+        'Tiba, Masjid Sultan Suriansyah dan Kampung Sasirangan, sore di Siring Menara Pandang.',
+        'Klotok ke Lok Baintan saat subuh, siang ke Martapura dan pendulangan Cempaka.',
+        'Perjalanan ke Loksado lewat Kandangan, sore rakit bambu di Sungai Amandit.',
+        'Pagi jalan kaki ke Air Terjun Haratai, lalu kembali ke bandara.'
+      ],
+      tips: [
+        'Bawa uang kecil untuk membeli kue dan buah di pasar terapung; pedagang akan merapat ke perahu.',
+        'Di Loksado, bawa kantong kedap air untuk ponsel; rakit bambu rendah dan sering kecipratan.',
+        'Cicipi soto Banjar dan ketupat Kandangan; di Martapura, beli permata mahal hanya di toko yang memberi sertifikat.'
+      ],
+      photo: { path: '9/9a/Kegiatan_Jual_Beli_di_Pasar_Terapung_Lok_Baintan.jpg', w: 5165, by: 'Marwan Mohamad', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'kota', palette: ['#f0b98a', '#fbe2c6', '#fff3da', '#a3907c', '#7a6655', '#4b3c30', '#8a7a5a'], sun: [80, 70] }
+    },
+    {
+      id: 'ciletuh',
+      name: 'Ciletuh & Pelabuhan Ratu',
+      place: 'Sukabumi, Jawa Barat',
+      region: 'jawa',
+      coords: [-7.2400, 106.4500],
+      categories: ['pantai', 'gunung'],
+      tagline: 'Teluk berbentuk amfiteater, air terjun di tebing, dan batuan tertua di Jawa bagian barat.',
+      summary: 'Geopark Ciletuh–Palabuhanratu di pesisir selatan Sukabumi diakui sebagai UNESCO Global Geopark sejak 2018. Perbukitannya membentuk lengkung raksasa seperti amfiteater yang menghadap Teluk Ciletuh, dengan air terjun seperti Cimarinjung dan Awang jatuh dari dindingnya. Di sini juga tersingkap batuan dari zaman Kapur, salah satu yang tertua di Jawa. Kota nelayan Pelabuhan Ratu berjarak sekitar 1,5–2 jam ke timur.',
+      bestTime: 'April–Oktober',
+      bestTimeNote: 'Musim kemarau; jalan berkelok ke Ciletuh lebih aman. Air terjun paling deras di awal kemarau dan mengecil di puncaknya. Hindari libur panjang karena jalan sempit cepat macet.',
+      days: [2, 3],
+      gateway: 'Bandara Soekarno-Hatta, Jakarta (CGK)',
+      access: 'Dari Jakarta ke Pelabuhan Ratu sekitar 4–5 jam lewat Tol Bocimi dan Cibadak, lalu 1,5–2 jam lagi ke Ciletuh lewat jalan pesisir yang berkelok. Bus dari Jakarta dan Bogor melayani Pelabuhan Ratu, tetapi di kawasan geopark kendaraan pribadi atau motor sewaan jauh lebih praktis.',
+      cost: { hemat: 250000, sedang: 500000, nyaman: 1100000 },
+      highlights: [
+        { title: 'Puncak Darma', text: 'Bukit pandang di atas Teluk Ciletuh untuk melihat lengkung amfiteater, sawah, dan garis pantai, terutama saat senja.' },
+        { title: 'Curug Cimarinjung dan Curug Awang', text: 'Air terjun di dinding amfiteater; Cimarinjung jatuh dari tebing setinggi puluhan meter, Awang lebar seperti tirai.' },
+        { title: 'Pantai Palangpang dan Pulau Kunti', text: 'Pantai nelayan di Teluk Ciletuh, tempat perahu berangkat ke Pulau Kunti dengan singkapan batuan purbanya.' },
+        { title: 'Pelabuhan Ratu', text: 'Pantai Karang Hawu dengan karang bolong dan legenda Nyi Roro Kidul, serta pelelangan ikan untuk makan hidangan laut.' }
+      ],
+      itinerary: [
+        'Perjalanan dari Jakarta ke Pelabuhan Ratu, sore di Karang Hawu dan makan ikan di pelelangan.',
+        'Ke Ciletuh, Curug Cimarinjung dan Curug Awang, senja di Puncak Darma.',
+        'Perahu ke Pulau Kunti dari Palangpang pagi hari, lalu kembali ke Jakarta.'
+      ],
+      tips: [
+        'Pantai selatan Jawa berarus kuat; jangan berenang di luar area yang diizinkan.',
+        'Jalan ke Ciletuh menanjak dan berkelok tajam; pastikan rem kendaraan prima dan hindari menyetir malam.',
+        'Peselancar berpengalaman bisa mampir ke Cimaja dekat Pelabuhan Ratu, ombak karang yang terkenal di Jawa Barat.'
+      ],
+      photo: { path: 'c/ca/Waterfall_cileteuh.jpg', w: 3000, by: 'Muhyiddin', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'airterjun', palette: ['#a9cfe2', '#eef4ee', '#fff4da', '#8f9c7a', '#6f7f52', '#4a5a36', '#5f8f8a'], sun: [80, 56], kota: false }
+    },
+    {
+      id: 'garut',
+      name: 'Garut',
+      place: 'Jawa Barat',
+      region: 'jawa',
+      coords: [-7.2167, 107.9000],
+      categories: ['gunung', 'danau', 'budaya'],
+      tagline: 'Kawah yang bisa didaki santai, candi di pulau danau, dan kolam air panas.',
+      summary: 'Garut berada di cekungan yang dikelilingi gunung api, dan pada masa kolonial dijuluki Swiss van Java. Kawah Papandayan bisa dicapai dengan berjalan kaki sekitar satu jam, dengan hutan mati dan padang edelweis di atasnya. Di dataran rendahnya, Candi Cangkuang berdiri di pulau kecil di tengah situ, sementara kolam air panas Cipanas dan Darajat jadi tempat berendam setelah mendaki.',
+      bestTime: 'Mei–September',
+      bestTimeNote: 'Musim kemarau; jalur Papandayan kering dan kawah lebih sering cerah. Pada musim hujan kabut turun sejak siang. Hindari libur panjang karena jalan dari Bandung macet.',
+      days: [2, 3],
+      gateway: 'Bandara Kertajati, Majalengka (KJT) atau Soekarno-Hatta, Jakarta (CGK)',
+      access: 'Dari Jakarta sekitar 4–5 jam berkendara lewat Tol Cipularang dan Cileunyi, atau bus langsung dari Jakarta. Kereta dari Jakarta juga sudah kembali melayani Stasiun Garut. Dari Kertajati sekitar 2,5–3 jam lewat Tol Cisumdawu. Papandayan sekitar 1 jam dari kota; sewa mobil atau ojek.',
+      cost: { hemat: 250000, sedang: 500000, nyaman: 1100000 },
+      highlights: [
+        { title: 'Kawah Papandayan', text: 'Lapangan kawah berasap dengan endapan belerang kuning, dicapai lewat jalur landai dari Camp David sekitar satu jam.' },
+        { title: 'Hutan Mati dan Tegal Alun', text: 'Batang pohon menghitam sisa letusan 2002 dan padang edelweis luas di atasnya.' },
+        { title: 'Candi Cangkuang dan Kampung Pulo', text: 'Candi Hindu abad ke-8 di pulau kecil Situ Cangkuang, dicapai dengan rakit bambu, bersebelahan dengan kampung adat berisi enam rumah dan satu musala.' },
+        { title: 'Air panas Cipanas dan Darajat', text: 'Kolam-kolam air panas di kaki Gunung Guntur dan di kawasan panas bumi Darajat.' }
+      ],
+      itinerary: [
+        'Tiba, Candi Cangkuang dan Kampung Pulo, sore berendam di Cipanas.',
+        'Berangkat pagi ke Papandayan: kawah, Hutan Mati, dan Tegal Alun, turun sore.',
+        'Situ Bagendit pagi hari, belanja dodol dan jaket kulit Sukaregang, lalu pulang.'
+      ],
+      tips: [
+        'Papandayan dikelola swasta dengan tiket dan tarif parkir tersendiri; cek tarif terbaru, dan bawa masker untuk bau belerang.',
+        'Edelweis di Tegal Alun dilindungi; jangan dipetik atau dibawa pulang.',
+        'Dodol dan jaket kulit Sukaregang adalah oleh-oleh khas; bandingkan beberapa toko sebelum membeli jaket.'
+      ],
+      photo: { path: '1/19/Afternoon_in_papandayan.jpg', w: 5328, by: 'Ghifari Dermatiar', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'kawah', palette: ['#9cc4e2', '#e4eff6', '#fff5dc', '#c9b48a', '#8a7a5a', '#4a5a3e', '#3fb0c0'], sun: [80, 56] }
+    },
+    {
+      id: 'pacitan',
+      name: 'Pacitan',
+      place: 'Jawa Timur',
+      region: 'jawa',
+      coords: [-8.2065, 111.0927],
+      categories: ['pantai', 'laut'],
+      tagline: 'Gua kapur berornamen, pantai karang dengan seruling samudra, dan ombak selancar.',
+      summary: 'Pacitan berada di ujung barat daya Jawa Timur, di bentang karst Gunung Sewu yang sama dengan Gunungkidul, dan dijuluki Kota 1001 Gua. Goa Gong menyimpan ruang-ruang besar penuh stalaktit, sementara pantai-pantainya diapit tebing kapur, dari Klayar dengan semburan air di celah karangnya hingga Srau dan Watu Karung yang didatangi peselancar.',
+      bestTime: 'Mei–Oktober',
+      bestTimeNote: 'Musim kemarau; jalan ke pantai kering dan ombak selancar paling konsisten. Libur Lebaran dan akhir tahun Goa Gong sangat padat.',
+      days: [2, 3],
+      gateway: 'Bandara Adi Soemarmo, Solo (SOC) atau Yogyakarta International Airport, Yogyakarta (YIA)',
+      access: 'Dari Solo sekitar 3 jam lewat Wonogiri; dari Yogyakarta sekitar 3–4 jam lewat Wonosari. Bus dari Solo melayani Pacitan, tetapi gua dan pantai tersebar sehingga perlu sewa mobil atau motor. Goa Gong dan Klayar sekitar 45–60 menit dari kota.',
+      cost: { hemat: 200000, sedang: 450000, nyaman: 1000000 },
+      highlights: [
+        { title: 'Goa Gong', text: 'Gua kapur dengan stalaktit dan stalagmit besar, diterangi lampu warna-warni dan dilengkapi jalur tangga.' },
+        { title: 'Pantai Klayar', text: 'Pasir putih di antara tebing, dengan seruling samudra, semburan air dari celah karang saat ombak besar.' },
+        { title: 'Pantai Srau', text: 'Beberapa teluk kecil berpasir putih yang dipisah bukit karang, bagus untuk senja.' },
+        { title: 'Watu Karung', text: 'Desa nelayan dengan ombak karang yang terkenal di kalangan peselancar dan penginapan sederhana di tepi pantai.' }
+      ],
+      itinerary: [
+        'Tiba, Museum dan Galeri SBY-ANI, sore di Pantai Teleng Ria.',
+        'Goa Gong pagi sebelum ramai, Goa Tabuhan, lalu Pantai Klayar sampai senja.',
+        'Pantai Srau dan Watu Karung, lalu pulang.'
+      ],
+      tips: [
+        'Ombak dan arus pantai selatan berbahaya; di Klayar jangan mendekati seruling samudra saat ombak besar.',
+        'Goa Gong padat pada akhir pekan; datang saat buka pagi, dan siapkan diri untuk udara gua yang panas dan lembap.',
+        'Ombak Watu Karung cocok untuk peselancar menengah ke atas; pemula sebaiknya belajar dengan pemandu di ombak yang lebih kecil.'
+      ],
+      photo: { path: '4/43/Pantai_Klayar_Pacitan.jpg', w: 4928, by: 'Noer Fitria Putra Setyono', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'karst', palette: ['#9fcbe4', '#e4f2f2', '#fff4da', '#6f8f6a', '#4a6a4a', '#2f4a32', '#1fa3be'], sun: [300, 60] }
+    },
+    {
+      id: 'anambas',
+      name: 'Kepulauan Anambas',
+      place: 'Kepulauan Riau',
+      region: 'sumatra',
+      coords: [3.2160, 106.2210],
+      categories: ['pantai', 'laut'],
+      tagline: 'Gugusan pulau terpencil di Laut Natuna dengan pantai pasir putih dan laut jernih.',
+      summary: 'Anambas adalah gugusan lebih dari 200 pulau di Laut Natuna, di antara Semenanjung Malaysia dan Kalimantan. Ibu kotanya, Tarempa di Pulau Siantan, adalah kota kecil di tepi teluk yang dikelilingi bukit. Daya tariknya adalah pulau-pulau kecil berpasir putih, karang yang masih sehat, dan suasana sepi karena perjalanan ke sini tidak mudah.',
+      bestTime: 'Maret–September',
+      bestTimeNote: 'Laut paling tenang. November–Februari angin utara membuat ombak tinggi, kapal sering batal, dan penerbangan kecil terganggu cuaca.',
+      days: [5, 6],
+      gateway: 'Bandara Raja Haji Fisabilillah, Tanjung Pinang (TNJ)',
+      access: 'Dari Tanjung Pinang ada penerbangan kecil ke Bandara Matak (lalu speedboat ke Tarempa) dan ke Letung di Pulau Jemaja, tetapi jadwalnya terbatas dan sering berubah. Alternatif: kapal cepat Tanjung Pinang–Letung–Tarempa sekitar 8–10 jam, tidak setiap hari. Antarpulau, sewa pompong atau speedboat.',
+      cost: { hemat: 450000, sedang: 950000, nyaman: 2200000 },
+      highlights: [
+        { title: 'Pantai Padang Melang', text: 'Pantai pasir putih yang memanjang beberapa kilometer di Pulau Jemaja, tidak jauh dari Letung.' },
+        { title: 'Air Terjun Temburun', text: 'Air terjun bertingkat di Pulau Siantan, tidak jauh dari Tarempa, yang airnya mengalir hingga dekat laut.' },
+        { title: 'Tur pompong antarpulau', text: 'Perahu kayu ke pulau-pulau kecil di sekitar Siantan dengan pasir putih dan karang dangkal untuk snorkeling.' },
+        { title: 'Tarempa', text: 'Kota kecil di tepi teluk dengan rumah panggung di atas air dan kedai kopi tempat warga berkumpul.' }
+      ],
+      itinerary: [
+        'Terbang atau berlayar dari Tanjung Pinang ke Jemaja, sore di Pantai Padang Melang.',
+        'Seharian di Jemaja: pantai, berenang, dan kampung nelayan Letung.',
+        'Kapal ke Tarempa, sore jalan kaki di tepi teluk.',
+        'Air Terjun Temburun pagi hari, siang tur pompong ke pulau-pulau terdekat.',
+        'Snorkeling dan berenang di pulau-pulau kecil sekitar Siantan.',
+        'Kembali ke Tanjung Pinang lewat Matak atau kapal cepat.'
+      ],
+      tips: [
+        'Jadwal kapal dan pesawat kecil sering berubah; sisakan satu hari cadangan sebelum penerbangan pulang dari Tanjung Pinang atau Batam.',
+        'Siapkan uang tunai; ATM hanya ada di kota seperti Tarempa dan Letung, dan sinyal di pulau kecil lemah.',
+        'Pulau Bawah adalah resor eksklusif yang dicapai dengan pesawat amfibi dari Batam; di luar itu, penginapan berupa hotel sederhana dan homestay.'
+      ],
+      photo: { path: 'f/f6/A_view_from_Nyamuk%2C_Siantan_Timur%2C_Riau_Islands_Province%2C_Indonesia.jpg', w: 4000, by: 'a_rabin', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/' },
+      scene: { type: 'lagun', palette: ['#8fd3ea', '#e4f5f6', '#fff6dc', '#4f8a5a', '#3fb7c4', '#f4ead2', '#1aa3c4'], sun: [80, 52] }
+    },
+    {
+      id: 'morotai',
+      name: 'Morotai',
+      place: 'Pulau Morotai, Maluku Utara',
+      region: 'papua',
+      coords: [2.0333, 128.3000],
+      categories: ['pantai', 'laut', 'budaya'],
+      tagline: 'Bekas pangkalan Sekutu di tepi Pasifik, kini dikenal dengan pulau pasir putih dan bangkai perang di dasar laut.',
+      summary: 'Pada September 1944, pasukan Sekutu di bawah Jenderal Douglas MacArthur mendarat di Morotai dan menjadikannya pangkalan udara untuk merebut kembali Filipina. Sisa-sisanya masih ada: landasan Pitu, benda peninggalan di museum, serta bangkai pesawat dan kendaraan di dasar laut yang kini menjadi lokasi selam. Di depan Daruba, Pulau Dodola Besar dan Dodola Kecil tersambung gosong pasir putih saat air surut.',
+      bestTime: 'Maret–Mei, September–November',
+      bestTimeNote: 'Masa peralihan; laut umumnya tenang untuk menyeberang dan menyelam. Desember–Februari angin utara dari Pasifik membuat laut berombak.',
+      days: [3, 4],
+      gateway: 'Bandara Leo Wattimena, Morotai (OTI) atau Sultan Babullah, Ternate (TTE)',
+      access: 'Penerbangan ke Morotai umumnya lewat Ternate dan jadwalnya terbatas. Alternatif: ke Tobelo di Halmahera Utara, lalu speedboat ke Daruba sekitar 1,5–2 jam. Di Morotai, sewa motor atau mobil; perahu ke Dodola sekitar 30 menit dari Daruba.',
+      cost: { hemat: 400000, sedang: 850000, nyaman: 1800000 },
+      highlights: [
+        { title: 'Pulau Dodola', text: 'Dua pulau berpasir putih yang tersambung gosong pasir saat surut, dengan air dangkal yang jernih.' },
+        { title: 'Jejak Perang Dunia II', text: 'Landasan Pitu bekas pangkalan Sekutu, Museum Perang Dunia II di Daruba, dan Pulau Zum Zum yang dikaitkan dengan markas MacArthur.' },
+        { title: 'Selam bangkai perang', text: 'Bangkai pesawat, kendaraan amfibi, dan peralatan Sekutu di perairan sekitar Daruba.' },
+        { title: 'Pulau Kolorai', text: 'Pulau kecil berpenduduk dengan kampung pesisir dan karang di depan dermaga, mudah digabung dengan Dodola.' }
+      ],
+      itinerary: [
+        'Tiba di Daruba, Museum Perang Dunia II dan landasan Pitu.',
+        'Perahu ke Dodola saat surut, singgah di Kolorai dan Zum Zum.',
+        'Menyelam di bangkai pesawat dan kendaraan perang, atau snorkeling di karang dekat Daruba.',
+        'Pagi santai di pantai, lalu terbang ke Ternate.'
+      ],
+      tips: [
+        'Datang ke Dodola saat surut agar bisa berjalan di gosong pasir di antara kedua pulau; cek jadwal pasang surut.',
+        'Selam bangkai di Morotai sebaiknya dengan operator setempat yang paham lokasi dan arus; sebagian bangkai berada di kedalaman lebih dari 30 meter.',
+        'Jangan mengambil benda peninggalan perang di darat maupun laut; selain dilindungi, sebagian masih berupa amunisi aktif.'
+      ],
+      photo: { path: '4/48/A_beach_on_dodola_island.jpg', w: 5184, by: 'M.akbar.raf', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'lagun', palette: ['#8fd3ea', '#e4f5f6', '#fff6dc', '#4f8a5a', '#3fb7c4', '#f4ead2', '#1aa3c4'], sun: [300, 52] }
+    },
+    {
+      id: 'likupang',
+      name: 'Likupang',
+      place: 'Minahasa Utara, Sulawesi Utara',
+      region: 'sulawesi',
+      coords: [1.6750, 125.0800],
+      categories: ['pantai', 'laut', 'satwa'],
+      tagline: 'Pantai pasir putih, pulau tak berpenghuni, dan bukit savana di ujung utara Sulawesi.',
+      summary: 'Likupang di ujung timur laut Minahasa Utara ditetapkan sebagai salah satu destinasi pariwisata super prioritas. Pantai Paal di Marinsow punya pasir putih dan air dangkal yang tenang, Pulau Lihaga dikelilingi laut toska, dan Bukit Pulisan menawarkan padang rumput dengan pemandangan teluk di bawahnya. Cagar Alam Tangkoko, rumah tarsius dan yaki, sekitar satu jam dari sini.',
+      bestTime: 'Mei–Oktober',
+      bestTimeNote: 'Laut lebih tenang dan langit lebih cerah untuk menyeberang ke pulau. Desember–Februari hujan dan angin barat bisa membuat perahu batal.',
+      days: [2, 3],
+      gateway: 'Bandara Sam Ratulangi, Manado (MDC)',
+      access: 'Dari bandara ke Likupang sekitar 1–1,5 jam berkendara. Angkutan umum terbatas, jadi sewa mobil dengan sopir. Ke Pulau Lihaga, perahu dari Desa Serei atau Likupang sekitar 30–45 menit; Pantai Paal dan Bukit Pulisan dicapai lewat jalan darat.',
+      cost: { hemat: 350000, sedang: 750000, nyaman: 1800000 },
+      highlights: [
+        { title: 'Pantai Paal', text: 'Pasir putih halus dan laut dangkal yang tenang di Desa Marinsow, cocok untuk berenang.' },
+        { title: 'Pulau Lihaga', text: 'Pulau tak berpenghuni dengan pasir putih dan air toska, untuk snorkeling dan piknik.' },
+        { title: 'Bukit Pulisan', text: 'Padang rumput di atas teluk dengan pemandangan pantai dan tebing, bagus saat matahari terbit dan terbenam.' },
+        { title: 'Cagar Alam Tangkoko', text: 'Jalan bersama pemandu untuk melihat kawanan yaki berwajah hitam dan tarsius yang keluar saat senja.' }
+      ],
+      itinerary: [
+        'Tiba di Manado, langsung ke Likupang, sore di Pantai Paal.',
+        'Perahu ke Pulau Lihaga untuk snorkeling, senja di Bukit Pulisan.',
+        'Pagi di Cagar Alam Tangkoko melihat yaki, lalu kembali ke Manado.'
+      ],
+      tips: [
+        'Bawa bekal dan air minum ke Lihaga; fasilitas di pulau terbatas.',
+        'Di Tangkoko, pakai pemandu resmi, jaga jarak dari satwa, dan jangan memakai lampu kilat ke arah tarsius.',
+        'Likupang mudah digabung dengan Bunaken atau Selat Lembeh dalam satu perjalanan ke Sulawesi Utara.'
+      ],
+      photo: { path: 'e/ea/Panorama_Pantai_Paal_Likupang.jpg', w: 4000, by: 'Malesung', license: 'CC0' },
+      scene: { type: 'pantai', palette: ['#8fd3ea', '#e4f5f6', '#fff6dc', '#dcc8a0', '#5f8a4a', '#2f5a2e', '#1fa3be'], sun: [90, 60] }
     }
   ]);
 })(typeof module !== 'undefined' && module.exports ? require('../data.js') : this.TRAVEL);

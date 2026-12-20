@@ -474,6 +474,82 @@
       ],
       photo: { path: '2/22/Alcazar_de_Segovia_junio_de_2025.jpg', w: 9248, by: 'Marina López Benito', license: 'CC0' },
       scene: { type: 'toskana', palette: ['#a9c4e2', '#e9eef4', '#fff2dc', '#d9c0a0', '#a88a5a', '#7a7a4a', '#d9b48a'], sun: [300, 64] }
+    },
+    {
+      id: 'bilbao-basque',
+      name: 'Bilbao & Negeri Basque',
+      place: 'Bizkaia dan Álava, Spanyol',
+      country: 'Spanyol',
+      region: 'eropa-selatan',
+      coords: [43.2630, -2.9350],
+      categories: ['kota', 'budaya', 'pantai'],
+      tagline: 'Museum titanium, jembatan gantung tertua di dunia, dan pesisir Bizkaia yang hijau.',
+      summary: 'Bilbao adalah kota terbesar di Negeri Basque, bekas kota industri baja dan galangan kapal yang berubah wajah sejak Museum Guggenheim dibuka pada 1997. Kota tuanya, Siete Calles, penuh bar pintxos, dan metronya mencapai Jembatan Vizcaya, jembatan gantung transporter tertua di dunia yang masuk daftar Warisan Dunia UNESCO. Di sekitarnya ada pesisir Bizkaia yang hijau, Gernika yang bersejarah, dan kebun anggur Rioja Alavesa di selatan.',
+      bestTime: 'Juni–September',
+      bestTimeNote: 'Hangat dan paling kering. Pertengahan Agustus ada Aste Nagusia, pekan pesta Bilbao. Musim dingin sejuk dan sering hujan, tetapi museum tetap nyaman dikunjungi.',
+      days: [3, 4],
+      gateway: 'Bandara Bilbao, Bilbao (BIO)',
+      access: 'Bus Bizkaibus dari bandara ke pusat kota sekitar 20 menit. Metro, trem, dan berjalan kaki cukup untuk kota; metro jalur 1 ke Getxo untuk Jembatan Vizcaya. Bus ke Bermeo dan Gaztelugatxe sekitar 1 jam; ke Laguardia lebih praktis dengan mobil, sekitar 1,5 jam.',
+      visa: SCHENGEN + ' Cek aturan terbaru.',
+      currency: 'Euro (EUR)',
+      flight: TRANSIT,
+      cost: { hemat: 1200000, sedang: 2500000, nyaman: 5500000 },
+      highlights: [
+        { title: 'Museum Guggenheim Bilbao', text: 'Bangunan berlapis titanium karya Frank Gehry di tepi sungai, dengan anjing bunga Puppy di depannya.' },
+        { title: 'Casco Viejo', text: 'Tujuh jalan tua, Mercado de la Ribera, dan bar pintxos di Plaza Nueva.' },
+        { title: 'Jembatan Vizcaya', text: 'Gondola gantung dari 1893 yang menyeberangkan orang dan mobil antara Getxo dan Portugalete.' },
+        { title: 'Gaztelugatxe dan Gernika', text: 'Pertapaan di pulau karang dengan tangga berliku, dan kota Gernika yang dibom pada 1937 dan diabadikan Picasso.' }
+      ],
+      itinerary: [
+        'Tiba, Casco Viejo, Mercado de la Ribera, dan pintxos di Plaza Nueva.',
+        'Museum Guggenheim dan tepi sungai, sore naik funikular Artxanda untuk pemandangan kota.',
+        'San Juan de Gaztelugatxe, pelabuhan Bermeo, dan Gernika.',
+        'Jembatan Vizcaya di Getxo atau desa anggur Laguardia di Rioja Alavesa, lalu pulang.'
+      ],
+      tips: [
+        'Kartu Barik dipakai untuk metro, bus, trem, dan funikular, dan lebih murah daripada tiket satuan.',
+        'Akses tangga ke Gaztelugatxe perlu reservasi gratis daring pada musim ramai; siapkan fisik untuk sekitar 240 anak tangga.',
+        'Museum Guggenheim tutup hari Senin di luar musim panas; cek jadwal sebelum menyusun rencana.'
+      ],
+      photo: { path: '7/7f/Bilbao_-_Ria.jpg', w: 5688, by: 'PA', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'skyline', palette: ['#a9c4e2', '#e9eef4', '#fff2dc', '#c3c7d0', '#8a8f98', '#4f5a44', '#5f8fa8'], sun: [300, 60], water: true }
+    },
+    {
+      id: 'toledo',
+      name: 'Toledo',
+      place: 'Castilla-La Mancha, Spanyol',
+      country: 'Spanyol',
+      region: 'eropa-selatan',
+      coords: [39.8628, -4.0273],
+      categories: ['budaya', 'kota'],
+      tagline: 'Kota tiga budaya di atas bukit, dilingkari Sungai Tajo.',
+      summary: 'Toledo adalah bekas ibu kota Spanyol di atas bukit batu yang dikelilingi tiga sisi oleh Sungai Tajo, setengah jam dari Madrid dengan kereta cepat. Selama berabad-abad umat Kristen, Muslim, dan Yahudi hidup berdampingan di sini, dan jejaknya masih berdiri: katedral Gotik, masjid kecil dari abad ke-10, dan sinagoge abad pertengahan. Seluruh kota tuanya masuk daftar Warisan Dunia UNESCO.',
+      bestTime: 'Maret–Mei, Oktober–November',
+      bestTimeNote: 'Sejuk untuk berjalan di jalan yang menanjak. Juli–Agustus sangat panas, sering di atas 38°C; musim dingin dingin tetapi cerah.',
+      days: [1, 2],
+      gateway: 'Bandara Adolfo Suárez Madrid-Barajas, Madrid (MAD)',
+      access: 'Kereta cepat Avant dari Madrid Atocha ke Toledo sekitar 33 menit, atau bus dari Plaza Elíptica sekitar 1 jam. Dari stasiun, bus kota atau jalan kaki 20 menit ke kota tua; eskalator umum di Recaredo membantu naik bukit.',
+      visa: SCHENGEN + ' Cek aturan terbaru.',
+      currency: 'Euro (EUR)',
+      flight: TRANSIT + ' ke Madrid, ditambah kereta sekitar 35 menit',
+      cost: { hemat: 900000, sedang: 1800000, nyaman: 4000000 },
+      highlights: [
+        { title: 'Katedral Toledo', text: 'Katedral Gotik abad ke-13 dengan altar Barok Transparente dan sakristi berisi lukisan El Greco dan Goya.' },
+        { title: 'Masjid Cristo de la Luz', text: 'Masjid kecil dari tahun 999 dengan lengkung tapal kuda, kemudian dijadikan gereja.' },
+        { title: 'Kawasan Yahudi', text: 'Sinagoge Santa María la Blanca dengan pilar putih dan Sinagoge El Tránsito yang kini menjadi museum Sefardim.' },
+        { title: 'Mirador del Valle', text: 'Titik pandang di seberang Sungai Tajo untuk melihat seluruh kota tua, paling indah saat senja.' }
+      ],
+      itinerary: [
+        'Kereta pagi dari Madrid, katedral, Gereja Santo Tomé dengan lukisan El Greco, kawasan Yahudi dan dua sinagogenya.',
+        'Masjid Cristo de la Luz, Puerta de Bisagra, Alcázar, senja di Mirador del Valle, lalu kembali ke Madrid.'
+      ],
+      tips: [
+        'Gelang wisata Pulsera Turística memberi akses ke beberapa monumen sekaligus, lebih hemat bila ingin masuk banyak tempat.',
+        'Menginap semalam memberi kesempatan melihat kota tua yang sepi dan berlampu setelah rombongan tur pulang.',
+        'Marzipan Toledo dibuat biara-biara di kota ini; marzipan Biara San Clemente dan toko lama Santo Tomé termasuk yang terkenal.'
+      ],
+      photo: { path: '6/65/Toledo_%2837737041515%29.jpg', w: 4608, by: 'Dmitry Dzhus', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/' },
+      scene: { type: 'toskana', palette: ['#a9c4e2', '#e9eef4', '#fff2dc', '#d9c0a0', '#b8986a', '#7a7a4a', '#c89f74'], sun: [300, 64] }
     }
   ]);
 })(typeof module !== 'undefined' && module.exports ? require('../data.js') : this.TRAVEL);
