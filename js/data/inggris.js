@@ -160,6 +160,7 @@
         'Air di Pemandian Romawi tidak boleh disentuh; berendamlah di Thermae Bath Spa.',
         'Bath bisa dikunjungi sehari dari London, tetapi menginap lebih santai.'
       ],
+      photo: { path: '7/70/Bath_%282023-06-18%29_090.jpg', w: 5568, by: 'Simon Cobb', license: 'CC0' },
       scene: { type: 'toskana', palette: ['#b7c3cf', '#e6e9ec', '#fff3de', '#c8b08a', '#7f8f6a', '#55684f', '#a89a7a'], sun: [80, 64], village: false }
     },
     {
@@ -198,6 +199,7 @@
         'Jalan di Lake District sempit dan parkir terbatas di musim panas.',
         'Pesan tiket Hill Top lebih dulu; jumlah pengunjung dibatasi.'
       ],
+      photo: { path: 'b/b5/Clouds_and_sunrise_over_Windermere_Pcs34560_IMG1493.jpg', w: 5472, by: 'pcs34560', license: 'Domain publik' },
       scene: { type: 'danau', palette: ['#b7c3cf', '#e6e9ec', '#fff3de', '#7f8f7a', '#55684f', '#35463a', '#6f8394'], sun: [300, 64] }
     },
     {
@@ -234,6 +236,7 @@
         'Tawaran punting di jalan lebih mahal; pesan di dermaga resmi.',
         'Masing-masing bisa dikunjungi sehari dari London.'
       ],
+      photo: { path: '5/50/Die_Radcliffe_Camera_in_Oxford%2C_England_Mohammad_Nemat_Zadeh.jpg', w: 1280, by: 'M-nemat', license: 'CC0' },
       scene: { type: 'lisbon', palette: ['#a9c2da', '#e4ecf2', '#fff4e0', '#8fa08a', '#6f7a6a', '#6a5a4a', '#8fb0a0'], sun: [80, 60], bridge: false, tram: false, houses: ['#d9c9a4', '#cbb88e', '#e3d5b4', '#c4b088', '#d4c29c', '#bca67e', '#e6dabc'] }
     },
     {
@@ -271,6 +274,7 @@
         'Manchester punya banyak restoran halal di Curry Mile, Rusholme.',
         'Cek jadwal tur stadion; tur ditiadakan di hari pertandingan.'
       ],
+      photo: { path: '1/16/Albert_Dock_%2850338160641%29.jpg', w: 3648, by: 'Alex Liivet', license: 'CC0' },
       scene: { type: 'skyline', palette: ['#b7c3cf', '#e6e9ec', '#fff3de', '#a89a8a', '#6b5f5a', '#3f3a38', '#6f8394'], sun: [80, 64], water: true }
     },
     {
@@ -384,6 +388,7 @@
         'Rambu jalan dua bahasa, Wales dan Inggris.',
         'Bawa jaket hangat dan tahan air untuk mendaki.'
       ],
+      photo: { path: 'f/fa/Brown_moss_slope_in_Snowdonia_%28Unsplash%29.jpg', w: 4256, by: 'Paul Morris', license: 'CC0' },
       scene: { type: 'gunung', palette: ['#b7c3cf', '#e6e9ec', '#fff3de', '#8a9a8a', '#55684f', '#35463a', '#6f8394'], sun: [300, 64], calm: true, calm: true }
     },
     {
@@ -421,6 +426,7 @@
         'Datang ke Giant’s Causeway pagi atau sore untuk menghindari keramaian.',
         'Tiket Carrick-a-Rede memakai slot waktu.'
       ],
+      photo: { path: '9/99/Antrim%27s_Causeway_contrasts.jpg', w: 1280, by: 'Osioni', license: 'Domain publik' },
       scene: { type: 'granit', palette: ['#a8b8c6', '#e2e8ec', '#fff2e0', '#4a4a4e', '#3a3a3e', '#2a2a2e', '#5f7f8f'], sun: [300, 60] }
     },
     {

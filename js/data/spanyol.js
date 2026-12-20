@@ -239,6 +239,7 @@
         'Kunjungan ke Gaztelugatxe perlu reservasi gratis di musim ramai.',
         'Bawa jaket hujan; cuaca Basque sering berubah.'
       ],
+      photo: { path: '6/66/Bilbao_-_Guggenheim_33.jpg', w: 1600, by: 'Zarateman', license: 'CC0' },
       scene: { type: 'lagun', palette: ['#a9c4e2', '#e9eef4', '#fff2dc', '#7f9a7a', '#3f9ab0', '#f0e8d8', '#2f7fa8'], sun: [300, 60], peak: true, palms: false, dhow: false }
     },
     {
@@ -280,6 +281,7 @@
         'Bawa jaket; di atas Teide jauh lebih dingin daripada pantai.',
         'Pilih tur paus yang bersertifikat ramah satwa.'
       ],
+      photo: { path: '2/2b/Parque_nacional_del_Teide_%2833478%29.jpg', w: 4000, by: 'Karmelo26', license: 'CC0' },
       scene: { type: 'gunung', palette: ['#8ec5e8', '#e0f0f6', '#fff3d8', '#a89a8a', '#6a5a4a', '#3a3632', '#2f8fc4'], sun: [300, 60], calm: true }
     },
     {
@@ -319,6 +321,7 @@
         'Formentera paling enak dijelajahi dengan sepeda listrik.',
         'Jangan menjatuhkan jangkar di padang lamun Posidonia.'
       ],
+      photo: { path: 'e/e7/Eivissa%2C_view_from_castell.jpg', w: 4000, by: 'Gerda Arendt', license: 'CC0' },
       scene: { type: 'santorini', palette: ['#8ec5e8', '#e0f0f6', '#fff3d8', '#f6f2ea', '#c8c0b0', '#8a9a7a', '#1fa8c8'], sun: [300, 64] }
     },
     {
@@ -391,6 +394,7 @@
         'Ronda ramai rombongan dari Costa del Sol di siang hari; menginap untuk sore yang tenang.',
         'Andalusia punya banyak restoran halal di Granada dan Málaga.'
       ],
+      photo: { path: 'e/eb/Ronda_%2838472738256%29.jpg', w: 4288, by: 'Frayle', license: 'CC0' },
       scene: { type: 'lisbon', palette: ['#a9cbe8', '#e6f0f6', '#fff4de', '#b8a27e', '#8a7a5e', '#a8744a', '#b9a47e'], sun: [300, 60], bridge: false, tram: false, houses: ['#f6f2ea', '#efe8dc', '#f9f6f0', '#e9e0d0', '#f3eee4', '#ece4d6', '#faf7f2'] }
     },
     {
@@ -429,6 +433,7 @@
         'Coba espeto, sarden bakar di tusuk bambu di pantai.',
         'Málaga mudah dijadikan basis untuk Ronda dan Granada.'
       ],
+      photo: { path: '5/57/M%C3%A1laga%2C_View_from_Santa_Iglesia_Catedral_Bas%C3%ADlica_de_la_Encarnaci%C3%B3n_to_the_NW_%2823698073213%29.jpg', w: 5472, by: 'Pixel.la', license: 'CC0' },
       scene: { type: 'pantai', palette: ['#8ec5e8', '#e0f0f6', '#fff3d8', '#e8d8b0', '#b8a88a', '#8a7a5a', '#2f8fc4'], sun: [80, 64], palms: true }
     },
     {
@@ -464,6 +469,7 @@
         'Lihat Alcázar dari bawah, di jalur tepi sungai, untuk foto terbaik.',
         'Segovia dan Toledo bisa dijadikan dua perjalanan sehari dari Madrid.'
       ],
+      photo: { path: '2/22/Alcazar_de_Segovia_junio_de_2025.jpg', w: 9248, by: 'Marina López Benito', license: 'CC0' },
       scene: { type: 'toskana', palette: ['#a9c4e2', '#e9eef4', '#fff2dc', '#d9c0a0', '#a88a5a', '#7a7a4a', '#d9b48a'], sun: [300, 64] }
     }
   ]);

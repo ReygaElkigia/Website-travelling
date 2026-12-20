@@ -467,6 +467,7 @@
         'Pasar kota tua digelar Selasa, Jumat, dan Minggu pagi.',
         'Coba tartiflette versi tanpa babi atau fondue keju Savoyard.'
       ],
+      photo: { path: 'b/b5/Bluer_than_Tahoe_%2819705283769%29.jpg', w: 1600, by: 'Miwok', license: 'CC0' },
       scene: { type: 'danau', palette: ['#9fc3e2', '#e2eef4', '#fff3dc', '#7f9a8a', '#5f7a5a', '#3a5236', '#3fa8c4'], sun: [80, 56] }
     },
     {
