@@ -2,6 +2,8 @@
  * untuk setiap kota asal ke bandara gerbang semua destinasi, lalu menyimpannya di data/harga/<ASAL>.json.
  * Sumbernya tarif pulang pergi per tanggal, gabungan dua tiket sekali jalan, dan tiket terpisah lewat kota
  * transit besar (Pesan.HUBS) bila rute itu tidak tercatat langsung. Penerbangan transit ikut dihitung.
+ * Bila tetap kosong, harga disusun dari dua tiket pulang pergi lewat kota besar terdekat dari tujuan (jenis 3),
+ * dari kota asal selain Jakarta lewat harga Jakarta, dan terakhir memakai bandara terdekat yang punya harga.
  * Dijalankan GitHub Actions setiap hari. Token tidak pernah ditulis ke berkas situs.
  *
  *   TP_TOKEN=... node tools/harga.js [ASAL ...]
@@ -25,6 +27,8 @@ const Pesan = global.window.Pesan;
 const DESTS = [...new Set(T.DESTINATIONS.flatMap((d) => Pesan.airports(d).map((a) => a.code)))].sort();
 // --tambah: hanya bandara yang belum ada di berkas lama, lalu digabung ke berkas itu.
 const ADD = process.argv.includes('--tambah');
+// --tanpa-gabungan: hanya tarif yang tercatat langsung (lebih cepat, untuk uji).
+const NO_COMPOSE = process.argv.includes('--tanpa-gabungan');
 const ARGS = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const ORIGINS = ARGS.length ? ARGS : Pesan.PRICE_ORIGINS;
 const UA = 'SinggahTravelGuide/1.0 (static site build)';
@@ -128,17 +132,113 @@ function pairUp(outs, backs) {
 // Tiket terpisah lewat kota transit lebih berisiko, jadi baru dipilih bila jelas lebih murah.
 const score = (f) => f[0] * (f[8] === 2 ? 1.15 : 1);
 
+/* ---- Jenis 3: gabungan dua tiket pulang pergi ----
+ * Data Aviasales untuk rute jauh dari Indonesia jarang lengkap, sedangkan rute pendek dari kota besar di dekat
+ * tujuan (Los Angeles ke Las Vegas, Lima ke Cusco) hampir selalu ada. Tiket kedua harus berangkat 0-3 hari
+ * setelah tiket pertama dan pulang 0-3 hari sebelumnya. Bila tidak ada yang cocok, dipakai tiket kedua termurah
+ * di bulan yang sama dan ditandai sebagai perkiraan kasar (kolom 12). */
+const HUB_CITIES = ['JKT', 'DPS', 'SUB', 'UPG', 'KNO', 'MDC', 'AMQ', 'KOE', 'SIN', 'KUL', 'BKK', 'MNL', 'SGN', 'HAN', 'HKG', 'TPE',
+  'TYO', 'OSA', 'SEL', 'BJS', 'SHA', 'CAN', 'CTU', 'KMG', 'DEL', 'BOM', 'BLR', 'KTM', 'CMB', 'DXB', 'DOH', 'IST', 'TAS',
+  'SYD', 'MEL', 'BNE', 'PER', 'AKL', 'CHC', 'NAN', 'LON', 'PAR', 'FRA', 'AMS', 'MAD', 'BCN', 'LIS', 'ROM', 'MIL', 'ATH',
+  'OSL', 'CPH', 'MUC', 'VIE', 'JNB', 'CPT', 'NBO', 'ADD', 'CAI', 'CMN', 'DAR', 'LAX', 'SFO', 'SEA', 'NYC', 'CHI', 'MIA',
+  'DFW', 'ATL', 'DEN', 'SLC', 'LAS', 'PHX', 'HNL', 'YVR', 'YYC', 'YTO', 'YMQ', 'MEX', 'BOG', 'LIM', 'SCL', 'SAO', 'BUE', 'PTY', 'ALA', 'URC', 'XIY'];
+const MIN_NIGHTS_OUTER = 3;
+const APPROX = 12;
+const rawCache = new Map();
+// Semua tarif pulang pergi A-B: satu tiket pulang pergi atau dua tiket sekali jalan langsung.
+function rawFares(a, b) {
+  const key = a + '-' + b;
+  if (!rawCache.has(key)) {
+    rawCache.set(key, (async () => {
+      const out = [];
+      const rt = await dates(a, b, false);
+      ((rt && rt.data) || []).forEach((f) => out.push(fromRoundTrip(f)));
+      const go = await legs(a, b);
+      if (go.length) {
+        const opt = (l) => ({ day: l.day, t: l.t, arr: l.arr, price: l.price, airline: l.airline, transfers: l.transfers, dur: l.dur, hub: '' });
+        pairUp(go.map(opt), (await legs(b, a)).map(opt)).forEach((f) => out.push(f));
+      }
+      return out.filter((f) => f[0] > 0 && f[1] && f[2] > f[1]);
+    })());
+  }
+  return rawCache.get(key);
+}
+// positioning: tiket pertama hanya untuk ke kota transit (misalnya Balikpapan ke Jakarta). Tanggal yang ditampilkan
+// mengikuti tiket kedua, dan bila tanggalnya tidak cocok dipakai tiket pertama dari bulan terdekat (maksimal 3 bulan).
+function compose(outer, inner, hub, today, positioning) {
+  const months = {};
+  const keep = (f) => { const m = f[1].slice(0, 7); if (!months[m] || f[0] * (f[APPROX] ? 1.1 : 1) < months[m][0] * (months[m][APPROX] ? 1.1 : 1)) months[m] = f; };
+  const join = (o, i, approx) => [o[0] + i[0], (positioning && approx ? i : o)[1], (positioning && approx ? i : o)[2], o[3], o[4] + i[4] + 1, o[5] + i[5] + 1, 0, 0, 3, o[9] || o[3], hub, hub, approx ? 1 : 0, i[3], i[9] || i[3]];
+  const fresh = (f) => f[1] >= today;
+  outer = outer.filter((f) => fresh(f) && nightsBetween(f[1], f[2]) >= MIN_NIGHTS_OUTER && nightsBetween(f[1], f[2]) <= MAX_NIGHTS);
+  inner = inner.filter((f) => fresh(f) && nightsBetween(f[1], f[2]) >= 1);
+  for (const o of outer) {
+    let best = null;
+    for (const i of inner) {
+      if (i[1] < o[1] || i[1] > addDays(o[1], 3) || i[2] > o[2] || i[2] < addDays(o[2], -3)) continue;
+      if (!best || i[0] < best[0]) best = i;
+    }
+    if (best) keep(join(o, best, false));
+  }
+  // Perkiraan kasar untuk bulan yang belum punya pasangan tanggal yang cocok.
+  const cheapest = (list) => { const by = {}; list.forEach((f) => { const m = f[1].slice(0, 7); if (!by[m] || f[0] < by[m][0]) by[m] = f; }); return by; };
+  const co = cheapest(outer), ci = cheapest(inner);
+  // Tiket kedua dari bulan yang sama, atau bulan sebelum/sesudahnya bila bulan itu kosong.
+  const near = (m) => { const d = new Date(m + '-15T00:00:00Z'); return [0, 1, -1].map((k) => { const x = new Date(d); x.setUTCMonth(x.getUTCMonth() + k); return ci[x.toISOString().slice(0, 7)]; }).find(Boolean); };
+  if (!positioning) Object.keys(co).forEach((m) => { const i = near(m); if (!months[m] && i) keep(join(co[m], i, true)); });
+  else Object.keys(ci).forEach((m) => {
+    if (months[m]) return;
+    const d = new Date(m + '-15T00:00:00Z');
+    const o = [0, -1, 1, -2, 2, -3, 3].map((k) => { const x = new Date(d); x.setUTCMonth(x.getUTCMonth() + k); return co[x.toISOString().slice(0, 7)]; }).find(Boolean);
+    if (o) keep(join(o, ci[m], true));
+  });
+  return months;
+}
+const dist = (a, b) => {
+  const r = Math.PI / 180, x = Math.sin((b.lat - a.lat) * r / 2), y = Math.sin((b.lon - a.lon) * r / 2);
+  return 12742 * Math.asin(Math.sqrt(x * x + Math.cos(a.lat * r) * Math.cos(b.lat * r) * y * y));
+};
+
 async function main() {
-  const airlines = {}, cityOf = {};
+  const airlines = {}, cityOf = {}, coordOf = {}, cityName = {}, countryOf = {};
   try {
     const list = await (await fetch(API + '/data/en/airlines.json', { headers: { 'User-Agent': UA } })).json();
     for (const a of list) if (a.code) airlines[a.code] = (a.name_translations && a.name_translations.en) || a.name;
   } catch (e) { console.warn('Daftar maskapai gagal diambil:', e.message); }
   try {
     const list = await (await fetch(API + '/data/en/airports.json', { headers: { 'User-Agent': UA } })).json();
-    for (const a of list) if (a.code && a.city_code) cityOf[a.code] = a.city_code;
+    for (const a of list) {
+      if (a.code && a.country_code) countryOf[a.code] = a.country_code;
+      if (a.code && a.city_code) cityOf[a.code] = a.city_code;
+      if (a.code && a.coordinates) coordOf[a.code] = coordOf[a.code] || a.coordinates;
+    }
   } catch (e) { console.warn('Daftar bandara gagal diambil:', e.message); }
+  try {
+    const list = await (await fetch(API + '/data/en/cities.json', { headers: { 'User-Agent': UA } })).json();
+    for (const c of list) {
+      if (!c.code) continue;
+      cityName[c.code] = (c.name_translations && c.name_translations.en) || c.name;
+      if (c.coordinates) coordOf[c.code] = coordOf[c.code] || c.coordinates;
+      if (c.country_code) countryOf[c.code] = countryOf[c.code] || c.country_code;
+    }
+  } catch (e) { console.warn('Daftar kota gagal diambil:', e.message); }
   const city = (code) => cityOf[code] || code;
+  // Kota besar terdekat dari tujuan: paling banyak 6 dalam radius 3.500 km, atau 3 terdekat dalam 7.000 km
+  // untuk tempat terpencil seperti Hawaii.
+  const nearHubs = (dc) => {
+    const p = coordOf[dc]; if (!p) return [];
+    const all = HUB_CITIES.filter((h) => h !== dc && coordOf[h]).map((h) => ({ h, d: dist(p, coordOf[h]) }))
+      .filter((x) => x.d > 80).sort((a, b) => a.d - b.d);
+    const close = all.filter((x) => x.d < 3500);
+    return (close.length >= 2 ? close.slice(0, 6) : all.filter((x) => x.d < 7000).slice(0, 3)).map((x) => x.h);
+  };
+  // Harga dari kota besar Indonesia lain (berkas hasil sebelumnya), untuk disambung dengan tiket ke kota itu.
+  const VIA = { JKT: 'CGK', SUB: 'SUB', UPG: 'UPG', DPS: 'DPS', KNO: 'KNO' };
+  const viaData = {};
+  Object.keys(VIA).forEach((h) => {
+    const f = path.join(ROOT, 'data/harga', VIA[h] + '.json');
+    if (fs.existsSync(f)) viaData[h] = JSON.parse(fs.readFileSync(f, 'utf8'));
+  });
 
   const outDir = path.join(ROOT, 'data/harga');
   fs.mkdirSync(outDir, { recursive: true });
@@ -155,7 +255,8 @@ async function main() {
       if (Pesan.sameCity(origin, dest) || city(dest) === oc) continue;
       (byCity[city(dest)] = byCity[city(dest)] || []).push(dest);
     }
-    const routes = prev ? prev.routes : {}, used = prev ? prev.airlines : {}, kinds = [0, 0, 0];
+    const hubNames = (prev && prev.hubs) || {};
+    const routes = prev ? prev.routes : {}, used = prev ? prev.airlines : {}, kinds = [0, 0, 0, 0];
     let found = 0;
     const cities = Object.keys(byCity);
     // Beberapa kota diproses bersamaan; laju tetap dijaga oleh get().
@@ -175,18 +276,57 @@ async function main() {
           const m = f[1].slice(0, 7);
           if (!months[m] || score(f) < score(months[m])) months[m] = f;
         }
+        if (!Object.keys(months).length && !NO_COMPOSE) {
+          const pick = (add) => Object.keys(add).forEach((m) => {
+            const f = add[m], g = months[m];
+            if (!g || f[0] * (f[APPROX] ? 1.1 : 1) < g[0] * (g[APPROX] ? 1.1 : 1)) months[m] = f;
+          });
+          for (const h of nearHubs(dc)) {
+            if (h === oc) continue;
+            // Tiket ke kota transit: tarif langsung, ditambah harga yang sudah dihitung untuk destinasi di kota itu.
+            const outer = (await rawFares(oc, h)).concat(...Object.keys(routes).filter((k) => city(k) === h).map((k) => Object.values(routes[k]).filter((f) => f[8] < 3)));
+            if (!outer.length) continue;
+            pick(compose(outer, await rawFares(h, dc), h, today));
+          }
+          // Dari kota asal lain: tiket ke Jakarta (atau Surabaya, Makassar, Denpasar, Medan) ditambah harga dari kota itu.
+          for (const h of Object.keys(viaData)) {
+            if (h === oc || VIA[h] === origin) continue;
+            const via = byCity[dc].map((c) => viaData[h].routes[c]).find(Boolean);
+            if (!via) continue;
+            const outer = await rawFares(oc, h);
+            if (outer.length) pick(compose(outer, Object.values(via).filter((f) => f[8] < 3 || f[10] !== h), h, today, true));
+          }
+          if (Object.keys(months).length) kinds[3]++;
+        }
         if (!Object.keys(months).length) continue;
-        for (const f of Object.values(months)) { kinds[f[8]]++; [f[3], f[9]].forEach((c) => { if (c) used[c] = airlines[c] || c; }); }
+        for (const f of Object.values(months)) {
+          if (f[8] < 3) kinds[f[8]]++;
+          [f[3], f[9], f[13], f[14]].forEach((c) => { if (c) used[c] = airlines[c] || c; });
+          [f[10], f[11]].forEach((h) => { if (h && !Pesan.HUBS[h]) hubNames[h] = cityName[h] || h; });
+        }
         byCity[dc].forEach((dest) => { routes[dest] = months; found++; });
       }
     }
     await Promise.all([worker(), worker(), worker(), worker()]);
     const sorted = {};
     Object.keys(routes).sort().forEach((k) => { sorted[k] = routes[k]; });
-    const out = { origin, updated: prev ? prev.updated : new Date().toISOString(), airlines: used, routes: sorted };
+    // Bandara tanpa harga sama sekali memakai bandara terdekat (maksimal 600 km) yang punya harga.
+    const near = {};
+    for (const dest of DESTS) {
+      if (sorted[dest] || Pesan.sameCity(origin, dest) || city(dest) === oc || !coordOf[dest]) continue;
+      let best = null;
+      for (const k of Object.keys(sorted)) {
+        if (!coordOf[k]) continue;
+        const d = dist(coordOf[dest], coordOf[k]);
+        if (d < 600 && countryOf[k] === countryOf[dest] && (!best || d < best.d)) best = { k, d };
+      }
+      if (best) near[dest] = { code: best.k, name: cityName[city(best.k)] || best.k, km: Math.round(best.d) };
+    }
+    const out = { origin, updated: prev ? prev.updated : new Date().toISOString(), airlines: used, hubs: hubNames, near, routes: sorted };
     fs.writeFileSync(file, JSON.stringify(out));
     console.log(origin + ': ' + (prev ? 'tambah ' : '') + found + ' dari ' + DESTS.length + ' bandara punya harga. Bulan per jenis tarif: pulang pergi ' +
-      kinds[0] + ', dua sekali jalan ' + kinds[1] + ', lewat kota transit ' + kinds[2]);
+      kinds[0] + ', dua sekali jalan ' + kinds[1] + ', lewat kota transit ' + kinds[2] + '. Kota tujuan dari gabungan dua tiket: ' + kinds[3] +
+      ', memakai bandara terdekat: ' + Object.keys(near).length);
   }
 }
 
