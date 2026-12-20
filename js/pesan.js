@@ -143,6 +143,8 @@
     if (!priceCache[origin]) {
       // Data diperbarui sekali sehari, jadi tanggal hari ini cukup untuk melewati cache lama.
       priceCache[origin] = fetch('data/harga/' + origin + '.json?d=' + isoDate(new Date())).then(function (r) {
+        // Kota asal yang datanya belum pernah diambil dianggap belum punya harga, bukan galat.
+        if (r.status === 404) return { routes: {} };
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.json();
       });
