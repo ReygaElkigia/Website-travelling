@@ -103,6 +103,7 @@
       else if (q.kind === 'same' || q.kind === 'nocode') { needsFlight = false; flight = ''; }
       else if (fare) {
         var fd = Pesan.nights(fare.depart, fare.ret) + 1;
+        if (fare.via) title = 'Tiket pesawat dan perjalanan ke bandara';
         flight = line('flight', title,
           (q.alt ? 'Ke ' + q.alt.code + ' · ' : '') + 'Termurah ' + Pesan.monthLabel(fare.month) + ' · ' + App.esc(Pesan.fareSummary(fare, q.data)),
           App.rupiah(b.flight),

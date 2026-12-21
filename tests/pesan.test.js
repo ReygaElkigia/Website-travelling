@@ -317,3 +317,30 @@ test('tanpa harga sama sekali memakai bandara terdekat yang dicatat', () => {
   assert.strictEqual(own.code, 'ARD');
   assert.strictEqual(own.alt, null);
 });
+
+test('dari Bandung: tarif lewat Jakarta menyebut ongkos darat ke Soekarno-Hatta', () => {
+  assert.ok(P.PRICE_ORIGINS.indexOf('BDO') > P.PRICE_ORIGINS.indexOf('CGK'), 'Bandung diambil setelah Jakarta');
+  assert.ok(P.sameCity('BDO', 'KJT'), 'Kertajati melayani Bandung');
+  const data = { airlines: { QZ: 'Indonesia AirAsia' } };
+  const via = [1900000, '2027-02-03', '2027-02-07', 'QZ', 0, 0, 110, 110, 0, 'QZ', null, null, null, null, null, null, 'CGK'];
+  const [f] = P.priceMonths({ '2027-02': via }, '2026-12-20');
+  assert.strictEqual(f.via, 'CGK');
+  assert.match(P.fareSummary(f, data), /^Terbang dari CGK · Indonesia AirAsia/);
+  const notes = P.fareNotes(f, data).join(' ');
+  assert.match(notes, /terbang dari Jakarta \(CGK\)/);
+  assert.match(notes, /Bandung–Bandara Soekarno-Hatta pulang pergi Rp360 rb/);
+  const direct = [1487497, '2027-02-03', '2027-02-07', 'QZ', 0, 0, 110, 110, 0];
+  assert.doesNotMatch(P.fareNotes(P.priceMonths({ '2027-02': direct }, '2026-12-20')[0], data).join(' '), /Soekarno-Hatta/);
+});
+
+test('dari Bandung: tujuan dekat dihitung lewat darat, tanpa tiket pesawat', () => {
+  global.window.TRAVEL = undefined;
+  const T = require('../js/data.js');
+  require('fs').readdirSync(require('path').join(__dirname, '../js/data')).forEach((f) => require('../js/data/' + f));
+  const d = (id) => T.DESTINATIONS.find((x) => x.id === id);
+  ['garut', 'pangandaran', 'bandung'].forEach((id) => assert.ok(P.byLand('BDO', d(id)), id));
+  ['yogyakarta', 'bali', 'raja-ampat'].forEach((id) => assert.ok(!P.byLand('BDO', d(id)), id));
+  assert.ok(!P.byLand('CGK', d('pangandaran')), 'hanya untuk kota di Pesan.GROUND');
+  const style = T.STYLES[0];
+  assert.strictEqual(P.estimate(d('pangandaran'), style, 3, { routes: {}, near: {} }, 'BDO', '2026-12-20').status, 'same');
+});

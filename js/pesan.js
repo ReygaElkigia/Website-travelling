@@ -6,16 +6,33 @@
 
   // Bandara asal yang umum dipakai pelancong dari Indonesia.
   var ORIGINS = [
-    ['CGK', 'Jakarta'], ['SUB', 'Surabaya'], ['DPS', 'Denpasar, Bali'], ['KNO', 'Medan'],
+    ['CGK', 'Jakarta'], ['BDO', 'Bandung'], ['SUB', 'Surabaya'], ['DPS', 'Denpasar, Bali'], ['KNO', 'Medan'],
     ['UPG', 'Makassar'], ['YIA', 'Yogyakarta'], ['SRG', 'Semarang'], ['SOC', 'Solo'],
     ['BPN', 'Balikpapan'], ['PLM', 'Palembang'], ['PKU', 'Pekanbaru'], ['BTH', 'Batam'],
     ['PDG', 'Padang'], ['BTJ', 'Banda Aceh'], ['PNK', 'Pontianak'], ['BDJ', 'Banjarmasin'],
     ['MDC', 'Manado'], ['LOP', 'Lombok'], ['KOE', 'Kupang'], ['AMQ', 'Ambon'], ['DJJ', 'Jayapura']
   ];
   // Kota asal yang harganya diambil setiap hari (tools/harga.js). Batas API membuat daftar ini dibuat ringkas.
-  var PRICE_ORIGINS = ['CGK', 'SUB', 'DPS', 'KNO', 'UPG', 'YIA', 'BPN', 'BTH'];
+  // Kota dengan perjalanan darat (GROUND) diambil setelah kota bandara tujuannya, karena harganya memakai berkas kota itu.
+  var PRICE_ORIGINS = ['CGK', 'BDO', 'SUB', 'DPS', 'KNO', 'UPG', 'YIA', 'BPN', 'BTH'];
   // Bandara yang melayani kota yang sama.
-  var SAME_CITY = { HLP: 'CGK' };
+  var SAME_CITY = { HLP: 'CGK', KJT: 'BDO' };
+  /* Kota asal yang penerbangannya sedikit tercatat: tiap bulan dipakai yang lebih murah antara terbang langsung dan
+   * terbang dari bandara besar terdekat ditambah perjalanan darat pulang pergi (dihitung tools/harga.js, ditandai di
+   * larik tarif indeks 16). cost: perkiraan sekali jalan per orang. */
+  var GROUND = {
+    BDO: { via: 'CGK', city: 'Bandung', airport: 'Bandara Soekarno-Hatta', viaCity: 'Jakarta', cost: 180000, mode: 'bus atau travel', hours: '3–5 jam',
+      coords: [-6.9147, 107.6098], landKm: 200 }
+  };
+  /* Destinasi dalam landKm (garis lurus) dari kota seperti itu lebih praktis dicapai lewat darat, misalnya Bandung ke
+   * Garut, Pangandaran, atau Jakarta, jadi tidak dihitung tiket pesawatnya. */
+  function byLand(from, d) {
+    var g = GROUND[from];
+    if (!g || !d || !d.coords) return false;
+    var r = Math.PI / 180, a = g.coords, b = d.coords;
+    var h = Math.pow(Math.sin((b[0] - a[0]) * r / 2), 2) + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.pow(Math.sin((b[1] - a[1]) * r / 2), 2);
+    return 12742 * Math.asin(Math.sqrt(h)) < g.landKm;
+  }
   // Kota transit untuk tiket terpisah bila rute tidak tercatat langsung (dipakai tools/harga.js).
   var HUBS = {
     JKT: 'Jakarta', DPS: 'Denpasar', SUB: 'Surabaya', UPG: 'Makassar', KNO: 'Medan',
@@ -145,7 +162,7 @@
         month: m, price: f[0], depart: f[1], ret: f[2], airline: f[3], transfers: f[4],
         transfersBack: f[5] == null ? f[4] : f[5], durTo: f[6] || 0, durBack: f[7] || 0,
         kind: f[8] || 0, airlineBack: f[9] || f[3], hubTo: f[10] || '', hubBack: f[11] || '',
-        approx: !!f[12], airline2: f[13] || '', airline2Back: f[14] || f[13] || '', basis: f[15] || 0
+        approx: !!f[12], airline2: f[13] || '', airline2Back: f[14] || f[13] || '', basis: f[15] || 0, via: f[16] || ''
       };
     }).filter(function (f) { return f.price > 0 && f.depart >= today && f.ret > f.depart; });
     var min = Math.min.apply(null, list.map(function (f) { return f.price; }));
@@ -165,12 +182,22 @@
   function fareSummary(f, data) {
     var a = airlineName(data, f.airline), b = airlineName(data, f.airlineBack);
     var hubs = [f.hubTo, f.hubBack].filter(function (h, i, all) { return h && all.indexOf(h) === i; });
-    return (a === b ? a : a + ' / ' + b) + ' · ' + transfersLabel(f.transfers, f.transfersBack) +
+    return (f.via ? 'Terbang dari ' + f.via + ' · ' : '') + (a === b ? a : a + ' / ' + b) + ' · ' + transfersLabel(f.transfers, f.transfersBack) +
       (hubs.length ? ' · lewat ' + hubs.map(function (h) { return hubName(h, data); }).join(' dan ') : '');
   }
   /* Keterangan lengkap: jenis tiket, transit, dan lama perjalanan, sebagai daftar kalimat. */
+  /* Catatan untuk tarif yang terbang dari bandara kota lain, misalnya Bandung lewat Soekarno-Hatta. */
+  function groundNote(f) {
+    var g = null;
+    Object.keys(GROUND).forEach(function (k) { if (GROUND[k].via === f.via) g = GROUND[k]; });
+    if (!g) return '';
+    return 'Penerbangan dari ' + g.city + ' ke sini belum banyak tercatat, jadi harga ini terbang dari ' + g.viaCity + ' (' + g.via + '). ' +
+      'Sudah termasuk perkiraan perjalanan darat ' + g.city + '–' + g.airport + ' pulang pergi Rp' + Math.round(g.cost * 2 / 1000) + ' rb' +
+      ' per orang (' + g.mode + ', sekitar ' + g.hours + ' sekali jalan, jadi berangkatlah jauh sebelum jadwal terbang).';
+  }
   function fareNotes(f, data) {
     var a = airlineName(data, f.airline), b = airlineName(data, f.airlineBack), out = [];
+    if (f.via) out.push(groundNote(f));
     if (f.kind === 0) out.push('Satu tiket pulang pergi dengan ' + a + '.');
     else if (f.kind === 1) out.push('Dua tiket sekali jalan: pergi dengan ' + a + ', pulang dengan ' + b + '. Dipesan terpisah.');
     else if (f.kind === 3) {
@@ -306,6 +333,7 @@
     if (!list0.length) return Promise.resolve({ kind: 'nocode' });
     var main = list0[0];
     if (sameCity(t.from, main.code)) return Promise.resolve({ kind: 'same' });
+    if (typeof target !== 'string' && byLand(t.from, target)) return Promise.resolve({ kind: 'same', land: true });
     if (PRICE_ORIGINS.indexOf(t.from) === -1) return Promise.resolve({ kind: 'no-origin' });
     return loadPrices(t.from).then(function (data) {
       var base = pickRoute(data, list0, t.from, t.today);
@@ -338,7 +366,7 @@
   function estimate(d, style, days, data, from, today) {
     var local = breakdown(d.cost[style.id], style.split, days, 1, null).total;
     var list0 = airports(d);
-    if (!list0.length || sameCity(from, list0[0].code)) return { total: local, local: local, flight: 0, status: 'same' };
+    if (!list0.length || sameCity(from, list0[0].code) || byLand(from, d)) return { total: local, local: local, flight: 0, status: 'same' };
     if (!data) return { total: local, local: local, flight: null, status: 'none' };
     var r = pickRoute(data, list0, from, today);
     var cheap = r.list.filter(function (f) { return f.cheapest; })[0];
@@ -434,11 +462,16 @@
     function render(t) {
       summary.innerHTML = esc(rangeLabel(t.depart, t.ret)) + ' · ' + t.nights + ' malam · ' + t.people + ' orang · dari ' + esc(originName(t.from)) +
         '. <a href="#calc">Ubah rencana</a>';
+      // Kota dengan sedikit penerbangan (Bandung) mencari dari bandara besar terdekat.
+      var g = GROUND[t.from], searchFrom = g ? g.via : t.from;
       var html = '<h3 class="pesan-head">Tiket pesawat' +
-        (code && !sameCity(t.from, code) ? ' <span class="route">' + t.from + PLANE + code + '</span>' : '') + '</h3>';
+        (code && !sameCity(t.from, code) && !byLand(t.from, d) ? ' <span class="route">' + searchFrom + PLANE + code + '</span>' : '') + '</h3>';
       if (!code) html += '<p class="pesan-empty">Bandara tujuan belum tercatat untuk destinasi ini.</p>';
       else if (sameCity(t.from, code)) html += '<p class="pesan-empty">Destinasi ini ada di kota asalmu, jadi tidak perlu tiket pesawat. Ganti kota asal di perencana biaya untuk mencari penerbangan.</p>';
-      else html += '<div class="harga" id="pesan-harga" aria-live="polite"></div><ul class="pesan-list">' + rows(flightLinks({ from: t.from, to: code, depart: t.depart, ret: t.ret, people: t.people })) + '</ul>';
+      else if (byLand(t.from, d)) html += '<p class="pesan-empty">Destinasi ini dekat dari ' + esc(originName(t.from)) + ', jadi lebih praktis lewat darat (bus, travel, kereta, atau mobil) dan tidak dihitung tiket pesawatnya. Ganti kota asal di perencana biaya untuk mencari penerbangan.</p>';
+      else html += '<div class="harga" id="pesan-harga" aria-live="polite"></div>' +
+        (g ? '<p class="pesan-via">Penerbangan dari ' + esc(g.city) + ' masih sedikit, jadi pencarian di bawah dimulai dari ' + esc(g.viaCity) + ' (' + g.via + '). Untuk penerbangan langsung, cari dari ' + t.from + ' di situs pemesanan.</p>' : '') +
+        '<ul class="pesan-list">' + rows(flightLinks({ from: searchFrom, to: code, depart: t.depart, ret: t.ret, people: t.people })) + '</ul>';
       if (d.coords) {
         var s = stayLinks({ coords: d.coords, depart: t.depart, ret: t.ret, people: t.people });
         html += '<h3 class="pesan-head">Hotel</h3><ul class="pesan-list">' + rows(s.hotel) + '</ul>' +
@@ -462,7 +495,7 @@
         var shown = q.fare || list.filter(function (f) { return f.cheapest; })[0];
         var tripDays = nights(shown.depart, shown.ret) + 1;
         var canUse = tripDays >= 1 && tripDays <= 21 && !(shown.depart === t.depart && tripDays === t.days);
-        var compare = flightLinks({ from: t.from, to: q.code, depart: shown.depart, ret: shown.ret, people: t.people });
+        var compare = flightLinks({ from: shown.via || t.from, to: q.code, depart: shown.depart, ret: shown.ret, people: t.people });
         var max = Math.max.apply(null, list.map(function (f) { return f.price; }));
         var min = Math.min.apply(null, list.map(function (f) { return f.price; }));
         box.innerHTML =
@@ -494,6 +527,7 @@
               '<span class="harga-mm">' + monthLabel(f.month) + (f.kind >= 2 ? '<span class="harga-sep" aria-hidden="true">*</span>' : '') + '</span></button></li>';
           }).join('') + '</ul>' +
           (list.some(split) ? '<p class="harga-foot">* Disusun dari tiket terpisah lewat kota transit' + (list.some(function (f) { return split(f) && f.approx; }) ? '; sebagian perkiraan kasar karena tanggal tiketnya belum tentu cocok' : '') + '.</p>' : '') +
+          (list.some(function (f) { return f.via; }) && !list.every(function (f) { return f.via; }) ? '<p class="harga-foot">Bulan yang terbang dari ' + esc(list.filter(function (f) { return f.via; })[0].via) + ' sudah termasuk perjalanan darat ke bandara pulang pergi.</p>' : '') +
           (list.some(function (f) { return f.kind === 4; }) ? '<p class="harga-foot">* Perkiraan dari harga tiket satu arah karena rute pulang pergi ini belum tercatat.</p>' : '') +
           '<p class="harga-foot">Perkiraan per orang, kelas ekonomi, termasuk penerbangan transit, dari harga yang ditemukan pengguna Aviasales beberapa hari terakhir, diperbarui ' +
             dateLabel(String(q.data.updated).slice(0, 10)) + '. Singgah tidak bisa membaca harga Traveloka atau tiket.com secara langsung, dan di sana sering ada promo atau tiket sekali jalan yang lebih murah, jadi bandingkan dulu sebelum memesan.</p>';
@@ -514,12 +548,12 @@
   }
 
   global.Pesan = {
-    ORIGINS: ORIGINS, PRICE_ORIGINS: PRICE_ORIGINS, section: section, mount: mount,
+    ORIGINS: ORIGINS, PRICE_ORIGINS: PRICE_ORIGINS, GROUND: GROUND, section: section, mount: mount,
     HUBS: HUBS, airports: airports, pickRoute: pickRoute, estimate: estimate, altNote: altNote, fareSummary: fareSummary, fareNotes: fareNotes, hoursLabel: hoursLabel,
     createTrip: createTrip, breakdown: breakdown, planItinerary: planItinerary, mealSplit: mealSplit, quote: quote, airlineName: airlineName,
     priceOriginNames: priceOriginNames, originOptions: originOptions, transfersLabel: transfersLabel,
     flightLinks: flightLinks, stayLinks: stayLinks, loadPrices: loadPrices,
     priceMonths: priceMonths, fareFor: fareFor, monthLabel: monthLabel, rangeLabel: rangeLabel,
-    isoDate: isoDate, addDays: addDays, nights: nights, dateLabel: dateLabel, sameCity: sameCity
+    isoDate: isoDate, addDays: addDays, nights: nights, dateLabel: dateLabel, sameCity: sameCity, byLand: byLand
   };
 })(typeof window !== 'undefined' ? window : this);
