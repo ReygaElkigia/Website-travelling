@@ -217,7 +217,8 @@
     // Destinasi di kota asal tidak diberi label rute.
     // Destinasi yang dekat lewat darat (misalnya Bandung ke Garut) juga tanpa label rute.
     var P = global.Pesan;
-    if (!code || code === from || (P ? P.sameCity(from, code) || P.byLand(from, d) : from === 'CGK' && code === 'HLP')) return '';
+    // Destinasi yang perkiraannya memakai kereta atau bus (Jakarta ke Bandung) juga tanpa label penerbangan.
+    if (!code || code === from || (P ? P.sameCity(from, code) || P.byLand(from, d) || P.travel(d, from).auto !== 'pesawat' : from === 'CGK' && code === 'HLP')) return '';
     var name = originName(from);
     return '<span class="route ' + (cls || '') + '" title="Terbang dari ' + esc(name) + ' (' + from + ') ke ' + esc(d.gateway.split(/,| atau /)[0]) + ' (' + code + ')">' +
       '<span class="visually-hidden">Rute penerbangan: </span>' + esc(name) + PLANE + esc(gatewayCity(d) || code) + '</span>';

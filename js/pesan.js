@@ -266,7 +266,8 @@
       people: clampInt(App.store.get('people', 1), 1, 20, 1),
       style: ids.indexOf(App.store.get('style', 'sedang')) !== -1 ? App.store.get('style', 'sedang') : 'sedang',
       from: ORIGINS.some(function (o) { return o[0] === savedFrom; }) ? savedFrom : 'CGK',
-      depart: parse(savedDepart) && savedDepart >= today ? savedDepart : addDays(today, 30)
+      depart: parse(savedDepart) && savedDepart >= today ? savedDepart : addDays(today, 30),
+      mode: ''   // kendaraan pilihan di perencana: '' = otomatis, 'pesawat', atau id dari Darat (kereta, bus, mobil)
     };
     var subs = [];
     function get() {
@@ -283,7 +284,8 @@
         if ('days' in patch) state.days = clampInt(patch.days, 1, 21, state.days);
         if ('people' in patch) { state.people = clampInt(patch.people, 1, 20, state.people); App.store.set('people', state.people); }
         if ('style' in patch && ids.indexOf(patch.style) !== -1) { state.style = patch.style; App.store.set('style', state.style); }
-        if ('from' in patch && ORIGINS.some(function (o) { return o[0] === patch.from; })) { state.from = patch.from; App.store.set('origin', state.from); }
+        if ('from' in patch && ORIGINS.some(function (o) { return o[0] === patch.from; })) { state.from = patch.from; state.mode = ''; App.store.set('origin', state.from); }
+        if ('mode' in patch) state.mode = String(patch.mode || '');
         if ('depart' in patch) {
           state.depart = parse(patch.depart) && patch.depart >= today ? patch.depart : today;
           App.store.set('depart', state.depart);
@@ -366,13 +368,31 @@
   function estimate(d, style, days, data, from, today) {
     var local = breakdown(d.cost[style.id], style.split, days, 1, null).total;
     var list0 = airports(d);
-    if (!list0.length || sameCity(from, list0[0].code) || byLand(from, d)) return { total: local, local: local, flight: 0, status: 'same' };
-    if (!data) return { total: local, local: local, flight: null, status: 'none' };
+    // Kereta atau bus dipakai bila sekali jalan paling lama 8 jam (misalnya Jakarta ke Bandung atau Yogyakarta),
+    // dan sebagai cadangan bila belum ada harga tiket pesawat.
+    var land = travel(d, from);
+    var byRoad = function (m) { var c = global.Darat.perPerson(m, 1); return { total: local + c, local: local, flight: c, status: 'land', mode: m }; };
+    if (land.pref) return byRoad(land.pref);
+    if (list0.length && sameCity(from, list0[0].code)) return { total: local, local: local, flight: 0, status: 'same' };
+    if (!list0.length || byLand(from, d)) return land.cheap ? byRoad(land.cheap) : { total: local, local: local, flight: 0, status: 'same' };
+    if (!data) return land.cheap ? byRoad(land.cheap) : { total: local, local: local, flight: null, status: 'none' };
     var r = pickRoute(data, list0, from, today);
     var cheap = r.list.filter(function (f) { return f.cheapest; })[0];
-    if (!cheap) return { total: local, local: local, flight: null, status: 'none' };
+    if (!cheap) return land.cheap ? byRoad(land.cheap) : { total: local, local: local, flight: null, status: 'none' };
     var flight = Math.round(cheap.price / 1000) * 1000;
     return { total: local + flight, local: local, flight: flight, status: 'ok', fare: cheap, alt: r.alt };
+  }
+
+  /* Pilihan perjalanan darat dari js/darat.js: opt (semua kendaraan), pref (dipakai otomatis), cheap (cadangan),
+   * dan auto: kendaraan bawaan perencana ('pesawat' atau id kendaraan darat). */
+  function travel(d, from) {
+    var D = global.Darat, list0 = airports(d);
+    var none = { opt: null, pref: null, cheap: null, auto: 'pesawat' };
+    if (!D) return none;
+    var opt = D.options(from, d);
+    if (!opt) return none;
+    var pref = D.preferred(opt);
+    return { opt: opt, pref: pref, cheap: D.cheapest(opt), auto: pref ? pref.id : (!list0.length || byLand(from, d) || sameCity(from, list0[0].code) ? opt.modes[0].id : 'pesawat') };
   }
 
   /* Kalimat penjelasan bila harga memakai bandara alternatif. */
@@ -437,7 +457,7 @@
         '<span class="pesan-note">' + esc(it.note) + '</span></div>' +
         '<div class="pesan-go">' + it.links.map(function (l) {
           return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.label) + ARROW +
-            '<span class="visually-hidden"> di ' + esc(it.name) + ' (tab baru)</span></a>';
+            '<span class="visually-hidden"> ' + (it.land ? 'untuk ' + esc(it.name.toLowerCase()) : 'di ' + esc(it.name)) + ' (tab baru)</span></a>';
         }).join('') + '</div></li>';
     }).join('');
   }
@@ -472,6 +492,17 @@
       else html += '<div class="harga" id="pesan-harga" aria-live="polite"></div>' +
         (g ? '<p class="pesan-via">Penerbangan dari ' + esc(g.city) + ' masih sedikit, jadi pencarian di bawah dimulai dari ' + esc(g.viaCity) + ' (' + g.via + '). Untuk penerbangan langsung, cari dari ' + t.from + ' di situs pemesanan.</p>' : '') +
         '<ul class="pesan-list">' + rows(flightLinks({ from: searchFrom, to: code, depart: t.depart, ret: t.ret, people: t.people })) + '</ul>';
+      // Kendaraan lain (kereta, bus, mobil) bila destinasi bisa dicapai lewat darat dari kota asal.
+      var tv = travel(d, t.from), D = global.Darat;
+      if (tv.opt) {
+        html += '<h3 class="pesan-head">Kendaraan lain</h3><ul class="pesan-list">' + rows(tv.opt.modes.map(function (m) {
+          var price = m.car != null
+            ? 'sekitar ' + App.rupiahShort(m.car) + ' per mobil sekali jalan (bensin, tol' + (m.ferry ? ', kapal' : '') + ')' + (t.people > 1 ? ', ' + App.rupiahShort(m.car / t.people) + ' per orang' : '')
+            : App.rupiahShort(m.low) + '–' + App.rupiahShort(m.high) + ' per orang sekali jalan';
+          return { name: m.name, note: price + ' · ' + D.hoursLabel(m.hours) + (tv.opt.ferries.length ? ' · termasuk kapal ' + tv.opt.ferries.join(' dan ') : '') + '.',
+            links: D.links(m, t.from, d), land: true };
+        })) + '</ul><p class="pesan-via">Perkiraan kasar dari jarak sekitar ' + tv.opt.km + ' km; harga dan jadwal sebenarnya bisa berbeda. Pilih kendaraan di perencana biaya untuk memasukkannya ke total.</p>';
+      }
       if (d.coords) {
         var s = stayLinks({ coords: d.coords, depart: t.depart, ret: t.ret, people: t.people });
         html += '<h3 class="pesan-head">Hotel</h3><ul class="pesan-list">' + rows(s.hotel) + '</ul>' +
@@ -548,7 +579,7 @@
   }
 
   global.Pesan = {
-    ORIGINS: ORIGINS, PRICE_ORIGINS: PRICE_ORIGINS, GROUND: GROUND, section: section, mount: mount,
+    ORIGINS: ORIGINS, PRICE_ORIGINS: PRICE_ORIGINS, GROUND: GROUND, travel: travel, section: section, mount: mount,
     HUBS: HUBS, airports: airports, pickRoute: pickRoute, estimate: estimate, altNote: altNote, fareSummary: fareSummary, fareNotes: fareNotes, hoursLabel: hoursLabel,
     createTrip: createTrip, breakdown: breakdown, planItinerary: planItinerary, mealSplit: mealSplit, quote: quote, airlineName: airlineName,
     priceOriginNames: priceOriginNames, originOptions: originOptions, transfersLabel: transfersLabel,

@@ -40,7 +40,10 @@
     var tripFields = '<div class="calc-trip">' +
       '<div class="field"><label for="calc-from">Berangkat dari</label><select id="calc-from" class="input">' + Pesan.originOptions(t.from) + '</select></div>' +
       '<div class="field"><label for="calc-depart">Tanggal berangkat</label><input id="calc-depart" class="input" type="date" value="' + t.depart + '" min="' + t.today + '"></div>' +
-    '</div>';
+    '</div>' +
+    // Pilihan kendaraan muncul bila destinasi bisa dicapai lewat darat dari kota asal (diisi oleh draw).
+    '<fieldset class="field calc-mode" id="calc-mode-field" hidden><legend>Kendaraan</legend><div class="seg" id="calc-mode"></div>' +
+    '<p class="style-note" id="calc-mode-note"></p></fieldset>';
     return '<section class="calc" id="calc" aria-labelledby="calc-title"><div class="calc-form">' +
       '<h2 id="calc-title">Rencanakan biaya</h2>' +
       stepper('calc-days', 'Lama liburan', t.days, 1, 21, 'hari') +
@@ -83,10 +86,36 @@
     var costTips = d.tips.filter(function (x) { return /Rp|biaya|tiket|tarif|bayar/i.test(x); }).slice(0, 2);
     var place = App.esc(d.name.split(/ & |, /)[0]);
 
+    // Kendaraan yang bisa dipilih: pesawat (bila ada bandara dan bukan kota yang sama atau dekat) dan pilihan darat.
+    function modeChoices(t) {
+      var tv = Pesan.travel(d, t.from), code = App.airport(d), list = [];
+      if (code && !Pesan.sameCity(t.from, code) && !Pesan.byLand(t.from, d)) list.push({ id: 'pesawat', name: 'Pesawat' });
+      if (tv.opt) tv.opt.modes.forEach(function (m) { list.push(m); });
+      var ids = list.map(function (m) { return m.id; });
+      var id = ids.indexOf(t.mode) !== -1 ? t.mode : ids.indexOf(tv.auto) !== -1 ? tv.auto : ids[0];
+      return { list: list, mode: id, land: id && id !== 'pesawat' ? App.byId(list, id) : null, opt: tv.opt };
+    }
+    function drawModes(t, mc) {
+      var field = document.getElementById('calc-mode-field');
+      field.hidden = mc.list.length < 2;
+      if (field.hidden) return;
+      document.getElementById('calc-mode').innerHTML = mc.list.map(function (m) {
+        return '<label class="seg-option"><input type="radio" name="mode" value="' + m.id + '"' + (m.id === mc.mode ? ' checked' : '') + '>' +
+          '<span>' + App.esc(m.id === 'bus' ? 'Bus' : m.id === 'mobil' ? 'Mobil' : m.id === 'kereta' ? 'Kereta' : m.name) + '</span></label>';
+      }).join('');
+      document.getElementById('calc-mode-note').textContent = mc.land
+        ? mc.land.name + ' dari ' + Pesan.ORIGINS.filter(function (o) { return o[0] === t.from; })[0][1].split(',')[0] + ': ' + Darat.hoursLabel(mc.land.hours) + ' sekali jalan, sekitar ' + mc.opt.km + ' km.'
+        : 'Tiket pesawat termurah bulan itu dari data pencarian Aviasales.';
+    }
+
     function draw(t, q) {
       var style = App.byId(T.STYLES, t.style), it = style.items, sp = style.split, perDay = d.cost[t.style];
-      var fare = q && q.kind === 'ok' ? q.fare : null;
-      var b = Pesan.breakdown(perDay, sp, t.days, t.people, fare ? fare.price : null);
+      var mc = modeChoices(t), land = mc.land;
+      drawModes(t, mc);
+      var fare = !land && q && q.kind === 'ok' ? q.fare : null;
+      // Biaya kendaraan darat pulang pergi: mobil dibagi rata, kereta dan bus per orang.
+      var landTotal = land ? (land.car != null ? Math.round(land.car * 2 / 1000) * 1000 : Darat.perPerson(land, 1) * t.people) : 0;
+      var b = Pesan.breakdown(perDay, sp, t.days, t.people, land ? landTotal / t.people : fare ? fare.price : null);
       var r = function (v) { return App.rupiah(Math.round(v / 1000) * 1000); };
       document.getElementById('style-note').textContent = style.note;
       var label = document.getElementById('calc-total-label');
@@ -99,7 +128,25 @@
 
       // Baris tiket pesawat menurut keadaan datanya.
       var flight, needsFlight = true, title = 'Tiket pesawat pulang pergi';
-      if (!q) flight = line('flight', title, 'Memuat harga…', '…', null, 'is-loading');
+      if (land) {
+        needsFlight = false;
+        var rp = function (v) { return App.rupiah(v); };
+        var notes = land.car != null
+          ? ['Bensin sekitar ' + rp(land.fuel) + ' (Pertalite ' + rp(Darat.FUEL) + ' per liter, sekitar ' + Darat.KM_PER_L + ' km per liter)',
+            land.toll ? 'Tol sekitar ' + rp(land.toll) : 'Tanpa tol']
+              .concat(land.ferry ? ['Kapal penyeberangan untuk mobil ' + rp(land.ferry) + ' (' + mc.opt.ferries.join(', ') + ')'] : [])
+              .concat(['Sekali jalan sekitar ' + rp(land.car) + ' per mobil' + (t.people > 1 ? ', dibagi ' + t.people + ' orang' : '')])
+          : ['Sekali jalan ' + rp(land.low) + '–' + rp(land.high) + ' per orang, ' + (land.id === 'kereta' ? 'dari kelas ekonomi sampai eksekutif' : 'dari bus biasa sampai travel atau shuttle') +
+              (mc.opt.ferries.length ? ', termasuk kapal ' + mc.opt.ferries.join(', ') : ''),
+            'Dihitung dari tengah kisaran, pulang pergi' + (t.people > 1 ? ' × ' + t.people + ' orang' : '')]
+              .concat(land.id === 'kereta' ? ['Kereta sampai stasiun terdekat; lanjutkan dengan kendaraan lokal bila tujuannya jauh dari stasiun'] : []);
+        flight = line('flight', land.name + ' pulang pergi',
+          'Perkiraan kasar · ' + Darat.hoursLabel(land.hours) + ' sekali jalan', App.rupiah(landTotal),
+          ul(notes.map(App.esc)) +
+          '<p>Jarak jalan sekitar ' + mc.opt.km + ' km. Harga dan jadwal sebenarnya bisa berbeda. ' +
+            Darat.links(land, t.from, d).map(function (l) { return '<a href="' + App.esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + App.esc(l.label) + '</a>'; }).join(' · ') + '</p>');
+      }
+      else if (!q) flight = line('flight', title, 'Memuat harga…', '…', null, 'is-loading');
       else if (q.kind === 'same' || q.kind === 'nocode') { needsFlight = false; flight = ''; }
       else if (fare) {
         var fd = Pesan.nights(fare.depart, fare.ret) + 1;
@@ -154,7 +201,8 @@
           (costTips.length ? '<p class="calc-tip">Catatan biaya: ' + costTips.map(App.esc).join(' ') + '</p>' : '') +
           '<p>Sekitar ' + r(perDay * sp.activity) + ' per orang per hari, dihitung ' + times('hari', t.days) + '.</p>');
       note.innerHTML = 'Ketuk tiap pos untuk melihat isinya. Akomodasi, makan, transport, dan aktivitas adalah perkiraan kasar dari biaya harian gaya ' + style.name.toLowerCase() +
-        (needsFlight ? '. Tiket pesawat memakai harga termurah bulan itu, kelas ekonomi, dari data pencarian Aviasales.' : '.') +
+        (needsFlight ? '. Tiket pesawat memakai harga termurah bulan itu, kelas ekonomi, dari data pencarian Aviasales.' :
+          land ? '. ' + App.esc(land.name) + ' adalah perkiraan kasar dari jarak, bukan harga tiket sebenarnya.' : '.') +
         ' Semua angka bisa berubah. <a href="#pesan">Cek tiket dan penginapan</a>';
     }
 
@@ -191,6 +239,9 @@
     });
     from.addEventListener('change', function () { trip.set({ from: from.value }); });
     depart.addEventListener('change', function () { trip.set({ depart: depart.value }); });
+    document.getElementById('calc-mode').addEventListener('change', function (e) {
+      if (e.target.name === 'mode') trip.set({ mode: e.target.value });
+    });
 
     // Isian ikut berubah bila rencana diubah dari bagian lain, misalnya tombol bulan termurah.
     trip.on(function (t) {
