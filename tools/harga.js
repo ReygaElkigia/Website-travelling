@@ -270,6 +270,9 @@ async function main() {
 
   for (const origin of ORIGINS) {
     const oc = city(origin);
+    // Kota dengan perjalanan darat ke bandara besar (Bandung ke Soekarno-Hatta): hanya tarif langsung yang diambil,
+    // sisanya dari berkas bandara besar itu ditambah ongkos darat (lihat di bawah).
+    const ground = Pesan.GROUND[origin];
     // Cari per kota, jadi penerbangan ke semua bandara di kota itu ikut terhitung (misalnya Tokyo: HND dan NRT).
     const file = path.join(outDir, origin + '.json');
     const prev = MERGE && fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
@@ -306,11 +309,11 @@ async function main() {
         const domestic = countryOf[oc] && countryOf[oc] === countryOf[dc];
         const fares0 = Object.values(months);
         let est = {};
-        if (!fares0.length || (domestic && fares0.every((f) => f[8] === 2))) {
+        if (!ground && (!fares0.length || (domestic && fares0.every((f) => f[8] === 2)))) {
           est = await estimates(oc, dc, today);
           for (const m of Object.keys(est)) if (!months[m] || est[m][0] < score(months[m])) months[m] = est[m];
         }
-        if (Object.values(months).every((f) => f[8] === 4) && !NO_COMPOSE) {
+        if (Object.values(months).every((f) => f[8] === 4) && !NO_COMPOSE && !ground) {
           const pick = (add) => Object.keys(add).forEach((m) => {
             const f = add[m], g = months[m];
             if (!g || f[0] * (f[APPROX] ? 1.1 : 1) < g[0] * (g[APPROX] ? 1.1 : 1)) months[m] = f;
@@ -350,6 +353,32 @@ async function main() {
       }
     }
     await Promise.all([worker(), worker(), worker(), worker()]);
+    // Tiap bulan dipakai yang lebih murah: terbang langsung, atau terbang dari bandara besar ditambah ongkos darat
+    // pulang pergi. Tarif dari bandara besar ditandai dengan kodenya di indeks 16.
+    let viaMonths = 0;
+    if (ground) {
+      const gf = path.join(outDir, ground.via + '.json');
+      if (!fs.existsSync(gf)) throw new Error('Ambil dulu harga dari ' + ground.via + ' sebelum ' + origin);
+      const big = JSON.parse(fs.readFileSync(gf, 'utf8'));
+      for (const dest of Object.keys(big.routes)) {
+        if (Pesan.sameCity(origin, dest) || city(dest) === oc) continue;
+        const own = routes[dest] = Object.assign({}, routes[dest] || {});
+        for (const m of Object.keys(big.routes[dest])) {
+          const f = big.routes[dest][m];
+          if (f[1] < today) continue;
+          const g = f.slice();
+          while (g.length < 16) g.push(null);
+          g[0] = f[0] + ground.cost * 2;
+          g[16] = ground.via;
+          // Tarif dari kota sendiri sudah ditandai dengan kodenya, jadi dibandingkan dengan aturan yang sama.
+          if (own[m] && !own[m][16] && score(own[m]) <= score(g)) continue;
+          own[m] = g; viaMonths++;
+          [g[3], g[9], g[13], g[14]].forEach((c) => { if (c) used[c] = big.airlines[c] || used[c] || c; });
+          [g[10], g[11]].forEach((h) => { if (h && big.hubs[h]) hubNames[h] = big.hubs[h]; });
+        }
+      }
+      Object.keys(routes).forEach((k) => { if (!Object.keys(routes[k]).length) delete routes[k]; });
+    }
     const sorted = {};
     Object.keys(routes).sort().forEach((k) => { sorted[k] = routes[k]; });
     // Bandara tanpa harga sama sekali memakai bandara terdekat (maksimal 600 km) yang punya harga.
@@ -368,7 +397,7 @@ async function main() {
     fs.writeFileSync(file, JSON.stringify(out));
     console.log(origin + ': ' + (prev ? 'tambah ' : '') + found + ' dari ' + DESTS.length + ' bandara punya harga. Bulan per jenis tarif: pulang pergi ' +
       kinds[0] + ', dua sekali jalan ' + kinds[1] + ', lewat kota transit ' + kinds[2] + '. Kota tujuan dari perkiraan satu arah: ' + kinds[4] + ', dari gabungan dua tiket: ' + kinds[3] +
-      ', memakai bandara terdekat: ' + Object.keys(near).length);
+      ', memakai bandara terdekat: ' + Object.keys(near).length + (ground ? ', bulan lewat ' + ground.via + ': ' + viaMonths : ''));
   }
 }
 

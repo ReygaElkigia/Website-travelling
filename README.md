@@ -46,7 +46,7 @@ Dibuat dengan HTML, CSS, dan JavaScript biasa — tanpa framework dan tanpa pros
   dan homestay, hostel) dan Airbnb untuk penginapan di sekitar titik destinasi, diurutkan dari harga termurah
 - Harga tiket pesawat termurah (pulang pergi, per orang) untuk bulan yang dipilih, dengan maskapai, jumlah transit,
   dan grafik harga termurah per bulan. Pilih bulan atau tombol **Pakai tanggal ini** untuk memakai tanggal tarif itu.
-  Tersedia dari Jakarta, Surabaya, Denpasar, Medan, Makassar, Yogyakarta, Balikpapan, dan Batam
+  Tersedia dari Jakarta, Bandung, Surabaya, Denpasar, Medan, Makassar, Yogyakarta, Balikpapan, dan Batam
 - Peta interaktif di setiap halaman destinasi (Leaflet dan ubin OpenStreetMap) yang bisa digeser dan diperbesar,
   dengan fasilitas terdekat dari data OpenStreetMap: toilet, air minum, masjid dan musala, ATM dan tukar uang, apotek,
   rumah sakit dan klinik, polisi, serta kantor informasi wisata. Daftar diurutkan dari yang terdekat dengan tengah peta
@@ -176,6 +176,8 @@ kota besar terdekat dari tujuan (misalnya Jakarta–Los Angeles lalu Los Angeles
 tanggal tiket pertama, atau ditandai perkiraan kasar bila tanggalnya belum tentu cocok; (2) dari kota asal selain Jakarta,
 tiket ke Jakarta ditambah harga Jakarta ke tujuan; (3) bandara terdekat di negara yang sama (maksimal 600 km) yang punya
 harga, dengan keterangan bahwa perjalanan lanjutannya belum termasuk. Yang tetap tanpa data hanya menampilkan tautan
-pencarian. Harga penginapan
+pencarian. Kota asal dengan sedikit penerbangan tercatat (`Pesan.GROUND`, saat ini Bandung) memakai tiap bulan yang lebih murah
+antara terbang langsung dan terbang dari bandara besar terdekat (Soekarno-Hatta) ditambah perkiraan ongkos darat pulang pergi;
+kota itu diambil setelah bandara besarnya di `Pesan.PRICE_ORIGINS`. Harga penginapan
 tetap berupa tautan ke situs pemesanan.
 Tautan tidak memakai kode afiliasi.
