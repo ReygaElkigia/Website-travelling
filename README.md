@@ -113,7 +113,7 @@ Tambahkan satu objek baru ke daftar `TRAVEL.add([...])` di berkas wilayah atau n
 ```
 
 Wilayah baru: tambahkan wilayahnya ke `AREAS` dan daerahnya ke `REGIONS` di [`js/data.js`](js/data.js), buat berkas baru di `js/data/`,
-lalu tambahkan `<script src="js/data/namaberkas.js?v=…"></script>` di `index.html` dan `destinasi.html`.
+lalu tambahkan `<script defer src="js/data/namaberkas.js?v=…"></script>` di `index.html`, `destinasi.html`, dan `kredit.html` (semua skrip memakai `defer`, urutannya tetap dijaga).
 Wilayah otomatis muncul di filter begitu punya destinasi.
 
 Setiap kali mengubah berkas CSS atau JS, naikkan nomor `?v=` di kedua halaman (semua berkas memakai nomor yang sama).
@@ -133,7 +133,7 @@ node --test tests/
 | `destinasi.html`, `js/destinasi.js` | Halaman detail dan perencana biaya |
 | `js/data.js` | Daftar wilayah, daerah, jenis wisata, gaya perjalanan |
 | `js/data/*.js` | Destinasi per wilayah, atau per negara untuk negara yang destinasinya banyak |
-| `js/scene.js` | Ilustrasi lanskap SVG |
+| `js/scene.js` | Ilustrasi lanskap SVG, dimuat oleh `common.js` hanya bila sebuah foto gagal tampil |
 | `js/peta.js` | Peta destinasi dan pencarian fasilitas terdekat (Overpass API) |
 | `js/pesan.js` | Rencana perjalanan bersama, rincian biaya, harga tiket termurah, tautan tiket dan penginapan |
 | `tools/harga.js`, `data/harga/*.json` | Pengambil harga tiket dari Travelpayouts dan hasilnya per kota asal |

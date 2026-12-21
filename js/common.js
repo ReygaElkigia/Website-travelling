@@ -95,7 +95,30 @@
   document.addEventListener('DOMContentLoaded', function () {
     [].forEach.call(document.querySelectorAll('[data-maskot]'), function (el) { el.innerHTML = maskot(el.getAttribute('data-maskot')); });
     [].forEach.call(document.querySelectorAll('[data-icon]'), function (el) { el.innerHTML = icon(el.getAttribute('data-icon')); });
+    blinkLoop();
+    // Maskot yang bergerak terus hanya dianimasikan saat terlihat di layar.
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (en) {
+        en.forEach(function (e) { e.target.classList.toggle('is-paused', !e.isIntersecting); });
+      });
+      [].forEach.call(document.querySelectorAll('.maskot.is-lively'), function (m) { io.observe(m); });
+    }
   });
+
+  /* Kedipan diatur dari sini, bukan animasi CSS tanpa henti: animasi SVG yang terus berjalan di header
+   * membuat browser menggambar ulang header di setiap bingkai, juga saat halaman digeser. */
+  function blinkLoop() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    setInterval(function () {
+      if (document.hidden) return;
+      [].forEach.call(document.querySelectorAll('.maskot'), function (m) {
+        var r = m.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > window.innerHeight || !r.width) return;
+        m.classList.add('is-blink');
+        setTimeout(function () { m.classList.remove('is-blink'); }, 300);
+      });
+    }, 5000);
+  }
 
   /* ---- Foto ----
    * Foto berasal dari Wikimedia Commons dengan lisensi CC0, domain publik, CC BY, atau CC BY-SA.
@@ -122,7 +145,7 @@
   function photo(d, opts) {
     opts = opts || {};
     var alt = opts.alt != null ? opts.alt : 'Foto ' + d.name;
-    if (!d.photo || !global.Scene) return global.Scene ? Scene.render(d, opts.alt === '' ? undefined : alt) : '';
+    if (!d.photo) return global.Scene ? Scene.render(d, opts.alt === '' ? undefined : alt) : '';
     // Wikimedia tidak membuat thumbnail yang lebih lebar dari aslinya, jadi lebar di atas ukuran asli dibuang.
     var max = d.photo.w || 1280;
     var widths = (opts.widths || [500, 960]).filter(function (w) { return w < max; });
@@ -136,8 +159,27 @@
     var img = e.target;
     if (!img || img.tagName !== 'IMG' || !img.hasAttribute('data-fallback') || !global.TRAVEL) return;
     var d = byId(global.TRAVEL.DESTINATIONS, img.getAttribute('data-fallback'));
-    if (d && global.Scene) img.outerHTML = Scene.render(d, img.alt);
+    if (!d) return;
+    loadScene(function () { if (img.parentNode) img.outerHTML = Scene.render(d, img.alt); });
   }, true);
+
+  /* Ilustrasi pengganti (scene.js, ~77 KB) hanya dimuat bila ada foto yang gagal tampil. */
+  var SCENE_SRC = (function () {
+    var s = document.currentScript && document.currentScript.src;
+    return s ? s.replace(/common\.js/, 'scene.js') : 'js/scene.js';
+  })();
+  var sceneWait = null;
+  function loadScene(cb) {
+    if (global.Scene) return cb();
+    if (!sceneWait) {
+      sceneWait = [];
+      var s = document.createElement('script');
+      s.src = SCENE_SRC;
+      s.onload = function () { sceneWait.forEach(function (f) { f(); }); sceneWait = []; };
+      document.head.appendChild(s);
+    }
+    sceneWait.push(cb);
+  }
 
   /* Label rute dari kota asal ke bandara gerbang, dengan nama kota agar mudah dibaca, mis. Jakarta → Sorong. */
   var PLANE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';

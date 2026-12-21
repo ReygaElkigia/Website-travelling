@@ -195,8 +195,11 @@
   }
 
   /* Balik kartu untuk melihat sekilas tanpa pindah halaman. Hanya satu kartu terbalik pada satu waktu. */
+  // Efek 3D hanya dipasang selama kartu dibalik: ratusan kartu 3D sekaligus membuat layar ponsel berat saat digeser.
   function flipCard(c, on) {
     if (!c) return;
+    if (on) c.classList.add('is-3d');
+    else setTimeout(function () { if (!c.classList.contains('is-flipped')) c.classList.remove('is-3d'); }, 700);
     c.classList.toggle('is-flipped', on);
     var front = c.querySelector('.card-front'), back = c.querySelector('.card-back');
     c.querySelector('.card-flip').setAttribute('aria-expanded', String(on));
@@ -432,11 +435,55 @@
         '<span>Tidak ada yang cocok. Coba nama tempat, negara, atau jenis wisata lain.</span>';
   }
 
+  /* Kartu digambar bertahap, 24 sekali, dan ditambah otomatis saat daftar digeser mendekati ujungnya.
+   * Menggambar ratusan kartu sekaligus membuat halaman berat dan tersendat di ponsel. */
+  var PAGE = 24, shown = PAGE, gridKey = '', gridList = [], moreNear = false;
+  function renderGrid(list) {
+    var key = list.map(function (d) { return d.id; }).join(',');
+    // Daftar yang sama (misalnya setelah menyimpan) tetap sepanjang yang sudah dibuka.
+    if (key !== gridKey) { shown = PAGE; gridKey = key; }
+    gridList = list;
+    els.grid.innerHTML = list.slice(0, shown).map(function (d) { return card(d, false); }).join('');
+    els.grid.hidden = list.length === 0;
+    updateMore();
+  }
+  function showMore() {
+    var from = els.grid.children.length;
+    shown = Math.min(gridList.length, from + PAGE);
+    els.grid.insertAdjacentHTML('beforeend', gridList.slice(from, shown).map(function (d) { return card(d, false); }).join(''));
+    updateMore();
+  }
+  function updateMore() {
+    var left = gridList.length - shown;
+    els.more.hidden = left <= 0;
+    if (left > 0) els.moreBtn.textContent = 'Tampilkan ' + Math.min(PAGE, left) + ' lagi (sisa ' + left + ')';
+  }
+  function bindMore() {
+    els.more = document.getElementById('gridMore');
+    els.moreBtn = document.getElementById('gridMoreBtn');
+    els.moreBtn.addEventListener('click', function () {
+      var first = els.grid.children.length;
+      showMore();
+      var c = els.grid.children[first];
+      if (c) c.querySelector('.card-title a').focus({ preventScroll: true });
+    });
+    if (!('IntersectionObserver' in window)) return;
+    function fill() {
+      if (!moreNear || els.more.hidden) return;
+      showMore();
+      // Layar lebar bisa masih dekat ujung setelah menambah; cek lagi di bingkai berikutnya.
+      requestAnimationFrame(function () {
+        moreNear = els.more.getBoundingClientRect().top < window.innerHeight + 1200;
+        fill();
+      });
+    }
+    new IntersectionObserver(function (en) { moreNear = en[0].isIntersecting; fill(); }, { rootMargin: '1200px 0px' }).observe(els.more);
+  }
+
   function render() {
     var list = filtered();
     var wider = list.length ? [] : queryMatches();
-    els.grid.innerHTML = list.map(function (d) { return card(d, false); }).join('');
-    els.grid.hidden = list.length === 0;
+    renderGrid(list);
 
     var total = T.DESTINATIONS.length;
     var text = list.length === total ? total + ' destinasi' : list.length + ' dari ' + total + ' destinasi';
@@ -530,6 +577,7 @@
       els[id] = document.getElementById(id);
     });
     els.emptyTitle = els.empty.querySelector('h3');
+    bindMore();
     renderCountries();
     document.getElementById('countries').addEventListener('click', function (e) {
       var b = e.target.closest('[data-negara]'); if (!b) return;
