@@ -108,6 +108,8 @@ button, input, select { font: inherit; color: inherit; }
 
 /* ============ Header & footer ============ */
 .site-header { position: sticky; top: 0; z-index: 40; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); }
+/* Blur di belakang header digambar ulang setiap kali halaman digeser; di layar sentuh pakai latar polos. */
+@media (hover: none) { .site-header { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 .header-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
 .brand {
   display: inline-flex; align-items: center; gap: 10px;
@@ -120,15 +122,17 @@ button, input, select { font: inherit; color: inherit; }
 /* Maskot Lala: berkedip dan mengepakkan sayap sesekali. Di logo hanya berkedip; sayapnya mengepak saat disorot. */
 .maskot { display: block; overflow: visible; }
 .maskot .m-wing { transform-box: view-box; transform-origin: 27px 35px; }
-.maskot .m-eye { transform-box: view-box; transform-origin: 41px 29px; animation: m-blink 5s infinite; }
+.maskot .m-eye { transform-box: view-box; transform-origin: 41px 29px; }
+.maskot.is-blink .m-eye { animation: m-blink .3s linear; }
 .maskot .m-scarf { transform-box: view-box; transform-origin: 30px 45px; }
 .maskot.is-lively .m-wing { animation: m-flap 2.8s var(--ease) infinite; }
 .maskot.is-lively .m-body { animation: m-bob 2.8s ease-in-out infinite; }
 .maskot.is-lively .m-scarf { animation: m-wave 1.4s ease-in-out infinite alternate; }
 .brand:hover .m-wing { animation: m-flap-once .9s var(--ease); }
+.maskot.is-paused * { animation-play-state: paused; }
 @keyframes m-flap { 0%, 55%, 100% { transform: rotate(0); } 64% { transform: rotate(-32deg); } 73% { transform: rotate(4deg); } 82% { transform: rotate(-26deg); } 91% { transform: rotate(2deg); } }
 @keyframes m-flap-once { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-32deg); } 50% { transform: rotate(4deg); } 75% { transform: rotate(-24deg); } }
-@keyframes m-blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+@keyframes m-blink { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.1); } }
 @keyframes m-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
 @keyframes m-wave { from { transform: rotate(-6deg); } to { transform: rotate(10deg); } }
 @media (prefers-reduced-motion: reduce) { .maskot *, .brand:hover .m-wing { animation: none !important; } }
@@ -442,9 +446,12 @@ button, input, select { font: inherit; color: inherit; }
  * yang bisa dibalik untuk melihat tempat unggulan serta tips dari Lala. */
 .card {
   --cat: #8a7a66;
-  position: relative; min-width: 0; perspective: 1400px;
+  position: relative; min-width: 0;
   transition: transform .25s var(--ease);
 }
+/* Efek 3D hanya aktif saat kartu dibalik (kelas is-3d dipasang oleh home.js), supaya ratusan kartu
+ * tidak masing-masing menjadi lapisan 3D yang memberatkan ponsel saat digeser. */
+.card.is-3d { perspective: 1400px; }
 .card[data-cat="pantai"] { --cat: #d4862a; }
 .card[data-cat="laut"] { --cat: #2b7fb5; }
 .card[data-cat="gunung"] { --cat: #5f8a3c; }
@@ -453,22 +460,38 @@ button, input, select { font: inherit; color: inherit; }
 .card[data-cat="budaya"] { --cat: #b0563c; }
 .card[data-cat="kota"] { --cat: #6c62b3; }
 .card[data-cat="satwa"] { --cat: #8a8f2a; }
-.card-inner { display: grid; height: 100%; transform-style: preserve-3d; transition: transform .6s var(--ease); }
+.card-inner { display: grid; height: 100%; transition: transform .6s var(--ease); }
+.card.is-3d .card-inner { transform-style: preserve-3d; }
 .card.is-flipped .card-inner { transform: rotateY(180deg); }
 .card-face {
   grid-area: 1 / 1; position: relative; display: flex; flex-direction: column; min-width: 0;
   padding: 8px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface);
-  -webkit-backface-visibility: hidden; backface-visibility: hidden;
   transition: box-shadow .25s var(--ease), border-color .25s var(--ease);
 }
-.card-back { transform: rotateY(180deg); }
+.card.is-3d .card-face { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.card-back { visibility: hidden; }
+.card.is-3d .card-back { visibility: visible; transform: rotateY(180deg); }
 @media (hover: hover) {
   .card:not(.is-flipped):hover { transform: translateY(-4px); }
   .card:hover .card-face { border-color: color-mix(in srgb, var(--cat) 45%, var(--line)); box-shadow: 0 14px 30px -16px rgba(31, 27, 22, .35); }
 }
 .card-media { aspect-ratio: 4 / 3; border-radius: 10px; }
-.card-media img { transition: transform .5s var(--ease); }
-.card:hover .card-media img { transform: scale(1.05); }
+@media (hover: hover) {
+  .card-media img { transition: transform .5s var(--ease); }
+  .card:hover .card-media img { transform: scale(1.05); }
+}
+/* Di layar sentuh, kartu dan deretan yang jauh dari layar tidak digambar sampai mendekat. */
+@media (hover: none) {
+  .grid > .card { content-visibility: auto; contain-intrinsic-size: auto 560px; }
+  .row { content-visibility: auto; contain-intrinsic-size: auto 640px; }
+}
+.grid-more { display: flex; justify-content: center; margin-top: 32px; }
+.btn-more {
+  display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 20px;
+  border: 1px solid var(--line-strong); border-radius: var(--r); background: transparent; color: var(--ink);
+  font: inherit; font-weight: 500; cursor: pointer; transition: background-color .15s var(--ease);
+}
+.btn-more:hover { background: var(--raised); }
 .card .route { position: absolute; left: 10px; bottom: 10px; }
 
 .card-sticker {

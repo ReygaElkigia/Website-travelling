@@ -632,6 +632,9 @@
         var top = el.getBoundingClientRect().top;
         if (top <= 160 && top > best) { best = top; current = i; }
       });
+      // Hanya ubah tanda saat bagiannya berganti, supaya menggeser tidak memicu hitung ulang gaya tiap bingkai.
+      if (current === mark.last) return;
+      mark.last = current;
       links.forEach(function (a, i) {
         if (i === current) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
       });
