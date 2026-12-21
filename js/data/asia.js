@@ -2569,6 +2569,135 @@
       ],
       photo: { path: 'c/cc/Red_metal_bridge_over_the_Nam_Song_River_front_view_in_Vang_Vieng_Laos.jpg', w: 6720, by: 'Basile Morin', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
       scene: { type: 'karst', palette: ['#9fd0e4', '#e4f4f2', '#fff6dc', '#4f7f5f', '#35604a', '#1f4535', '#4fa8a0'], sun: [80, 60] }
+    },
+    {
+      id: 'andaman',
+      name: 'Kepulauan Andaman',
+      place: 'Andaman dan Nikobar, India',
+      country: 'India',
+      region: 'asia-selatan',
+      coords: [11.9652, 92.9956],
+      categories: ['pantai', 'laut'],
+      tagline: 'Pantai Radhanagar, karang Havelock, dan sejarah penjara Cellular Jail.',
+      summary: 'Kepulauan Andaman berada di Teluk Benggala, lebih dekat ke Myanmar dan Sumatra daripada ke daratan India. Port Blair, ibu kotanya yang kini resmi bernama Sri Vijaya Puram, menyimpan Cellular Jail, penjara kolonial Inggris yang kini menjadi monumen nasional. Kapal cepat menghubungkannya dengan Pulau Havelock (Swaraj Dweep) dan Neil (Shaheed Dweep), yang terkenal dengan Pantai Radhanagar dan karang untuk snorkeling dan menyelam.',
+      bestTime: 'November–April',
+      bestTimeNote: 'Musim kering dengan laut tenang. Mei–September musim hujan barat daya, dan jadwal kapal sering terganggu.',
+      days: [5, 6],
+      gateway: 'Bandara Veer Savarkar, Port Blair (IXZ)',
+      access: 'Penerbangan ke Port Blair dari Chennai, Kolkata, atau Delhi. Kapal cepat ke Havelock sekitar 1,5–2,5 jam, dan antara Havelock dan Neil sekitar 1 jam; pesan tiket kapal sebelumnya.',
+      visa: 'Perlu e-Visa India yang diajukan daring sebelum berangkat. Sebagian besar pulau wisata tidak lagi butuh izin khusus, tetapi beberapa daerah dan pulau suku tetap tertutup bagi wisatawan. Cek aturan terbaru.',
+      currency: 'Rupee India (INR)',
+      flight: 'Transit via Kuala Lumpur atau Singapura ke Chennai, lalu ke Port Blair, total sekitar 10–14 jam',
+      cost: { hemat: 600000, sedang: 1300000, nyaman: 3200000 },
+      highlights: [
+        { title: 'Cellular Jail', text: 'Penjara berbentuk bintang tempat tahanan politik ditahan di masa kolonial, dengan pertunjukan cahaya dan suara di malam hari.' },
+        { title: 'Pantai Radhanagar', text: 'Pantai panjang berpasir putih di Havelock yang dibatasi hutan, terkenal dengan matahari terbenamnya.' },
+        { title: 'Snorkeling dan menyelam di Havelock', text: 'Karang di Elephant Beach dan titik selam di sekitar pulau, cocok juga untuk kursus menyelam.' },
+        { title: 'Pulau Neil', text: 'Pulau kecil yang tenang dengan jembatan batu alami yang terlihat saat air surut.' }
+      ],
+      itinerary: [
+        'Tiba di Port Blair, Cellular Jail dan pertunjukan malam.',
+        'Kapal ke Havelock, sore di Pantai Radhanagar.',
+        'Snorkeling atau menyelam di Havelock.',
+        'Kapal ke Neil, jembatan batu alami dan pantai.',
+        'Kembali ke Port Blair dan terbang pulang.'
+      ],
+      tips: [
+        'Jangan mencoba mendekati Pulau Sentinel Utara atau wilayah suku Jarawa; larangannya ketat, dan memotret warga suku juga dilarang.',
+        'Kapal cepat ke Havelock dan Neil cepat penuh di musim ramai; pesan daring beberapa hari sebelumnya.',
+        'Bawa uang tunai; ATM di Havelock dan Neil sedikit dan kadang kosong.'
+      ],
+      photo: { path: 'e/e9/Havelock_Island%2C_Ethereal_mangrove_tree%2C_Andaman_Islands.jpg', w: 4032, by: 'Vyacheslav Argenberg', license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/' },
+      scene: { type: 'pantai', palette: ['#8fd3ea', '#e4f5f6', '#fff6dc', '#7fae7a', '#4f8a5a', '#2f6040', '#1fa3be'], sun: [300, 56] }
+    },
+    {
+      id: 'mustang',
+      name: 'Upper Mustang',
+      place: 'Gandaki, Nepal',
+      country: 'Nepal',
+      region: 'asia-selatan',
+      coords: [29.1828, 83.9563],
+      categories: ['gunung', 'budaya', 'gurun'],
+      tagline: 'Kota berdinding Lo Manthang di gurun tinggi Himalaya, dekat perbatasan Tibet.',
+      summary: 'Upper Mustang adalah lembah tinggi di utara Nepal yang berbatasan dengan Tibet dan berada di bayangan hujan Himalaya, sehingga lanskapnya kering berwarna merah dan cokelat. Wilayah ini tertutup bagi orang asing hingga 1992, dan sampai kini hanya bisa dikunjungi dengan izin khusus. Pusatnya, Lo Manthang, adalah kota berdinding dengan biara Buddha Tibet berusia ratusan tahun, sementara tebing-tebing di sekitarnya dipenuhi gua kuno.',
+      bestTime: 'Mei–Oktober',
+      bestTimeNote: 'Karena berada di bayangan hujan, Juni–Agustus tetap cukup kering untuk trekking. Festival Tiji di Lo Manthang biasanya digelar sekitar Mei. Desember–Februari sangat dingin.',
+      days: [10, 12],
+      gateway: 'Bandara Tribhuvan, Kathmandu (KTM) atau Jomsom (JMO)',
+      access: 'Dari Kathmandu ke Pokhara dengan bus atau pesawat, lalu penerbangan pagi ke Jomsom atau perjalanan darat sekitar 8–10 jam. Dari Jomsom, trekking sekitar 4–5 hari ke Lo Manthang, atau naik jip melewati jalan tanah.',
+      visa: 'Visa on arrival tersedia di bandara Kathmandu. Upper Mustang adalah daerah terbatas: perlu izin khusus (Restricted Area Permit) sekitar US$500 untuk 10 hari, yang diurus lewat agen trekking terdaftar, dan wajib bersama pemandu berlisensi. Cek aturan terbaru.',
+      currency: 'Rupee Nepal (NPR)',
+      flight: 'Transit via Kuala Lumpur atau Bangkok ke Kathmandu, total sekitar 8–10 jam',
+      cost: { hemat: 1200000, sedang: 2200000, nyaman: 4500000 },
+      highlights: [
+        { title: 'Lo Manthang', text: 'Kota berdinding dengan istana raja Mustang dan biara Jampa serta Thubchen yang berhias lukisan dinding kuno.' },
+        { title: 'Gua langit Chhoser', text: 'Gua bertingkat yang dipahat di tebing, dulu dipakai sebagai tempat tinggal dan bertapa.' },
+        { title: 'Kagbeni', text: 'Desa gerbang Upper Mustang di tepi Sungai Kali Gandaki dengan biara merah dan rumah batu.' },
+        { title: 'Festival Tiji', text: 'Festival tiga hari dengan tarian topeng biarawan di alun-alun Lo Manthang.' }
+      ],
+      itinerary: [
+        'Tiba di Kathmandu, mengurus izin bersama agen.',
+        'Ke Pokhara.',
+        'Terbang pagi ke Jomsom, trekking ke Kagbeni.',
+        'Kagbeni ke Chele, memasuki Upper Mustang.',
+        'Chele ke Syangboche melewati celah-celah tinggi.',
+        'Syangboche ke Ghami, dinding mani terpanjang di Mustang.',
+        'Ghami ke Lo Manthang.',
+        'Lo Manthang: biara dan istana.',
+        'Gua langit Chhoser dengan jip atau kuda.',
+        'Kembali dengan jip ke Jomsom.',
+        'Terbang ke Pokhara.'
+      ],
+      tips: [
+        'Lo Manthang berada di ketinggian sekitar 3.800 m; naik bertahap dan kenali gejala penyakit ketinggian.',
+        'Angin kencang bertiup setiap siang di lembah Kali Gandaki; mulai berjalan pagi dan bawa pelindung debu.',
+        'Izin Upper Mustang mahal dan dihitung per 10 hari; rencanakan rute dengan agen sebelum membayar.'
+      ],
+      photo: { path: '7/73/Tangbe%2C_Upper_Mustang.jpg', w: 5472, by: 'Jmhullot', license: 'CC BY 3.0', licenseUrl: 'https://creativecommons.org/licenses/by/3.0/' },
+      scene: { type: 'himalaya', palette: ['#8ebde6', '#dcecf6', '#fff6df', '#e9eef4', '#b0857a', '#7a5a4a', '#3f8fc4'], sun: [80, 55] }
+    },
+    {
+      id: 'pamir',
+      name: 'Pamir Highway',
+      place: 'Gorno-Badakhshan, Tajikistan',
+      country: 'Tajikistan',
+      region: 'asia-tengah',
+      coords: [37.4909, 71.5489],
+      categories: ['gunung', 'danau', 'budaya'],
+      tagline: 'Jalan tinggi di "atap dunia", menyusuri Lembah Wakhan di seberang Afganistan.',
+      summary: 'Pamir Highway adalah salah satu jalan tertinggi di dunia, melintasi Pegunungan Pamir di timur Tajikistan dengan celah setinggi lebih dari 4.600 m. Rutenya biasanya dimulai dari Dushanbe, menyusuri Sungai Panj yang menjadi perbatasan dengan Afganistan, singgah di Khorog, lalu naik ke dataran tinggi di sekitar Murghab dan Danau Karakul. Banyak pelancong mengambil jalur samping ke Lembah Wakhan, dengan benteng kuno dan pemandangan puncak Hindu Kush.',
+      bestTime: 'Juni–September',
+      bestTimeNote: 'Celah-celah tinggi bebas salju. Di luar musim ini jalan bisa tertutup salju dan sebagian penginapan tutup.',
+      days: [8, 12],
+      gateway: 'Bandara Internasional Dushanbe (DYU)',
+      access: 'Dari Dushanbe ke Khorog sekitar 12–16 jam dengan jip, baik tumpangan bersama maupun sewaan. Perjalanan lanjut ke Wakhan, Murghab, dan Karakul biasanya dengan sopir dan jip 4WD yang disewa untuk beberapa hari.',
+      visa: 'Tajikistan menyediakan e-Visa yang diajukan daring. Untuk Pamir (wilayah otonom Gorno-Badakhshan) perlu izin tambahan GBAO, yang bisa diajukan bersamaan dengan e-Visa. Situasi di wilayah perbatasan bisa berubah; cek aturan dan peringatan perjalanan terbaru.',
+      currency: 'Somoni Tajikistan (TJS)',
+      flight: 'Transit via Istanbul atau Dubai, total sekitar 12–16 jam',
+      cost: { hemat: 600000, sedang: 1200000, nyaman: 2800000 },
+      highlights: [
+        { title: 'Lembah Wakhan', text: 'Lembah di tepi Sungai Panj dengan Benteng Yamchun, mata air panas Bibi Fatima, dan pemandangan puncak Hindu Kush di Afganistan.' },
+        { title: 'Khorog', text: 'Kota utama Pamir dengan Taman Botani Pamir, salah satu kebun botani tertinggi di dunia.' },
+        { title: 'Danau Karakul', text: 'Danau tinggi berwarna biru tua di dataran tandus, sekitar 3.900 m di atas laut.' },
+        { title: 'Celah Ak-Baital', text: 'Titik tertinggi Pamir Highway, lebih dari 4.600 m, di antara Murghab dan Karakul.' }
+      ],
+      itinerary: [
+        'Tiba di Dushanbe.',
+        'Perjalanan panjang ke Khorog menyusuri Sungai Panj.',
+        'Khorog dan Taman Botani Pamir.',
+        'Masuk Lembah Wakhan, Benteng Yamchun.',
+        'Mata air panas Bibi Fatima dan desa-desa Wakhan.',
+        'Naik ke dataran tinggi menuju Murghab.',
+        'Celah Ak-Baital ke Danau Karakul.',
+        'Kembali ke Khorog atau lanjut ke Osh di Kirgizstan.'
+      ],
+      tips: [
+        'Murghab berada di ketinggian sekitar 3.600 m; beri waktu tubuh menyesuaikan dan konsultasikan obat ketinggian dengan dokter.',
+        'ATM jarang di luar Dushanbe dan Khorog; bawa uang tunai dolar AS atau somoni secukupnya.',
+        'Sinyal ponsel sering hilang; simpan peta luring dan sepakati rute serta harga dengan sopir sejak awal.'
+      ],
+      photo: { path: '1/11/Pamir_highway_along_Obinhingou_river.jpg', w: 4300, by: 'Leon petrosyan', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'himalaya', palette: ['#8ebde6', '#dcecf6', '#fff6df', '#e9eef4', '#a8957a', '#76664f', '#3f7fb4'], sun: [300, 55] }
     }
   ]);
 })(typeof module !== 'undefined' && module.exports ? require('../data.js') : this.TRAVEL);

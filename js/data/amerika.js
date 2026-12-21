@@ -1766,6 +1766,130 @@
       ],
       photo: { path: 'f/f9/Peggys_Cove_-_NS_-_Leuchtturm.jpg', w: 3685, by: 'Taxiarchos228', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/' },
       scene: { type: 'pantai', palette: ['#8ec5e8', '#e0f0f6', '#fff3d8', '#b9b0a0', '#7a8a6a', '#3f5a42', '#2f7fc0'], sun: [300, 60], palms: false }
+    },
+    {
+      id: 'antartika',
+      name: 'Antartika',
+      place: 'Semenanjung Antartika',
+      country: 'Antartika',
+      region: 'amerika-selatan',
+      coords: [-64.8253, -63.4946],
+      categories: ['satwa', 'gunung'],
+      tagline: 'Ekspedisi kapal dari Ushuaia ke benua es, koloni penguin, dan paus.',
+      summary: 'Semenanjung Antartika adalah bagian benua es yang paling mudah dicapai, sekitar dua hari berlayar dari Ushuaia di ujung selatan Argentina melewati Selat Drake. Kapal ekspedisi membawa penumpang dengan perahu karet ke koloni penguin, stasiun riset, dan teluk yang dikelilingi gletser, sementara paus dan anjing laut sering terlihat dari kapal. Tidak ada hotel; seluruh perjalanan dilakukan dengan kapal dan diatur operator yang mengikuti aturan IAATO.',
+      bestTime: 'November–Maret',
+      bestTimeNote: 'Satu-satunya musim kapal wisata. November salju masih tebal dan penguin mulai bertelur, Desember–Januari siang terpanjang, Februari–Maret paling sering melihat paus.',
+      days: [10, 12],
+      gateway: 'Bandara Ushuaia (USH)',
+      access: 'Kapal ekspedisi berangkat dari Ushuaia, yang dicapai lewat Buenos Aires. Pelayaran paling umum 10–12 hari, termasuk sekitar dua hari menyeberangi Selat Drake di tiap arah. Ada juga paket terbang dari Punta Arenas di Chile ke Pulau King George.',
+      visa: 'Ketentuan visa Argentina untuk paspor Indonesia sebaiknya dipastikan langsung ke Kedutaan Argentina sebelum memesan tiket, karena kapal ke Antartika berangkat dari Ushuaia. Antartika sendiri tidak memiliki pemeriksaan imigrasi.',
+      currency: 'Dolar Amerika Serikat (USD) di kapal, Peso Argentina (ARS) di Ushuaia',
+      flight: 'Transit dua kali atau lebih ke Ushuaia, total sekitar 32–38 jam, lalu sekitar dua hari berlayar',
+      cost: { hemat: 9000000, sedang: 15000000, nyaman: 30000000 },
+      highlights: [
+        { title: 'Selat Lemaire', text: 'Kanal sempit di antara tebing es dan gunung yang menjulang, salah satu bagian pelayaran paling terkenal.' },
+        { title: 'Paradise Harbour', text: 'Teluk tenang yang dikelilingi gletser, sering menjadi tempat pertama penumpang menginjak daratan benua.' },
+        { title: 'Port Lockroy', text: 'Bekas pangkalan Inggris yang kini menjadi museum kecil dan kantor pos, dikelilingi koloni penguin gentoo.' },
+        { title: 'Koloni penguin dan paus', text: 'Penguin gentoo, chinstrap, dan Adélie di darat, serta paus bungkuk dan anjing laut di perairan.' }
+      ],
+      itinerary: [
+        'Tiba di Ushuaia, naik kapal sore hari dan berlayar melewati Kanal Beagle.',
+        'Menyeberangi Selat Drake, kuliah tentang satwa dan sejarah Antartika di kapal.',
+        'Hari kedua di Selat Drake, burung albatros mengikuti kapal.',
+        'Tiba di Kepulauan Shetland Selatan, pendaratan pertama di koloni penguin.',
+        'Paradise Harbour dan pendaratan di daratan benua.',
+        'Selat Lemaire dan perahu karet di antara gunung es.',
+        'Port Lockroy dan teluk di sekitarnya.',
+        'Pendaratan atau kayak terakhir, mulai berlayar ke utara.',
+        'Menyeberangi Selat Drake kembali.',
+        'Tiba di Ushuaia pagi hari.'
+      ],
+      tips: [
+        'Pilih operator anggota IAATO; mereka mengikuti aturan jarak dari satwa dan jumlah orang yang turun ke darat.',
+        'Siapkan obat mabuk laut untuk Selat Drake, dan asuransi perjalanan yang menanggung evakuasi medis.',
+        'Bersihkan sepatu dan pakaian sebelum turun ke darat agar tidak membawa benih atau tanah dari luar; ikuti pemeriksaan biosekuriti di kapal.'
+      ],
+      photo: { path: '6/60/Port_Lockroy_Antarctic_Peninsula_2.jpg', w: 3135, by: 'Butterfly voyages - Serge Ouachée', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/' },
+      scene: { type: 'fjord', palette: ['#b4d0e6', '#e8f2f8', '#fff6e8', '#f4f8fb', '#9fb2c2', '#6f8294', '#3f7fae'], sun: [300, 40] }
+    },
+    {
+      id: 'fernando-de-noronha',
+      name: 'Fernando de Noronha',
+      place: 'Pernambuco, Brasil',
+      country: 'Brasil',
+      region: 'amerika-selatan',
+      coords: [-3.8537, -32.4198],
+      categories: ['pantai', 'laut', 'satwa'],
+      tagline: 'Kepulauan taman laut di Atlantik dengan Baía do Sancho dan lumba-lumba pemintal.',
+      summary: 'Fernando de Noronha adalah kepulauan vulkanik sekitar 350 km dari pantai timur laut Brasil. Sebagian besar wilayahnya taman nasional laut dan situs Warisan Dunia UNESCO, dan jumlah pengunjung dibatasi dengan biaya lingkungan harian. Baía do Sancho sering masuk daftar pantai terindah di dunia, dan hampir setiap pagi kawanan lumba-lumba pemintal masuk ke Baía dos Golfinhos.',
+      bestTime: 'Agustus–Januari',
+      bestTimeNote: 'Musim kering dengan air paling jernih untuk snorkeling dan menyelam. Desember–Maret ombak besar di sisi utara untuk berselancar; Maret–Juli musim hujan.',
+      days: [4, 5],
+      gateway: 'Bandara Fernando de Noronha (FEN)',
+      access: 'Penerbangan ke Noronha dari Recife atau Natal sekitar 1 jam. Di pulau, sewa buggy atau naik bus yang melintasi satu-satunya jalan utama.',
+      visa: ask('Brasil'),
+      currency: 'Real Brasil (BRL)',
+      flight: 'Transit dua kali atau lebih, total sekitar 30–36 jam',
+      cost: { hemat: 2000000, sedang: 4000000, nyaman: 9000000 },
+      highlights: [
+        { title: 'Baía do Sancho', text: 'Pantai di bawah tebing yang dicapai lewat tangga di celah batu, dengan air jernih dan karang dekat pantai.' },
+        { title: 'Baía dos Porcos', text: 'Teluk kecil berkolam batu dengan pemandangan bukit kembar Morro Dois Irmãos.' },
+        { title: 'Baía dos Golfinhos', text: 'Titik pengamatan di tebing tempat kawanan lumba-lumba pemintal terlihat di pagi hari.' },
+        { title: 'Kolam alam Atalaia', text: 'Kolam karang saat air surut yang penuh ikan, dengan kuota pengunjung harian.' }
+      ],
+      itinerary: [
+        'Tiba di Noronha, bayar biaya lingkungan dan menikmati matahari terbenam di Forte do Boldró.',
+        'Pagi di titik pengamatan lumba-lumba, siang di Baía do Sancho dan Baía dos Porcos.',
+        'Kolam alam Atalaia atau menyelam.',
+        'Pantai di sisi utara, lalu terbang kembali.'
+      ],
+      tips: [
+        'Setiap pengunjung wajib membayar biaya lingkungan harian (TPA) dan membeli tiket taman nasional; bayar daring sebelum tiba.',
+        'Kolam alam Atalaia dan beberapa jalur dibatasi kuota harian; daftar sebelumnya di pusat informasi taman nasional.',
+        'Harga di pulau tinggi karena barang didatangkan dari daratan; bawa obat-obatan dan perlengkapan snorkeling sendiri.'
+      ],
+      photo: { path: '1/10/Vista_do_Mirante_do_Forte_dos_Rem%C3%A9dios_da_praia_de_Fernando_de_Noronha.jpg', w: 4247, by: 'Brunno Monteiro Lira', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/' },
+      scene: { type: 'pantai', palette: ['#8fd0ea', '#e2f4f6', '#fff6da', '#e9dcb8', '#5f9a5a', '#2f6a3e', '#1f9fc0'], sun: [80, 56] }
+    },
+    {
+      id: 'haida-gwaii',
+      name: 'Haida Gwaii',
+      place: 'British Columbia, Kanada',
+      country: 'Kanada',
+      region: 'amerika-utara',
+      coords: [53.2548, -132.1027],
+      categories: ['budaya', 'satwa', 'pantai'],
+      tagline: 'Hutan hujan berlumut dan tiang totem tua di tanah leluhur suku Haida.',
+      summary: 'Haida Gwaii adalah gugusan sekitar 150 pulau di lepas pantai utara British Columbia, tanah leluhur suku Haida. Hutan hujan pesisirnya yang lebat, pantai panjang, dan satwa laut membuatnya dijuluki Galápagos-nya Kanada. Di selatan, Taman Nasional Gwaii Haanas melindungi desa Haida kuno seperti SG̱ang Gwaay, situs Warisan Dunia UNESCO dengan tiang totem yang masih berdiri.',
+      bestTime: 'Juni–Agustus',
+      bestTimeNote: 'Cuaca paling bersahabat dan kapal ke Gwaii Haanas beroperasi. Di luar musim panas sering hujan dan berangin.',
+      days: [5, 6],
+      gateway: 'Bandara Sandspit (YZP) atau Masset (ZMT)',
+      access: 'Penerbangan dari Vancouver ke Sandspit atau Masset sekitar 2 jam, atau feri dari Prince Rupert sekitar 7 jam ke Skidegate. Gwaii Haanas hanya bisa dicapai dengan kapal atau pesawat amfibi, dan pengunjung wajib mengikuti orientasi taman nasional.',
+      visa: CANADA,
+      currency: 'Dolar Kanada (CAD)',
+      flight: 'Transit, total sekitar 20–24 jam ke Vancouver, lalu penerbangan ke Sandspit',
+      cost: { hemat: 2000000, sedang: 4000000, nyaman: 9000000 },
+      highlights: [
+        { title: 'Haida Heritage Centre', text: 'Museum dan pusat budaya di Kay Llnagaay, Skidegate, dengan tiang totem dan perahu kano Haida.' },
+        { title: 'Gwaii Haanas dan SG̱ang Gwaay', text: 'Desa Haida kuno dengan tiang totem yang perlahan kembali ke alam, dijaga oleh Haida Watchmen.' },
+        { title: 'Tow Hill dan pantai utara', text: 'Bukit batu di Taman Naikoon dengan pantai pasir yang membentang berkilometer.' },
+        { title: 'Hutan hujan pesisir', text: 'Pohon cedar dan cemara raksasa yang diselimuti lumut di sepanjang jalur pendek.' }
+      ],
+      itinerary: [
+        'Tiba di Sandspit, feri singkat ke Skidegate, Haida Heritage Centre.',
+        'Ke utara: Tow Hill dan pantai Naikoon.',
+        'Jalur hutan hujan dan desa Masset.',
+        'Tur kapal atau pesawat amfibi ke Gwaii Haanas.',
+        'Kembali ke Sandspit.'
+      ],
+      tips: [
+        'Kunjungan ke Gwaii Haanas wajib reservasi dan orientasi; tur dengan operator berizin lebih mudah.',
+        'Tanyakan izin sebelum memotret upacara atau memasuki situs desa; banyak situs dijaga oleh Haida Watchmen.',
+        'Pesan mobil sewaan jauh hari; jumlahnya sedikit dan feri sering penuh di musim panas.'
+      ],
+      photo: { path: '1/16/Sgang_Gwaii_%2826924723123%29.jpg', w: 4000, by: 'Christine Rondeau from Vancouver, Canada', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/' },
+      scene: { type: 'hutan', palette: ['#a9c3d0', '#e4ecee', '#fff4dc', '#4f7a5a', '#2f5a3e', '#1a3a28', '#4f7f8a'], sun: [300, 52] }
     }
   ]);
 })(typeof module !== 'undefined' && module.exports ? require('../data.js') : this.TRAVEL);

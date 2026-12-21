@@ -165,7 +165,7 @@ const HUB_CITIES = ['JKT', 'DPS', 'SUB', 'UPG', 'KNO', 'MDC', 'AMQ', 'KOE', 'SIN
   'TYO', 'OSA', 'SEL', 'BJS', 'SHA', 'CAN', 'CTU', 'KMG', 'DEL', 'BOM', 'BLR', 'KTM', 'CMB', 'DXB', 'DOH', 'IST', 'TAS',
   'SYD', 'MEL', 'BNE', 'PER', 'AKL', 'CHC', 'NAN', 'LON', 'PAR', 'FRA', 'AMS', 'MAD', 'BCN', 'LIS', 'ROM', 'MIL', 'ATH',
   'OSL', 'CPH', 'MUC', 'VIE', 'JNB', 'CPT', 'NBO', 'ADD', 'CAI', 'CMN', 'DAR', 'LAX', 'SFO', 'SEA', 'NYC', 'CHI', 'MIA',
-  'DFW', 'ATL', 'DEN', 'SLC', 'LAS', 'PHX', 'HNL', 'YVR', 'YYC', 'YTO', 'YMQ', 'MEX', 'BOG', 'LIM', 'SCL', 'SAO', 'BUE', 'PTY', 'ALA', 'URC', 'XIY'];
+  'DFW', 'ATL', 'DEN', 'SLC', 'LAS', 'PHX', 'HNL', 'YVR', 'YYC', 'YTO', 'YMQ', 'MEX', 'BOG', 'LIM', 'SCL', 'SAO', 'BUE', 'PTY', 'ALA', 'URC', 'XIY', 'PPT', 'GUM'];
 const MIN_NIGHTS_OUTER = 3;
 const APPROX = 12;
 const rawCache = new Map();
@@ -320,7 +320,10 @@ async function main() {
             // Tiket ke kota transit: tarif langsung, ditambah harga yang sudah dihitung untuk destinasi di kota itu.
             const outer = (await rawFares(oc, h)).concat(...Object.keys(routes).filter((k) => city(k) === h).map((k) => Object.values(routes[k]).filter((f) => f[8] < 3)));
             if (!outer.length) continue;
-            pick(compose(outer, await rawFares(h, dc), h, today));
+            // Tiket kedua: tarif pulang pergi, atau perkiraan dari tarif satu arah (Papeete ke Nuku Hiva hanya tercatat satu arah).
+            let inner = await rawFares(h, dc);
+            if (!inner.length) inner = Object.values(await estimates(h, dc, today));
+            pick(compose(outer, inner, h, today));
           }
           // Dari kota asal lain: tiket ke Jakarta (atau Surabaya, Makassar, Denpasar, Medan) ditambah harga dari kota itu.
           for (const h of Object.keys(viaData)) {

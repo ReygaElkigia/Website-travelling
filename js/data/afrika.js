@@ -1536,6 +1536,45 @@
       ],
       photo: { path: '6/6c/Kilimanjaro_from_Amboseli.jpg', w: 3043, by: 'Sergey Pesterev', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
       scene: { type: 'sabana', palette: ['#9cc8e8', '#e8f0ea', '#fff4d6', '#7f93a6', '#c9b07a', '#7f6a3a', '#5f7a3a'], sun: [80, 54], kili: true, elephant: true }
+    },
+    {
+      id: 'rodrigues',
+      name: 'Rodrigues',
+      place: 'Rodrigues, Mauritius',
+      country: 'Mauritius',
+      region: 'samudra-hindia',
+      coords: [-19.6808, 63.4221],
+      categories: ['pantai', 'laut'],
+      tagline: 'Pulau tenang di Samudra Hindia dengan laguna sekitar dua kali luas daratannya.',
+      summary: 'Rodrigues adalah pulau otonom bagian Mauritius, sekitar 560 km di timur pulau utamanya. Pulau kecil ini dikelilingi laguna yang luasnya sekitar dua kali luas daratannya, dengan pulau-pulau karang seperti Île aux Cocos yang menjadi tempat bersarang burung laut. Jauh lebih sepi daripada Mauritius, Rodrigues dikenal dengan jalur pendakian pesisir, kampung nelayan, dan cagar kura-kura raksasa François Leguat.',
+      bestTime: 'April–Desember',
+      bestTimeNote: 'Di luar musim siklon Januari–Maret. September–November paling kering dan tenang, sementara Juni–Agustus angin pasat kencang cocok untuk kitesurfing.',
+      days: [4, 5],
+      gateway: 'Bandara Sir Charles Gaëtan Duval, Rodrigues (RRG)',
+      access: 'Penerbangan dari Mauritius sekitar 1,5 jam. Di pulau, sewa mobil atau motor, atau naik bus lokal dari Port Mathurin.',
+      visa: ask('Mauritius'),
+      currency: 'Rupee Mauritius (MUR)',
+      flight: 'Transit ke Mauritius (sekitar 12–16 jam), lalu penerbangan lanjutan ke Rodrigues',
+      cost: { hemat: 1200000, sedang: 2400000, nyaman: 5500000 },
+      highlights: [
+        { title: 'Île aux Cocos', text: 'Pulau pasir di tepi laguna tempat burung laut bersarang, dicapai dengan perahu dari pesisir barat.' },
+        { title: 'Cagar Alam François Leguat', text: 'Cagar dengan ratusan kura-kura raksasa dan gua kapur yang bisa dijelajahi bersama pemandu.' },
+        { title: 'Jalur pesisir timur', text: 'Jalan kaki dari Graviers ke Saint François melewati teluk kecil seperti Trou d\'Argent.' },
+        { title: 'Port Mathurin', text: 'Kota kecil dengan pasar yang paling ramai pada Sabtu pagi.' }
+      ],
+      itinerary: [
+        'Tiba di Rodrigues, Port Mathurin.',
+        'Perahu ke Île aux Cocos dan snorkeling di laguna.',
+        'Jalur pesisir Graviers–Saint François dan Trou d\'Argent.',
+        'Cagar Alam François Leguat, lalu terbang kembali.'
+      ],
+      tips: [
+        'Kunjungan ke Île aux Cocos perlu izin dan biasanya diatur lewat operator perahu; pesan sehari sebelumnya.',
+        'Pasar Port Mathurin paling ramai Sabtu pagi; datang awal.',
+        'Bawa uang tunai rupee; tidak semua tempat menerima kartu.'
+      ],
+      photo: { path: '7/73/Rodrigues_CalcareniticShore.jpg', w: 2304, by: 'B.navez', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/' },
+      scene: { type: 'lagun', palette: ['#8fd3ea', '#e4f5f6', '#fff6dc', '#6f8a5a', '#3fb7c4', '#f4ead2', '#1aa3c4'], sun: [80, 52] }
     }
   ]);
 })(typeof module !== 'undefined' && module.exports ? require('../data.js') : this.TRAVEL);

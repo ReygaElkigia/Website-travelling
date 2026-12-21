@@ -2627,6 +2627,123 @@
       ],
       photo: { path: '9/92/Helsinki_Senate_Square%2C_2019_%2801%29.jpg', w: 4888, by: 'Bahnfrend', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
       scene: { type: 'skyline', palette: ['#9fc3e6', '#e3eef6', '#fff3dc', '#f2f2ee', '#6f9a8a', '#3f4a58', '#3f6f94'], sun: [300, 56], water: true }
+    },
+    {
+      id: 'svalbard',
+      name: 'Svalbard',
+      place: 'Svalbard, Norwegia',
+      country: 'Norwegia',
+      region: 'eropa-utara',
+      coords: [78.2232, 15.6464],
+      categories: ['gunung', 'satwa'],
+      tagline: 'Kepulauan Arktik dengan gletser, beruang kutub, dan matahari tengah malam.',
+      summary: 'Svalbard adalah kepulauan Norwegia di Samudra Arktik, kira-kira di tengah jalan antara daratan Norwegia dan Kutub Utara. Longyearbyen, kota utamanya, adalah salah satu permukiman paling utara di dunia. Dari sini wisatawan ikut tur kapal ke gletser dan bekas kota tambang, safari kereta salju, atau mencari beruang kutub, walrus, dan rusa kutub. Matahari tidak terbenam dari sekitar akhir April hingga Agustus, dan tidak terbit dari akhir Oktober hingga pertengahan Februari.',
+      bestTime: 'Maret–Agustus',
+      bestTimeNote: 'Maret–Mei untuk salju dan safari kereta salju dengan siang yang cepat memanjang; Juni–Agustus untuk tur kapal ke gletser di bawah matahari tengah malam. November–Januari gelap sepanjang hari.',
+      days: [3, 5],
+      gateway: 'Bandara Svalbard, Longyearbyen (LYR)',
+      access: 'Penerbangan ke Longyearbyen dari Oslo atau Tromsø sekitar 2–3 jam. Bandara sekitar 10 menit dari kota dengan bus bandara. Tidak ada jalan antarkota; perjalanan di luar Longyearbyen dengan kapal, kereta salju, atau bersama pemandu.',
+      visa: 'Perlu visa Schengen dengan izin masuk lebih dari sekali, karena penerbangan ke Svalbard lewat daratan Norwegia. Svalbard sendiri tidak termasuk Schengen dan tidak mewajibkan visa, tetapi untuk pulang kamu harus masuk kembali ke Norwegia. Cek aturan terbaru.',
+      currency: 'Krone Norwegia (NOK)',
+      flight: 'Transit ke Oslo (sekitar 16–20 jam), lalu penerbangan lanjutan ke Longyearbyen',
+      cost: { hemat: 3000000, sedang: 6000000, nyaman: 13000000 },
+      highlights: [
+        { title: 'Longyearbyen', text: 'Kota kecil berumah warna-warni dengan Museum Svalbard dan bangunan Svalbard Global Seed Vault di bukit dekat bandara.' },
+        { title: 'Pyramiden', text: 'Bekas kota tambang Soviet yang ditinggalkan sejak 1998, dicapai dengan kapal di musim panas atau kereta salju di musim dingin.' },
+        { title: 'Gletser Nordenskiöld', text: 'Dinding es lebar di ujung fjord yang sering dikunjungi dalam tur kapal yang sama dengan Pyramiden.' },
+        { title: 'Satwa Arktik', text: 'Rusa kutub Svalbard di sekitar kota, walrus dan burung laut di pesisir, dan beruang kutub di wilayah yang lebih jauh.' }
+      ],
+      itinerary: [
+        'Tiba di Longyearbyen, Museum Svalbard dan berjalan di kota.',
+        'Tur kapal ke Pyramiden dan Gletser Nordenskiöld, atau safari kereta salju di musim dingin.',
+        'Pendakian atau tur anjing kereta bersama pemandu.',
+        'Melihat Global Seed Vault dari luar, lalu terbang kembali.'
+      ],
+      tips: [
+        'Di luar batas kota wajib bersama pemandu bersenjata karena risiko beruang kutub; jangan berjalan sendiri.',
+        'Bawa pakaian berlapis dan tahan angin bahkan di musim panas; suhu jarang di atas 10°C.',
+        'Harga makanan dan tur sangat mahal dan kuotanya terbatas; pesan tur jauh hari.'
+      ],
+      photo: { path: '9/9f/Evening_sun_in_Fair_Haven%2C_Svalbard.jpg', w: 5716, by: 'AWeith', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'aurora', palette: ['#0f1a33', '#23355c', '#e6ecff', '#2b3347', '#1c2233', '#e9eef5', '#5fe0a8'], sun: [300, 50] }
+    },
+    {
+      id: 'kepulauan-faroe',
+      name: 'Kepulauan Faroe',
+      place: 'Kepulauan Faroe, Denmark',
+      country: 'Kepulauan Faroe',
+      region: 'eropa-utara',
+      coords: [62.0101, -6.7716],
+      categories: ['gunung', 'satwa'],
+      tagline: 'Tebing hijau curam, air terjun ke laut, dan burung puffin di tengah Atlantik Utara.',
+      summary: 'Kepulauan Faroe adalah 18 pulau vulkanik di Atlantik Utara, antara Islandia dan Norwegia, yang berpemerintahan sendiri di bawah Kerajaan Denmark. Lanskapnya berupa tebing hijau yang jatuh tegak ke laut, desa kecil beratap rumput, dan jalan yang menyambung pulau lewat terowongan bawah laut. Di musim panas, Pulau Mykines menjadi tempat bersarang ribuan burung puffin.',
+      bestTime: 'Mei–Agustus',
+      bestTimeNote: 'Siang panjang dan jalur pendakian terbuka; puffin di Mykines sekitar Mei–Agustus. Cuaca cepat berubah sepanjang tahun, dan kabut serta hujan bisa datang kapan saja.',
+      days: [4, 5],
+      gateway: 'Bandara Vágar (FAE)',
+      access: 'Penerbangan ke Vágar dari Kopenhagen sekitar 2 jam, dan ada rute musiman dari kota Eropa lain. Tórshavn sekitar 45 menit dari bandara. Sewa mobil paling praktis karena bus antardesa jarang.',
+      visa: 'Kepulauan Faroe tidak termasuk Schengen. Paspor Indonesia perlu visa yang berlaku khusus untuk Faroe, diajukan lewat kedutaan atau pusat visa Denmark; bila transit di Kopenhagen, ajukan sekaligus dengan visa Schengen. Cek aturan terbaru.',
+      currency: 'Krone Faroe, setara dengan Krone Denmark (DKK) yang juga diterima',
+      flight: 'Transit (mis. di Timur Tengah atau Asia), total sekitar 16–20 jam ke Kopenhagen, lalu sekitar 2 jam ke Vágar',
+      cost: { hemat: 2500000, sedang: 4800000, nyaman: 10000000 },
+      highlights: [
+        { title: 'Gásadalur', text: 'Desa kecil di atas tebing dengan air terjun Múlafossur yang jatuh langsung ke laut.' },
+        { title: 'Sørvágsvatn', text: 'Danau di atas tebing laut yang dari sudut tertentu tampak melayang di atas samudra.' },
+        { title: 'Mykines', text: 'Pulau paling barat, tempat ribuan puffin bersarang di lereng rumput di musim panas.' },
+        { title: 'Tórshavn', text: 'Ibu kota kecil dengan Tinganes, deretan rumah kayu beratap rumput di semenanjung pelabuhan.' }
+      ],
+      itinerary: [
+        'Tiba di Vágar, Gásadalur dan Múlafossur, lalu ke Tórshavn.',
+        'Pendakian ke tepi Sørvágsvatn.',
+        'Feri ke Mykines untuk melihat puffin, bila cuaca mengizinkan.',
+        'Desa Saksun dan Gjógv, lalu kembali ke bandara.'
+      ],
+      tips: [
+        'Beberapa jalur pendakian melewati tanah pribadi dan memungut biaya; bayar dan ikuti tanda di jalur.',
+        'Feri atau helikopter ke Mykines dan tiket jalurnya perlu dipesan jauh hari, dan jadwalnya sering batal karena cuaca.',
+        'Bawa jaket tahan air dan sepatu mendaki; angin di tebing bisa sangat kencang, jadi jangan terlalu dekat ke tepi.'
+      ],
+      photo: { path: 'e/ec/M%C3%BAlafossur2.jpg', w: 5663, by: 'Ekrem Canli', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'fjord', palette: ['#a9c3d6', '#e2eaf0', '#fff3dc', '#e8eef4', '#6f9a6a', '#3f6a42', '#4f7f98'], sun: [300, 46] }
+    },
+    {
+      id: 'greenland',
+      name: 'Ilulissat, Greenland',
+      place: 'Teluk Disko, Greenland',
+      country: 'Greenland',
+      region: 'eropa-utara',
+      coords: [69.2197, -51.0986],
+      categories: ['satwa', 'budaya'],
+      tagline: 'Gunung es raksasa di Icefjord yang diakui UNESCO, dan paus di Teluk Disko.',
+      summary: 'Ilulissat adalah kota terbesar ketiga di Greenland, di pesisir barat Teluk Disko, sekitar 250 km di utara Lingkaran Arktik. Di sebelahnya, Ilulissat Icefjord, situs Warisan Dunia UNESCO, dipenuhi gunung es yang pecah dari Sermeq Kujalleq, salah satu gletser yang bergerak paling cepat di dunia. Wisatawan bisa berjalan di jalur papan ke tepi fjord, naik perahu di antara gunung es, dan melihat paus bungkuk di musim panas.',
+      bestTime: 'Juni–Agustus',
+      bestTimeNote: 'Musim panas dengan matahari tengah malam, perahu di antara gunung es, dan paus. Februari–April untuk salju, kereta anjing, dan aurora.',
+      days: [4, 5],
+      gateway: 'Bandara Ilulissat (JAV)',
+      access: 'Penerbangan dari Kopenhagen ke Nuuk atau Kangerlussuaq, lalu penerbangan domestik ke Ilulissat. Kotanya kecil dan bisa dijelajahi berjalan kaki; jalur ke Icefjord mulai sekitar 1,5 km dari pusat kota.',
+      visa: 'Greenland tidak termasuk Schengen. Paspor Indonesia perlu visa yang berlaku khusus untuk Greenland, diajukan lewat kedutaan atau pusat visa Denmark, biasanya bersama visa Schengen untuk transit di Kopenhagen. Cek aturan terbaru.',
+      currency: 'Krone Denmark (DKK)',
+      flight: 'Transit ke Kopenhagen (sekitar 16–20 jam), lalu penerbangan ke Nuuk atau Kangerlussuaq dan lanjut ke Ilulissat',
+      cost: { hemat: 3500000, sedang: 6500000, nyaman: 14000000 },
+      highlights: [
+        { title: 'Ilulissat Icefjord', text: 'Jalur papan dan jalur bertanda di Sermermiut ke tepi fjord yang penuh gunung es.' },
+        { title: 'Perahu di antara gunung es', text: 'Tur perahu ke mulut Icefjord, paling indah saat matahari tengah malam di musim panas.' },
+        { title: 'Paus di Teluk Disko', text: 'Paus bungkuk dan paus sirip yang sering terlihat dari perahu antara Juni dan September.' },
+        { title: 'Kereta anjing', text: 'Perjalanan dengan kereta anjing Greenland di atas salju pada akhir musim dingin.' }
+      ],
+      itinerary: [
+        'Tiba di Ilulissat, berjalan di kota dan pelabuhan.',
+        'Jalur Sermermiut ke tepi Icefjord.',
+        'Tur perahu ke gunung es dan mencari paus.',
+        'Pagi bebas, lalu terbang kembali.'
+      ],
+      tips: [
+        'Penerbangan di Greenland sering tertunda karena cuaca; sisakan satu atau dua hari cadangan sebelum penerbangan internasional.',
+        'Ikuti jalur bertanda di tepi Icefjord dan jangan turun ke pantai, karena pecahan gunung es bisa menimbulkan gelombang tiba-tiba.',
+        'Pesan penginapan dan tur jauh hari; pilihannya sedikit dan cepat penuh di musim panas.'
+      ],
+      photo: { path: 'd/d0/024_Aerial_view_of_Jakobshavn_Glacier_at_Disko_Bay_%28Greenland%29_Photo_by_Giles_Laurent.jpg', w: 5472, by: 'Giles Laurent', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'fjord', palette: ['#a9cbe6', '#e6f1f7', '#fff6e4', '#f2f6fa', '#8fa6b8', '#5f7488', '#4f8fb8'], sun: [320, 44] }
     }
   ]);
 })(typeof module !== 'undefined' && module.exports ? require('../data.js') : this.TRAVEL);
