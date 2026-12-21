@@ -65,15 +65,18 @@ test('setiap daerah dan jenis wisata punya minimal satu destinasi', () => {
   categoryIds.forEach((c) => assert.ok(DESTINATIONS.some((d) => d.categories.includes(c)), c));
 });
 
-test('halaman memuat semua berkas data dengan versi yang sama', () => {
-  const dataFiles = fs.readdirSync(path.join(__dirname, '../js/data')).filter((f) => f.endsWith('.js'));
+test('halaman memuat data ringkas dengan versi yang sama', () => {
   ['index.html', 'destinasi.html', 'kredit.html'].forEach((page) => {
     const html = fs.readFileSync(path.join(__dirname, '..', page), 'utf8');
     const refs = [...html.matchAll(/(?:src|href)="((?:js|css)\/[^"?]+)\?v=(\d+)"/g)];
     assert.ok(refs.length > 0, `${page} tanpa nomor versi`);
     assert.strictEqual(new Set(refs.map((m) => m[2])).size, 1, `${page}: nomor versi berbeda-beda`);
     refs.forEach((m) => assert.ok(fs.existsSync(path.join(__dirname, '..', m[1])), `${page}: ${m[1]} tidak ada`));
-    dataFiles.forEach((f) => assert.ok(html.includes(`js/data/${f}?v=`), `${page} belum memuat js/data/${f}`));
+    // Browser memakai js/ringkas.js (dibuat tools/ringkas.js), bukan js/data/*.js yang lebih besar.
+    assert.ok(html.includes('src="js/ringkas.js?v='), `${page} belum memuat js/ringkas.js`);
+    assert.ok(!/src="js\/data\//.test(html), `${page} masih memuat js/data/*.js`);
+    // Detail yang dimuat lebih awal di <head> harus memakai versi yang sama.
+    [...html.matchAll(/\.json\?v=(\d+)/g)].forEach((m) => assert.strictEqual(m[1], refs[0][2], `${page}: versi berkas JSON`));
   });
 });
 

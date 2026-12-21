@@ -661,10 +661,27 @@
     }
   }
 
+  function loadFailed(main) {
+    document.title = 'Gagal memuat — Singgah';
+    main.innerHTML =
+      '<div class="empty empty-page">' +
+        '<h1>Halaman belum bisa dimuat</h1>' +
+        '<p>Periksa koneksi internet, lalu coba lagi.</p>' +
+        '<button type="button" class="btn" onclick="location.reload()">Coba lagi</button>' +
+      '</div>';
+  }
+
+  /* Data kartu sudah ada di js/ringkas.js; isi lengkapnya (rencana, tips, visa, dan lainnya) dimuat dari
+   * data/detail/<id>.json. Halaman sudah mulai memuatnya lewat skrip kecil di <head> (window.DETAIL). */
   document.addEventListener('DOMContentLoaded', function () {
     var main = document.getElementById('main');
     var id = new URLSearchParams(location.search).get('id');
     var d = id && App.byId(T.DESTINATIONS, id);
-    if (d) render(main, d); else notFound(main);
+    if (!d) { notFound(main); return; }
+    var detail = window.DETAIL || App.getJson('data/detail/' + d.id + '.json');
+    detail.then(function (full) {
+      Object.keys(full).forEach(function (k) { d[k] = full[k]; });
+      render(main, d);
+    }, function () { loadFailed(main); });
   });
 })();
