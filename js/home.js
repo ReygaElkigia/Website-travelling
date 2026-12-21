@@ -338,13 +338,19 @@
       sub: function () { return 'Kota tua, pegunungan Alpen, dan pantai Mediterania.'; },
       list: function () { return T.DESTINATIONS.filter(function (d) { return T.areaOf(d) === 'eropa'; }); },
       more: { wilayah: 'eropa' } },
+    { id: 'terpencil', title: function () { return 'Jauh dari keramaian'; },
+      sub: function () { return 'Pulau terpencil, lembah tinggi, dan ujung dunia yang jarang dikunjungi.'; },
+      list: function () { return TERPENCIL.map(function (id) { return App.byId(T.DESTINATIONS, id); }).filter(Boolean); },
+      more: null },
     { id: 'pantai', title: function () { return 'Pantai dan pulau impian'; },
       sub: function () { return 'Pasir putih dan air jernih, di dalam dan luar negeri.'; },
       list: function () { return T.DESTINATIONS.filter(function (d) { return d.categories.indexOf('pantai') !== -1; }); },
       more: { jenis: 'pantai' } }
   ];
+  // Pilihan tempat terpencil, bergantian antara Indonesia dan luar negeri.
+  var TERPENCIL = ['teluk-cenderawasih', 'svalbard', 'asmat', 'kepulauan-faroe', 'tanimbar', 'antartika', 'rote', 'mustang', 'seram-ora', 'lord-howe'];
   // Urutan tampil: biaya dulu, lalu negara populer berselang-seling dengan tema.
-  var ROW_ORDER = ['hemat', 'jepang', 'singkat', 'korea', 'indonesia', 'eropa', 'pantai'];
+  var ROW_ORDER = ['hemat', 'jepang', 'singkat', 'korea', 'indonesia', 'terpencil', 'eropa', 'pantai'];
 
   function renderRows() {
     var show = !activeFilters() && state.urut === 'pilihan';
@@ -357,7 +363,7 @@
         '<div class="row-head">' +
           '<div><h2 class="section-title" id="row-' + r.id + '">' + esc(r.title()) + '</h2><p class="row-sub">' + esc(r.sub()) + '</p></div>' +
           '<div class="row-tools">' +
-            '<button type="button" class="link-more" data-row="' + r.id + '">Lihat semua' + App.icon('panah') + '</button>' +
+            (r.more ? '<button type="button" class="link-more" data-row="' + r.id + '">Lihat semua' + App.icon('panah') + '</button>' : '') +
             '<button type="button" class="row-nav" data-dir="-1" aria-label="Geser ke kiri">' + App.icon('kiri') + '</button>' +
             '<button type="button" class="row-nav" data-dir="1" aria-label="Geser ke kanan">' + App.icon('kanan') + '</button>' +
           '</div>' +

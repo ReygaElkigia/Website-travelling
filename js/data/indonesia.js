@@ -2058,6 +2058,351 @@
       ],
       photo: { path: 'e/ea/Panorama_Pantai_Paal_Likupang.jpg', w: 4000, by: 'Malesung', license: 'CC0' },
       scene: { type: 'pantai', palette: ['#8fd3ea', '#e4f5f6', '#fff6dc', '#dcc8a0', '#5f8a4a', '#2f5a2e', '#1fa3be'], sun: [90, 60] }
+    },
+    {
+      id: 'nias',
+      name: 'Pulau Nias',
+      place: 'Sumatra Utara',
+      region: 'sumatra',
+      coords: [0.5650, 97.7500],
+      categories: ['pantai', 'budaya'],
+      tagline: 'Ombak kelas dunia di Sorake dan desa batu tempat tradisi lompat batu masih hidup.',
+      summary: 'Nias adalah pulau di Samudra Hindia, sekitar 125 km dari pantai barat Sumatra. Teluk Lagundri dan Pantai Sorake di selatan pulau dikenal peselancar dari berbagai negara sejak 1970-an karena ombaknya yang panjang dan konsisten. Di desa adat seperti Bawömataluo, rumah-rumah tradisional berjajar di atas bukit dan hombo batu, melompati tumpukan batu setinggi sekitar dua meter, masih dipertunjukkan.',
+      bestTime: 'Mei–September',
+      bestTimeNote: 'Musim ombak besar untuk berselancar dan cuaca lebih kering. Oktober–Desember lebih sering hujan.',
+      days: [4, 5],
+      gateway: 'Bandara Binaka, Gunungsitoli (GNS)',
+      access: 'Penerbangan ke Gunungsitoli dari Medan (Kualanamu) sekitar 1 jam. Dari Gunungsitoli ke Teluk Dalam dan Sorake sekitar 3 jam dengan mobil sewaan atau travel. Ada juga kapal malam dari Sibolga.',
+      cost: { hemat: 350000, sedang: 750000, nyaman: 1800000 },
+      highlights: [
+        { title: 'Pantai Sorake dan Teluk Lagundri', text: 'Ombak kanan yang panjang untuk peselancar berpengalaman, dan matahari terbenam di tepi teluk.' },
+        { title: 'Bawömataluo', text: 'Desa adat di atas bukit dengan rumah raja omo sebua dan halaman batu tempat lompat batu dipertunjukkan.' },
+        { title: 'Hilisimaetano', text: 'Desa adat lain di Nias Selatan dengan deretan rumah tradisional yang masih dihuni.' },
+        { title: 'Museum Pusaka Nias', text: 'Museum di Gunungsitoli dengan koleksi patung batu, perhiasan, dan rumah adat Nias.' }
+      ],
+      itinerary: [
+        'Tiba di Gunungsitoli, Museum Pusaka Nias, lalu perjalanan ke Sorake.',
+        'Bawömataluo dan pertunjukan lompat batu.',
+        'Berselancar atau belajar berselancar di Sorake, matahari terbenam di Lagundri.',
+        'Hilisimaetano, lalu kembali ke Gunungsitoli.'
+      ],
+      tips: [
+        'Pertunjukan lompat batu biasanya diatur untuk rombongan dengan biaya; tanyakan harganya di desa sebelum menonton.',
+        'Ombak Sorake untuk peselancar berpengalaman; pemula sebaiknya belajar bersama pemandu lokal di bagian yang lebih landai.',
+        'Bawa uang tunai secukupnya; ATM terbatas di luar Gunungsitoli dan Teluk Dalam.'
+      ],
+      photo: { path: '3/31/Unnamed_Road%2C_Kabupaten_Nias_Selatan%2C_Sumatra_Utara_22881%2C_Indonesia_-_panoramio_%284%29.jpg', w: 3557, by: 'Snshiny', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/' },
+      scene: { type: 'pantai', palette: ['#8fd3ea', '#e4f5f6', '#fff6dc', '#7fae7a', '#4f8a5a', '#2f6040', '#1fa3be'], sun: [300, 56] }
+    },
+    {
+      id: 'rote',
+      name: 'Pulau Rote',
+      place: 'Nusa Tenggara Timur',
+      region: 'bali-nusa',
+      coords: [-10.8841, 122.8452],
+      categories: ['pantai', 'budaya'],
+      tagline: 'Pulau paling selatan Indonesia dengan ombak Nemberala, pantai sepi, dan pohon lontar.',
+      summary: 'Rote adalah pulau di ujung selatan Indonesia, di barat daya Timor. Desa Nemberala di pesisir barat menjadi tujuan peselancar karena ombak di depan desanya, sementara pantai-pantai lain sepi dan berpasir putih. Rote juga dikenal sebagai asal sasando, alat musik petik dari daun lontar, dan hamparan pohon lontar yang menjadi sumber gula dan minuman bagi warga.',
+      bestTime: 'Mei–Oktober',
+      bestTimeNote: 'Musim kemarau dan musim ombak. Desember–Maret hujan, dan laut di Selat Pukuafu lebih berombak untuk penyeberangan.',
+      days: [4, 5],
+      gateway: 'Bandara El Tari, Kupang (KOE) atau D.C. Saudale, Rote (RTI)',
+      access: 'Kapal cepat dari Pelabuhan Tenau, Kupang, ke Ba\'a sekitar 2 jam, lalu sekitar 1,5 jam dengan mobil ke Nemberala. Ada juga penerbangan kecil Kupang–Rote.',
+      cost: { hemat: 350000, sedang: 750000, nyaman: 2000000 },
+      highlights: [
+        { title: 'Nemberala', text: 'Desa pantai di pesisir barat dengan ombak untuk berselancar dan laut dangkal untuk berenang.' },
+        { title: 'Pantai Bo\'a', text: 'Teluk berpasir putih di dekat Nemberala yang sepi dan cocok untuk menikmati matahari terbenam.' },
+        { title: 'Batu Termanu', text: 'Dua bukit batu di tepi laut dekat Ba\'a yang menjadi penanda pulau.' },
+        { title: 'Sasando dan lontar', text: 'Melihat cara warga menyadap lontar dan mendengar sasando dimainkan di desa.' }
+      ],
+      itinerary: [
+        'Kapal dari Kupang ke Ba\'a, Batu Termanu, lalu ke Nemberala.',
+        'Berselancar atau berenang di Nemberala.',
+        'Pantai Bo\'a dan desa penyadap lontar.',
+        'Kembali ke Ba\'a dan Kupang.'
+      ],
+      tips: [
+        'Jadwal kapal cepat Kupang–Rote bisa batal saat ombak tinggi; sisakan satu hari cadangan sebelum penerbangan pulang.',
+        'Sewa motor di Nemberala untuk menjelajah pantai; jalan antardesa sepi, jadi isi bensin penuh sebelum berangkat.',
+        'Bawa uang tunai; ATM hanya ada di Ba\'a.'
+      ],
+      photo: { path: 'e/e6/Boa_Beach%2C_Rote_Ndao_Regency%2C_East_Nusa_Tenggara_-_panoramio.jpg', w: 2048, by: 'Mujiono Leo', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/' },
+      scene: { type: 'pantai', palette: ['#8fd0ea', '#e2f4f6', '#fff6da', '#e9dcb8', '#9a9a5a', '#5f6a3e', '#1f9fc0'], sun: [300, 56] }
+    },
+    {
+      id: 'selayar',
+      name: 'Selayar dan Taka Bonerate',
+      place: 'Sulawesi Selatan',
+      region: 'sulawesi',
+      coords: [-6.1182, 120.4581],
+      categories: ['laut', 'pantai'],
+      tagline: 'Pulau panjang di selatan Sulawesi dan Taka Bonerate, salah satu atol terbesar di dunia.',
+      summary: 'Kepulauan Selayar terbentang di selatan jazirah Sulawesi Selatan. Pulau utamanya memiliki pantai pasir putih dan kampung nelayan, dan di sana disimpan gendang perunggu kuno yang disebut-sebut terbesar di Asia Tenggara. Di tenggaranya terdapat Taman Nasional Taka Bonerate, atol yang sering disebut terbesar ketiga di dunia, dengan karang dan pulau-pulau kecil yang jarang dikunjungi.',
+      bestTime: 'April–Juni, September–November',
+      bestTimeNote: 'Laut paling tenang di masa peralihan musim. Juli–Agustus angin timur kencang, dan Desember–Februari hujan serta ombak tinggi sehingga perahu ke Taka Bonerate sering tidak berangkat.',
+      days: [4, 6],
+      gateway: 'Bandara H. Aroeppala, Selayar (KSR) atau Sultan Hasanuddin, Makassar (UPG)',
+      access: 'Dari Makassar ke Pelabuhan Bira sekitar 5 jam dengan mobil, lalu feri ke Pamatata di Selayar sekitar 2 jam dan lanjut ke Benteng. Ada juga penerbangan kecil Makassar–Selayar. Ke Taka Bonerate perlu menyewa perahu, biasanya diatur lewat pemandu atau penginapan di Benteng.',
+      cost: { hemat: 400000, sedang: 900000, nyaman: 2200000 },
+      highlights: [
+        { title: 'Taman Nasional Taka Bonerate', text: 'Atol dengan puluhan pulau karang, laguna dangkal, dan terumbu untuk snorkeling dan menyelam.' },
+        { title: 'Gendang Nekara', text: 'Gendang perunggu dari masa prasejarah yang disimpan di bagian tengah pulau dan dianggap pusaka warga.' },
+        { title: 'Benteng', text: 'Kota pelabuhan kecil dengan pasar ikan dan dermaga tempat menikmati matahari terbenam.' },
+        { title: 'Pantai dan kampung nelayan', text: 'Pantai pasir putih yang sepi di sepanjang pesisir barat Pulau Selayar.' }
+      ],
+      itinerary: [
+        'Makassar ke Bira, feri ke Selayar, lalu ke Benteng.',
+        'Berkeliling pulau: gendang nekara dan pantai di pesisir barat.',
+        'Berangkat dengan perahu ke Taka Bonerate.',
+        'Snorkeling atau menyelam di atol.',
+        'Kembali ke Benteng dan Makassar.'
+      ],
+      tips: [
+        'Taka Bonerate adalah taman nasional; bayar tiket masuk dan gunakan pemandu atau operator setempat.',
+        'Bawa perlengkapan snorkeling sendiri dan uang tunai; fasilitas di pulau-pulau atol sangat terbatas.',
+        'Cek jadwal feri Bira–Pamatata sehari sebelumnya, terutama di musim angin.'
+      ],
+      photo: { path: 'd/d3/Keindahan_Taman_Nasional_Takabonerate.jpg', w: 4288, by: 'RaiyaniM', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'laut', palette: ['#8fd3ea', '#e2f4f6', '#fff6dc', '#3fa58a', '#1f9fb6', '#f28c6a', '#0f7f9a'], sun: [80, 50] }
+    },
+    {
+      id: 'seram-ora',
+      name: 'Pantai Ora, Seram',
+      place: 'Maluku',
+      region: 'papua',
+      coords: [-2.9573, 129.1156],
+      categories: ['laut', 'pantai'],
+      tagline: 'Pondok di atas air jernih di kaki tebing Seram, dengan hutan Manusela di belakangnya.',
+      summary: 'Pantai Ora di pesisir utara Pulau Seram terletak di Teluk Sawai, diapit tebing kapur dan hutan lebat. Air di depannya sangat jernih sehingga karang terlihat dari pondok-pondok penginapan yang berdiri di atas air. Di sekitarnya ada Desa Sawai dengan rumah panggung di atas laut, mata air berair biru, dan Taman Nasional Manusela yang meliputi pegunungan tengah Seram.',
+      bestTime: 'Oktober–April',
+      bestTimeNote: 'Musim yang lebih kering di Maluku Tengah. Mei–Agustus musim hujan dan laut di selatan Seram berombak, sehingga penyeberangan dari Ambon lebih sering terganggu.',
+      days: [3, 4],
+      gateway: 'Bandara Pattimura, Ambon (AMQ)',
+      access: 'Dari Pelabuhan Tulehu di Ambon, kapal cepat ke Amahai di Seram sekitar 2 jam. Lanjut sekitar 2–3 jam dengan mobil ke Saleman atau Sawai, lalu perahu singkat ke Pantai Ora.',
+      cost: { hemat: 500000, sedang: 1100000, nyaman: 2500000 },
+      highlights: [
+        { title: 'Pantai Ora', text: 'Snorkeling langsung dari depan pondok, di atas karang dan ikan yang terlihat jelas dari permukaan.' },
+        { title: 'Mata Air Belanda', text: 'Kolam mata air berwarna biru jernih di tepi laut yang dicapai dengan perahu.' },
+        { title: 'Desa Sawai', text: 'Kampung nelayan dengan rumah panggung di atas laut dan tebing kapur di belakangnya.' },
+        { title: 'Taman Nasional Manusela', text: 'Hutan hujan dan pegunungan tengah Seram, termasuk Gunung Binaiya, puncak tertinggi di Maluku.' }
+      ],
+      itinerary: [
+        'Ambon ke Tulehu, kapal ke Seram, lalu ke Pantai Ora.',
+        'Snorkeling di depan pondok dan perahu ke Mata Air Belanda.',
+        'Desa Sawai dan tebing di sekitar teluk.',
+        'Kembali ke Ambon.'
+      ],
+      tips: [
+        'Penginapan di Ora sedikit dan sering penuh; pesan jauh hari dan tanyakan apakah penjemputan dari pelabuhan termasuk.',
+        'Listrik dan sinyal terbatas; bawa power bank dan senter.',
+        'Bawa uang tunai dari Ambon atau Masohi.'
+      ],
+      photo: { path: 'b/b9/Manusela_National_park.jpg', w: 4000, by: 'Chikicaca', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'karst', palette: ['#7cc6e4', '#d9f1f4', '#fff6d6', '#2f8f7f', '#1f6f60', '#164f45', '#1595a8'], sun: [80, 60] }
+    },
+    {
+      id: 'teluk-cenderawasih',
+      name: 'Teluk Cenderawasih',
+      place: 'Papua Tengah',
+      region: 'papua',
+      coords: [-3.2500, 134.9500],
+      categories: ['laut', 'satwa'],
+      tagline: 'Berenang bersama hiu paus yang datang ke bagan nelayan di Kwatisore.',
+      summary: 'Taman Nasional Teluk Cenderawasih adalah taman laut terluas di Indonesia, membentang di teluk besar di utara Papua. Di Kwatisore, dekat Nabire, hiu paus datang hampir sepanjang tahun ke bagan, anjungan penangkap ikan milik nelayan, untuk memakan ikan-ikan kecil. Pengunjung bisa snorkeling di dekat mereka di air yang tenang, lalu menjelajahi karang dan pulau di sekitarnya.',
+      bestTime: 'April–Oktober',
+      bestTimeNote: 'Hiu paus terlihat hampir sepanjang tahun, tetapi laut biasanya lebih tenang di bulan-bulan ini. Kemunculan mereka tidak dijamin karena bergantung pada bagan dan ikan.',
+      days: [3, 4],
+      gateway: 'Bandara Douw Aturure, Nabire (NBX)',
+      access: 'Penerbangan ke Nabire biasanya lewat Jayapura, Timika, atau Makassar. Dari Nabire ke Kwatisore sekitar 2–3 jam dengan mobil dan perahu, biasanya diatur oleh operator atau penginapan.',
+      cost: { hemat: 900000, sedang: 2000000, nyaman: 4500000 },
+      highlights: [
+        { title: 'Hiu paus di bagan', text: 'Snorkeling di samping hiu paus yang bisa sepanjang lebih dari lima meter, biasanya di pagi hari.' },
+        { title: 'Karang Teluk Cenderawasih', text: 'Terumbu dan pulau kecil di taman laut terluas di Indonesia, dengan sedikit penyelam lain.' },
+        { title: 'Kampung pesisir Kwatisore', text: 'Kampung nelayan di tepi teluk yang menjadi titik berangkat ke bagan.' }
+      ],
+      itinerary: [
+        'Tiba di Nabire, lalu perjalanan ke Kwatisore.',
+        'Pagi ke bagan untuk snorkeling bersama hiu paus, siang di karang sekitar.',
+        'Kesempatan kedua ke bagan, lalu kembali ke Nabire.'
+      ],
+      tips: [
+        'Ikuti aturan taman nasional: jangan menyentuh hiu paus, jaga jarak, dan jangan memakai lampu kilat.',
+        'Hiu paus paling sering muncul pagi hari saat nelayan menarik jaring; berangkat sedini mungkin.',
+        'Pilih operator yang membayar retribusi taman nasional dan bekerja sama dengan nelayan setempat.'
+      ],
+      photo: { path: '1/12/Aku_dan_Alamku.jpg', w: 19200, by: 'Rogistira', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'laut', palette: ['#8fd0e6', '#e2f4f4', '#fff6da', '#5f6a5c', '#3d5a6a', '#123c52', '#1f8fb0'], sun: [80, 46] }
+    },
+    {
+      id: 'asmat',
+      name: 'Agats dan Asmat',
+      place: 'Papua Selatan',
+      region: 'papua',
+      coords: [-5.5408, 138.1363],
+      categories: ['budaya'],
+      tagline: 'Kota di atas papan kayu di tengah rawa, kampung para pemahat kayu Asmat.',
+      summary: 'Agats, ibu kota Kabupaten Asmat, dibangun di atas rawa di pesisir selatan Papua. Jalan-jalannya berupa papan kayu dan beton di atas tiang, dan warga bepergian dengan perahu menyusuri sungai. Suku Asmat terkenal di dunia karena ukiran kayunya, seperti tiang bis dan perisai, yang bisa dilihat di Museum Kebudayaan dan Kemajuan Asmat dan di kampung-kampung sekitar.',
+      bestTime: 'Mei–Oktober',
+      bestTimeNote: 'Musim yang lebih kering. Festival Budaya Asmat dengan pameran ukiran dan lomba perahu biasanya diadakan di Agats sekitar Oktober; cek tanggalnya sebelum berangkat.',
+      days: [4, 5],
+      gateway: 'Bandara Ewer, Asmat (EWE) atau Mozes Kilangin, Timika (TIM)',
+      access: 'Penerbangan kecil dari Timika ke Ewer, lalu perahu singkat ke Agats. Ada juga kapal dari Timika. Ke kampung-kampung di sepanjang sungai memakai perahu sewaan.',
+      cost: { hemat: 700000, sedang: 1500000, nyaman: 3500000 },
+      highlights: [
+        { title: 'Museum Kebudayaan dan Kemajuan Asmat', text: 'Koleksi tiang bis, perisai, dayung, dan topeng di Agats.' },
+        { title: 'Agats', text: 'Kota tanpa jalan tanah, dengan jembatan papan yang menghubungkan rumah, pasar, dan dermaga.' },
+        { title: 'Kampung pemahat', text: 'Perahu menyusuri sungai ke kampung tempat ukiran kayu dibuat dan dijual langsung oleh pemahatnya.' },
+        { title: 'Festival Budaya Asmat', text: 'Pameran dan lelang ukiran, tarian, dan lomba perahu yang mempertemukan kampung-kampung Asmat.' }
+      ],
+      itinerary: [
+        'Timika ke Ewer, perahu ke Agats, berjalan di kota papan.',
+        'Museum Kebudayaan dan Kemajuan Asmat dan pasar.',
+        'Perahu ke kampung pemahat di sepanjang sungai.',
+        'Kembali ke Ewer dan Timika.'
+      ],
+      tips: [
+        'Mintalah izin sebelum memotret warga, dan beli ukiran langsung dari pemahat atau koperasi setempat.',
+        'Sewa perahu mahal karena bahan bakar mahal; bergabung dengan wisatawan lain atau sepakati harga di awal.',
+        'Konsultasikan obat antimalaria dengan dokter sebelum berangkat, dan bawa losion antinyamuk.'
+      ],
+      photo: { path: 'c/cc/Canoe_Warriers_in_West_Papua.jpg', w: 6428, by: 'photobom', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/' },
+      scene: { type: 'hutan', palette: ['#b4ccd8', '#e8eef0', '#fff4dc', '#5f7f5a', '#3f5f3e', '#243c26', '#6f8a8a'], sun: [300, 60] }
+    },
+    {
+      id: 'biak',
+      name: 'Biak dan Kepulauan Padaido',
+      place: 'Papua',
+      region: 'papua',
+      coords: [-1.1836, 136.0816],
+      categories: ['pantai', 'laut', 'budaya'],
+      tagline: 'Pulau karang di mulut Teluk Cenderawasih dengan gua Perang Dunia II dan pulau-pulau Padaido.',
+      summary: 'Biak adalah pulau di mulut Teluk Cenderawasih, di utara Papua. Selama Perang Dunia II pulau ini menjadi medan pertempuran sengit antara Jepang dan Sekutu, dan jejaknya masih terlihat di Gua Jepang serta bangkai pesawat dan kapal di perairan sekitarnya. Di tenggaranya terdapat Kepulauan Padaido dengan pantai pasir putih dan karang untuk snorkeling dan menyelam.',
+      bestTime: 'Mei–Oktober',
+      bestTimeNote: 'Laut lebih tenang untuk menyeberang ke Kepulauan Padaido. Biak cukup basah sepanjang tahun, jadi hujan singkat bisa turun kapan saja.',
+      days: [3, 4],
+      gateway: 'Bandara Frans Kaisiepo, Biak (BIK)',
+      access: 'Penerbangan ke Biak dari Jakarta atau Makassar biasanya transit, dan dari Jayapura sekitar 1 jam. Sewa mobil atau motor untuk berkeliling pulau; ke Padaido dengan perahu sewaan.',
+      cost: { hemat: 450000, sedang: 1000000, nyaman: 2400000 },
+      highlights: [
+        { title: 'Gua Jepang', text: 'Gua alam yang dipakai tentara Jepang sebagai markas, dengan peninggalan perang di sekitarnya.' },
+        { title: 'Kepulauan Padaido', text: 'Gugusan pulau kecil berpasir putih dengan karang dan desa nelayan.' },
+        { title: 'Pantai Bosnik', text: 'Pantai di timur kota Biak yang menjadi tempat berangkat perahu ke Padaido.' },
+        { title: 'Monumen Perang Dunia II Parai', text: 'Monumen peringatan korban perang di tepi laut di barat kota Biak.' }
+      ],
+      itinerary: [
+        'Tiba di Biak, Gua Jepang dan Monumen Parai.',
+        'Perahu dari Bosnik ke Kepulauan Padaido, snorkeling dan pantai.',
+        'Pantai sekitar kota, lalu kembali.'
+      ],
+      tips: [
+        'Untuk menyelam di bangkai pesawat dan kapal, gunakan operator selam setempat yang tahu arusnya.',
+        'Bawa uang tunai untuk perahu ke Padaido; sewa perahu bisa ditawar dan dibagi beramai-ramai.',
+        'Hormati tempat bersejarah dan peringatan perang; jangan mengambil benda apa pun dari gua atau bangkai.'
+      ],
+      photo: { path: '5/58/Raiyani_Muharramah_Snap_mor-2290.jpg', w: 6016, by: 'RaiyaniM', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'lagun', palette: ['#8fd3ea', '#e4f5f6', '#fff6dc', '#4f8a5a', '#3fb7c4', '#f4ead2', '#1aa3c4'], sun: [80, 52] }
+    },
+    {
+      id: 'lembata',
+      name: 'Lembata dan Lamalera',
+      place: 'Nusa Tenggara Timur',
+      region: 'bali-nusa',
+      coords: [-8.5759, 123.4170],
+      categories: ['budaya', 'pantai'],
+      tagline: 'Desa Lamalera, tempat warga masih berburu paus dengan perahu kayu dan tombak tangan.',
+      summary: 'Lembata adalah pulau di timur Flores, dengan gunung api Ile Lewotolok di semenanjung Ile Ape di utaranya. Di pesisir selatan, warga Desa Lamalera masih menjalankan perburuan paus tradisional dengan perahu kayu dan tombak tangan, sebagai sumber pangan yang dibagi ke seluruh desa dan ditukar di pasar barter. Tradisi ini diakui sebagai perburuan subsisten, bukan untuk dijual, dan dilakukan terutama di musim melaut Mei–September.',
+      bestTime: 'Mei–September',
+      bestTimeNote: 'Musim melaut (lefa) di Lamalera dan musim kemarau. Perburuan tidak bisa dijadwalkan dan tidak dilakukan untuk wisatawan; banyak hari perahu kembali tanpa hasil.',
+      days: [3, 4],
+      gateway: 'Bandara Wunopito, Lewoleba (LWE)',
+      access: 'Penerbangan kecil ke Lewoleba dari Kupang. Bisa juga kapal dari Larantuka di Flores sekitar 4 jam. Dari Lewoleba ke Lamalera sekitar 3 jam dengan truk atau mobil sewaan melewati jalan pegunungan.',
+      cost: { hemat: 300000, sedang: 650000, nyaman: 1500000 },
+      highlights: [
+        { title: 'Lamalera', text: 'Desa di tebing pantai dengan rumah perahu tempat perahu kayu peledang disimpan.' },
+        { title: 'Pasar barter Wulandoni', text: 'Pasar tempat warga pesisir menukar ikan dan daging paus dengan hasil kebun warga gunung.' },
+        { title: 'Semenanjung Ile Ape', text: 'Desa-desa tenun di kaki gunung api Ile Lewotolok, di utara Lewoleba.' },
+        { title: 'Tenun ikat Lembata', text: 'Kain tenun dengan motif yang berbeda di tiap desa, dibuat dengan pewarna alami.' }
+      ],
+      itinerary: [
+        'Tiba di Lewoleba, lalu perjalanan ke Lamalera.',
+        'Pagi melihat perahu berangkat, siang ke pasar barter Wulandoni.',
+        'Kembali ke Lewoleba lewat desa-desa tenun Ile Ape.'
+      ],
+      tips: [
+        'Hormati perburuan sebagai tradisi pangan: tanyakan dulu sebelum ikut melaut atau memotret, dan jangan memperlakukannya sebagai tontonan.',
+        'Penginapan di Lamalera berupa homestay sederhana; bawa uang tunai, senter, dan obat-obatan pribadi.',
+        'Kendaraan ke Lamalera terbatas; atur kendaraan pulang sejak awal.'
+      ],
+      photo: { path: '3/34/Keagungan_Ile_Ape.jpg', w: 3264, by: 'Yohanes Ama Kayowuan', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'pantai', palette: ['#8fd0ea', '#e2f4f6', '#fff6da', '#d8c7a0', '#7f8a5a', '#4f5a3a', '#1f8fb8'], sun: [80, 56] }
+    },
+    {
+      id: 'natuna',
+      name: 'Kepulauan Natuna',
+      place: 'Kepulauan Riau',
+      region: 'sumatra',
+      coords: [3.9383, 108.3801],
+      categories: ['pantai'],
+      tagline: 'Batu granit raksasa di tepi laut biru, di ujung utara Indonesia.',
+      summary: 'Natuna adalah gugusan pulau di Laut Natuna Utara, wilayah paling utara Indonesia di antara Semenanjung Malaysia dan Kalimantan. Pesisir Pulau Bunguran Besar dihiasi bongkahan granit besar seperti di Belitung, dan bersama pulau-pulau sekitarnya ditetapkan sebagai Geopark Natuna. Ibu kotanya, Ranai, berada di kaki Gunung Ranai.',
+      bestTime: 'Maret–September',
+      bestTimeNote: 'Laut paling tenang. November–Februari angin utara membuat ombak tinggi, kapal sering batal, dan penerbangan kecil terganggu cuaca.',
+      days: [3, 4],
+      gateway: 'Bandara Raden Sadjad, Ranai (NTX)',
+      access: 'Penerbangan ke Ranai biasanya lewat Batam atau Tanjung Pinang. Ada juga kapal Pelni dari Tanjung Pinang yang memakan waktu lebih dari sehari. Di Natuna, sewa mobil atau motor untuk berkeliling.',
+      cost: { hemat: 400000, sedang: 850000, nyaman: 1800000 },
+      highlights: [
+        { title: 'Batu Alif', text: 'Kawasan batu granit raksasa di tepi laut yang menjadi ikon Natuna.' },
+        { title: 'Pantai Senubing', text: 'Pantai dengan bongkahan granit dan air jernih tidak jauh dari Ranai.' },
+        { title: 'Masjid Agung Natuna', text: 'Masjid besar berkubah di Ranai dengan latar Gunung Ranai.' },
+        { title: 'Gunung Ranai', text: 'Gunung granit di tengah pulau dengan jalur pendakian dan pemandangan ke laut.' }
+      ],
+      itinerary: [
+        'Tiba di Ranai, Masjid Agung Natuna dan pantai sekitar kota.',
+        'Batu Alif dan Pantai Senubing.',
+        'Pendakian pagi di Gunung Ranai atau pantai di pesisir timur, lalu kembali.'
+      ],
+      tips: [
+        'Penerbangan ke Natuna sedikit dan sering penuh; pesan jauh hari dan siapkan rencana cadangan saat cuaca buruk.',
+        'Kegiatan di laut bisa terbatas di musim angin utara; cek cuaca sebelum menyewa perahu.',
+        'Bawa uang tunai; pembayaran nontunai belum umum di luar Ranai.'
+      ],
+      photo: { path: '4/48/Mount_Ranai_in_Natuna.jpg', w: 4000, by: 'a_rabin', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/' },
+      scene: { type: 'granit', palette: ['#8fd0ea', '#e2f4f6', '#fff6da', '#c9c1b4', '#9b9286', '#6f675d', '#2fb0c4'], sun: [80, 60] }
+    },
+    {
+      id: 'tanimbar',
+      name: 'Kepulauan Tanimbar',
+      place: 'Maluku',
+      region: 'papua',
+      coords: [-7.9742, 131.3049],
+      categories: ['pantai', 'budaya'],
+      tagline: 'Pantai sepi di tepi Laut Arafura, tenun ikat, dan perahu batu di desa adat.',
+      summary: 'Kepulauan Tanimbar berada di tenggara Maluku, di antara Laut Banda dan Laut Arafura, tidak jauh dari Australia utara. Saumlaki di Pulau Yamdena adalah pintu masuknya, kota kecil di tepi teluk dengan pantai pasir putih di sekitarnya. Tanimbar dikenal dengan kain tenun ikatnya dan perahu batu di Desa Sangliat Dol, monumen adat berbentuk perahu di atas bukit yang dicapai lewat tangga batu panjang.',
+      bestTime: 'September–November',
+      bestTimeNote: 'Masa peralihan dengan laut paling tenang. Juni–Agustus angin timur kencang dan Desember–Maret musim hujan, sehingga kapal antarpulau lebih sering terganggu.',
+      days: [3, 4],
+      gateway: 'Bandara Mathilda Batlayeri, Saumlaki (SXK)',
+      access: 'Penerbangan ke Saumlaki dari Ambon sekitar 1,5 jam. Di Yamdena, sewa mobil atau motor untuk ke desa-desa; pulau lain seperti Larat dicapai dengan kapal atau penerbangan kecil.',
+      cost: { hemat: 400000, sedang: 850000, nyaman: 1800000 },
+      highlights: [
+        { title: 'Perahu batu Sangliat Dol', text: 'Monumen batu berbentuk perahu di puncak bukit desa adat, tempat upacara dan pertemuan warga.' },
+        { title: 'Tenun ikat Tanimbar', text: 'Kain tenun dengan motif khas tiap desa, dibuat dan dijual langsung oleh penenun di Saumlaki dan desa sekitarnya.' },
+        { title: 'Pantai sekitar Saumlaki', text: 'Pantai pasir putih yang sepi dan laut jernih di pesisir selatan Yamdena.' },
+        { title: 'Pantai Amalmoli, Larat', text: 'Pantai berpasir putih di Pulau Larat di utara Tanimbar.' }
+      ],
+      itinerary: [
+        'Tiba di Saumlaki, pasar dan penenun di kota.',
+        'Perahu batu Sangliat Dol dan desa-desa di pesisir timur Yamdena.',
+        'Pantai di sekitar Saumlaki, lalu terbang kembali.'
+      ],
+      tips: [
+        'Penerbangan ke Saumlaki sedikit; pesan jauh hari dan sisakan waktu cadangan saat cuaca buruk.',
+        'Mintalah izin sebelum memasuki situs adat seperti perahu batu, dan ikuti arahan warga atau tetua desa.',
+        'Bawa uang tunai; ATM hanya ada di Saumlaki.'
+      ],
+      photo: { path: '4/40/Pantai-Amalmoli.jpg', w: 4000, by: 'Dustin Ivander', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'lagun', palette: ['#8fd3ea', '#e4f5f6', '#fff6dc', '#4f8a5a', '#3fb7c4', '#f4ead2', '#1aa3c4'], sun: [300, 52] }
     }
   ]);
 })(typeof module !== 'undefined' && module.exports ? require('../data.js') : this.TRAVEL);

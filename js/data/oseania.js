@@ -1290,6 +1290,209 @@
       ],
       photo: { path: 'a/a9/W%C4%81naka%2C_Part_I_-_Wanaka9347.jpg', w: 5110, by: 'lumoplank', license: 'CC0' },
       scene: { type: 'alpen', palette: ['#8ec3ea', '#e1f0f8', '#fff6df', '#e9eef3', '#5f7a56', '#3a5236', '#2f8fb5'], sun: [80, 50], chalet: false }
+    },
+    {
+      id: 'lord-howe',
+      name: 'Pulau Lord Howe',
+      place: 'New South Wales, Australia',
+      country: 'Australia',
+      region: 'australia',
+      coords: [-31.5543, 159.0860],
+      categories: ['pantai', 'laut', 'gunung'],
+      tagline: 'Pulau kecil Warisan Dunia dengan terumbu karang paling selatan dan jumlah wisatawan yang dibatasi.',
+      summary: 'Lord Howe adalah pulau vulkanik kecil di Laut Tasman, sekitar 600 km di timur daratan Australia. Pulau ini masuk Warisan Dunia UNESCO dan hanya menerima sekitar 400 wisatawan dalam satu waktu, sehingga pantainya selalu sepi. Di sisi barat terdapat laguna dengan terumbu karang paling selatan di dunia, sementara Gunung Gower menjulang di selatan dan Ball\'s Pyramid, sisa gunung api setinggi lebih dari 550 m, berdiri sendiri di laut lepas.',
+      bestTime: 'September–Mei',
+      bestTimeNote: 'Musim hangat untuk snorkeling dan mendaki. Juni–Agustus lebih dingin dan berangin, dan sebagian penginapan tutup.',
+      days: [4, 6],
+      gateway: 'Bandara Lord Howe Island (LDH)',
+      access: 'Penerbangan dari Sydney atau Brisbane sekitar 2 jam dengan pesawat kecil dan batas bagasi rendah. Di pulau, sepeda adalah cara utama berkeliling karena mobil sewaan sangat sedikit.',
+      visa: AUS,
+      currency: 'Dolar Australia (AUD)',
+      flight: 'Transit di Sydney atau Brisbane, total sekitar 10–14 jam',
+      cost: { hemat: 3000000, sedang: 6000000, nyaman: 14000000 },
+      highlights: [
+        { title: 'Laguna Lord Howe', text: 'Laguna dangkal berwarna toska dengan karang untuk snorkeling dan kayak.' },
+        { title: 'Ned\'s Beach', text: 'Pantai di sisi timur tempat ikan dan karang terlihat hanya beberapa langkah dari pasir.' },
+        { title: 'Gunung Gower', text: 'Pendakian sehari yang curam ke puncak berkabut setinggi 875 m, wajib bersama pemandu berlisensi.' },
+        { title: 'Ball\'s Pyramid', text: 'Tiang batu vulkanik di laut lepas yang bisa dilihat dari perahu atau dari udara.' }
+      ],
+      itinerary: [
+        'Tiba di Lord Howe, bersepeda ke laguna dan Ned\'s Beach.',
+        'Snorkeling dan kayak di laguna.',
+        'Pendakian Gunung Gower bersama pemandu.',
+        'Tur perahu ke Ball\'s Pyramid atau snorkeling di North Bay.',
+        'Pagi bebas, lalu terbang kembali.'
+      ],
+      tips: [
+        'Pendakian Gunung Gower wajib bersama pemandu berlisensi; pesan jauh hari.',
+        'Kuota wisatawan membuat penerbangan dan penginapan cepat habis, terutama Desember–Januari; pesan beberapa bulan sebelumnya.',
+        'Batas bagasi penerbangan kecil; bawa barang seperlunya.'
+      ],
+      photo: { path: '3/35/Lord_Howe_Island_from_North.jpg', w: 2974, by: 'Fanny Schertzer', license: 'CC BY 2.5', licenseUrl: 'https://creativecommons.org/licenses/by/2.5/' },
+      scene: { type: 'lagun', palette: ['#8ed0ee', '#e4f5f6', '#fff6dc', '#3f6a4a', '#45c3c9', '#f6eed8', '#1aa3c4'], sun: [300, 50], peak: true }
+    },
+    {
+      id: 'kimberley',
+      name: 'Kimberley dan Broome',
+      place: 'Australia Barat',
+      country: 'Australia',
+      region: 'australia',
+      coords: [-17.9567, 122.2240],
+      categories: ['pantai', 'gurun', 'budaya'],
+      tagline: 'Unta di Cable Beach, kubah Bungle Bungle, dan ngarai di wilayah terpencil Australia Barat.',
+      summary: 'Kimberley adalah wilayah di ujung utara Australia Barat yang luasnya sekitar tiga kali Pulau Jawa, namun penduduknya sangat sedikit. Pintu masuknya, Broome, terkenal dengan Cable Beach yang panjang dan sejarah penyelaman mutiara. Dari sana Gibb River Road menembus ngarai dan air terjun, sementara di timur Taman Nasional Purnululu menyimpan kubah batu bergaris Bungle Bungle.',
+      bestTime: 'Mei–September',
+      bestTimeNote: 'Musim kemarau, saat jalan tanah seperti Gibb River Road dan Purnululu dibuka. November–Maret musim hujan, dan banyak jalan ditutup karena banjir.',
+      days: [6, 8],
+      gateway: 'Bandara Broome (BME) atau Kununurra (KNX)',
+      access: 'Penerbangan ke Broome dari Perth sekitar 2,5 jam. Menjelajah Kimberley butuh mobil 4WD dan perencanaan bahan bakar, atau ikut tur. Bungle Bungle bisa dicapai dengan pesawat kecil dari Kununurra.',
+      visa: AUS,
+      currency: 'Dolar Australia (AUD)',
+      flight: 'Transit lewat Perth, total sekitar 8–11 jam',
+      cost: { hemat: 2200000, sedang: 4500000, nyaman: 10000000 },
+      highlights: [
+        { title: 'Cable Beach', text: 'Pantai pasir putih sepanjang 22 km, terkenal dengan rombongan unta saat matahari terbenam.' },
+        { title: 'Gibb River Road', text: 'Jalan tanah melintasi Kimberley dengan ngarai Windjana, Bell Gorge, dan kolam alami untuk berenang.' },
+        { title: 'Bungle Bungle', text: 'Kubah batu pasir bergaris oranye dan hitam di Taman Nasional Purnululu, situs Warisan Dunia UNESCO.' },
+        { title: 'Horizontal Falls', text: 'Arus pasang surut yang menerobos celah sempit di antara tebing, dilihat dengan pesawat amfibi atau perahu cepat.' }
+      ],
+      itinerary: [
+        'Tiba di Broome, matahari terbenam di Cable Beach.',
+        'Chinatown Broome dan sejarah penyelaman mutiara.',
+        'Tur pesawat amfibi ke Horizontal Falls.',
+        'Berkendara ke Derby dan ngarai Windjana.',
+        'Bell Gorge di Gibb River Road.',
+        'Terbang ke Kununurra.',
+        'Tur pesawat kecil atau jip ke Bungle Bungle.'
+      ],
+      tips: [
+        'Jarak antartempat sangat jauh dan sinyal sering hilang; bawa air dan bahan bakar cadangan, dan beri tahu orang lain rencana perjalananmu.',
+        'Waspadai buaya air asin: jangan berenang di sungai atau muara kecuali ada tanda aman.',
+        'Banyak tempat adalah tanah adat Aborigin; hormati larangan masuk dan aturan memotret.'
+      ],
+      photo: { path: 'c/cf/.00_0848_Kimberley%2C_Western_Australia.jpg', w: 3900, by: 'W. Bulach', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'canyon', palette: ['#9cc8e6', '#eaf0e6', '#fff4d6', '#c9764a', '#a0522f', '#6a3420', '#5f8a7a'], sun: [80, 56] }
+    },
+    {
+      id: 'kepulauan-solomon',
+      name: 'Kepulauan Solomon',
+      place: 'Kepulauan Solomon',
+      country: 'Kepulauan Solomon',
+      region: 'kepulauan-pasifik',
+      coords: [-9.4311, 159.9553],
+      categories: ['laut', 'pantai', 'budaya'],
+      tagline: 'Bangkai kapal Perang Dunia II, Laguna Marovo, dan desa-desa di tepi karang.',
+      summary: 'Kepulauan Solomon adalah negara kepulauan di Pasifik Selatan, di timur Papua Nugini, dengan hampir seribu pulau. Selama Perang Dunia II, Guadalkanal dan perairan sekitarnya menjadi medan pertempuran besar, sehingga banyak bangkai kapal dan pesawat kini menjadi lokasi selam. Di Provinsi Barat, Laguna Marovo dan pulau-pulau di sekitar Gizo dan Munda menawarkan karang, desa tepi laut, dan pondok sederhana di atas air.',
+      bestTime: 'Mei–November',
+      bestTimeNote: 'Musim yang lebih kering dengan laut lebih tenang. Desember–April musim hujan dan kadang ada siklon.',
+      days: [6, 8],
+      gateway: 'Bandara Internasional Honiara (HIR)',
+      access: 'Penerbangan ke Honiara lewat Brisbane, Port Moresby, atau Nadi. Ke Provinsi Barat ada penerbangan domestik ke Munda atau Gizo, lalu perahu ke penginapan.',
+      visa: ask('Kepulauan Solomon'),
+      currency: 'Dolar Kepulauan Solomon (SBD)',
+      flight: 'Transit, total sekitar 14–20 jam',
+      cost: { hemat: 1500000, sedang: 3000000, nyaman: 7000000 },
+      highlights: [
+        { title: 'Iron Bottom Sound', text: 'Perairan di depan Honiara dengan puluhan bangkai kapal perang, sebagian bisa diselami dari pantai.' },
+        { title: 'Laguna Marovo', text: 'Salah satu laguna air asin terbesar di dunia, dengan pulau berhutan dan desa pemahat kayu.' },
+        { title: 'Gizo dan Pulau Kennedy', text: 'Kota kecil di Provinsi Barat dan pulau tempat John F. Kennedy terdampar saat perang.' },
+        { title: 'Pasar Pusat Honiara', text: 'Pasar ramai dengan hasil kebun, ikan, dan uang kerang tradisional.' }
+      ],
+      itinerary: [
+        'Tiba di Honiara, pasar dan peninggalan perang di sekitar kota.',
+        'Menyelam atau snorkeling di bangkai kapal dekat Honiara.',
+        'Terbang ke Munda atau Gizo.',
+        'Snorkeling di karang dan Pulau Kennedy.',
+        'Perahu ke Laguna Marovo, menginap di desa.',
+        'Kembali ke Honiara.'
+      ],
+      tips: [
+        'Banyak pantai dan terumbu adalah milik adat; minta izin dan bayar biaya kecil (kastom fee) bila diminta.',
+        'Malaria masih ada di Kepulauan Solomon; konsultasikan obat pencegahnya dengan dokter sebelum berangkat.',
+        'Jadwal penerbangan domestik dan kapal sering berubah; konfirmasi ulang sehari sebelumnya.'
+      ],
+      photo: { path: 'a/ad/Aerial_view_of_the_coast_of_Gizo%2C_Solomon_Islands_-_130805-N-SP369-490.jpg', w: 4050, by: 'Samantha J. Webb, U.S. Navy', license: 'Domain publik' },
+      scene: { type: 'lagun', palette: ['#8fd3ea', '#e4f5f6', '#fff6dc', '#3f7a4a', '#3fb7c4', '#efe4c8', '#1a9fbe'], sun: [80, 52] }
+    },
+    {
+      id: 'chuuk',
+      name: 'Laguna Chuuk',
+      place: 'Chuuk, Mikronesia',
+      country: 'Mikronesia',
+      region: 'kepulauan-pasifik',
+      coords: [7.4401, 151.8570],
+      categories: ['laut'],
+      tagline: 'Kuburan kapal Perang Dunia II di dasar laguna, kini tempat menyelam legendaris.',
+      summary: 'Laguna Chuuk, dulu dikenal sebagai Truk, adalah laguna besar di Negara Federasi Mikronesia. Pada Februari 1944 serangan udara Amerika Serikat menenggelamkan puluhan kapal dan ratusan pesawat Jepang di sini, dan bangkainya kini tertutup karang di dasar laguna. Bagi penyelam, Chuuk adalah salah satu lokasi selam bangkai kapal terbaik di dunia, sementara pulau-pulaunya sepi dan jarang dikunjungi selain oleh penyelam.',
+      bestTime: 'Desember–April',
+      bestTimeNote: 'Musim kering dengan jarak pandang terbaik. Menyelam bisa dilakukan sepanjang tahun karena laguna terlindung.',
+      days: [5, 7],
+      gateway: 'Bandara Internasional Chuuk (TKK)',
+      access: 'Penerbangan dari Guam sekitar 1,5 jam, atau dari Honolulu dengan beberapa singgahan. Penginapan di Weno biasanya mengatur kapal selam ke bangkai-bangkai di laguna.',
+      visa: 'Perlu visa Amerika Serikat, karena penerbangan ke Chuuk lewat Guam atau Honolulu. Mikronesia sendiri memberikan izin masuk saat tiba untuk kunjungan singkat. Cek aturan terbaru.',
+      currency: 'Dolar Amerika Serikat (USD)',
+      flight: 'Transit di Manila atau Tokyo lalu Guam, total sekitar 12–18 jam',
+      cost: { hemat: 2500000, sedang: 4500000, nyaman: 9000000 },
+      highlights: [
+        { title: 'Fujikawa Maru', text: 'Kapal kargo yang tegak di dasar laguna, dengan bagian pesawat tempur di dalam palkanya.' },
+        { title: 'San Francisco Maru', text: 'Bangkai lebih dalam dengan tank ringan yang masih berada di geladak, untuk penyelam berpengalaman.' },
+        { title: 'Shinkoku Maru', text: 'Kapal tanker yang tertutup karang dan anemon, dengan kehidupan laut yang sangat padat.' },
+        { title: 'Pulau Tonoas', text: 'Pulau bekas pangkalan Jepang dengan reruntuhan bangunan, meriam, dan landasan.' }
+      ],
+      itinerary: [
+        'Tiba di Weno, pemeriksaan perlengkapan selam.',
+        'Dua penyelaman: Fujikawa Maru dan bangkai dangkal.',
+        'Shinkoku Maru dan bangkai pesawat.',
+        'San Francisco Maru atau bangkai lain sesuai pengalaman.',
+        'Tur darat ke Pulau Tonoas, lalu hari bebas tanpa menyelam sebelum terbang.'
+      ],
+      tips: [
+        'Banyak bangkai berada di kedalaman lebih dari 30 m; pastikan sertifikasi dan pengalaman sesuai, atau pilih bangkai dangkal.',
+        'Bangkai kapal adalah kuburan perang dan dilindungi; jangan mengambil atau memindahkan apa pun.',
+        'Bawa uang tunai dolar AS; kartu tidak selalu diterima dan ATM terbatas.'
+      ],
+      photo: { path: '6/6a/Truk_Blue_Lagoon_Resort.jpg', w: 4000, by: 'Matt Kieffer', license: 'CC BY-SA 2.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/' },
+      scene: { type: 'laut', palette: ['#8fd0e6', '#e2f4f4', '#fff6da', '#5f6a5c', '#3d5a6a', '#123c52', '#1f8fb0'], sun: [300, 44] }
+    },
+    {
+      id: 'marquesas',
+      name: 'Kepulauan Marquesas',
+      place: 'Polinesia Prancis',
+      country: 'Polinesia Prancis',
+      region: 'kepulauan-pasifik',
+      coords: [-8.8991, -140.1559],
+      categories: ['budaya', 'gunung'],
+      tagline: 'Puncak hijau bergerigi, situs tiki kuno, dan makam Gauguin di ujung Polinesia.',
+      summary: 'Kepulauan Marquesas adalah gugusan pulau vulkanik di timur laut Polinesia Prancis, sekitar 1.400 km dari Tahiti. Berbeda dari laguna datar Bora Bora, pulau-pulaunya menjulang curam dengan lembah hijau, air terjun, dan hampir tanpa terumbu pelindung. Di sini terdapat situs upacara kuno dengan patung tiki, budaya tato yang dihidupkan kembali, dan Atuona di Hiva Oa, tempat pelukis Paul Gauguin dimakamkan.',
+      bestTime: 'Juni–Oktober',
+      bestTimeNote: 'Musim yang lebih sejuk dan kering di Polinesia Prancis. Marquesas cukup basah sepanjang tahun, jadi hujan singkat tetap mungkin.',
+      days: [5, 7],
+      gateway: 'Bandara Nuku Hiva (NHV)',
+      access: 'Penerbangan dari Papeete di Tahiti ke Nuku Hiva sekitar 3,5 jam, lalu jalan darat ke Taiohae. Kapal kargo-penumpang juga berlayar dari Tahiti ke pulau-pulau Marquesas.',
+      visa: 'Polinesia Prancis memiliki aturan masuk sendiri yang berbeda dari Schengen. Ketentuan visa untuk paspor Indonesia sebaiknya dipastikan langsung ke Kedutaan Prancis sebelum memesan tiket.',
+      currency: 'Franc CFP (XPF)',
+      flight: 'Transit dua kali atau lebih ke Papeete, total sekitar 22–28 jam, lalu penerbangan ke Nuku Hiva',
+      cost: { hemat: 2500000, sedang: 5000000, nyaman: 11000000 },
+      highlights: [
+        { title: 'Teluk Taiohae', text: 'Ibu kota Marquesas di tepi teluk lebar, dengan ukiran kayu dan batu di sepanjang pantai.' },
+        { title: 'Situs Paeke di Taipivai', text: 'Panggung batu upacara di lembah Taipivai dengan patung tiki berwarna merah.' },
+        { title: 'Air Terjun Vaipo', text: 'Air terjun tinggi di ujung Lembah Hakaui, dicapai dengan perahu dan berjalan kaki.' },
+        { title: 'Hiva Oa', text: 'Pulau dengan makam Paul Gauguin di Atuona dan situs Iipona dengan tiki batu besar.' }
+      ],
+      itinerary: [
+        'Tiba di Nuku Hiva, perjalanan ke Taiohae.',
+        'Lembah Taipivai dan situs Paeke.',
+        'Perahu dan berjalan ke Air Terjun Vaipo.',
+        'Terbang ke Hiva Oa, Atuona dan makam Gauguin.',
+        'Situs Iipona, lalu kembali ke Tahiti.'
+      ],
+      tips: [
+        'Penerbangan antar-pulau terbatas; atur jadwal jauh hari dan sisakan waktu cadangan.',
+        'Bawa losion antinyamuk; agas kecil (nono) di pantai bisa sangat mengganggu.',
+        'Uang tunai franc CFP diperlukan di desa; ATM hanya ada di beberapa pulau utama.'
+      ],
+      photo: { path: 'f/f7/NukuHiva_-_Baie_de_Taiohae_-_20061109.jpg', w: 6320, by: 'Sémhur', license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+      scene: { type: 'gunung', palette: ['#9fcbe4', '#e4f0f2', '#fff4dc', '#5f8a5a', '#3f6a3e', '#264a28', '#2f8fb6'], sun: [300, 56] }
     }
   ]);
 })(typeof module !== 'undefined' && module.exports ? require('../data.js') : this.TRAVEL);
