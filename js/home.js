@@ -142,6 +142,7 @@
     var note, missing = e.status === 'none';
     if (e.status === 'ok') note = days + ', termasuk tiket pesawat PP' + (e.alt ? ' ke ' + esc(String(e.alt.name || e.alt.code).split(',').pop().trim()) : '');
     else if (e.status === 'same') note = days + ', tanpa tiket pesawat';
+    else if (e.status === 'land') note = days + ', termasuk ' + esc(e.mode.name.toLowerCase()) + ' PP';
     else note = days + (hasPrices() && !plan.data ? ', memuat harga tiket…' : ', belum termasuk tiket pesawat');
     return '<div class="card-price' + (missing ? ' is-partial' : '') + '">' +
       '<span class="card-price-label">' + (missing ? 'Biaya di tempat' : 'Perkiraan total') + '</span>' +

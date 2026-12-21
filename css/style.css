@@ -803,6 +803,7 @@ button, input, select { font: inherit; color: inherit; }
 .step:hover { background: color-mix(in srgb, var(--raised) 70%, var(--ink) 12%); }
 
 .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: var(--r); background: var(--raised); }
+.calc-mode .seg { grid-template-columns: repeat(auto-fit, minmax(60px, 1fr)); }
 .seg-option { position: relative; }
 .seg-option input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
 .seg-option span {

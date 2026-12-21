@@ -47,6 +47,9 @@ Dibuat dengan HTML, CSS, dan JavaScript biasa — tanpa framework dan tanpa pros
 - Harga tiket pesawat termurah (pulang pergi, per orang) untuk bulan yang dipilih, dengan maskapai, jumlah transit,
   dan grafik harga termurah per bulan. Pilih bulan atau tombol **Pakai tanggal ini** untuk memakai tanggal tarif itu.
   Tersedia dari Jakarta, Bandung, Surabaya, Denpasar, Medan, Makassar, Yogyakarta, Balikpapan, dan Batam
+- Perkiraan kendaraan lain untuk destinasi di Indonesia yang bisa dicapai lewat darat: kereta api (di Jawa), bus atau travel,
+  dan mobil pribadi (bensin, tol, kapal penyeberangan Merak–Bakauheni, Ketapang–Gilimanuk, Padangbai–Lembar). Pilih
+  kendaraannya di perencana biaya; kereta atau bus dipakai otomatis bila sekali jalan paling lama 8 jam (misalnya Jakarta ke Bandung)
 - Peta interaktif di setiap halaman destinasi (Leaflet dan ubin OpenStreetMap) yang bisa digeser dan diperbesar,
   dengan fasilitas terdekat dari data OpenStreetMap: toilet, air minum, masjid dan musala, ATM dan tukar uang, apotek,
   rumah sakit dan klinik, polisi, serta kantor informasi wisata. Daftar diurutkan dari yang terdekat dengan tengah peta
@@ -116,6 +119,11 @@ Wilayah baru: tambahkan wilayahnya ke `AREAS` dan daerahnya ke `REGIONS` di [`js
 lalu tambahkan nama berkasnya ke daftar `FILES` di [`tools/ringkas.js`](tools/ringkas.js) (urutannya menentukan urutan "Pilihan kami").
 Wilayah otomatis muncul di filter begitu punya destinasi.
 
+Destinasi di Indonesia yang bisa dicapai lewat jalan darat (dengan kapal penyeberangan bila perlu) diberi bidang
+`island` (`jawa`, `bali`, `lombok`, `sumbawa`, `flores`, `sumatra`, `kalimantan`, `sulawesi`). Pulau kecil yang butuh
+kapal lain dibiarkan tanpa `island`. Jarak jalan diperkirakan dari jarak garis lurus × 1,3 (rel × 1,25); tarif per km,
+harga Pertalite, tol, dan ongkos kapal ada di bagian atas [`js/darat.js`](js/darat.js) dan sebaiknya diperiksa ulang sesekali.
+
 Browser tidak memuat `js/data/*.js` langsung. Setelah menambah atau mengubah destinasi, buat ulang berkas data ringan:
 
 ```
@@ -147,6 +155,7 @@ node --test tests/
 | `js/scene.js` | Ilustrasi lanskap SVG, dimuat oleh `common.js` hanya bila sebuah foto gagal tampil |
 | `js/peta.js` | Peta destinasi dan pencarian fasilitas terdekat (Overpass API) |
 | `js/pesan.js` | Rencana perjalanan bersama, rincian biaya, harga tiket termurah, tautan tiket dan penginapan |
+| `js/darat.js` | Perkiraan kasar kereta, bus, dan mobil pribadi dari kota asal, termasuk kapal penyeberangan |
 | `tools/harga.js`, `data/harga/*.json` | Pengambil harga tiket dari Travelpayouts dan hasilnya per kota asal |
 | `.github/workflows/harga.yml` | Jadwal harian (03.00 WIB) yang memperbarui `data/harga` |
 | `js/common.js` | Tema, penyimpanan di browser, format rupiah |
