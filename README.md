@@ -113,10 +113,20 @@ Tambahkan satu objek baru ke daftar `TRAVEL.add([...])` di berkas wilayah atau n
 ```
 
 Wilayah baru: tambahkan wilayahnya ke `AREAS` dan daerahnya ke `REGIONS` di [`js/data.js`](js/data.js), buat berkas baru di `js/data/`,
-lalu tambahkan `<script defer src="js/data/namaberkas.js?v=…"></script>` di `index.html`, `destinasi.html`, dan `kredit.html` (semua skrip memakai `defer`, urutannya tetap dijaga).
+lalu tambahkan nama berkasnya ke daftar `FILES` di [`tools/ringkas.js`](tools/ringkas.js) (urutannya menentukan urutan "Pilihan kami").
 Wilayah otomatis muncul di filter begitu punya destinasi.
 
-Setiap kali mengubah berkas CSS atau JS, naikkan nomor `?v=` di kedua halaman (semua berkas memakai nomor yang sama).
+Browser tidak memuat `js/data/*.js` langsung. Setelah menambah atau mengubah destinasi, buat ulang berkas data ringan:
+
+```
+node tools/ringkas.js
+```
+
+Perintah ini membuat `js/ringkas.js` (data kartu semua destinasi, dimuat setiap halaman), `data/detail/<id>.json`
+(isi lengkap satu destinasi, dimuat halaman destinasi), `data/cari.json` (ringkasan untuk pencarian, dimuat saat kotak cari dipakai),
+dan `data/scene.json` (warna ilustrasi cadangan). Tes gagal bila berkas ini belum dibuat ulang.
+
+Setiap kali mengubah berkas CSS, JS, atau data, naikkan nomor `?v=` di `index.html`, `destinasi.html`, dan `kredit.html` (semua berkas memakai nomor yang sama, juga berkas JSON yang dimuat belakangan).
 Ini memaksa browser pengunjung mengambil versi terbaru, bukan salinan lama dari cache.
 
 Setelah menambah atau mengubah data, jalankan pemeriksaan:
@@ -132,7 +142,8 @@ node --test tests/
 | `index.html`, `js/home.js` | Halaman depan: daftar, pencarian, filter |
 | `destinasi.html`, `js/destinasi.js` | Halaman detail dan perencana biaya |
 | `js/data.js` | Daftar wilayah, daerah, jenis wisata, gaya perjalanan |
-| `js/data/*.js` | Destinasi per wilayah, atau per negara untuk negara yang destinasinya banyak |
+| `js/data/*.js` | Destinasi per wilayah, atau per negara untuk negara yang destinasinya banyak (sumber; tempat mengubah data) |
+| `tools/ringkas.js` | Membuat `js/ringkas.js`, `data/detail/`, `data/cari.json`, dan `data/scene.json` dari `js/data/*.js` |
 | `js/scene.js` | Ilustrasi lanskap SVG, dimuat oleh `common.js` hanya bila sebuah foto gagal tampil |
 | `js/peta.js` | Peta destinasi dan pencarian fasilitas terdekat (Overpass API) |
 | `js/pesan.js` | Rencana perjalanan bersama, rincian biaya, harga tiket termurah, tautan tiket dan penginapan |

@@ -163,22 +163,34 @@
     loadScene(function () { if (img.parentNode) img.outerHTML = Scene.render(d, img.alt); });
   }, true);
 
-  /* Ilustrasi pengganti (scene.js, ~77 KB) hanya dimuat bila ada foto yang gagal tampil. */
-  var SCENE_SRC = (function () {
-    var s = document.currentScript && document.currentScript.src;
-    return s ? s.replace(/common\.js/, 'scene.js') : 'js/scene.js';
+  /* Berkas yang dimuat belakangan memakai nomor versi yang sama dengan common.js (?v=…), supaya ikut diperbarui. */
+  var VERSION = (function () {
+    var s = document.currentScript && document.currentScript.src, m = s && s.match(/\?v=([\w.-]+)/);
+    return m ? m[1] : '';
   })();
+  function asset(p) { return p + (VERSION ? '?v=' + VERSION : ''); }
+  function getJson(p) {
+    return fetch(asset(p)).then(function (r) { if (!r.ok) throw new Error(r.status + ' ' + p); return r.json(); });
+  }
+
+  /* Ilustrasi pengganti (scene.js dan warnanya di data/scene.json) hanya dimuat bila ada foto yang gagal tampil. */
   var sceneWait = null;
   function loadScene(cb) {
-    if (global.Scene) return cb();
+    if (global.Scene && sceneWait === true) return cb();
     if (!sceneWait) {
       sceneWait = [];
-      var s = document.createElement('script');
-      s.src = SCENE_SRC;
-      s.onload = function () { sceneWait.forEach(function (f) { f(); }); sceneWait = []; };
-      document.head.appendChild(s);
+      var code = new Promise(function (ok, fail) {
+        var s = document.createElement('script');
+        s.src = asset('js/scene.js'); s.onload = ok; s.onerror = fail;
+        document.head.appendChild(s);
+      });
+      Promise.all([code, getJson('data/scene.json')]).then(function (r) {
+        global.TRAVEL.DESTINATIONS.forEach(function (d) { if (!d.scene && r[1][d.id]) d.scene = r[1][d.id]; });
+        var wait = sceneWait; sceneWait = true;
+        wait.forEach(function (f) { f(); });
+      }, function () { sceneWait = null; });
     }
-    sceneWait.push(cb);
+    if (sceneWait !== true) sceneWait.push(cb); else cb();
   }
 
   /* Label rute dari kota asal ke bandara gerbang, dengan nama kota agar mudah dibaca, mis. Jakarta → Sorong. */
@@ -275,7 +287,7 @@
     store: store, saved: saved, rupiah: rupiah, rupiahShort: rupiahShort, daysLabel: daysLabel,
     esc: esc, normalize: normalize, byId: byId, SAVE_ICON: SAVE_ICON,
     photo: photo, photoUrl: photoUrl, photoPage: photoPage, photoCredit: photoCredit, route: route, airport: airport,
-    gatewayCity: gatewayCity, originName: originName, icon: icon, maskot: maskot
+    gatewayCity: gatewayCity, originName: originName, icon: icon, maskot: maskot, asset: asset, getJson: getJson
   };
   document.addEventListener('DOMContentLoaded', initShell);
 })(this);

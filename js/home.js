@@ -72,12 +72,22 @@
   function haystack(d) {
     var region = App.byId(T.REGIONS, d.region), area = App.byId(T.AREAS, T.areaOf(d));
     return App.normalize([
-      d.name, d.place, d.country || '', d.tagline, d.summary, region ? region.name : '', area ? area.name : '',
+      d.name, d.place, d.country || '', d.tagline, d.summary || '', region ? region.name : '', area ? area.name : '',
       d.categories.map(function (c) { var x = App.byId(T.CATEGORIES, c); return x ? x.name : ''; }).join(' '),
       d.highlights.map(function (h) { return h.title; }).join(' ')
     ].join(' '));
   }
   function queryWords() { return App.normalize(state.q).split(/\s+/).filter(Boolean); }
+  /* Ringkasan tiap destinasi (data/cari.json) hanya dimuat saat kotak cari dipakai, supaya beranda lebih ringan.
+   * Sebelum selesai dimuat, pencarian memakai nama, tempat, tagline, dan tempat unggulan. */
+  var searchData = null;
+  function loadSearch() {
+    if (searchData) return;
+    searchData = App.getJson('data/cari.json').then(function (m) {
+      T.DESTINATIONS.forEach(function (d) { if (!d.summary && m[d.id]) d.summary = m[d.id]; });
+      if (queryWords().length) render();
+    }, function () { searchData = null; });
+  }
   function matchesQuery(d, words) {
     if (!words.length) return true;
     var h = haystack(d);
@@ -617,7 +627,9 @@
       var b = e.target.closest('[data-clear]'); if (b) clear(b.getAttribute('data-clear'));
     });
 
-    els.q.addEventListener('input', function () { state.q = els.q.value; writeUrl(); render(); });
+    els.q.addEventListener('input', function () { state.q = els.q.value; writeUrl(); loadSearch(); render(); });
+    els.q.addEventListener('focus', loadSearch);
+    if (state.q) loadSearch();
     els.sort.addEventListener('change', function () { state.urut = els.sort.value; update(); });
     els.savedOnly.addEventListener('click', function () { state.simpan = !state.simpan; update(); });
     els.emptyBtn.addEventListener('click', function () {
