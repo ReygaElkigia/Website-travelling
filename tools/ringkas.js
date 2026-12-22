@@ -9,6 +9,9 @@
  *   data/cari.json           Ringkasan tiap destinasi untuk pencarian, dimuat saat kotak cari dipakai.
  *   data/scene.json          Warna ilustrasi pengganti, dimuat hanya bila sebuah foto gagal tampil.
  *
+ * Foto tiap tempat unggulan ada di data/unggulan.json ({ id destinasi: { judul tempat: foto } }) dan ikut masuk ke
+ * data/detail/<id>.json.
+ *
  * tests/ringkas.test.js gagal bila berkas di atas tidak sama dengan js/data/*.js. */
 'use strict';
 const fs = require('fs');
@@ -30,6 +33,8 @@ function load() {
   const listed = new Set(FILES.map((f) => f + '.js'));
   const missing = fs.readdirSync(path.join(ROOT, 'js/data')).filter((f) => f.endsWith('.js') && !listed.has(f));
   if (missing.length) throw new Error('Berkas data belum ada di FILES tools/ringkas.js: ' + missing.join(', '));
+  const foto = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/unggulan.json'), 'utf8'));
+  T.DESTINATIONS.forEach((d) => d.highlights.forEach((h) => { const p = foto[d.id] && foto[d.id][h.title]; if (p) h.photo = p; }));
   return T.DESTINATIONS;
 }
 
