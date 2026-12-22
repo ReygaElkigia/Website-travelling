@@ -144,8 +144,10 @@ Perintah ini membuat `js/ringkas.js` (data kartu semua destinasi, dimuat setiap 
 dan `data/scene.json` (warna ilustrasi cadangan). Tes gagal bila berkas ini belum dibuat ulang.
 
 Foto tempat unggulan ada di `data/unggulan.json`: `{ "id-destinasi": { "Judul tempat": { path, w, by, license, licenseUrl } } }`,
-dengan aturan lisensi yang sama seperti foto utama. Judulnya harus sama persis dengan `highlights`. Tempat tanpa entri di sini
-tetap dicarikan foto oleh browser pengunjung. Jalankan `node tools/ringkas.js` setelah mengubahnya.
+dengan aturan lisensi yang sama seperti foto utama. Judulnya harus sama persis dengan `highlights`, dan setiap tempat wajib punya entri.
+Dua bidang tambahan boleh dipakai: `note` untuk keterangan yang tampil di atas foto, wajib diisi bila fotonya bukan persis di tempat itu
+(misalnya "Pantai lain di Tioman"), dan `y` (0 sampai 100) untuk bagian foto tegak yang harus tetap terlihat saat dipotong melebar.
+Lebar foto minimal 600 piksel. Jalankan `node tools/ringkas.js` setelah mengubahnya.
 
 Peta dasar bola dunia (`data/dunia.json`) dibuat dari Natural Earth (domain publik) dengan [`tools/dunia.js`](tools/dunia.js);
 cara pakainya ada di bagian atas berkas itu. Tidak perlu dibuat ulang saat menambah destinasi.
