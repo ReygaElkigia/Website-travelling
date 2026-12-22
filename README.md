@@ -24,6 +24,15 @@ Dibuat dengan HTML, CSS, dan JavaScript biasa — tanpa framework dan tanpa pros
   semua destinasi. Nama pembuat dan lisensi tampil di setiap foto dan video
 - Maskot Lala, burung layang-layang yang berkedip dan mengepakkan sayap, menjadi logo dan menyapa di panduan
   pemula (animasi mati otomatis bila pengguna memilih gerakan dikurangi)
+- Bola dunia "Sejauh mana budgetmu?" di beranda: geser budget dan tempat yang terjangkau dari kota asal menyala di peta.
+  Bola bisa diputar, diperbesar, dan dikendalikan dengan keyboard; ketuk satu titik dan Lala terbang ke sana. Sisi malam
+  mengikuti waktu sebenarnya. Digambar sendiri dengan WebGL2 (tanpa pustaka), baru dimuat setelah pengunjung mulai
+  menggulir, dan hanya menggambar saat ada yang bergerak
+- Saran pencarian langsung dengan foto dan perkiraan harga (panah atas/bawah dan Enter, tekan / untuk mulai mengetik),
+  serta daftar destinasi yang terakhir dibuka
+- Foto kartu membesar menjadi foto utama saat destinasi dibuka (View Transitions; browser lama membuka halaman biasa)
+- Halaman destinasi: pilih bulan berangkat dari grafik 12 bulan (waktu terbaik dan harga tiket), pita komposisi biaya,
+  rencana harian dengan Lala yang mengikuti hari yang sedang dibaca, dan foto di daftar tempat unggulan
 - Pencarian (nama tempat, negara, kegiatan) serta filter wilayah, daerah, negara, dan jenis wisata
 - Urutkan menurut pilihan, nama, biaya termurah, atau durasi tersingkat
 - Filter dan pencarian tersimpan di alamat halaman, jadi hasilnya bisa dibagikan
@@ -134,6 +143,9 @@ Perintah ini membuat `js/ringkas.js` (data kartu semua destinasi, dimuat setiap 
 (isi lengkap satu destinasi, dimuat halaman destinasi), `data/cari.json` (ringkasan untuk pencarian, dimuat saat kotak cari dipakai),
 dan `data/scene.json` (warna ilustrasi cadangan). Tes gagal bila berkas ini belum dibuat ulang.
 
+Peta dasar bola dunia (`data/dunia.json`) dibuat dari Natural Earth (domain publik) dengan [`tools/dunia.js`](tools/dunia.js);
+cara pakainya ada di bagian atas berkas itu. Tidak perlu dibuat ulang saat menambah destinasi.
+
 Setiap kali mengubah berkas CSS, JS, atau data, naikkan nomor `?v=` di `index.html`, `destinasi.html`, dan `kredit.html` (semua berkas memakai nomor yang sama, juga berkas JSON yang dimuat belakangan).
 Ini memaksa browser pengunjung mengambil versi terbaru, bukan salinan lama dari cache.
 
@@ -154,6 +166,8 @@ node --test tests/
 | `tools/ringkas.js` | Membuat `js/ringkas.js`, `data/detail/`, `data/cari.json`, dan `data/scene.json` dari `js/data/*.js` |
 | `js/scene.js` | Ilustrasi lanskap SVG, dimuat oleh `common.js` hanya bila sebuah foto gagal tampil |
 | `js/peta.js` | Peta destinasi dan pencarian fasilitas terdekat (Overpass API) |
+| `js/globe.js`, `data/dunia.json` | Bola dunia interaktif di beranda dan peta dasarnya |
+| `tools/dunia.js` | Membuat `data/dunia.json` dari Natural Earth |
 | `js/pesan.js` | Rencana perjalanan bersama, rincian biaya, harga tiket termurah, tautan tiket dan penginapan |
 | `js/darat.js` | Perkiraan kasar kereta, bus, dan mobil pribadi dari kota asal, termasuk kapal penyeberangan |
 | `tools/harga.js`, `data/harga/*.json` | Pengambil harga tiket dari Travelpayouts dan hasilnya per kota asal |

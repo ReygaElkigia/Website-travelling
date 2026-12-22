@@ -56,6 +56,7 @@
         '<p class="ticket-head"><span id="calc-total-label">Total sekitar</span><span id="calc-route">' + App.route(d, '', t.from) + '</span></p>' +
         '<p class="calc-total" id="calc-total"></p>' +
         '<p class="calc-breakdown" id="calc-breakdown"></p>' +
+        '<div class="cost-strip" id="cost-strip" aria-hidden="true"></div>' +
         '<ul class="calc-lines" id="calc-lines"></ul>' +
         '<p class="calc-note" id="calc-note"></p>' +
       '</div>' +
@@ -78,10 +79,34 @@
     var open = {};
     function line(key, label, detail, value, more, cls) {
       var head = '<span class="calc-lbl"><span class="calc-name">' + label + '</span>' + (detail ? '<span class="calc-sub">' + detail + '</span>' : '') + '</span><span class="calc-val">' + value + '</span>';
-      if (!more) return '<li class="' + (cls || '') + '"><div class="calc-row">' + head + '</div></li>';
-      return '<li class="' + (cls || '') + '"><details data-key="' + key + '"' + (open[key] ? ' open' : '') + '><summary>' + head + '</summary>' +
+      if (!more) return '<li data-part="' + key + '" class="' + (cls || '') + '"><div class="calc-row">' + head + '</div></li>';
+      return '<li data-part="' + key + '" class="' + (cls || '') + '"><details data-key="' + key + '"' + (open[key] ? ' open' : '') + '><summary>' + head + '</summary>' +
         '<div class="calc-more">' + more + '</div></details></li>';
     }
+    /* Pita komposisi biaya: lebar tiap pos mengikuti porsinya. Menyorot satu pos menyorot baris rinciannya, dan sebaliknya. */
+    var PARTS = ['flight', 'stay', 'food', 'transport', 'activity'];
+    function drawStrip(b) {
+      var box = document.getElementById('cost-strip'), at = 0;
+      if (!box.children.length) box.innerHTML = PARTS.map(function (k) { return '<span data-part="' + k + '"></span>'; }).join('');
+      PARTS.forEach(function (k, i) {
+        var share = b.total ? (b[k] || 0) / b.total : 0;
+        box.children[i].style.transform = 'translateX(' + (at * 100).toFixed(2) + '%) scaleX(' + share.toFixed(4) + ')';
+        at += share;
+      });
+    }
+    function spotlight(key) {
+      document.querySelectorAll('#cost-strip [data-part], #calc-lines > li').forEach(function (el) {
+        el.classList.toggle('is-dim', !!key && el.getAttribute('data-part') !== key);
+      });
+    }
+    ['cost-strip', 'calc-lines'].forEach(function (id) {
+      var el = document.getElementById(id);
+      el.addEventListener('pointerover', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        var p = e.target.closest('[data-part]'); spotlight(p && p.getAttribute('data-part'));
+      });
+      el.addEventListener('pointerleave', function () { spotlight(''); });
+    });
     function ul(items) { return '<ul>' + items.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; }
     var costTips = d.tips.filter(function (x) { return /Rp|biaya|tiket|tarif|bayar/i.test(x); }).slice(0, 2);
     var place = App.esc(d.name.split(/ & |, /)[0]);
@@ -170,12 +195,13 @@
 
       var flightOk = !needsFlight || !!fare;
       label.textContent = flightOk || !q ? 'Total sekitar' : 'Total sekitar, belum termasuk tiket pesawat';
-      total.textContent = App.rupiah(b.total);
+      App.tween(total, b.total, App.rupiah);
+      drawStrip(b);
       sub.textContent = 'Untuk ' + who + (t.people > 1 ? ' · ' + App.rupiah(Math.round(b.total / t.people / 1000) * 1000) + ' per orang' : '');
       document.getElementById('calc-route').innerHTML = App.route(d, '', t.from);
       var barTotal = document.getElementById('cost-bar-total');
       if (barTotal) {
-        barTotal.textContent = App.rupiah(b.total);
+        App.tween(barTotal, b.total, App.rupiah);
         document.getElementById('cost-bar-sub').textContent = who + (flightOk || !q ? '' : ', belum termasuk tiket');
       }
 
@@ -255,12 +281,96 @@
     compute(trip.get());
   }
 
+  /* Dua belas bulan ke depan: warna untuk waktu terbaik, tinggi batang untuk harga tiket termurah bulan itu.
+   * Memilih bulan mengubah tanggal berangkat di perencana biaya. */
+  function bindKapan(d, trip) {
+    var list = document.getElementById('kapan-list'), now = document.getElementById('kapan-now'), go = document.getElementById('kapan-best');
+    var best = Pesan.bestMonths(d.bestTime), months = [], fares = {}, seq = 0, bestYm = '';
+    var today = trip.get().today, y = +today.slice(0, 4), m = +today.slice(5, 7) - 1;
+    for (var i = 0; i < 12; i++) months.push((y + Math.floor((m + i) / 12)) + '-' + ('0' + ((m + i) % 12 + 1)).slice(-2));
+    list.innerHTML = months.map(function (ym) {
+      var on = best[+ym.slice(5) - 1];
+      return '<button type="button" data-ym="' + ym + '" class="kapan-m' + (on ? ' is-best' : '') + '" aria-pressed="false"><span class="kapan-bar"><span></span></span>' +
+        '<span class="kapan-name">' + Pesan.monthLabel(ym).split(' ')[0] + '</span></button>';
+    }).join('');
+    function departFor(ym) {
+      if (fares[ym]) return fares[ym].depart;
+      var mid = ym + '-15', soon = Pesan.addDays(today, 3);
+      return mid < soon ? soon : mid;
+    }
+    function draw(t) {
+      var ym = t.depart.slice(0, 7), prices = months.map(function (x) { return fares[x] ? fares[x].price : 0; }).filter(Boolean);
+      var lo = Math.min.apply(null, prices), hi = Math.max.apply(null, prices);
+      [].forEach.call(list.children, function (b, i) {
+        var f = fares[months[i]], ok = best[+months[i].slice(5) - 1];
+        // Tanpa harga, semua batang sama tinggi; dengan harga, yang termurah paling pendek.
+        var h = !prices.length ? 0.5 : !f ? 0.12 : hi === lo ? 0.6 : 0.32 + 0.68 * (f.price - lo) / (hi - lo);
+        b.querySelector('.kapan-bar span').style.transform = 'scaleY(' + h.toFixed(3) + ')';
+        b.classList.toggle('is-empty', !!prices.length && !f);
+        b.setAttribute('aria-pressed', String(months[i] === ym));
+        b.setAttribute('aria-label', Pesan.monthLabel(months[i], true) + (ok ? ', waktu terbaik' : '') + (f ? ', tiket pesawat mulai ' + App.rupiahShort(f.price) : ''));
+      });
+      var on = best[+ym.slice(5) - 1], f = fares[ym];
+      now.innerHTML = '<strong>' + Pesan.monthLabel(ym, true) + '</strong> ' + (on ? 'termasuk waktu terbaik' : 'di luar waktu terbaik') + (f ? ', tiket pesawat mulai <span class="num">' + App.rupiahShort(f.price) + '</span>' : '');
+      document.querySelector('.kapan-tall').hidden = prices.length < 2;
+      // Saran: bulan terbaik dengan tiket termurah.
+      bestYm = months.filter(function (x) { return best[+x.slice(5) - 1] && (fares[x] || !prices.length); })
+        .sort(function (a, b) { return prices.length ? fares[a].price - fares[b].price : 0; })[0] || '';
+      go.hidden = !bestYm || bestYm === ym;
+      if (bestYm) go.textContent = prices.length ? 'Paling pas: ' + Pesan.monthLabel(bestYm, true) + ', tiket ' + App.rupiahShort(fares[bestYm].price) : 'Pilih ' + Pesan.monthLabel(bestYm, true);
+    }
+    function load(t) {
+      var mine = ++seq;
+      Pesan.quote(d, t).then(function (q) {
+        if (mine !== seq) return;
+        fares = {};
+        (q.list || []).forEach(function (f) { var k = f.depart.slice(0, 7); if (!fares[k] || f.price < fares[k].price) fares[k] = f; });
+        draw(trip.get());
+      });
+    }
+    list.addEventListener('click', function (e) { var b = e.target.closest('[data-ym]'); if (b) trip.set({ depart: departFor(b.getAttribute('data-ym')) }); });
+    go.addEventListener('click', function () { if (bestYm) trip.set({ depart: departFor(bestYm) }); });
+    trip.on(function (t, patch) { draw(t); if ('from' in patch) load(t); });
+    draw(trip.get()); load(trip.get());
+  }
+
+  /* Lala berjalan di garis rencana harian mengikuti hari yang sedang dibaca. */
+  function bindTrail(list) {
+    var bird = document.createElement('div'), fill = document.createElement('div'), near = false, queued = false, last = -1, idle = 0;
+    bird.className = 'trail-bird'; bird.innerHTML = App.maskot('is-lively is-paused');
+    fill.className = 'trail-fill';
+    list.parentNode.classList.add('has-trail');
+    list.parentNode.appendChild(fill); list.parentNode.appendChild(bird);
+    function update() {
+      queued = false;
+      var items = list.children, n = items.length; if (!n) return;
+      var line = window.innerHeight * 0.55, a = items[0].getBoundingClientRect(), z = items[n - 1].getBoundingClientRect();
+      var top = a.top + 13, len = Math.max(1, z.top + 13 - top), p = Math.min(1, Math.max(0, (line - top) / len)), y = p * len;
+      var base = top - list.parentNode.getBoundingClientRect().top;
+      fill.style.top = bird.style.top = base + 'px'; fill.style.height = len + 'px';
+      fill.style.transform = 'scaleY(' + p.toFixed(4) + ')';
+      bird.style.transform = 'translateY(' + y.toFixed(1) + 'px)';
+      if (Math.abs(p - last) > 0.0005) {
+        last = p;
+        for (var i = 0; i < n; i++) items[i].classList.toggle('is-past', items[i].getBoundingClientRect().top + 13 <= top + y + 1);
+        // Sayap mengepak hanya selama halaman bergerak.
+        bird.firstChild.classList.remove('is-paused');
+        clearTimeout(idle); idle = setTimeout(function () { bird.firstChild.classList.add('is-paused'); }, 500);
+      }
+    }
+    function ask() { if (near && !queued) { queued = true; requestAnimationFrame(update); } }
+    new IntersectionObserver(function (en) { near = en[en.length - 1].isIntersecting; ask(); }, { rootMargin: '100px' }).observe(list);
+    window.addEventListener('scroll', ask, { passive: true });
+    window.addEventListener('resize', ask);
+    return function () { last = -1; if (near) ask(); else update(); };
+  }
+
   /* Rencana harian yang mengikuti lama liburan pilihan. */
   function bindItinerary(d, trip) {
     var title = document.getElementById('rencana-title');
     var list = document.getElementById('itinerary');
     var more = document.getElementById('itinerary-more');
-    var lastDays = null;
+    var lastDays = null, moveTrail = null;
     function draw(t) {
       if (t.days === lastDays) return;
       lastDays = t.days;
@@ -276,9 +386,11 @@
       } else if (r.plan.some(function (p) { return p.extra; })) {
         more.innerHTML = '<p class="itin-note">Hari tambahan disusun dari tempat unggulan destinasi ini. Atur sesuai minatmu.</p>';
       } else more.innerHTML = '';
+      if (moveTrail) moveTrail();
     }
     trip.on(draw);
     draw(trip.get());
+    if ('IntersectionObserver' in window) { moveTrail = bindTrail(list); moveTrail(); }
   }
 
   function related(d) {
@@ -339,6 +451,11 @@
         '<div><dt>' + App.icon('dompet') + 'Biaya di tempat</dt><dd>mulai ' + App.rupiahShort(d.cost.hemat) + '<span>per orang per hari, gaya hemat, di luar tiket pesawat</span></dd></div>' +
         '<div><dt>' + App.icon('pesawat') + 'Bandara terdekat</dt><dd class="dd-small">' + esc(d.gateway) + '</dd></div>' +
       '</dl>' +
+      '<section class="kapan" id="kapan" aria-labelledby="kapan-title"><div class="kapan-head"><h2 id="kapan-title">Kapan berangkat?</h2>' +
+        '<p class="kapan-now" id="kapan-now" aria-live="polite"></p></div>' +
+        '<div class="kapan-list" id="kapan-list" role="group" aria-label="Pilih bulan berangkat"></div>' +
+        '<div class="kapan-foot"><p class="kapan-key"><span class="is-best">Waktu terbaik</span><span>Bulan lain</span><span class="kapan-tall" hidden>Makin tinggi, tiket makin mahal</span></p>' +
+          '<button type="button" class="link-btn" id="kapan-best" hidden></button></div></section>' +
       '<nav class="toc" aria-label="Isi halaman"><div class="toc-inner">' +
         '<a href="#tentang">Ringkasan</a>' + (d.photo ? '<a href="#galeri">Foto & video</a>' : '') + '<a href="#rencana">Rencana harian</a><a href="#calc">Biaya</a>' +
         '<a href="#pesan">Tiket & hotel</a>' + (window.Peta && d.coords ? '<a href="#peta">Peta</a>' : '') +
@@ -387,6 +504,7 @@
       save.innerHTML = saveLabel(now);
     });
 
+    bindKapan(d, trip);
     bindItinerary(d, trip);
     bindCalculator(d, trip);
     trip.on(function (t) { document.getElementById('hero-route').innerHTML = App.route(d, 'tag', t.from); });
@@ -580,7 +698,34 @@
       dlg.querySelector('.viewer-count').textContent = (at + 1) + ' / ' + slides.length;
       dlg.querySelector('.viewer-cap').innerHTML = '<strong>' + esc(x.caption) + '</strong> · Foto: ' + App.photoCredit(x);
     }
-    dlg.querySelector('.viewer-close').addEventListener('click', function () { dlg.close(); });
+    /* Foto kecil membesar ke layar penuh dan kembali ke tempatnya saat ditutup. Nama transisi dipinjam dari foto utama,
+     * jadi foto utama melepasnya sementara. */
+    var from = null, hero = document.querySelector('.dest-hero .slides');
+    function morph(before, change, after) {
+      var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!document.startViewTransition || calm || !from) { change(); return; }
+      if (hero) hero.style.viewTransitionName = 'none';
+      before.style.viewTransitionName = 'foto-layar';
+      var other = null, clean = function () {
+        before.style.viewTransitionName = ''; if (other) other.style.viewTransitionName = ''; if (hero) hero.style.viewTransitionName = '';
+      };
+      document.startViewTransition(function () {
+        change(); before.style.viewTransitionName = ''; other = after();
+        if (other) other.style.viewTransitionName = 'foto-layar';
+        var img = stage.querySelector('img');
+        // Tunggu fotonya siap sebentar supaya yang membesar bukan kotak kosong.
+        return dlg.open && img && !img.complete ? Promise.race([img.decode().catch(function () {}), new Promise(function (r) { setTimeout(r, 350); })]) : null;
+      }).finished.then(clean, clean);
+    }
+    function shut() {
+      var img = stage.querySelector('img'), r = from && from.getBoundingClientRect();
+      // Bila sudah pindah ke foto lain atau asalnya tidak terlihat, tutup biasa.
+      if (!img || at !== opened || !r || r.bottom < 0 || r.top > window.innerHeight) { dlg.close(); return; }
+      morph(img, function () { dlg.close(); }, function () { return from; });
+    }
+    var opened = 0;
+    dlg.addEventListener('cancel', function (e) { e.preventDefault(); shut(); });
+    dlg.querySelector('.viewer-close').addEventListener('click', shut);
     dlg.querySelector('.slide-prev').addEventListener('click', function () { show(at - 1); });
     dlg.querySelector('.slide-next').addEventListener('click', function () { show(at + 1); });
     dlg.addEventListener('keydown', function (e) {
@@ -593,9 +738,17 @@
       if (startX === null) return;
       var dx = e.clientX - startX; startX = null;
       if (Math.abs(dx) > 40) show(at + (dx < 0 ? 1 : -1));
-      else if (e.target === stage) dlg.close();
+      else if (e.target === stage) shut();
+      stage.style.transform = '';
     });
-    return { open: function (i) { show(i); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); } };
+    // Foto ikut bergeser bersama jari.
+    stage.addEventListener('pointermove', function (e) { if (startX !== null) stage.style.transform = 'translateX(' + (e.clientX - startX) * 0.6 + 'px)'; });
+    stage.addEventListener('pointercancel', function () { startX = null; stage.style.transform = ''; });
+    return { open: function (i, thumb) {
+      from = thumb || null; opened = i;
+      var reveal = function () { show(i); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); };
+      if (from) morph(from, reveal, function () { return stage.querySelector('img'); }); else reveal();
+    } };
   }
 
   /* Slideshow foto di hero dan galeri Foto & video. Slideshow berganti sendiri tiap 6 detik sampai pengguna
@@ -610,7 +763,7 @@
           '<span class="galeri-cap">' + esc(x.caption) + '</span></button></li>';
       }).join('');
       grid.parentNode.querySelector('.galeri-count').textContent = slides.length + ' foto';
-      grid.onclick = function (e) { var b = e.target.closest('button[data-i]'); if (b) view.open(+b.getAttribute('data-i')); };
+      grid.onclick = function (e) { var b = e.target.closest('button[data-i]'); if (b) view.open(+b.getAttribute('data-i'), b.querySelector('.photo')); };
     }
     renderGrid(first, viewer(d, first));
     loadGallery(d).then(function (list) {
@@ -620,6 +773,7 @@
       }));
       var view = viewer(d, slides);
       renderGrid(slides, view);
+      dressHighlights(slides, view);
       var hero = document.querySelector('.dest-hero'), box = document.getElementById('slides');
       var credit = document.getElementById('slide-credit');
       slides.slice(1).forEach(function (x) {
@@ -668,6 +822,19 @@
       function tick() { if (!stopped && !document.hidden && !hero.matches(':hover, :focus-within')) show(at + 1); }
       if (!calm) timer = setInterval(tick, 6000);
       show(0);
+    });
+  }
+
+  /* Tempat unggulan yang fotonya ketemu mendapat foto, dan bisa diketuk untuk melihatnya layar penuh. */
+  function dressHighlights(slides, view) {
+    [].forEach.call(document.querySelectorAll('.highlights li'), function (li) {
+      var h3 = li.querySelector('h3'), at = -1;
+      slides.some(function (x, i) { if (i && x.caption === h3.textContent) { at = i; return true; } return false; });
+      if (at === -1) return;
+      li.classList.add('has-photo');
+      li.insertAdjacentHTML('afterbegin', '<span class="photo hl-photo">' + App.photo(slides[at], { alt: '', widths: [500, 960], sizes: '(min-width: 600px) 340px, 100vw' }) + '</span>');
+      h3.innerHTML = '<button type="button" class="hl-open">' + h3.innerHTML + '<span class="visually-hidden">, lihat foto</span></button>';
+      h3.firstChild.addEventListener('click', function () { view.open(at, li.querySelector('.hl-photo')); });
     });
   }
 
@@ -731,9 +898,16 @@
     var d = id && App.byId(T.DESTINATIONS, id);
     if (!d) { notFound(main); return; }
     var detail = window.DETAIL || App.getJson('data/detail/' + d.id + '.json');
-    detail.then(function (full) {
+    // Riwayat singkat untuk saran di kotak cari beranda.
+    App.store.set('dilihat', [d.id].concat(App.store.get('dilihat', []).filter(function (x) { return x !== d.id; })).slice(0, 8));
+    // Bila sedang ada transisi foto dari halaman sebelumnya, isi halaman dipasang setelah transisinya selesai.
+    var ready = window.VT ? window.VT.catch(function () {}) : Promise.resolve();
+    Promise.all([detail, ready]).then(function (r) {
+      var full = r[0];
       Object.keys(full).forEach(function (k) { d[k] = full[k]; });
       render(main, d);
+      // Foto kecil yang sudah tampil menjadi latar sampai foto besarnya selesai dimuat.
+      if (window.MASUK) document.querySelector('.dest-hero .photo').style.backgroundImage = 'url("' + window.MASUK.src.replace(/["\\]/g, '') + '")';
     }, function () { loadFailed(main); });
   });
 })();

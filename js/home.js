@@ -49,7 +49,8 @@
     state.negara = T.DESTINATIONS.some(function (d) { return countryOf(d) === p.get('negara'); }) ? p.get('negara') : '';
     state.urut = ['pilihan', 'nama', 'biaya', 'durasi'].indexOf(p.get('urut')) !== -1 ? p.get('urut') : 'pilihan';
     state.simpan = p.get('simpan') === '1';
-    state.anggaran = BUDGETS.indexOf(+p.get('anggaran')) !== -1 ? +p.get('anggaran') : 0;
+    var juta = Math.round(+p.get('anggaran'));
+    state.anggaran = juta >= 1 && juta <= 100 ? juta : 0;
   }
 
   function writeUrl() {
@@ -85,7 +86,7 @@
     if (searchData) return;
     searchData = App.getJson('data/cari.json').then(function (m) {
       T.DESTINATIONS.forEach(function (d) { if (!d.summary && m[d.id]) d.summary = m[d.id]; });
-      if (queryWords().length) render();
+      if (queryWords().length) { render(); if (document.activeElement === els.q && !els.saran.hidden && saran.at === -1) suggest(); }
     }, function () { searchData = null; });
   }
   function matchesQuery(d, words) {
@@ -491,7 +492,12 @@
     new IntersectionObserver(function (en) { moreNear = en[0].isIntersecting; fill(); }, { rootMargin: '1200px 0px' }).observe(els.more);
   }
 
+  // Saat mengetik, daftar panjang di bawah menyusul sesaat kemudian supaya huruf dan saran muncul tanpa jeda.
+  var soon = 0;
+  function renderSoon() { clearTimeout(soon); soon = setTimeout(render, 180); }
+
   function render() {
+    clearTimeout(soon);
     var list = filtered();
     var wider = list.length ? [] : queryMatches();
     renderGrid(list);
@@ -524,6 +530,9 @@
     renderSearchStatus(list, wider);
     renderActive();
     renderRows();
+    // Peta jangkauan hanya bergantung pada kota asal, gaya, dan harga, bukan pada filter daftar.
+    var reachKey = [plan.from, plan.style, !!plan.data].join();
+    if (reachKey !== reach.key) { reach.key = reachKey; renderReach(); }
   }
 
   function showResults() { els.list.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
@@ -539,13 +548,248 @@
     sync(els.areas, state.wilayah);
     sync(els.regions, state.daerah);
     sync(els.cats, state.jenis, '.mood');
-    els.budget.value = String(state.anggaran);
+    syncBudgetSelect();
     els.style.value = plan.style;
     els.sort.value = state.urut;
     els.savedOnly.setAttribute('aria-pressed', String(state.simpan));
     if (els.q.value !== state.q) els.q.value = state.q;
     writeUrl();
     render();
+  }
+
+  // Budget dari penggeser peta bisa di luar pilihan yang ada; tambahkan satu pilihan sementara untuknya.
+  function syncBudgetSelect() {
+    var extra = els.budget.querySelector('[data-extra]');
+    if (extra) extra.remove();
+    if (state.anggaran && BUDGETS.indexOf(state.anggaran) === -1) {
+      var o = document.createElement('option');
+      o.value = state.anggaran; o.textContent = 'Sampai Rp' + state.anggaran + ' juta'; o.setAttribute('data-extra', '');
+      var after = [].filter.call(els.budget.options, function (x) { return +x.value > state.anggaran; })[0];
+      els.budget.insertBefore(o, after || null);
+    }
+    els.budget.value = String(state.anggaran);
+  }
+
+  /* ---- Saran saat mengetik: destinasi dengan foto dan harga, negara, dan jenis wisata ----
+   * Kotak kosong menampilkan tempat yang terakhir dibuka. Bisa dipilih dengan panah atas/bawah dan Enter. */
+  var saran = { items: [], at: -1 };
+  function rank(d, q) {
+    var n = App.normalize(d.name), p = App.normalize(d.place), c = App.normalize(countryOf(d));
+    if (n.indexOf(q) === 0) return 0;
+    if (n.split(/[\s,&\/-]+/).some(function (w) { return w.indexOf(q) === 0; })) return 1;
+    if (c.indexOf(q) === 0) return 2;
+    if (p.indexOf(q) === 0) return 3;
+    if (n.indexOf(q) !== -1 || p.indexOf(q) !== -1) return 4;
+    return 5;
+  }
+  function mark(text, q) {
+    var i = App.normalize(text).indexOf(q);
+    // Huruf berdiakritik bisa mengubah panjang teks; bila begitu, tampilkan tanpa sorotan.
+    if (!q || i === -1 || App.normalize(text).length !== text.length) return esc(text);
+    return esc(text.slice(0, i)) + '<mark>' + esc(text.slice(i, i + q.length)) + '</mark>' + esc(text.slice(i + q.length));
+  }
+  function suggest() {
+    var q = App.normalize(state.q).trim(), out = [], title = '';
+    if (!q) {
+      title = 'Terakhir dibuka';
+      out = App.store.get('dilihat', []).map(function (id) { return App.byId(T.DESTINATIONS, id); }).filter(Boolean).slice(0, 5)
+        .map(function (d) { return { kind: 'tempat', d: d }; });
+    } else {
+      var lands = {};
+      T.DESTINATIONS.forEach(function (d) { var c = countryOf(d); if (App.normalize(c).indexOf(q) === 0) lands[c] = (lands[c] || 0) + 1; });
+      Object.keys(lands).filter(function (c) { return lands[c] > 1; }).slice(0, 2).forEach(function (c) { out.push({ kind: 'negara', name: c, n: lands[c] }); });
+      T.CATEGORIES.forEach(function (c) { if (App.normalize(c.name).indexOf(q) === 0) out.push({ kind: 'jenis', name: c.name, id: c.id, n: countIn(function (d) { return d.categories.indexOf(c.id) !== -1; }) }); });
+      queryMatches().map(function (d, i) { return { d: d, r: rank(d, q), i: i }; }).sort(function (a, b) { return a.r - b.r || a.i - b.i; })
+        .slice(0, 6).forEach(function (x) { out.push({ kind: 'tempat', d: x.d }); });
+    }
+    saran.items = out; saran.at = -1;
+    if (!out.length) return closeSuggest();
+    els.saran.innerHTML = (title ? '<p class="saran-title">' + title + '</p>' : '') + out.map(function (it, i) {
+      var d = it.d;
+      return '<div class="saran-item" role="option" id="saran-' + i + '" data-i="' + i + '" aria-selected="false">' +
+        (d ? '<span class="photo">' + App.photo(d, { alt: '', widths: [250], sizes: '56px' }) + '</span>' : '<span class="saran-icon">' + App.icon(it.id || 'peta') + '</span>') +
+        '<span class="saran-text"><span class="saran-name">' + mark(d ? d.name : it.name, q) + '</span><span class="saran-sub">' +
+          (d ? mark(d.place, q) : it.n + ' destinasi') + '</span></span>' +
+        (d ? '<span class="saran-price num">' + suggestPrice(d) + '</span>' : '') + '</div>';
+    }).join('');
+    els.saran.hidden = false;
+    els.q.setAttribute('aria-expanded', 'true');
+    els.q.removeAttribute('aria-activedescendant');
+  }
+  function suggestPrice(d) { var t = reachTotal(d); return t === null ? '' : App.rupiahShort(t); }
+  function closeSuggest() {
+    els.saran.hidden = true; saran.at = -1;
+    els.q.setAttribute('aria-expanded', 'false'); els.q.removeAttribute('aria-activedescendant');
+  }
+  function moveSuggest(step) {
+    if (els.saran.hidden) suggest();
+    var n = saran.items.length; if (!n) return;
+    saran.at = saran.at === -1 && step < 0 ? n - 1 : (saran.at + step + n) % n;
+    els.saran.querySelectorAll('.saran-item').forEach(function (el, i) {
+      el.setAttribute('aria-selected', String(i === saran.at));
+      if (i === saran.at) { els.q.setAttribute('aria-activedescendant', el.id); el.scrollIntoView({ block: 'nearest' }); }
+    });
+  }
+  function takeSuggest(i) {
+    var it = saran.items[i]; if (!it) return;
+    closeSuggest();
+    if (it.d) {
+      var el = els.saran.children[i + (els.saran.querySelector('.saran-title') ? 1 : 0)];
+      App.goTo(it.d, el && el.querySelector('.photo'));
+      return;
+    }
+    state.q = ''; state.wilayah = ''; state.daerah = ''; state.negara = ''; state.jenis = '';
+    if (it.kind === 'negara') state.negara = it.name; else state.jenis = it.id;
+    els.q.blur(); renderRegions(); update(); showResults();
+  }
+  function setupSuggest() {
+    els.saran = document.getElementById('saran');
+    els.q.addEventListener('focus', suggest);
+    els.q.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); moveSuggest(1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); moveSuggest(-1); }
+      else if (e.key === 'Enter' && saran.at !== -1 && !els.saran.hidden) { e.preventDefault(); takeSuggest(saran.at); }
+      else if (e.key === 'Escape' && !els.saran.hidden) { e.preventDefault(); e.stopPropagation(); closeSuggest(); }
+    });
+    // pointerdown dicegah supaya kotak cari tidak kehilangan fokus sebelum ketukan selesai.
+    els.saran.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse') e.preventDefault(); });
+    els.saran.addEventListener('click', function (e) { var b = e.target.closest('[data-i]'); if (b) takeSuggest(+b.getAttribute('data-i')); });
+    document.addEventListener('pointerdown', function (e) { if (!e.target.closest('.finder-q')) closeSuggest(); });
+    els.q.addEventListener('blur', function () { setTimeout(function () { if (document.activeElement !== els.q && !els.saran.matches(':active')) closeSuggest(); }, 150); });
+    // Tombol / di mana saja di beranda langsung membuka pencarian.
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)) return;
+      e.preventDefault(); els.q.scrollIntoView({ block: 'center' }); els.q.focus({ preventScroll: true });
+    });
+  }
+
+  /* ---- Peta jangkauan: bola dunia dan penggeser budget ----
+   * Angka dan grafiknya langsung dihitung di sini; bola dunianya (js/globe.js dan data/dunia.json) baru dimuat
+   * saat bagian ini hampir terlihat. */
+  var REACH_MAX = 50; // juta; nilai paling kanan berarti tanpa batas
+  var EXTRA_COORDS = { BTH: [1.13, 104.05], KOE: [-10.17, 123.61], AMQ: [-3.7, 128.18], DJJ: [-2.53, 140.72] };
+  var reach = { budget: 10, globe: null, pick: null, shown: [], ready: false };
+  function originPoint() {
+    var o = window.Darat && window.Darat.ORIGIN[plan.from];
+    return { name: App.originName(plan.from), coords: o ? o.c : EXTRA_COORDS[plan.from] || [-6.2, 106.82] };
+  }
+  function reachTotal(d) { var e = est(d); return e && e.status !== 'none' ? e.total : null; }
+  function reachable(d) {
+    var t = reachTotal(d);
+    return t !== null && (reach.budget >= REACH_MAX || t <= reach.budget * 1e6);
+  }
+  function renderReach() {
+    if (!els.reachRange) return;
+    var list = T.DESTINATIONS.filter(reachable), lands = {}, bins = [], i;
+    list.forEach(function (d) { lands[countryOf(d)] = 1; });
+    for (i = 0; i < REACH_MAX; i++) bins.push(0);
+    T.DESTINATIONS.forEach(function (d) { var t = reachTotal(d); if (t !== null) bins[Math.min(REACH_MAX - 1, Math.max(0, Math.ceil(t / 1e6) - 1))]++; });
+    var top = Math.max.apply(null, bins.slice(0, -1).concat(1));
+    if (els.reachBars.children.length !== REACH_MAX) els.reachBars.innerHTML = bins.map(function () { return '<span></span>'; }).join('');
+    bins.forEach(function (n, j) {
+      var el = els.reachBars.children[j];
+      el.style.transform = 'scaleY(' + (n ? Math.max(0.05, Math.min(1, n / top)) : 0).toFixed(3) + ')';
+      el.classList.toggle('is-on', j < reach.budget);
+    });
+    var all = reach.budget >= REACH_MAX, loading = hasPrices() && !plan.data;
+    els.reachRange.value = reach.budget;
+    els.reachRange.style.setProperty('--at', ((reach.budget - 1) / (REACH_MAX - 1)).toFixed(4));
+    els.reachRange.setAttribute('aria-valuetext', all ? 'Berapa saja' : reach.budget + ' juta rupiah');
+    els.reachAmount.textContent = all ? 'Berapa saja' : 'Rp' + reach.budget + ' juta';
+    var c = Object.keys(lands).length;
+    els.reachCount.innerHTML = loading ? 'Memuat harga tiket dari ' + esc(App.originName(plan.from)) + '…' :
+      list.length ? '<strong class="num">' + list.length + ' tempat</strong> di <strong class="num">' + c + ' negara</strong> terjangkau, sudah termasuk perjalanan pulang pergi.' :
+        'Belum ada tempat dengan budget ini. Geser sedikit ke kanan.';
+    els.reachShow.textContent = list.length ? 'Lihat ' + list.length + ' tempat' : 'Lihat semua tempat';
+    els.reachRandom.disabled = !list.length;
+    reach.list = list;
+    if (reach.globe) lightUp();
+  }
+  function lightUp() {
+    var on = {}; reach.list.forEach(function (d) { on[d.id] = 1; });
+    reach.globe.setLit(function (id) { return !!on[id]; }, !reach.ready);
+    if (reach.list.length) reach.ready = true;
+  }
+  function reachPrice(d) {
+    var e = est(d);
+    return !e || e.status === 'none' ? 'Harga tiket belum ada' : App.rupiahShort(e.total) + ' per orang, ' + d.days[0] + ' hari';
+  }
+  function pickPlace(d) {
+    reach.pick = d;
+    els.reachPick.innerHTML = '<a class="reach-card" href="destinasi.html?id=' + d.id + '"><span class="photo">' + App.photo(d, { alt: '', widths: [500], sizes: '120px' }) + '</span>' +
+      '<span class="reach-card-text"><span class="reach-card-name">' + esc(d.name) + '</span><span class="reach-card-place">' + esc(d.place) + '</span>' +
+      '<span class="reach-card-price num">' + reachPrice(d) + '</span></span>' + App.icon('panah') + '</a>';
+    if (reach.globe) reach.globe.select(d.id);
+  }
+  function loadGlobe() {
+    var box = document.getElementById('globe');
+    var code = new Promise(function (ok, fail) {
+      var s = document.createElement('script'); s.src = App.asset('js/globe.js'); s.onload = ok; s.onerror = fail; document.head.appendChild(s);
+    });
+    Promise.all([code, App.getJson('data/dunia.json')]).then(function (r) {
+      reach.globe = window.Globe.mount(box, {
+        places: T.DESTINATIONS, origin: originPoint(), world: r[1], bird: App.maskot('is-lively'),
+        tip: function (id) { var d = App.byId(T.DESTINATIONS, id); return '<strong>' + esc(d.name) + '</strong><span class="num">' + reachPrice(d) + '</span>'; },
+        onSelect: function (id) { pickPlace(App.byId(T.DESTINATIONS, id)); }
+      });
+      window.SinggahGlobe = reach.globe;
+      box.classList.add('is-ready');
+      // Bola berputar ke kota asal dan titik menyala begitu bagian ini benar-benar terlihat.
+      var start = function () { reach.globe.intro(); setTimeout(lightUp, 900); if (reach.pick) reach.globe.select(reach.pick.id); };
+      if (!('IntersectionObserver' in window)) return start();
+      var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); start(); } }, { threshold: 0.35 });
+      io.observe(box);
+    }, function () { box.classList.add('is-failed'); });
+  }
+  function setupReach() {
+    [['reachRange', 'reach-range'], ['reachAmount', 'reach-amount'], ['reachBars', 'reach-bars'], ['reachCount', 'reach-count'], ['reachPick', 'reach-pick'],
+      ['reachShow', 'reach-show'], ['reachRandom', 'reach-random'], ['reachFrom', 'reach-from']].forEach(function (p) { els[p[0]] = document.getElementById(p[1]); });
+    reach.budget = Math.min(REACH_MAX, state.anggaran || +App.store.get('jangkauan', 10) || 10);
+    els.reachFrom.innerHTML = els.from.innerHTML;
+    els.reachFrom.value = plan.from;
+    els.reachFrom.addEventListener('change', function () { els.from.value = els.reachFrom.value; els.from.dispatchEvent(new Event('change')); });
+    els.from.addEventListener('change', function () {
+      els.reachFrom.value = els.from.value;
+      reach.pick = null; els.reachPick.innerHTML = '';
+      if (reach.globe) { reach.globe.select(null); reach.globe.setOrigin(originPoint(), true); }
+    });
+    var frame = 0;
+    els.reachRange.addEventListener('input', function () {
+      reach.budget = +els.reachRange.value;
+      if (!frame) frame = requestAnimationFrame(function () { frame = 0; renderReach(); });
+    });
+    els.reachRange.addEventListener('change', function () { App.store.set('jangkauan', reach.budget); });
+    els.reachShow.addEventListener('click', function () {
+      state.anggaran = reach.budget >= REACH_MAX || !reach.list.length ? 0 : reach.budget;
+      update(); showResults();
+    });
+    els.reachRandom.addEventListener('click', function () {
+      // Hindari tempat yang baru saja muncul supaya tiap ketukan terasa baru.
+      var pool = reach.list.filter(function (d) { return d.photo && reach.shown.indexOf(d.id) === -1; });
+      if (!pool.length) { reach.shown = []; pool = reach.list; }
+      var d = pool[Math.floor(Math.random() * pool.length)];
+      reach.shown.push(d.id);
+      pickPlace(d);
+    });
+    document.querySelector('.globe-zoom').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-zoom]'); if (b && reach.globe) reach.globe.zoomBy(+b.getAttribute('data-zoom'));
+    });
+    var sec = document.getElementById('jangkauan');
+    if (!('IntersectionObserver' in window)) return loadGlobe();
+    // Di HP bagian ini tepat di bawah hero. Supaya halaman terbuka secepat mungkin, bola dimuat setelah pengunjung mulai
+    // bergerak, atau langsung bila memang sudah tampak di layar.
+    var target = sec, done = false, MOVES = ['scroll', 'pointerdown', 'keydown'];
+    var watch = function (margin) {
+      var io = new IntersectionObserver(function (en) {
+        if (!en[en.length - 1].isIntersecting) return;
+        io.disconnect();
+        if (!done) { done = true; loadGlobe(); }
+      }, { rootMargin: margin });
+      io.observe(target);
+    };
+    var moved = function () { MOVES.forEach(function (e) { window.removeEventListener(e, moved); }); watch('500px 0px'); };
+    MOVES.forEach(function (e) { window.addEventListener(e, moved, { passive: true }); });
+    watch('0px');
   }
 
   function clear(key) {
@@ -608,6 +852,8 @@
     els.areas.innerHTML = chipsHtml(AREAS, 'Semua', function (id) { return countIn(function (d) { return !id || T.areaOf(d) === id; }); });
     renderRegions();
     setupFinder();
+    setupReach();
+    setupSuggest();
 
     els.areas.addEventListener('click', function (e) {
       var b = e.target.closest('.chip'); if (!b) return;
@@ -628,7 +874,7 @@
       var b = e.target.closest('[data-clear]'); if (b) clear(b.getAttribute('data-clear'));
     });
 
-    els.q.addEventListener('input', function () { state.q = els.q.value; writeUrl(); loadSearch(); render(); });
+    els.q.addEventListener('input', function () { state.q = els.q.value; writeUrl(); loadSearch(); suggest(); renderSoon(); });
     els.q.addEventListener('focus', loadSearch);
     if (state.q) loadSearch();
     els.sort.addEventListener('change', function () { state.urut = els.sort.value; update(); });
@@ -640,6 +886,7 @@
     // Tombol Cari membawa ke hasil; bila kosong karena filter, lepas filternya dulu.
     document.getElementById('search-form').addEventListener('submit', function (e) {
       e.preventDefault();
+      closeSuggest(); clearTimeout(soon);
       if (queryWords().length && !filtered().length && queryMatches().length) widenSearch();
       els.q.blur();
       showResults();

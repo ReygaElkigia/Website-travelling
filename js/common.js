@@ -254,6 +254,58 @@
     return '<svg class="ic ' + (cls || '') + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + (ICONS[name] || '') + '</svg>';
   }
 
+  /* ---- Transisi antarhalaman ----
+   * Foto yang diketuk membesar menjadi foto utama halaman destinasi (View Transitions antarhalaman, diaktifkan di CSS).
+   * Browser yang belum mendukung pindah halaman seperti biasa. Alamat foto dan judulnya dititipkan di sessionStorage
+   * supaya halaman tujuan langsung menampilkannya sebelum datanya selesai dimuat. */
+  var MORPH = 'foto';
+  function clearMorph() {
+    [].forEach.call(document.querySelectorAll('[data-morph]'), function (el) { el.style.viewTransitionName = ''; el.removeAttribute('data-morph'); });
+  }
+  function leaveWith(d, box) {
+    clearMorph();
+    if (!d || !box) return;
+    var r = box.getBoundingClientRect(), img = box.querySelector('img');
+    if (!img || !img.complete || r.bottom < 0 || r.top > global.innerHeight) return;
+    box.style.viewTransitionName = MORPH; box.setAttribute('data-morph', '');
+    try { sessionStorage.setItem('sg:masuk', JSON.stringify({ id: d.id, src: img.currentSrc || img.src, name: d.name, place: d.place, tagline: d.tagline })); } catch (e) { /* mode privat */ }
+  }
+  function goTo(d, box) { leaveWith(d, box); global.location.href = 'destinasi.html?id=' + d.id; }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="destinasi.html?id="]');
+    if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || !global.TRAVEL) return;
+    var host = a.closest('.card, .mini, .reach-card');
+    leaveWith(byId(global.TRAVEL.DESTINATIONS, a.getAttribute('href').split('id=')[1]), host && host.querySelector('.photo'));
+  });
+  // Satu nama hanya boleh dipakai satu elemen: foto utama melepasnya bila foto lain yang dipakai atau sudah tergulir jauh.
+  global.addEventListener('pageswap', function () {
+    var hero = document.querySelector('.dest-hero .slides'); if (!hero) return;
+    if (document.querySelector('[data-morph]') || hero.getBoundingClientRect().bottom < 120) hero.style.viewTransitionName = 'none';
+  });
+  global.addEventListener('pageshow', function (e) {
+    if (e.persisted) setTimeout(function () {
+      clearMorph();
+      var hero = document.querySelector('.dest-hero .slides'); if (hero) hero.style.viewTransitionName = '';
+    }, 900);
+  });
+
+  /* Angka bergulir ke nilai baru. fmt mengubah angka menjadi teks; angka pertama langsung tampil. */
+  var still = global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function tween(el, to, fmt, ms) {
+    var from = el._now;
+    el._goal = to;
+    if (from == null || still || from === to || document.hidden) { el._now = to; el.textContent = fmt(to); return; }
+    var t0 = null, mine = el._run = (el._run || 0) + 1;
+    requestAnimationFrame(function step(t) {
+      if (el._run !== mine) return;
+      if (t0 === null) t0 = t;
+      var k = Math.min(1, (t - t0) / (ms || 420)), v = from + (to - from) * (1 - Math.pow(1 - k, 3));
+      el._now = k < 1 ? v : to;
+      el.textContent = fmt(k < 1 ? v : to);
+      if (k < 1) requestAnimationFrame(step);
+    });
+  }
+
   function initShell() {
     var year = document.querySelector('[data-year]');
     if (year) year.textContent = new Date().getFullYear();
@@ -290,7 +342,7 @@
     store: store, saved: saved, rupiah: rupiah, rupiahShort: rupiahShort, daysLabel: daysLabel,
     esc: esc, normalize: normalize, byId: byId, SAVE_ICON: SAVE_ICON,
     photo: photo, photoUrl: photoUrl, photoPage: photoPage, photoCredit: photoCredit, route: route, airport: airport,
-    gatewayCity: gatewayCity, originName: originName, icon: icon, maskot: maskot, asset: asset, getJson: getJson
+    gatewayCity: gatewayCity, originName: originName, icon: icon, maskot: maskot, asset: asset, getJson: getJson, goTo: goTo, tween: tween
   };
   document.addEventListener('DOMContentLoaded', initShell);
 })(this);

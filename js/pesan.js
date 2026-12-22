@@ -133,6 +133,19 @@
 
   /* ---------- Harga dari data/harga/<ASAL>.json ---------- */
   var MONTHS_LONG = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+  /* Bulan terbaik dari teks seperti "Maret–Mei, September–Oktober": 12 nilai true/false, Januari lebih dulu.
+   * "Sepanjang tahun" menghasilkan semua true. */
+  function bestMonths(text) {
+    var out = MONTHS.map(function () { return /sepanjang tahun/i.test(text || ''); });
+    var name = '(' + MONTHS_LONG.join('|') + ')';
+    String(text || '').replace(new RegExp(name + '(?:\\s*–\\s*(?:awal |akhir )?' + name + ')?', 'gi'), function (all, a, b) {
+      var at = function (m) { return MONTHS_LONG.map(function (x) { return x.toLowerCase(); }).indexOf(m.toLowerCase()); };
+      var i = at(a), end = b ? at(b) : i;
+      for (;; i = (i + 1) % 12) { out[i] = true; if (i === end) break; }
+      return all;
+    });
+    return out;
+  }
   function monthLabel(ym, long) {
     var y = ym.slice(0, 4), m = +ym.slice(5, 7) - 1;
     return (long ? MONTHS_LONG[m] : MONTHS[m]) + ' ' + y;
@@ -579,7 +592,7 @@
   }
 
   global.Pesan = {
-    ORIGINS: ORIGINS, PRICE_ORIGINS: PRICE_ORIGINS, GROUND: GROUND, travel: travel, section: section, mount: mount,
+    ORIGINS: ORIGINS, PRICE_ORIGINS: PRICE_ORIGINS, GROUND: GROUND, travel: travel, bestMonths: bestMonths, section: section, mount: mount,
     HUBS: HUBS, airports: airports, pickRoute: pickRoute, estimate: estimate, altNote: altNote, fareSummary: fareSummary, fareNotes: fareNotes, hoursLabel: hoursLabel,
     createTrip: createTrip, breakdown: breakdown, planItinerary: planItinerary, mealSplit: mealSplit, quote: quote, airlineName: airlineName,
     priceOriginNames: priceOriginNames, originOptions: originOptions, transfersLabel: transfersLabel,

@@ -10,15 +10,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://upload.wikimedia.org">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=47">
-  <script>try{var t=JSON.parse(localStorage.getItem("sg:theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}try{var i=new URLSearchParams(location.search).get("id");if(i&&/^[a-z0-9-]+$/.test(i))window.DETAIL=fetch("data/detail/"+i+".json?v=47").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()});window.DETAIL.catch(function(){})}catch(e){}</script>
-  <script defer src="js/data.js?v=47"></script>
-  <script defer src="js/ringkas.js?v=47"></script>
-  <script defer src="js/common.js?v=47"></script>
-  <script defer src="js/darat.js?v=47"></script>
-  <script defer src="js/pesan.js?v=47"></script>
-  <script defer src="js/peta.js?v=47"></script>
-  <script defer src="js/destinasi.js?v=47"></script>
+  <link rel="expect" href="#main" blocking="render">
+  <link rel="stylesheet" href="css/style.css?v=48">
+  <script>addEventListener("pagereveal",function(e){if(e.viewTransition)window.VT=e.viewTransition.finished})</script>
+  <script>try{var t=JSON.parse(localStorage.getItem("sg:theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}try{var i=new URLSearchParams(location.search).get("id");if(i&&/^[a-z0-9-]+$/.test(i))window.DETAIL=fetch("data/detail/"+i+".json?v=48").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()});window.DETAIL.catch(function(){})}catch(e){}</script>
+  <script defer src="js/data.js?v=48"></script>
+  <script defer src="js/ringkas.js?v=48"></script>
+  <script defer src="js/common.js?v=48"></script>
+  <script defer src="js/darat.js?v=48"></script>
+  <script defer src="js/pesan.js?v=48"></script>
+  <script defer src="js/peta.js?v=48"></script>
+  <script defer src="js/destinasi.js?v=48"></script>
 </head>
 <body>
   <a class="skip" href="#main">Langsung ke isi</a>
@@ -42,6 +44,12 @@
   </header>
 
   <main id="main" class="wrap dest" tabindex="-1">
+    <script>/* Foto dan judul titipan dari halaman sebelumnya, tampil lebih dulu sambil menunggu data. */
+    (function(){try{var m=JSON.parse(sessionStorage.getItem("sg:masuk"));sessionStorage.removeItem("sg:masuk");
+      if(!m||m.id!==new URLSearchParams(location.search).get("id")||!/^https:\/\/upload\.wikimedia\.org\//.test(m.src))return;
+      window.MASUK=m;var main=document.getElementById("main");
+      main.insertAdjacentHTML("beforeend",'<nav class="crumbs" aria-hidden="true"><a href="index.html">Semua destinasi</a></nav><header class="dest-hero"><div class="slides"><div class="slide is-active"><div class="photo"><img alt=""></div></div></div><div class="dest-hero-text"><p class="dest-place"></p><h1></h1><p class="lede"></p></div></header>');
+      main.querySelector("img").src=m.src;main.querySelector(".dest-place").textContent=m.place;main.querySelector("h1").textContent=m.name;main.querySelector(".lede").textContent=m.tagline}catch(e){}})()</script>
     <noscript><p>Halaman ini butuh JavaScript untuk menampilkan isi destinasi.</p></noscript>
   </main>
 
