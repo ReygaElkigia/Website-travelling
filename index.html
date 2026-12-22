@@ -10,14 +10,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://upload.wikimedia.org">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=47">
+  <link rel="stylesheet" href="css/style.css?v=48">
   <script>try{var t=JSON.parse(localStorage.getItem("sg:theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-  <script defer src="js/data.js?v=47"></script>
-  <script defer src="js/ringkas.js?v=47"></script>
-  <script defer src="js/common.js?v=47"></script>
-  <script defer src="js/darat.js?v=47"></script>
-  <script defer src="js/pesan.js?v=47"></script>
-  <script defer src="js/home.js?v=47"></script>
+  <script defer src="js/data.js?v=48"></script>
+  <script defer src="js/ringkas.js?v=48"></script>
+  <script defer src="js/common.js?v=48"></script>
+  <script defer src="js/darat.js?v=48"></script>
+  <script defer src="js/pesan.js?v=48"></script>
+  <script defer src="js/home.js?v=48"></script>
 </head>
 <body class="home">
   <a class="skip" href="#daftar">Langsung ke daftar destinasi</a>
@@ -54,8 +54,9 @@
             <label for="q">Mau ke mana?</label>
             <div class="input-box">
               <span class="input-icon" data-icon="cari"></span>
-              <input id="q" type="search" placeholder="Ketik tempat, negara, atau suasana" autocomplete="off" spellcheck="false" enterkeyhint="search">
+              <input id="q" type="search" placeholder="Ketik tempat, negara, atau suasana" autocomplete="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="saran" aria-autocomplete="list">
             </div>
+            <div class="saran" id="saran" role="listbox" aria-label="Saran tujuan" hidden></div>
           </div>
           <div class="finder-field">
             <label for="from">Berangkat dari</label>
@@ -82,6 +83,43 @@
         </form>
         <p class="search-status" id="search-status" aria-live="polite" hidden></p>
         <a class="hero-credit" id="hero-credit" href="#daftar"></a>
+      </div>
+    </section>
+
+    <section class="reach" id="jangkauan" aria-labelledby="reach-title">
+      <div class="wrap reach-inner">
+        <div class="reach-head">
+          <h2 id="reach-title" class="reach-title">Sejauh mana budgetmu?</h2>
+          <p class="reach-lede">Geser budget dan lihat tempat yang terjangkau menyala di peta. Putar bola dunianya, lalu ketuk satu titik untuk terbang ke sana.</p>
+        </div>
+        <div class="reach-globe">
+          <div class="globe" id="globe"></div>
+          <p class="globe-note">Sisi yang gelap sedang malam sekarang.</p>
+          <div class="globe-zoom" role="group" aria-label="Perbesar peta">
+            <button type="button" data-zoom="1.6" aria-label="Perbesar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+            <button type="button" data-zoom="0.625" aria-label="Perkecil"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+          </div>
+        </div>
+        <div class="reach-panel">
+          <div class="reach-budget">
+            <div class="reach-top">
+              <div class="reach-field"><label for="reach-range">Budget per orang</label>
+                <output class="reach-amount num" id="reach-amount" for="reach-range"></output></div>
+              <div class="reach-field reach-from"><label for="reach-from">Berangkat dari</label>
+                <div class="input-box"><span class="input-icon" data-icon="pesawat"></span><select id="reach-from"></select></div></div>
+            </div>
+            <div class="reach-slider">
+              <div class="reach-bars" id="reach-bars" aria-hidden="true"></div>
+              <input type="range" id="reach-range" min="1" max="50" step="1">
+            </div>
+          </div>
+          <p class="reach-count" id="reach-count" aria-live="polite"></p>
+          <div class="reach-pick" id="reach-pick" aria-live="polite"></div>
+          <div class="reach-actions">
+            <button type="button" class="btn reach-show" id="reach-show"></button>
+            <button type="button" class="btn btn-quiet" id="reach-random">Pilihkan untukku</button>
+          </div>
+        </div>
       </div>
     </section>
 
