@@ -74,7 +74,8 @@
 "mauritius": {
   "Le Morne Brabant": {"path":"1/18/Le_Morne_Peninsula_in_Mauritius_%2853697779236%29.jpg","w":5464,"by":"\"dronepicr\"","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/"},
   "Chamarel": {"path":"f/fa/Seven_Coloured_Earths_Geopark_in_Chamarel%2C_Mauritius_%2853697998768%29.jpg","w":6240,"by":"\"dronepicr\"","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/"},
-  "Île aux Cerfs": {"path":"0/0e/%C3%8Ele_aux_Cerfs%2C_%C3%AEle_Maurice.jpg","w":4000,"by":"Adamina","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/"}
+  "Île aux Cerfs": {"path":"0/0e/%C3%8Ele_aux_Cerfs%2C_%C3%AEle_Maurice.jpg","w":4000,"by":"Adamina","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/"},
+  "Snorkeling dan lumba-lumba": {"path":"a/ac/Snorkeling_spot_near_Flat_Island%2C_Mauritius_%2853696897947%29.jpg","w":5464,"by":"dronepicr","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/","note":"Lokasi snorkeling dekat Pulau Flat"}
 },
 "madagaskar": {
   "Avenue of the Baobabs": {"path":"3/38/Adansonia_grandidieri_Pat_Hooper.jpg","w":1536,"by":"Pat Hooper from Chicago, IL, USA","license":"CC BY-SA 2.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/2.0/"},
@@ -229,6 +230,7 @@
 "rodrigues": {
   "Île aux Cocos": {"path":"c/c5/%C3%8Ele_aux_Cocos%2C_Rodrigues.jpg","w":2257,"by":"B.navez","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},
   "Cagar Alam François Leguat": {"path":"4/45/Rodrigues-tortoise-Fran%C3%A7ois-Leguat-Reserve-by-Kevin-Gepford.jpg","w":4366,"by":"Kevin Gepford","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+  "Jalur pesisir timur": {"path":"1/17/Rodrigues_AnseAli.jpg","w":2304,"by":"B.navez","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/","note":"Pantai Anse Ally di pesisir timur"},
   "Port Mathurin": {"path":"9/9a/Post_Office_in_Port_Mathurin.jpg","w":4124,"by":"Giorgio Minguzzi","license":"CC BY-SA 2.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/2.0/"}
 },
 "new-york": {
@@ -749,6 +751,7 @@
 },
 "siargao": {
   "Cloud 9": {"path":"7/74/Siargao_Cloud_9.jpg","w":7952,"by":"Spraken eboy2887","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+  "Island hopping": {"path":"3/3d/Picturesque_Guyam_Island%2C_Siargao.jpg","w":3375,"by":"Michael Angelo Luna","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
   "Sugba Lagoon": {"path":"7/7a/Sugba_cove2.jpg","w":4000,"by":"AGUSTIN MENDEZ, Tubod Founding Hero","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
   "Magpupungko": {"path":"f/fe/Magpupungko_Beach.jpg","w":5184,"by":"Wolfgang Hägele","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"}
 },
@@ -917,7 +920,8 @@
 "everest-namche": {
   "Namche Bazaar": {"path":"6/61/Namche_Bazaar_facing_Kongde_Ri_towards_west.jpg","w":5043,"by":"Nirojsedhai","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
   "Hotel Everest View": {"path":"3/37/Namche_Bazaar_from_Hotel_Everest_View_trail.jpg","w":4000,"by":"Rohit Sharma","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
-  "Biara Tengboche": {"path":"c/ce/Tengboche_Monastery_with_Views_of_Mount_Everest%2C_Lhotse_and_Ama_Dablam.jpg","w":5308,"by":"Rohit Sharma","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"}
+  "Biara Tengboche": {"path":"c/ce/Tengboche_Monastery_with_Views_of_Mount_Everest%2C_Lhotse_and_Ama_Dablam.jpg","w":5308,"by":"Rohit Sharma","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+  "Jembatan gantung Hillary": {"path":"5/50/View_of_Tenzing-Hillary_bridge_the_final_suspension_bridge_to_cross_before_entering_Namche_Bazaar%2C_in_Nepal%2C_photographed_on_November_27%2C_2023.jpg","w":2252,"by":"Billjones94","license":"CC0","y":84}
 },
 "khiva": {
   "Kalta Minor": {"path":"2/28/Kalta_Minor_Khiva_2012.jpg","w":3888,"by":"Hylgeriak / Wikipedia","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},
@@ -1480,7 +1484,8 @@
 "borobudur": {
   "Punthuk Setumbu": {"path":"9/91/CANDI_BOROBUDUR.jpg","w":5472,"by":"Ardhanragil","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
   "Relief candi": {"path":"5/58/Borobudur_Indonesia_6.jpg","w":3872,"by":"Philip Nalangan","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/"},
-  "Mendut dan Pawon": {"path":"d/d0/Candi_Mendut_-_facade_north_%282025%29_-_img_01.jpg","w":4032,"by":"Chainwit.","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/"}
+  "Mendut dan Pawon": {"path":"d/d0/Candi_Mendut_-_facade_north_%282025%29_-_img_01.jpg","w":4032,"by":"Chainwit.","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/"},
+  "Desa wisata": {"path":"6/63/Pengrajin_Gerabah_di_Dusun_Klipoh.jpg","w":2448,"by":"Tommy Gustaviano Yeza","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/","note":"Perajin gerabah di Dusun Klipoh","y":5}
 },
 "yogyakarta": {
   "Keraton dan Taman Sari": {"path":"e/e0/Tower_in_Taman_Sari%2C_2014-05-19.jpg","w":12500,"by":"Crisco 1492","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},
@@ -1520,14 +1525,19 @@
 },
 "tana-toraja": {
   "Kete Kesu": {"path":"4/45/Cliffside_Burial%2C_Kete_Kesu_1385.jpg","w":3072,"by":"Michael Gunther","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
-  "Londa dan Lemo": {"path":"c/c4/Tana_Toraja%2C_Lemo%2C_tau_taus_%286969212585%29.jpg","w":4272,"by":"Arian Zwegers","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/"}
+  "Londa dan Lemo": {"path":"c/c4/Tana_Toraja%2C_Lemo%2C_tau_taus_%286969212585%29.jpg","w":4272,"by":"Arian Zwegers","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/"},
+  "Negeri di atas awan Lolai": {"path":"c/c9/To%E2%80%99_Tombi%2C_Negeri_Di_Atas_Awan_Toraja.jpg","w":1320,"by":"Totombilolai","license":"CC0"},
+  "Pasar Bolu": {"path":"c/cd/Pasar_Kerbau_Maayarakat_Toraja.jpg","w":5184,"by":"Ansensius","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","note":"Pasar kerbau di Toraja"}
 },
 "belitung": {
   "Tanjung Tinggi": {"path":"c/ce/Pantai_Tanjung_Tinggi_Belitung_02.jpg","w":4000,"by":"Raflinoer32","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
   "Pulau Lengkuas": {"path":"5/5d/Blue_Sea_from_Lengkuas_Island_Lighthouse.jpg","w":3146,"by":"Christine Anggeline","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
-  "Danau Kaolin": {"path":"d/d5/Danau_Kaolin_Belitung.jpg","w":4160,"by":"Ayufib","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"}
+  "Danau Kaolin": {"path":"d/d5/Danau_Kaolin_Belitung.jpg","w":4160,"by":"Ayufib","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+  "Museum Kata": {"path":"2/21/Museum_Kata_Andrea_Hirata_01.jpg","w":3024,"by":"Haris Yunanda Rangkuti","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"}
 },
 "derawan": {
+  "Danau Kakaban": {"path":"c/cd/Stingless_jellyfish.jpg","w":1000,"by":"Riza Nugraha from Singapore, Singapore","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/"},
+  "Penyu di Derawan": {"path":"2/2e/Penyu_Hijau_Dari_Pulau_Derawan.jpg","w":4720,"by":"Fikry Agara","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/"},
   "Pari manta Sangalaki": {"path":"0/02/Maratua_Manta_birostris_%2836%29.jpg","w":2000,"by":"Nanosanchez","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
   "Maratua": {"path":"5/54/Maratua_Abudefduf_vaigiensis_%2825%29.jpg","w":2000,"by":"Nanosanchez","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"}
 },
@@ -1562,7 +1572,9 @@
   "Istana Pagaruyung": {"path":"f/f2/Istano_Pagaruyuang.jpg","w":7128,"by":"Rodney Ee","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/"}
 },
 "sabang": {
+  "Tugu Kilometer Nol": {"path":"8/85/0_KM_Monument_2022.jpg","w":1093,"by":"Afrogindahood","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","y":35},
   "Pulau Rubiah": {"path":"5/56/Rubiah_Island_Aceh.jpg","w":2048,"by":"fitri agung from Pekanbaru, Riau, Indonesia, Indonesia","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/"},
+  "Danau Aneuk Laot": {"path":"5/56/COLLECTIE_TROPENMUSEUM_Het_bergmeer_Aneuklaot_in_de_omgeving_van_Sabang_Noord-Sumatra._TMnr_60007597.jpg","w":700,"by":"Tropenmuseum","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/","note":"Danau Aneuk Laot, foto arsip"},
   "Banda Aceh": {"path":"4/47/Meuseujid_Raya_Baiturrahman_.jpg","w":4208,"by":"Si_Gam","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"}
 },
 "dieng": {
@@ -1610,11 +1622,14 @@
 "togean": {
   "Danau ubur-ubur": {"path":"3/39/Togean_jellyfish_lake.jpg","w":3965,"by":"Kondephy","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
   "Pulau Kadidiri": {"path":"0/02/Kadidiri%2C_morning_view_%286972093459%29.jpg","w":4272,"by":"Arian Zwegers","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/"},
+  "Bangkai pesawat B-24": {"path":"d/d9/Karang_Atol_California.jpg","w":3272,"by":"Hardi A. Gani","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","note":"Karang Atol California, lokasi selam di Togean"},
   "Kampung Bajo": {"path":"1/16/Stilt_house_bajau_Togian.jpg","w":5184,"by":"Benoît Vicart","license":"CC0"}
 },
 "banda-neira": {
   "Benteng Belgica": {"path":"0/06/Benteng_Belgica_2026_07.jpg","w":6000,"by":"Zhilal Darma","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
-  "Kebun pala Lonthoir": {"path":"5/50/Agrowisata_Kebun_Pala_Lonthoir_06.jpg","w":6000,"by":"Zhilal Darma","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"}
+  "Lava Flow": {"path":"8/8c/Gunung_Api_%28Banda%29_%288707287916%29.jpg","w":4752,"by":"gbohne from Berlin, Germany","license":"CC BY-SA 2.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/2.0/","note":"Bekas aliran lava di lereng Gunung Api"},
+  "Kebun pala Lonthoir": {"path":"5/50/Agrowisata_Kebun_Pala_Lonthoir_06.jpg","w":6000,"by":"Zhilal Darma","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+  "Rumah pengasingan": {"path":"b/be/Rumah_Pengasingan_Bung_Hatta_01.jpg","w":6000,"by":"Zhilal Darma","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","note":"Rumah pengasingan Bung Hatta"}
 },
 "bali-selatan": {
   "Pura Luhur Uluwatu dan kecak": {"path":"5/57/Pura_Luhur_Uluwatu_2017-08-17_%2834%29.jpg","w":4896,"by":"Paskuu","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
@@ -1661,7 +1676,8 @@
 "bintan-batam": {
   "Jembatan Barelang": {"path":"a/a9/Barelang_Bridge_%2834095925856%29.jpg","w":3929,"by":"Ivetta Inaray from Jakarta, Indonesia","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/"},
   "Pantai Trikora dan Lagoi": {"path":"d/db/Trikora_Beach.jpg","w":3858,"by":"Adamina","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/"},
-  "Pulau Penyengat": {"path":"9/91/Pulau_Penyengat_4.jpg","w":4000,"by":"a_rabin","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/"}
+  "Pulau Penyengat": {"path":"9/91/Pulau_Penyengat_4.jpg","w":4000,"by":"a_rabin","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/"},
+  "Gurun Pasir Busung": {"path":"1/15/Coconut_Tree_and_The_Blue-Green_Sea%2C_Pantai_Trikora%2C_Kabupaten_Bintan%2C_Provinasi_Kepri.jpg","w":4160,"by":"Andrian Vernandes","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","note":"Pantai Trikora, juga di Bintan"}
 },
 "banyuwangi-baluran": {
   "Savana Bekol": {"path":"b/b4/Golden_hour_at_bekol_savannah.jpg","w":2500,"by":"Candra Firmansyah","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
@@ -1671,11 +1687,13 @@
 },
 "medan-berastagi": {
   "Istana Maimun dan Masjid Raya": {"path":"c/c6/Istana_Maimoon.jpg","w":5760,"by":"Si Gam","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+  "Kuliner Medan": {"path":"0/07/Bika_Ambon_1.jpg","w":2994,"by":"Salm Abdullah","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","note":"Bika ambon, jajanan khas Medan"},
   "Gunung Sibayak": {"path":"e/ef/Sibayak_from_lau_debuk_debuk.jpg","w":4896,"by":"Sylphar","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
   "Air Terjun Sipiso-piso": {"path":"0/05/Waterfall_%28Unsplash%29.jpg","w":4896,"by":"Hanny Naibaho hannynaibaho","license":"CC0"}
 },
 "padang-mentawai": {
   "Pantai Air Manis": {"path":"1/19/Batu_Malin_Kundang%2C_Air_Manis_Beach%2C_Padang_2017-02-14_02.jpg","w":3628,"by":"Crisco 1492","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+  "Jembatan Siti Nurbaya": {"path":"8/85/Jembatan_Siti_Nurbaya.jpg","w":4624,"by":"Afdhal Sy","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
   "Pulau Pasumpahan": {"path":"9/97/Pasumpahan_Island.jpg","w":3264,"by":"Ucyamellia","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
   "Mentawai": {"path":"f/f1/Surfers_explore_the_mentawai_islands.jpg","w":3872,"by":"colmsurf (Flickr)","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/"}
 },
@@ -1687,6 +1705,7 @@
 },
 "ambon-lease": {
   "Pantai Liang": {"path":"6/62/Pantai_Liang%2C_Maluku.jpg","w":3072,"by":"Trifosa18","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+  "Pintu Kota": {"path":"6/63/Pantai_Pintu_Kota.jpg","w":600,"by":"KPDE Kota Ambon","license":"Domain publik"},
   "Benteng Amsterdam": {"path":"e/e3/Benteng_Amsterdam.jpg","w":5184,"by":"Kainjock","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
   "Saparua": {"path":"3/3c/Benteng_Duurstede_2026_11.jpg","w":6000,"by":"Zhilal Darma","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"}
 },
@@ -1697,11 +1716,16 @@
   "Panorama Maitara": {"path":"a/aa/Pulau_Maitara_and_Pulau_Tidore_from_the_Floridas_Restaurant_in_Pulau_Ternate_%28Ternate_Island%29%2C_The_Moluccas_%28Maluku%29_%2815182126636%29.jpg","w":4608,"by":"Fabio Achilli from Milano, Italy","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/"}
 },
 "kepulauan-kei": {
-  "Pantai Ngurbloat": {"path":"2/29/Sunset_At_Ngurbloat_Beach.jpg","w":4928,"by":"Miranda Rachellina","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"}
+  "Pantai Ngurbloat": {"path":"2/29/Sunset_At_Ngurbloat_Beach.jpg","w":4928,"by":"Miranda Rachellina","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+  "Pulau Bair": {"path":"f/f4/Pantai_Ohoililir_Tual_maluku_Tenggara_-_panoramio.jpg","w":3072,"by":"faul","license":"CC BY 3.0","licenseUrl":"https://creativecommons.org/licenses/by/3.0/","note":"Pantai Ohoililir, juga di Kei"},
+  "Ohoidertawun": {"path":"2/25/UvA-BC_300.297_-_Siboga_-_rotsstrand_bij_de_kampong_Banda_Elat_op_het_eiland_Groot-_of_Hoog-Kei.jpg","w":1882,"by":"Siboga-expeditie, Universiteit van Amsterdam","license":"Domain publik","note":"Pantai berkarang di Kei Besar, foto arsip 1899"},
+  "Goa Hawang": {"path":"4/41/Pantai_ellar%2C_Danar_Maluku_tenggara.jpg","w":1599,"by":"Maluku13","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","note":"Pantai Ellar di Danar, juga di Kei"}
 },
 "alor": {
   "Menyelam di Selat Pantar": {"path":"1/19/Highfin_Chub%2C_Alor_area_reefs%2C_Desa_Wolwal%2C_Wolwal%2C_Kec._Alor_Barat_Daya%2C_Kabupaten_Alor%2C_Nusa_Tenggara_Tim.%2C_Indonesia_imported_from_iNaturalist_photo_450273242.jpg","w":2048,"by":"(c) Jim Moore (Maryland), some rights reserved (CC BY)","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/"},
-  "Desa Takpala": {"path":"f/f3/Takpala_Traditional_Village.jpg","w":6016,"by":"Irfantraveller","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"}
+  "Desa Takpala": {"path":"f/f3/Takpala_Traditional_Village.jpg","w":6016,"by":"Irfantraveller","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+  "Museum Seribu Moko": {"path":"e/e8/Moko_Drum.jpg","w":1200,"by":"Dtopeng Kingdom Group","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","note":"Moko, koleksi Museum Sejarah Sundaland","y":30},
+  "Pulau Kepa": {"path":"7/76/Strong_Current_at_Kalabahi_Bay_-_panoramio.jpg","w":3872,"by":"Herman Darnel Ibrahim","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/","note":"Arus di mulut Teluk Kalabahi, dekat Kepa"}
 },
 "lampung-way-kambas": {
   "Way Kambas": {"path":"b/bf/Sumatran_elephant_snare_incident_victim_at_Way_Kambas_National_Park.jpg","w":3872,"by":"Andreas Christian","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
@@ -1717,16 +1741,20 @@
 },
 "bali-utara": {
   "Lumba-lumba Lovina": {"path":"4/46/Dolphin_Tour_statue_Lovina_Bali.jpg","w":2592,"by":"DayakSibiriak","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+  "Air Terjun Sekumpul": {"path":"e/e1/Keindahan_Air_Terjun_Sekumpul.jpg","w":3072,"by":"Putu Andika Panendra","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","y":20},
   "Danau Tamblingan": {"path":"a/a1/Pura_Ulun_Danu_Tamblingan%2C_Munduk.jpg","w":4032,"by":"Chainwit.","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
   "Air terjun Munduk": {"path":"6/67/Munduk_air_terjun_2009.jpg","w":1620,"by":"Jean-Marie Hullot","license":"CC BY 3.0","licenseUrl":"https://creativecommons.org/licenses/by/3.0/"}
 },
 "flores-bajawa": {
   "Kampung Bena": {"path":"a/ae/BTV_-_Traditional_houses_in_Bena_village%2C_Flores%2C_Indonesia%2C_2019.jpg","w":4288,"by":"Josep M. Gracia","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+  "17 Pulau Riung": {"path":"9/94/Colorful_Hard_Corals_In_Flores_Waters.jpg","w":4000,"by":"Miranda Rachellina","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","note":"Karang di Taman Laut 17 Pulau Riung"},
+  "Air panas Soa dan Malanage": {"path":"5/57/Inerie_%2825528630454%29.jpg","w":2304,"by":"Felix Dance","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/","note":"Gunung Inerie, tak jauh dari Malanage"},
   "Bukit Wolobobo": {"path":"5/58/20160329154514_-_Gunung_Inerie%2C_a_classic-shaped_volcano%2C_from_the_road_near_Bajawa_%2826110887285%29.jpg","w":2304,"by":"Felix Dance","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/"}
 },
 "sumbawa": {
   "Air Terjun Mata Jitu": {"path":"3/34/Mata_Jitu.jpg","w":3840,"by":"Farhan Perdana (Blek)","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/"},
   "Hiu paus Teluk Saleh": {"path":"1/1e/Hiu_paus_%28_whale_shark_%29.jpg","w":2728,"by":"Muhammad syaran","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+  "Pantai Lakey": {"path":"d/d9/Pantai_lakey.jpg","w":3024,"by":"Gusprihan","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","y":40},
   "Kaldera Tambora": {"path":"7/78/Mount_Tambora_Volcano%2C_Sumbawa_Island%2C_Indonesia.jpg","w":4256,"by":"This image was taken by the NASA Expedition 20 crew.","license":"Domain publik"}
 },
 "kerinci": {
@@ -1737,10 +1765,12 @@
 },
 "palembang": {
   "Jembatan Ampera dan Benteng Kuto Besak": {"path":"7/76/Ampera_Bridge_at_Night%2C_Palembang.jpg","w":1984,"by":"Gunawan Kartapranata","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},
+  "Pulau Kemaro": {"path":"0/03/Pagoda_Pulau_Kemaro.jpg","w":2268,"by":"Cendy00","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/","y":30},
   "Kampung Al-Munawar dan Kampung Kapitan": {"path":"8/84/Kampung_Kapitan%2C_Palembang.jpg","w":1920,"by":"baka_neko_baka","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/"},
   "Museum Sultan Mahmud Badaruddin II": {"path":"8/80/Sultan_Mahmud_Badaruddin_II_Museum%2C_Palembang.jpg","w":4272,"by":"fitri agung from Pekanbaru, Riau, Indonesia, Indonesia","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/"}
 },
 "singkawang-pontianak": {
+  "Tugu Khatulistiwa": {"path":"c/ce/Eksterior_Tugu_Khatulistiwa_Pontianak_%282026%29.jpg","w":3000,"by":"Medelam","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
   "Keraton Kadriah dan Masjid Jami": {"path":"b/bb/Keraton_Kadariah_01.jpg","w":4000,"by":"Zhilal Darma","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
   "Cap Go Meh Singkawang": {"path":"a/a4/FESTIVAL_CAP_GO_MEH_2020_at_SINGKAWANG.jpg","w":6531,"by":"Liuzhary","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
   "Vihara Tri Dharma Bumi Raya": {"path":"f/f7/Vihara_Tri_Dharma_Bumi_Raya_Singkawang.jpg","w":5184,"by":"Zhilal Darma","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"}
@@ -1753,6 +1783,7 @@
 },
 "ciletuh": {
   "Puncak Darma": {"path":"8/84/Ciletuh_estuary_-_panoramio.jpg","w":3888,"by":"de uguh","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},
+  "Curug Cimarinjung dan Curug Awang": {"path":"8/82/The_Strength_and_Energic_rock_waterfall_of_Curug_Cimarinjung.jpg","w":2160,"by":"Aavisena","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","note":"Curug Cimarinjung","y":45},
   "Pantai Palangpang dan Pulau Kunti": {"path":"3/3e/Palangpang_Beach_in_2022.jpg","w":4000,"by":"Afrogindahood","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
   "Pelabuhan Ratu": {"path":"a/a8/Beauty_Beach_of_Pelabuhan_Ratu.jpg","w":4032,"by":"Aavisena","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"}
 },
@@ -1763,16 +1794,22 @@
   "Air panas Cipanas dan Darajat": {"path":"c/ca/Sabda_Alam_Cipanas_-_Garut_-_panoramio.jpg","w":2848,"by":"Andi Asmara","license":"CC BY 3.0","licenseUrl":"https://creativecommons.org/licenses/by/3.0/"}
 },
 "pacitan": {
+  "Goa Gong": {"path":"0/06/Gua_Gong_Pacitan.jpg","w":768,"by":"Government of Pacitan, Indonesia","license":"Domain publik"},
   "Pantai Klayar": {"path":"e/ec/Klayar_Beach%2C_Pacitan_2009.jpg","w":2048,"by":"Crisco 1492","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},
+  "Pantai Srau": {"path":"a/a0/Sunrise_Pantai_Srau%2C_Pacitan._Tanggal_18_Oktober_2019.jpg","w":2762,"by":"Harjuna dhian","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","y":60},
   "Watu Karung": {"path":"7/76/Watukarung_Beach_15.jpg","w":3264,"by":"Humboldt","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"}
 },
 "anambas": {
+  "Pantai Padang Melang": {"path":"6/68/Letung%2C_Jemaja%2C_Anambas_Islands%2C_Indonesia.jpg","w":4000,"by":"a_rabin","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/","note":"Letung, kampung terdekat di Jemaja"},
+  "Air Terjun Temburun": {"path":"5/51/Temburun_waterfall.jpg","w":1080,"by":"Paramahesa94","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
   "Tur pompong antarpulau": {"path":"5/56/Anambas_Islands%2C_Riau_Islands_Province.jpg","w":4000,"by":"a_rabin","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/"},
   "Tarempa": {"path":"e/e8/Tarempa_Harbor%2C_Anambas_Islands%2C_Indonesia.jpg","w":4000,"by":"a_rabin","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/"}
 },
 "morotai": {
   "Pulau Dodola": {"path":"b/b1/Kibarkan_Merah_Putih.jpg","w":3000,"by":"Fransiskus Simbolon","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
-  "Jejak Perang Dunia II": {"path":"4/40/PBY-5_waiting_off_Morotai_in_September_1944.jpg","w":5693,"by":"U.S. Navy","license":"Domain publik"}
+  "Jejak Perang Dunia II": {"path":"4/40/PBY-5_waiting_off_Morotai_in_September_1944.jpg","w":5693,"by":"U.S. Navy","license":"Domain publik"},
+  "Selam bangkai perang": {"path":"2/2e/COLLECTIE_TROPENMUSEUM_Gedumpt_Amerikaans_vliegtuigwrak_uit_de_Tweede_Wereldoorlog_TMnr_10029512.jpg","w":700,"by":"Cees Taillie, Tropenmuseum","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/","note":"Bangkai pesawat perang di Morotai, foto arsip"},
+  "Pulau Kolorai": {"path":"c/c4/Pantai_Kolorai%2C_Maluku_Utara.jpg","w":4608,"by":"Andika25051996","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"}
 },
 "likupang": {
   "Pantai Paal": {"path":"4/4a/Pantai_Paal_Likupang.jpg","w":4000,"by":"Malesung","license":"CC0"},
@@ -1783,23 +1820,29 @@
 "nias": {
   "Pantai Sorake dan Teluk Lagundri": {"path":"b/b6/Sorake_Hotel_%2C_South_Nias_-_panoramio.jpg","w":1600,"by":"hotmahtg","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},
   "Bawömataluo": {"path":"3/3d/OMO_Nifolasara.jpg","w":5184,"by":"Derius Manao","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+  "Hilisimaetano": {"path":"1/10/KITLV_A1034_-_Woning_van_de_sioeloe_te_Hilisimaetano_op_Nias%2C_KITLV_153360.tiff","w":2428,"by":"Koleksi KITLV","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/","note":"Rumah kepala adat Hilisimaetano, foto arsip","y":90},
   "Museum Pusaka Nias": {"path":"d/dd/Objects_of_the_Nias_Heritage_Museum%2C_Gunungsitoli_City%3B_September_2024_%2801%29.jpg","w":4000,"by":"Rachmat04","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"}
 },
 "rote": {
   "Nemberala": {"path":"3/39/Road_infrastructures_Oeseli_Beach%2C_Boa%2C_Nemberala_-_panoramio.jpg","w":3264,"by":"Mujiono Leo","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},
   "Pantai Bo'a": {"path":"7/73/Nemberala%2C_West_Rote%2C_Rote_Ndao_Regency%2C_East_Nusa_Tenggara%2C_Indonesia_-_panoramio.jpg","w":2592,"by":"Emus Usboko","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},
+  "Batu Termanu": {"path":"e/ed/Termanu_stone_-_Rote_Island.jpg","w":960,"by":"Faber Daud Butar Butar","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
   "Sasando dan lontar": {"path":"3/3e/Pemain_Sasando.jpg","w":5184,"by":"Alfin febrian","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"}
 },
 "selayar": {
   "Taman Nasional Taka Bonerate": {"path":"1/15/Taman_Nasional_Takabonerate.jpg","w":4217,"by":"RaiyaniM","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+  "Gendang Nekara": {"path":"f/f2/Nekara_Koleksi_Museum_Sonobudoyo.jpg","w":2976,"by":"Muhamad Abdu","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","note":"Nekara sejenis di Museum Sonobudoyo"},
+  "Benteng": {"path":"3/3b/Pantai_Selayar.jpg","w":1080,"by":"Imingphotography","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
   "Pantai dan kampung nelayan": {"path":"d/d3/Bungalow_on_the_Beach%2C_Selayar_Island%2C_Sulawesi_%2814999641689%29.jpg","w":4608,"by":"Fabio Achilli from Milano, Italy","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/"}
 },
 "seram-ora": {
   "Pantai Ora": {"path":"4/47/Ora_beach_resort%2C_Maluku.jpg","w":2048,"by":"Tiket2.com","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/"},
   "Mata Air Belanda": {"path":"e/e0/The_kitchenware_hanging_on_fisherman_house%2C_Sawai_fishing_village.jpg","w":2048,"by":"Tiket2.com","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/"},
+  "Desa Sawai": {"path":"0/07/Pariwisata_di_Teluk_Sawai_Maluku_04.jpg","w":4352,"by":"Kanzcech","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/"},
   "Taman Nasional Manusela": {"path":"9/92/Manusela_Nationalpark.jpg","w":4288,"by":"Fabian Lambeck","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"}
 },
 "teluk-cenderawasih": {
+  "Hiu paus di bagan": {"path":"1/14/Hiu_Paus_yang_kesepian.jpg","w":4608,"by":"Rogistira","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
   "Karang Teluk Cenderawasih": {"path":"6/63/Pegunungan_Arfak_from_the_Cenderawasih_Bay.jpg","w":3648,"by":"David Worabay","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},
   "Kampung pesisir Kwatisore": {"path":"f/ff/TNTC-Nabire-Papua_Tengah.jpg","w":4096,"by":"Eka feri","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"}
 },
@@ -1810,21 +1853,28 @@
   "Festival Budaya Asmat": {"path":"b/b2/The_Asmat_of_Papua._%2818418059636%29.jpg","w":1500,"by":"USAID Indonesia","license":"Domain publik"}
 },
 "biak": {
+  "Gua Jepang": {"path":"5/58/Goa_Jepang_di_Biak%2C_2018.jpg","w":1622,"by":"Muhramadhan","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","y":30},
   "Kepulauan Padaido": {"path":"3/31/Nusi_Babaruk%2C_Padaido%2C_Biak_Numfor_Regency%2C_Papua%2C_Indonesia_-_panoramio.jpg","w":2560,"by":"Victor MRN","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},
-  "Pantai Bosnik": {"path":"b/b5/Collectie_Wereldmuseum%2C_TM-10029886%2C_Negatief%2C_%27Huizen_op_palen_bij_Bosnik%2C_zuidkust_Biak%2C_mei_1949%27%2C_maker_Cees_Taillie%2C_1946-1949.jpg","w":5420,"by":"Cees Taillie","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/"}
+  "Pantai Bosnik": {"path":"b/b5/Collectie_Wereldmuseum%2C_TM-10029886%2C_Negatief%2C_%27Huizen_op_palen_bij_Bosnik%2C_zuidkust_Biak%2C_mei_1949%27%2C_maker_Cees_Taillie%2C_1946-1949.jpg","w":5420,"by":"Cees Taillie","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/"},
+  "Monumen Perang Dunia II Parai": {"path":"6/61/SC_191967_-_American_troops_pour_harassing_fire_on_Jap-held_positions_on_cliffs_near_Parai_Jetty%2C_Biak_Island%2C_Dutch_New_Guinea._30_June%2C_1944.jpg","w":5352,"by":"Ralph Dickerman, U.S. Army Signal Corps","license":"Domain publik","note":"Tentara Amerika dekat dermaga Parai, Juni 1944"}
 },
 "lembata": {
   "Lamalera": {"path":"0/05/JohnDavidMorley_Lamalera.JPG","w":1840,"by":"John David Morley","license":"Domain publik"},
   "Pasar barter Wulandoni": {"path":"2/27/Mendorong_Peledang_Ke_Laut.jpg","w":2000,"by":"Andrekriting87","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
-  "Semenanjung Ile Ape": {"path":"4/4d/PADANG_KASANG_DAN_GUNUNG_LEWOTOLOK-LEMBATA_NTT.jpg","w":2000,"by":"Flaviana Sogen","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/"}
+  "Semenanjung Ile Ape": {"path":"4/4d/PADANG_KASANG_DAN_GUNUNG_LEWOTOLOK-LEMBATA_NTT.jpg","w":2000,"by":"Flaviana Sogen","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/"},
+  "Tenun ikat Lembata": {"path":"3/30/Lamalera_Dancers_%2848160472422%29.jpg","w":1024,"by":"David Stanley from Nanaimo, Canada","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/","note":"Penari Lamalera dengan kain tenun ikat"}
 },
 "natuna": {
   "Batu Alif": {"path":"e/e6/Alif_Stone_Park_Natuna.jpg","w":4000,"by":"WMWis","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+  "Pantai Senubing": {"path":"6/61/Nyiur_di_Pantai_Batu_Kasah_Natuna.jpg","w":1600,"by":"Taufik Pramudja","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","note":"Pantai Batu Kasah, juga di Natuna","y":90},
   "Masjid Agung Natuna": {"path":"4/4d/Masjid_Natuna.jpg","w":1824,"by":"Government of Natuna, Indonesia","license":"Domain publik"},
   "Gunung Ranai": {"path":"2/29/Gunung_Ranai.jpg","w":1600,"by":"Taufik Pramudja","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"}
 },
 "tanimbar": {
-  "Pantai sekitar Saumlaki": {"path":"a/af/Danau_Lorulun_Tanimbar.jpg","w":3874,"by":"Government of Maluku","license":"Domain publik"}
+  "Perahu batu Sangliat Dol": {"path":"7/70/Stone_Boat_Songliat_Dol.jpg","w":600,"by":"Angra","license":"CC BY 3.0","licenseUrl":"https://creativecommons.org/licenses/by/3.0/"},
+  "Tenun ikat Tanimbar": {"path":"4/44/Woman%27s_cerimonial_skirt%2C_Tanimbar_Islands%2C_Indonesia%2C_18th_century%2C_cotton_with_warp_ikat%2C_Honolulu_Academy_of_Arts.jpg","w":1083,"by":"Honolulu Museum of Art","license":"Domain publik","note":"Kain ikat Tanimbar, Honolulu Museum of Art","y":8},
+  "Pantai sekitar Saumlaki": {"path":"a/af/Danau_Lorulun_Tanimbar.jpg","w":3874,"by":"Government of Maluku","license":"Domain publik","note":"Danau Lorulun, juga di Yamdena"},
+  "Pantai Amalmoli, Larat": {"path":"6/68/Jembatan_Leta_Oar_Ralan_Tanimbar.jpg","w":1024,"by":"Ministry of Public Works of Indonesia - Kementerian PUPR","license":"Domain publik","note":"Jembatan menuju Pulau Larat"}
 },
 "london": {
   "Westminster": {"path":"9/97/Big_Ben_at_sunset_-_2014-10-27_17-30.jpg","w":5575,"by":"Colin","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
@@ -2080,6 +2130,7 @@
 },
 "koyasan-kumano": {
   "Okunoin": {"path":"9/9f/Koyasan_Okunoin_Rosoku01.jpg","w":3264,"by":"Naokijp","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+  "Menginap di kuil (shukubo)": {"path":"b/b9/Buddhist_vegetarian_food%2C_Shukubo_of_Kongosanmaiin_-_May_3%2C_2011.jpg","w":3264,"by":"Szabolcs Arany","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/"},
   "Nakahechi": {"path":"7/7c/Kumano_Kodo_pilgrimage_route_Nakahechi_From_Gyuba-Dojiguchi_To_Chikatsuyu_World_heritage_%E7%86%8A%E9%87%8E%E5%8F%A4%E9%81%93_%E4%B8%AD%E8%BE%BA%E8%B7%AF_%E7%89%9B%E9%A6%AC%E7%AB%A5%E5%AD%90%E5%8F%A3%EF%BD%9E%E8%BF%91%E9%9C%B202.JPG","w":4608,"by":"Nekosuki","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
   "Air Terjun Nachi": {"path":"b/ba/Three-storied_Pagoda_of_Seiganto-ji_and_Nachi_Falls_201808.jpg","w":3264,"by":"Naokijp","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"}
 },
@@ -2192,6 +2243,8 @@
   "Desa Seni Heyri": {"path":"9/9f/Heyri_Artvalley_11_%2831247307714%29.jpg","w":5166,"by":"Republic of Korea from Seoul, Republic of Korea","license":"CC BY-SA 2.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/2.0/"}
 },
 "nami-chuncheon": {
+  "Jalan metasequoia": {"path":"e/ed/Nami_island_winter.jpg","w":1010,"by":"Nami Island","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+  "Zip-wire ke Nami": {"path":"0/05/%EB%82%A8%EC%9D%B4%EC%84%AC_%284%29.JPG","w":5184,"by":"Jocelyndurrey","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","note":"Menara zip-wire dilihat dari feri"},
   "Garden of Morning Calm": {"path":"9/9a/The_Garden_of_Morning_Calm.JPG","w":3776,"by":"날개 at Korean Wikipedia","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},
   "Dakgalbi Chuncheon": {"path":"3/32/Korean_cuisine-Dakgalbi-01.jpg","w":1600,"by":"by shizu k (shezzz) at Flickr","license":"CC BY-SA 2.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/2.0/"}
 },
@@ -2286,6 +2339,7 @@
   "Safari malam": {"path":"7/7d/Taman_Negara%2C_Malaysia%2C_Tropical_sunset_2.jpg","w":3984,"by":"Vyacheslav Argenberg","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/"}
 },
 "perhentian-redang": {
+  "Snorkeling bersama penyu": {"path":"d/d2/Common_Clownfish.jpg","w":2394,"by":"Bart de Goeij","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/","note":"Ikan badut di Perhentian Besar"},
   "Shark Point": {"path":"8/85/Perhentian_Island.jpg","w":3984,"by":"Fahmi Rosli","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
   "Long Beach": {"path":"3/33/Perhentian_Kecil_Island%2C_Malaysia%2C_Beach.jpg","w":3984,"by":"Vyacheslav Argenberg","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/"},
   "Pantai Pasir Panjang Redang": {"path":"7/78/Pulau_Redang_-_White_sandy_beach.jpg","w":4608,"by":"Azreey","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"}
@@ -2296,15 +2350,23 @@
   "Kopi putih": {"path":"b/bc/IpohWhiteCoffee..jpg","w":1862,"by":"Hhaithait","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},
   "Gua Tempurung": {"path":"e/e9/Gua_Tempurung.jpg","w":2048,"by":"No machine-readable author provided. Calvin Teo assumed (bas","license":"CC BY-SA 2.5","licenseUrl":"https://creativecommons.org/licenses/by-sa/2.5/"}
 },
+"tioman": {
+  "Snorkeling Pulau Renggis": {"path":"9/9d/PULAU_TIOMAN_%288413152939%29.jpg","w":2136,"by":"Firdaus Latif","license":"CC BY-SA 2.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/2.0/","note":"Snorkeling di depan Berjaya Tioman"},
+  "Jalur hutan Tekek–Juara": {"path":"a/a7/Tioman_Rainforest.JPG","w":2112,"by":"Gregorik","license":"CC BY 3.0","licenseUrl":"https://creativecommons.org/licenses/by/3.0/","note":"Hutan hujan Tioman"},
+  "Air Terjun Asah": {"path":"8/8e/Asah_Waterfall.jpg","w":1200,"by":"Simon Wheatley","license":"CC BY-SA 2.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/2.0/","y":35},
+  "Pantai Juara": {"path":"7/71/Beach_Pulau_Tioman_%2835406625974%29.jpg","w":4928,"by":"Theo Crazzolara","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/","note":"Pantai lain di Tioman"}
+},
 "mulu": {
   "Gua Rusa dan Gua Langs": {"path":"c/cb/Deer_Cave_entry%2C_Sarawak%2C_April_2025_02.jpg","w":4608,"by":"Calistemon","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
   "Kelelawar senja": {"path":"b/bb/Wrinkle-lipped_Free-tailed_Bats_%28Chaerephon_plicatus%29_flying_out_of_Deer_Cave_%2815489841056%29.jpg","w":4000,"by":"Bernard DUPONT from FRANCE","license":"CC BY-SA 2.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/2.0/"},
-  "Pinnacles": {"path":"5/55/Mulu_Pinnacles.jpg","w":3840,"by":"Nur Nafis Naim","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"}
+  "Pinnacles": {"path":"5/55/Mulu_Pinnacles.jpg","w":3840,"by":"Nur Nafis Naim","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+  "Jalan kanopi": {"path":"0/0c/Gunung_Mulu_National_Park._Sarawak%2C_Borneo_%2814358333418%29.jpg","w":5184,"by":"Luke Price from Rotterdam, Netherlands","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/"}
 },
 "sepilok-kinabatangan": {
   "Orang utan Sepilok": {"path":"8/8a/Sandakan_Sabah_Sepilok-Orangutan-Rehabilitation-Centre-01a.jpg","w":5760,"by":"CEphoto, Uwe Aranas","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},
   "Beruang madu": {"path":"a/a9/Sun_bear_%28Helarctos_malayanus_euryspilus%29_Sepilok.jpg","w":5244,"by":"Charles J. Sharp","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
-  "Safari sungai Kinabatangan": {"path":"8/87/Boating_down_the_Kinabatangan_River_%2814134035806%29.jpg","w":2048,"by":"Mike Prince from Bangalore, India","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/"}
+  "Safari sungai Kinabatangan": {"path":"8/87/Boating_down_the_Kinabatangan_River_%2814134035806%29.jpg","w":2048,"by":"Mike Prince from Bangalore, India","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/"},
+  "Gua Gomantong": {"path":"d/de/Guamautang_Sabah_GomatongCaves-10.jpg","w":1800,"by":"CEphoto, Uwe Aranas","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"}
 },
 "sydney": {
   "Gedung Opera Sydney": {"path":"3/38/Sydney_opera_house_side_view.jpg","w":3072,"by":"Mfield, Matthew Field, http://www.photography.mattfield.com","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},
@@ -2499,6 +2561,7 @@
   "Gletser Franz Josef dan Danau Matheson": {"path":"c/c4/Franz_Josef_Glacier_14.jpg","w":3837,"by":"Krzysztof Golik","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"}
 },
 "lord-howe": {
+  "Laguna Lord Howe": {"path":"6/69/Lord_Howe_Lagoon_-_panoramio.jpg","w":1024,"by":"David Stanley","license":"CC BY 3.0","licenseUrl":"https://creativecommons.org/licenses/by/3.0/"},
   "Ned's Beach": {"path":"3/38/Lord_Howe_Island_Ned%27s_Beach.jpg","w":2973,"by":"Fanny Schertzer","license":"CC BY 2.5","licenseUrl":"https://creativecommons.org/licenses/by/2.5/"},
   "Gunung Gower": {"path":"7/77/Mount_Lidgebird_and_Mount_Gower.JPG","w":3968,"by":"EmGer7","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},
   "Ball's Pyramid": {"path":"b/b2/Balls_Pyramid_near_Lord_Howe_Island.jpg","w":3072,"by":"JillBBruce","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"}
@@ -2518,11 +2581,13 @@
 "chuuk": {
   "Fujikawa Maru": {"path":"5/57/Japanese_airplane_ZERO_at_Fujikawa_maru_2.jpg","w":3200,"by":"Motoki Kurabayashi","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
   "San Francisco Maru": {"path":"2/28/San_Francisco_Maru_-_Mine_%26_Shells.jpg","w":2048,"by":"Apiquet","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},
+  "Shinkoku Maru": {"path":"d/d5/Reef0809_-_Flickr_-_NOAA_Photo_Library.jpg","w":2592,"by":"David Burdick, NOAA","license":"Domain publik"},
   "Pulau Tonoas": {"path":"e/e7/Chuuk_Tonoas_and_Etten.jpg","w":2800,"by":"Motoki Kurabayashi","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"}
 },
 "marquesas": {
   "Teluk Taiohae": {"path":"2/2d/Nuku_Hiva_-_baie_de_Taiohae_-_20061109.jpg","w":9465,"by":"Sémhur","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},
   "Situs Paeke di Taipivai": {"path":"c/c7/Marquesas_Nuku_Hiva_Taipivai-Tal.jpg","w":2560,"by":"Jens Bludau","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},
+  "Air Terjun Vaipo": {"path":"f/f2/Marquises_9631a.jpg","w":2288,"by":"Yves Picq","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/","note":"Air terjun di Nuku Hiva","y":35},
   "Hiva Oa": {"path":"9/95/HivaOa_BaieDesTraitres_20061110.jpg","w":3888,"by":"Sémhur · ✉ · ✍ ·","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"}
 },
 "paris": {
@@ -2720,7 +2785,8 @@
 "ayutthaya": {
   "Wat Mahathat": {"path":"a/a9/2025-02-03_Wat_Maha_That_%28Ayutthaya%29_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%98%E0%B8%B2%E0%B8%95%E0%B8%B8_%E0%B8%AD%E0%B8%A2%E0%B8%B8%E0%B8%98%E0%B8%A2%E0%B8%B2_-_img_15.jpg","w":4032,"by":"Chainwit.","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/"},
   "Wat Phra Si Sanphet": {"path":"3/3b/Wat_Phra_Si_Sanphet_Ayutthaya_Historic_Park_Thailand_by_Don_Ramey_Logan.jpg","w":4000,"by":"Don Ramey Logan","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
-  "Wat Chaiwatthanaram": {"path":"f/fc/Wat_Chaiwatthanaram_by_drone.jpg","w":4000,"by":"Average trinmo","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"}
+  "Wat Chaiwatthanaram": {"path":"f/fc/Wat_Chaiwatthanaram_by_drone.jpg","w":4000,"by":"Average trinmo","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+  "Kapal sungai senja": {"path":"6/65/Wat_Chaiwatthanaram_from_river_-_panoramio.jpg","w":3648,"by":"martin.ale","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/","note":"Wat Chaiwatthanaram dari sungai"}
 },
 "pattaya": {
   "Sanctuary of Truth": {"path":"f/fb/Santuaryoftruth2.jpg","w":2048,"by":"Marlinjuice at English Wikipedia","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},
@@ -2743,7 +2809,8 @@
 "pai": {
   "Ngarai Pai": {"path":"1/10/Pai_Canyon_3.jpg","w":5184,"by":"Christophe95","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
   "Yun Lai Viewpoint": {"path":"8/83/Yun_Lai_Viewpoint%2C_Pai_%2823300304183%29.jpg","w":2500,"by":"Visions of Domino","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/"},
-  "Pasar malam Pai": {"path":"5/52/Pai_Walking_Street_4.jpg","w":5184,"by":"Christophe95","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"}
+  "Pasar malam Pai": {"path":"5/52/Pai_Walking_Street_4.jpg","w":5184,"by":"Christophe95","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+  "Sumber air panas Tha Pai": {"path":"6/69/Sai_ngam_hot_spring_pai.jpg","w":3840,"by":"Sgroey","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","note":"Air panas Sai Ngam, juga di Pai"}
 },
 "kanchanaburi": {
   "Jembatan Sungai Kwai": {"path":"9/93/River_Kwai_bridge_%2820%29.jpg","w":5320,"by":"Krzysztof Golik","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
@@ -2790,7 +2857,8 @@
 "khao-yai": {
   "Safari satwa": {"path":"1/18/Asian_elephant_herd_in_Khao_Yai_National_Park.jpg","w":2000,"by":"Pailoolom","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
   "Air Terjun Haew Suwat": {"path":"2/27/Khao_Yai%2C_Thailand%2C_Haew_Suwat_Waterfall%2C_Top.jpg","w":4032,"by":"Vyacheslav Argenberg","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/"},
-  "Air Terjun Haew Narok": {"path":"a/aa/Haew_narok_waterfall.jpg","w":2048,"by":"Tontan Travel","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"}
+  "Air Terjun Haew Narok": {"path":"a/aa/Haew_narok_waterfall.jpg","w":2048,"by":"Tontan Travel","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+  "Gua kelelawar senja": {"path":"f/f8/Wrinkle-lipped_Bat%2C_Nong_Khi_Tun_%2C_Nong_Khi_Tun%2C_Wang_Katha%2C_Pak_Chong_District%2C_Nakhon_Ratchasima_30130%2C_Thailand_imported_from_iNaturalist_photo_92414798.jpg","w":1200,"by":"Wich’yanan Limparungpatthanakij (iNaturalist)","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/","note":"Kelelawar di Pak Chong"}
 },
 "beijing": {
   "Tembok Besar Mutianyu": {"path":"4/42/Mutianyu%2C_grande_muraglia_cinese%2C_veduta_%28autunno_2024%29_11.jpg","w":6720,"by":"Francesco Bini","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
@@ -2801,7 +2869,8 @@
 "zhangjiajie": {
   "Yuanjiajie": {"path":"9/94/Stunning_rock_formations_in_Bailong_%28%E7%99%BD%E9%BE%99%EF%BC%89Yuanjiajie_%EF%BC%88%E8%A2%81%E5%AE%B6%E7%95%8C%EF%BC%89scenic_area.jpg","w":4032,"by":"Rocio Gil","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
   "Lift Bailong": {"path":"f/f5/Bailong_Elevator_area_02.jpg","w":5712,"by":"Codas","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
-  "Gunung Tianmen": {"path":"4/45/Tianmen_38330-Zhangjiajie_%2849047525877%29.jpg","w":3000,"by":"xiquinhosilva","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/"}
+  "Gunung Tianmen": {"path":"4/45/Tianmen_38330-Zhangjiajie_%2849047525877%29.jpg","w":3000,"by":"xiquinhosilva","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/"},
+  "Sungai Jinbian": {"path":"b/b6/%E9%87%91%E9%9E%AD%E6%BA%AA_-_panoramio_%281%29.jpg","w":3648,"by":"gdczjkk","license":"CC BY 3.0","licenseUrl":"https://creativecommons.org/licenses/by/3.0/"}
 },
 "shanghai": {
   "The Bund": {"path":"5/5a/The_Bund_2.jpg","w":4000,"by":"钉钉","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
@@ -2944,11 +3013,13 @@
 "phong-nha": {
   "Gua Paradise": {"path":"5/53/Paradise_cave.JPG","w":1920,"by":"Tycho, http://shansov.net","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},
   "Gua Phong Nha": {"path":"b/bc/Phong_Nha-Ke_Bang_cave3.jpg","w":3000,"by":"Tycho, http://shansov.net","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},
+  "Gua Dark": {"path":"9/96/Dong_Hoi_Phong_Nha_grotten.jpg","w":4032,"by":"Andre Hospers","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/","note":"Mulut Gua Phong Nha, di taman nasional yang sama"},
   "Son Doong": {"path":"c/cd/Son_Doong_Cave_DB_%281%29.jpg","w":6000,"by":"Dave Bunnell","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"}
 },
 "nha-trang": {
   "Tur pulau": {"path":"5/5a/Hon_Mun_island_%28H%C3%B2n_Mun%29%2C_Cam_Ranh%2C_Nha_Trang%2C_Vi%E1%BB%87t_Nam_20140518_105634_%28taken_with_Samsung_Galaxy_Note_3%29.jpg","w":4128,"by":"Nguyen Hung Vu","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0/"},
   "Menara Ponagar": {"path":"8/80/Po_Nagar_Cham_Towers_fa%C3%A7ade_%2814636082242%29.jpg","w":5660,"by":"Erwin Verbruggen from Amsterdam, The Netherlands","license":"CC BY-SA 2.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/2.0/"},
+  "Pemandian lumpur": {"path":"d/db/TO%C3%80N_C%E1%BA%A2NH_KHU_T%E1%BA%AEM_B%C3%99N.jpg","w":3992,"by":"MerPerle","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/","note":"Kompleks mandi lumpur di Hòn Tằm"},
   "Seafood": {"path":"d/d1/L%E1%BB%99c_Th%E1%BB%8D%2C_NHA_Trang%2C_Khanh_Hoa_Province%2C_Vietnam_-_panoramio_%282%29.jpg","w":1936,"by":"jetsun","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"}
 },
 "ha-giang": {
@@ -2965,6 +3036,7 @@
 },
 "con-dao": {
   "Pantai Dam Trau": {"path":"c/ce/Bai_Dat_Tham_ConDao_March_2026.jpg","w":1280,"by":"Thaotran1907","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
+  "Penyu di Hon Bay Canh": {"path":"5/5c/H%C3%B2n_B%E1%BA%A3y_C%E1%BA%A1nh_C%C3%B4n_%C4%90%E1%BA%A3o_-_panoramio.jpg","w":1752,"by":"Tuderna","license":"CC BY 3.0","licenseUrl":"https://creativecommons.org/licenses/by/3.0/","note":"Pulau Hòn Bảy Cạnh"},
   "Snorkeling dan menyelam": {"path":"4/4f/Pulo_Condore_island_beach.jpg","w":2592,"by":"Tycho, http://shansov.net","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"},
   "Penjara Con Dao": {"path":"d/d5/Nh%C3%A0_t%C3%B9_C%C3%B4n_%C4%90%E1%BA%A3o.JPG","w":2545,"by":"Tycho, http://shansov.net","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/"}
 }

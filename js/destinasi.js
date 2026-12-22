@@ -589,7 +589,7 @@
     var fixed = fixedPhotos(d);
     var fresh = cached && cached.v === 5 && cached.t > Date.now() - GALLERY_DAYS * 864e5;
     // Simpanan lama tidak dipakai bila foto tetap di data situs sudah berganti.
-    if (fresh && fixed.every(function (f) { return cached.list.some(function (x) { return x.path === f.path && x.caption === f.caption; }); })) return Promise.resolve(cached.list);
+    if (fresh && fixed.every(function (f) { return cached.list.some(function (x) { return x.path === f.path && x.caption === f.caption && x.note === f.note; }); })) return Promise.resolve(cached.list);
     var nameTerms = terms(d.name).filter(function (w) { return GENERIC.indexOf(w) === -1; });
     var place = nameTerms.slice(0, 1);
     var used = [d.photo.path];
@@ -777,7 +777,10 @@
       grid.onclick = function (e) { var b = e.target.closest('button[data-i]'); if (b) view.open(+b.getAttribute('data-i'), b.querySelector('.photo')); };
     }
     function toSlides(list) {
-      return first.concat(list.map(function (g) { return { id: d.id, name: g.caption, caption: g.caption, photo: g, scene: d.scene }; }));
+      return first.concat(list.map(function (g) {
+        // note = keterangan jujur bila foto bukan persis di tempat itu, mis. 'Pantai lain di Tioman'.
+        return { id: d.id, name: g.note || g.caption, caption: g.note || g.caption, place: g.caption, photo: g, scene: d.scene };
+      }));
     }
     // Foto dari data situs langsung tampil; foto tambahan menyusul setelah pencarian selesai.
     var early = toSlides(fixedPhotos(d)), earlyView = viewer(d, early);
@@ -844,13 +847,14 @@
   function dressHighlights(d, slides, view) {
     [].forEach.call(document.querySelectorAll('.highlights li'), function (li) {
       var h3 = li.querySelector('h3'), at = -1, title = d.highlights[+li.querySelector('.hl-num').textContent - 1].title;
-      slides.some(function (x, i) { if (i && x.caption === title) { at = i; return true; } return false; });
+      slides.some(function (x, i) { if (i && x.place === title) { at = i; return true; } return false; });
       if (at === -1) return;
       var open = function () { view.open(at, li.querySelector('.hl-photo')); };
       // Sudah berfoto dari data situs: cukup sambungkan ke penampil yang baru.
       if (li.classList.contains('has-photo')) { li.querySelector('.hl-open').onclick = open; return; }
       li.classList.add('has-photo');
-      li.insertAdjacentHTML('afterbegin', '<span class="photo hl-photo">' + App.photo(slides[at], { alt: '', widths: [500, 960], sizes: '(min-width: 600px) 340px, 100vw' }) + '</span>');
+      li.insertAdjacentHTML('afterbegin', '<span class="photo hl-photo">' + App.photo(slides[at], { alt: '', widths: [500, 960], sizes: '(min-width: 600px) 340px, 100vw' }) +
+        (slides[at].photo.note ? '<span class="galeri-cap">' + esc(slides[at].photo.note) + '</span>' : '') + '</span>');
       h3.innerHTML = '<button type="button" class="hl-open">' + h3.innerHTML + '<span class="visually-hidden">, lihat foto</span></button>';
       h3.firstChild.onclick = open;
     });

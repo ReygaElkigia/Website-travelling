@@ -129,6 +129,9 @@
   function photoUrl(d, w) {
     if (!d.photo) return '';
     var path = d.photo.path, file = path.split('/').pop();
+    if (w >= d.photo.w) return COMMONS + path;
+    // Berkas TIFF (koleksi arsip) disajikan Wikimedia sebagai JPG dengan nama khusus.
+    if (/\.tiff?$/i.test(file)) return COMMONS + 'thumb/' + path + '/lossy-page1-' + w + 'px-' + file + '.jpg';
     return COMMONS + 'thumb/' + path + '/' + w + 'px-' + file;
   }
   function photoPage(d) {
@@ -147,11 +150,14 @@
     var alt = opts.alt != null ? opts.alt : 'Foto ' + d.name;
     if (!d.photo) return global.Scene ? Scene.render(d, opts.alt === '' ? undefined : alt) : '';
     // Wikimedia tidak membuat thumbnail yang lebih lebar dari aslinya, jadi lebar di atas ukuran asli dibuang.
+    // Foto kecil (600 sampai 960 piksel) memakai berkas aslinya sebagai ukuran terbesar.
     var max = d.photo.w || 1280;
     var widths = (opts.widths || [500, 960]).filter(function (w) { return w < max; });
-    if (!widths.length) widths = [500];
+    if (max <= 960) widths.push(max);
+    else if (!widths.length) widths = [960];
     var srcset = widths.map(function (w) { return photoUrl(d, w) + ' ' + w + 'w'; }).join(', ');
     return '<img src="' + photoUrl(d, widths[widths.length - 1]) + '" srcset="' + srcset + '" sizes="' + (opts.sizes || '100vw') + '"' +
+      (d.photo.y != null ? ' style="--y:' + (+d.photo.y) + '%"' : '') +
       ' alt="' + esc(alt) + '" data-fallback="' + d.id + '"' +
       (opts.eager ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async">';
   }

@@ -99,8 +99,10 @@ test('foto tempat unggulan: judul cocok, lisensi bebas, kredit lengkap, dan tida
     Object.keys(foto[id]).forEach((title) => {
       const p = foto[id][title], at = `${id}, ${title}`;
       assert.ok(d.highlights.some((h) => h.title === title), `${at}: judul tidak ada di highlights`);
-      assert.match(p.path, /^[0-9a-f]\/[0-9a-f]{2}\/[^/]+\.jpe?g$/i, at);
-      assert.ok(p.w >= 1200, `${at}: foto terlalu kecil`);
+      assert.match(p.path, /^[0-9a-f]\/[0-9a-f]{2}\/[^/]+\.(jpe?g|tiff?)$/i, at);
+      assert.ok(p.w >= 600, `${at}: foto terlalu kecil`);
+      if ('note' in p) assert.ok(p.note.length > 5 && p.note.length <= 60 && !/\.$/.test(p.note), `${at}: keterangan foto`);
+      if ('y' in p) assert.ok(p.y >= 0 && p.y <= 100, `${at}: posisi foto`);
       assert.match(p.license, /^(CC0|Domain publik|CC BY(-SA)? \d\.\d)$/, at);
       if (/^CC BY/.test(p.license)) assert.match(p.licenseUrl || '', /^https:\/\/creativecommons\.org\/licenses\/by(-sa)?\/\d\.\d\/$/, `${at}: tautan lisensi`);
       assert.ok(p.by && p.by.length > 0, `${at}: kredit kosong`);
@@ -108,6 +110,12 @@ test('foto tempat unggulan: judul cocok, lisensi bebas, kredit lengkap, dan tida
       seen.add(p.path);
     });
   });
+});
+
+test('setiap tempat unggulan punya foto', () => {
+  const foto = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/unggulan.json'), 'utf8'));
+  const kosong = DESTINATIONS.flatMap((d) => d.highlights.filter((h) => !(foto[d.id] || {})[h.title]).map((h) => `${d.id}, ${h.title}`));
+  assert.deepEqual(kosong, []);
 });
 
 test('setiap destinasi punya kode bandara gerbang untuk label rute', () => {
