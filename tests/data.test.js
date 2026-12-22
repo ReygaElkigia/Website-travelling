@@ -90,6 +90,26 @@ test('foto destinasi berasal dari Wikimedia Commons dengan lisensi bebas dan kre
   });
 });
 
+test('foto tempat unggulan: judul cocok, lisensi bebas, kredit lengkap, dan tidak kembar', () => {
+  const foto = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/unggulan.json'), 'utf8'));
+  Object.keys(foto).forEach((id) => {
+    const d = DESTINATIONS.find((x) => x.id === id);
+    assert.ok(d, `${id}: destinasi tidak ada`);
+    const seen = new Set([d.photo.path]);
+    Object.keys(foto[id]).forEach((title) => {
+      const p = foto[id][title], at = `${id}, ${title}`;
+      assert.ok(d.highlights.some((h) => h.title === title), `${at}: judul tidak ada di highlights`);
+      assert.match(p.path, /^[0-9a-f]\/[0-9a-f]{2}\/[^/]+\.jpe?g$/i, at);
+      assert.ok(p.w >= 1200, `${at}: foto terlalu kecil`);
+      assert.match(p.license, /^(CC0|Domain publik|CC BY(-SA)? \d\.\d)$/, at);
+      if (/^CC BY/.test(p.license)) assert.match(p.licenseUrl || '', /^https:\/\/creativecommons\.org\/licenses\/by(-sa)?\/\d\.\d\/$/, `${at}: tautan lisensi`);
+      assert.ok(p.by && p.by.length > 0, `${at}: kredit kosong`);
+      assert.ok(!seen.has(p.path), `${at}: foto kembar`);
+      seen.add(p.path);
+    });
+  });
+});
+
 test('setiap destinasi punya kode bandara gerbang untuk label rute', () => {
   DESTINATIONS.forEach((d) => assert.match(d.gateway, /\([A-Z]{3}\)/, d.id));
 });

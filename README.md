@@ -17,8 +17,8 @@ Dibuat dengan HTML, CSS, dan JavaScript biasa — tanpa framework dan tanpa pros
 - Kartu destinasi bergaya kartu pos: stiker syarat masuk (tanpa paspor, bebas visa, visa saat tiba, visa daring,
   perlu visa, atau cek visa), label kategori berwarna, dan tombol Sekilas yang membalik kartu untuk melihat tempat
   unggulan, waktu terbaik, biaya harian, serta tips dari Lala. Menyimpan destinasi memunculkan animasi dan pesan singkat
-- Foto & video di halaman detail: hingga 12 foto (foto utama, dua foto untuk setiap tempat yang jangan dilewatkan,
-  dan foto berlabel Quality image), dicari langsung dari Wikimedia Commons di browser pengunjung (hanya CC0, domain
+- Foto & video di halaman detail: hingga 12 foto. Foto utama dan foto tempat yang jangan dilewatkan tersimpan di data
+  situs, jadi langsung tampil. Foto tambahan dicari langsung dari Wikimedia Commons di browser pengunjung (hanya CC0, domain
   publik, CC BY, atau CC BY-SA) dan disimpan 7 hari di perangkat. Tampil sebagai slideshow di atas, galeri, dan penampil
   layar penuh. Video berlisensi bebas dari Commons tampil bila ada yang cocok, dengan tautan pencarian YouTube untuk
   semua destinasi. Nama pembuat dan lisensi tampil di setiap foto dan video
@@ -142,6 +142,10 @@ node tools/ringkas.js
 Perintah ini membuat `js/ringkas.js` (data kartu semua destinasi, dimuat setiap halaman), `data/detail/<id>.json`
 (isi lengkap satu destinasi, dimuat halaman destinasi), `data/cari.json` (ringkasan untuk pencarian, dimuat saat kotak cari dipakai),
 dan `data/scene.json` (warna ilustrasi cadangan). Tes gagal bila berkas ini belum dibuat ulang.
+
+Foto tempat unggulan ada di `data/unggulan.json`: `{ "id-destinasi": { "Judul tempat": { path, w, by, license, licenseUrl } } }`,
+dengan aturan lisensi yang sama seperti foto utama. Judulnya harus sama persis dengan `highlights`. Tempat tanpa entri di sini
+tetap dicarikan foto oleh browser pengunjung. Jalankan `node tools/ringkas.js` setelah mengubahnya.
 
 Peta dasar bola dunia (`data/dunia.json`) dibuat dari Natural Earth (domain publik) dengan [`tools/dunia.js`](tools/dunia.js);
 cara pakainya ada di bagian atas berkas itu. Tidak perlu dibuat ulang saat menambah destinasi.

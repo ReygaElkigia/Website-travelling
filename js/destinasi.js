@@ -513,8 +513,8 @@
   }
 
   /* ---- Galeri foto dari Wikimedia Commons ----
-   * Satu foto untuk setiap tempat yang jangan dilewatkan, dicari langsung dari browser pengunjung
-   * (satu permintaan per tempat) dan disimpan 7 hari di perangkat. Hanya foto lanskap besar dengan lisensi
+   * Foto pertama tiap tempat yang jangan dilewatkan sudah tersimpan di data situs (h.photo, dari data/unggulan.json).
+   * Foto tambahannya dicari langsung dari browser pengunjung (satu permintaan per tempat) dan disimpan 7 hari di perangkat. Hanya foto lanskap besar dengan lisensi
    * CC0, domain publik, CC BY, atau CC BY-SA, dan nama berkasnya harus memuat nama tempat itu. */
   var GALLERY_DAYS = 7;
   var EN = [['air terjun', 'waterfall'], ['kota tua', 'old town'], ['taman nasional', 'national park'], ['pantai', 'beach'], ['gunung', 'mount'], ['danau', 'lake'],
@@ -577,9 +577,19 @@
     return fold(decodeURIComponent(path.split('/').pop())).replace(/\.[a-z]+$/, '').replace(/[\d_().,\s-]+/g, ' ').trim();
   }
   var GALLERY_MAX = 11; // ditambah foto utama, paling banyak 12 foto
+  // Foto tetap dari data situs, berurutan sesuai daftar tempat unggulan. Selalu tampil paling depan setelah foto utama.
+  function fixedPhotos(d) {
+    return d.highlights.filter(function (h) { return h.photo; }).map(function (h) {
+      var p = { caption: h.title }; Object.keys(h.photo).forEach(function (k) { p[k] = h.photo[k]; });
+      return p;
+    });
+  }
   function loadGallery(d) {
     var key = 'galeri:' + d.id, cached = App.store.get(key);
-    if (cached && cached.v === 4 && cached.t > Date.now() - GALLERY_DAYS * 864e5) return Promise.resolve(cached.list);
+    var fixed = fixedPhotos(d);
+    var fresh = cached && cached.v === 5 && cached.t > Date.now() - GALLERY_DAYS * 864e5;
+    // Simpanan lama tidak dipakai bila foto tetap di data situs sudah berganti.
+    if (fresh && fixed.every(function (f) { return cached.list.some(function (x) { return x.path === f.path && x.caption === f.caption; }); })) return Promise.resolve(cached.list);
     var nameTerms = terms(d.name).filter(function (w) { return GENERIC.indexOf(w) === -1; });
     var place = nameTerms.slice(0, 1);
     var used = [d.photo.path];
@@ -589,9 +599,10 @@
       seen.push(x.path); stems.push(stem(x.path)); list.push(x);
       return true;
     }
+    fixed.forEach(add);
     return Promise.all(d.highlights.map(function (h) { return searchPhotos(h, place, used); })).then(function (found) {
-      // Satu foto per tempat dulu, lalu foto kedua tiap tempat.
-      found.forEach(function (r) { r.some(add); });
+      // Tempat yang belum punya foto didahulukan, lalu foto kedua tiap tempat.
+      found.forEach(function (r, i) { if (!d.highlights[i].photo) r.some(add); });
       found.forEach(function (r) { r.some(add); });
       if (list.length >= GALLERY_MAX || !nameTerms.length) return list;
       // Ditambah foto destinasi itu secara umum, hanya yang berlabel Quality image atau Featured picture di Commons.
@@ -600,8 +611,8 @@
         return list;
       });
     }).then(function (list) {
-      // Hasil kosong (mis. server sibuk) tidak disimpan agar dicoba lagi di kunjungan berikutnya.
-      if (list.length) App.store.set(key, { v: 4, t: Date.now(), list: list });
+      // Hasil tanpa foto tambahan (mis. server sibuk) tidak disimpan agar dicoba lagi di kunjungan berikutnya.
+      if (list.length > fixed.length) App.store.set(key, { v: 5, t: Date.now(), list: list });
       return list;
     });
   }
@@ -765,15 +776,19 @@
       grid.parentNode.querySelector('.galeri-count').textContent = slides.length + ' foto';
       grid.onclick = function (e) { var b = e.target.closest('button[data-i]'); if (b) view.open(+b.getAttribute('data-i'), b.querySelector('.photo')); };
     }
-    renderGrid(first, viewer(d, first));
+    function toSlides(list) {
+      return first.concat(list.map(function (g) { return { id: d.id, name: g.caption, caption: g.caption, photo: g, scene: d.scene }; }));
+    }
+    // Foto dari data situs langsung tampil; foto tambahan menyusul setelah pencarian selesai.
+    var early = toSlides(fixedPhotos(d)), earlyView = viewer(d, early);
+    renderGrid(early, earlyView);
+    dressHighlights(d, early, earlyView);
     loadGallery(d).then(function (list) {
       if (!list || !list.length) return;
-      var slides = first.concat(list.map(function (g) {
-        return { id: d.id, name: g.caption, caption: g.caption, photo: g, scene: d.scene };
-      }));
+      var slides = toSlides(list);
       var view = viewer(d, slides);
       renderGrid(slides, view);
-      dressHighlights(slides, view);
+      dressHighlights(d, slides, view);
       var hero = document.querySelector('.dest-hero'), box = document.getElementById('slides');
       var credit = document.getElementById('slide-credit');
       slides.slice(1).forEach(function (x) {
@@ -826,15 +841,18 @@
   }
 
   /* Tempat unggulan yang fotonya ketemu mendapat foto, dan bisa diketuk untuk melihatnya layar penuh. */
-  function dressHighlights(slides, view) {
+  function dressHighlights(d, slides, view) {
     [].forEach.call(document.querySelectorAll('.highlights li'), function (li) {
-      var h3 = li.querySelector('h3'), at = -1;
-      slides.some(function (x, i) { if (i && x.caption === h3.textContent) { at = i; return true; } return false; });
+      var h3 = li.querySelector('h3'), at = -1, title = d.highlights[+li.querySelector('.hl-num').textContent - 1].title;
+      slides.some(function (x, i) { if (i && x.caption === title) { at = i; return true; } return false; });
       if (at === -1) return;
+      var open = function () { view.open(at, li.querySelector('.hl-photo')); };
+      // Sudah berfoto dari data situs: cukup sambungkan ke penampil yang baru.
+      if (li.classList.contains('has-photo')) { li.querySelector('.hl-open').onclick = open; return; }
       li.classList.add('has-photo');
       li.insertAdjacentHTML('afterbegin', '<span class="photo hl-photo">' + App.photo(slides[at], { alt: '', widths: [500, 960], sizes: '(min-width: 600px) 340px, 100vw' }) + '</span>');
       h3.innerHTML = '<button type="button" class="hl-open">' + h3.innerHTML + '<span class="visually-hidden">, lihat foto</span></button>';
-      h3.firstChild.addEventListener('click', function () { view.open(at, li.querySelector('.hl-photo')); });
+      h3.firstChild.onclick = open;
     });
   }
 
