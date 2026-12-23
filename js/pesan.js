@@ -101,6 +101,13 @@
         }) }]
       },
       {
+        id: 'booking', name: 'Booking.com', note: 'Pulang pergi, diurutkan dari yang termurah.',
+        links: [{ label: 'Cari', url: 'https://flights.booking.com/flights/' + from + '.AIRPORT-' + to + '.AIRPORT/?' + qs({
+          type: 'ROUNDTRIP', adults: n, children: '', cabinClass: 'ECONOMY', from: from + '.AIRPORT', to: to + '.AIRPORT',
+          depart: t.depart, 'return': t.ret, sort: 'CHEAPEST', currency: 'IDR', lang: 'id'
+        }) }]
+      },
+      {
         id: 'skyscanner', name: 'Skyscanner', note: 'Pulang pergi, membandingkan banyak agen sekaligus. Bisa diurutkan dari yang termurah.',
         links: [{ label: 'Cari', url: 'https://www.skyscanner.co.id/transport/flights/' + from.toLowerCase() + '/' + to.toLowerCase() + '/' +
           yymmdd(t.depart) + '/' + yymmdd(t.ret) + '/?' + qs({ adultsv2: n, cabinclass: 'economy', rtn: 1 }) }]
