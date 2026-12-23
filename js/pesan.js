@@ -122,7 +122,7 @@
   };
   /* Destinasi tanpa hotel sama sekali: cari di kota keberangkatannya. */
   var STAY_BASES = {
-    antartika: { town: 'Ushuaia', place: 'Ushuaia, Argentina', coords: [-54.8019, -68.3030] }
+    antartika: { town: 'Ushuaia', country: 'Argentina', place: 'Ushuaia, Argentina', coords: [-54.8019, -68.3030] }
   };
   /* Nomor kota Agoda. Versi HP-nya tidak mengenal koordinat dari tautan: tanpa nomor ini pengunjung dilempar ke berandanya.
    * Setiap nomor sudah dicocokkan dengan judul halaman hasil pencarian Agoda. */
@@ -134,6 +134,25 @@
     'nha-trang': 2679, 'hoi-an': 16552, 'tokyo': 5085, 'osaka': 9590, 'kyoto': 1784, 'nagoya': 13740, 'fukuoka': 16527, 'sapporo-otaru': 3435,
     'seoul': 14690, 'busan': 17172, 'jeju': 16901, 'hong-kong': 16808, 'taipei': 4951, 'mekkah-madinah': 78591, 'dubai': 2994,
     'istanbul': 14932, 'paris': 15470, 'london': 233, 'roma': 16594, 'sydney': 14370, 'melbourne': 10372, 'new-york': 318
+  };
+  /* Nomor negara Trip.com: tanpa nomor yang benar, situsnya mengabaikan koordinat dan menampilkan hotel di Hong Kong.
+   * Hong Kong, Makau, dan Taiwan memakai nomor 1. Kuba tidak dijual di sana, jadi tidak ada di daftar. */
+  var TRIP_COUNTRIES = {
+    'Indonesia': 108, 'Jepang': 78, 'Amerika Serikat': 66, 'Tiongkok': 1, 'Hong Kong': 1, 'Makau': 1, 'Taiwan': 1, 'Thailand': 4,
+    'Korea Selatan': 42, 'Italia': 106, 'Prancis': 31, 'Vietnam': 111, 'Spanyol': 95, 'Malaysia': 2, 'Australia': 15, 'Inggris': 109,
+    'India': 107, 'Selandia Baru': 98, 'Yunani': 96, 'Filipina': 32, 'Turki': 89, 'Swiss': 80, 'Portugal': 77, 'Kanada': 47, 'Jerman': 28,
+    'Meksiko': 72, 'Maroko': 71, 'Norwegia': 76, 'Mesir': 10, 'Brasil': 19, 'Argentina': 8, 'Afrika Selatan': 73, 'Polandia': 23,
+    'Peru': 69, 'Nepal': 74, 'Kolombia': 37, 'Chile': 115, 'Uzbekistan': 144, 'Tanzania': 87, 'Polinesia Prancis': 264, 'Namibia': 159,
+    'Kenya': 54, 'Kamboja': 50, 'Ceko': 162, 'Belanda': 43, 'Austria': 14, 'Arab Saudi': 82, 'Yordania': 110, 'Uni Emirat Arab': 9,
+    'Mauritius': 64, 'Laos': 55, 'Kroasia': 164, 'Hungaria': 99, 'Finlandia': 34, 'Ekuador': 155, 'Bolivia': 24, 'Belgia': 21,
+    'Zambia & Zimbabwe': 51, 'Vanuatu': 254, 'Uganda': 93, 'Tunisia': 88, 'Tonga': 160, 'Timor-Leste': 215, 'Tanjung Verde': 219,
+    'Tajikistan': 250, 'Swedia': 79, 'Sri Lanka': 83, 'Slovenia': 84, 'Singapura': 3, 'Seychelles': 174, 'Senegal': 156, 'Samoa': 296,
+    'Rwanda': 62, 'Rumania': 63, 'Republik Dominika': 276, 'Qatar': 163, 'Panama': 18, 'Palau': 237, 'Pakistan': 17, 'Oman': 150,
+    'Mozambik': 157, 'Montenegro': 257, 'Mongolia': 67, 'Mikronesia': 230, 'Malta': 161, 'Maladewa': 146, 'Madagaskar': 227,
+    'Kosta Rika': 38, 'Kirgizstan': 143, 'Kepulauan Solomon': 248, 'Kepulauan Faroe': 283, 'Kepulauan Cook': 191, 'Kazakhstan': 176,
+    'Kaledonia Baru': 263, 'Islandia': 22, 'Irlandia': 12, 'Guatemala': 90, 'Greenland': 268, 'Ghana': 48, 'Georgia': 180, 'Fiji': 33,
+    'Ethiopia': 11, 'Estonia': 166, 'Denmark': 27, 'Brunei': 260, 'Botswana': 152, 'Bosnia dan Herzegovina': 209, 'Bhutan': 212,
+    'Belize': 210, 'Azerbaijan': 145, 'Albania': 5
   };
   /* Nama untuk pencarian hotel: tempat pertama dari nama gabungan, lalu provinsi atau negaranya.
    * 'Bajawa & Riung, Flores' menjadi 'Bajawa, Nusa Tenggara Timur, Indonesia'. */
@@ -158,8 +177,8 @@
     return btoa(String.fromCharCode.apply(null, bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   }
 
-  /* Tautan penginapan di sekitar titik destinasi. s = { coords: [lat, lng], place, agodaCity, depart, ret, people };
-   * place = nama tempat untuk situs yang mencari dengan teks; agodaCity boleh kosong. */
+  /* Tautan penginapan di sekitar titik destinasi. s = { coords: [lat, lng], place, agodaCity, tripCountry, depart, ret, people };
+   * place = nama tempat untuk situs yang mencari dengan teks. agodaCity boleh kosong; tanpa tripCountry tautan Trip.com tidak dibuat. */
   function stayLinks(s) {
     var lat = s.coords[0], lng = s.coords[1], n = s.people;
     function booking(types) {
@@ -203,15 +222,23 @@
       textToSearch: s.place, checkIn: s.depart, checkOut: s.ret, rooms: Math.ceil(n / 2), adults: n, children: 0,
       currencyCode: 'IDR', sort: 'priceLowToHigh'
     });
+    // Trip.com mencari di sekitar titik (jenis 131 = tempat dari peta). Tanda | * ~ memisahkan isian, jadi dibuang dari nama.
+    var spot = String(s.place || '').split(',')[0].replace(/[|*~]/g, ' ');
+    var trip = 'https://id.trip.com/hotels/list?' + qs({
+      cityId: 0, provinceId: 0, countryId: s.tripCountry, destName: spot, searchWord: spot, searchType: 'LM',
+      searchValue: '131|0*131*' + lat.toFixed(4) + '|' + lng.toFixed(4) + '|' + spot + '|0*1',
+      checkin: s.depart, checkout: s.ret, crn: Math.ceil(n / 2), adult: n, curr: 'IDR', locale: 'id-ID'
+    });
     return {
       hotel: [
         { id: 'booking-hotel', name: 'Booking.com', note: 'Hotel dan resor, diurutkan dari harga termurah.', links: [{ label: 'Cari', url: booking([204]) }] },
         { id: 'traveloka-hotel', name: 'Traveloka', note: 'Hotel dan homestay di sekitar tujuan, diurutkan dari yang paling populer.', links: [{ label: 'Cari', url: traveloka }] },
         { id: 'tiket-hotel', name: 'tiket.com', note: 'Diurutkan dari harga termurah. Di sana tujuannya tertulis “Hotel Dekat Anda”.', links: [{ label: 'Cari', url: tiket }] },
         { id: 'agoda', name: 'Agoda', note: 'Hotel dan homestay, diurutkan dari harga termurah.' + (s.agodaCity ? '' : ' Di HP, tujuan dan tanggalnya perlu diisi lagi di sana.'), links: [{ label: 'Cari', url: agoda }] },
+        { id: 'trip-hotel', name: 'Trip.com', note: 'Hotel dan homestay di sekitar tujuan, dengan jarak ke setiap hotel.', links: [{ label: 'Cari', url: trip }] },
         { id: 'google-hotels', name: 'Google Hotels', note: 'Bandingkan harga kamar yang sama di banyak situs pemesanan.', links: [{ label: 'Cari', url: google }] },
         { id: 'hotels-com', name: 'Hotels.com', note: 'Hotel dan vila, diurutkan dari harga termurah.', links: [{ label: 'Cari', url: hotelsCom }] }
-      ],
+      ].filter(function (x) { return x.id !== 'trip-hotel' || s.tripCountry; }),
       other: [
         { id: 'booking-homestay', name: 'Guesthouse & homestay', note: 'Lewat Booking.com, diurutkan dari harga termurah.', links: [{ label: 'Cari', url: booking([216, 222]) }] },
         { id: 'booking-hostel', name: 'Hostel', note: 'Kasur asrama atau kamar privat, lewat Booking.com.', links: [{ label: 'Cari', url: booking([203]) }] },
@@ -223,7 +250,8 @@
   /* Tautan penginapan untuk destinasi d mengikuti rencana t dari perencana biaya. */
   function stayFor(d, t) {
     var base = STAY_BASES[d.id];
-    var s = stayLinks({ coords: base ? base.coords : d.coords, place: base ? base.place : stayPlace(d), agodaCity: AGODA_CITIES[d.id], depart: t.depart, ret: t.ret, people: t.people });
+    var s = stayLinks({ coords: base ? base.coords : d.coords, place: base ? base.place : stayPlace(d), agodaCity: AGODA_CITIES[d.id],
+      tripCountry: TRIP_COUNTRIES[base ? base.country : d.country || 'Indonesia'], depart: t.depart, ret: t.ret, people: t.people });
     s.town = base ? base.town : '';
     return s;
   }
@@ -693,7 +721,7 @@
     HUBS: HUBS, airports: airports, pickRoute: pickRoute, estimate: estimate, altNote: altNote, fareSummary: fareSummary, fareNotes: fareNotes, hoursLabel: hoursLabel,
     createTrip: createTrip, breakdown: breakdown, planItinerary: planItinerary, mealSplit: mealSplit, quote: quote, airlineName: airlineName,
     priceOriginNames: priceOriginNames, originOptions: originOptions, transfersLabel: transfersLabel,
-    flightLinks: flightLinks, stayLinks: stayLinks, stayPlace: stayPlace, stayFor: stayFor, STAY_NAMES: STAY_NAMES, STAY_BASES: STAY_BASES, AGODA_CITIES: AGODA_CITIES, loadPrices: loadPrices,
+    flightLinks: flightLinks, stayLinks: stayLinks, stayPlace: stayPlace, stayFor: stayFor, STAY_NAMES: STAY_NAMES, STAY_BASES: STAY_BASES, AGODA_CITIES: AGODA_CITIES, TRIP_COUNTRIES: TRIP_COUNTRIES, loadPrices: loadPrices,
     priceMonths: priceMonths, fareFor: fareFor, monthLabel: monthLabel, rangeLabel: rangeLabel,
     isoDate: isoDate, addDays: addDays, nights: nights, dateLabel: dateLabel, sameCity: sameCity, byLand: byLand
   };
