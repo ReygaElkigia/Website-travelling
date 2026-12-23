@@ -745,7 +745,7 @@ button, input, select { font: inherit; color: inherit; }
 .facts dd span { display: block; margin-top: 4px; font-size: .8125rem; font-weight: 400; color: var(--ink-2); line-height: 1.5; }
 .facts .dd-small { font-size: .9375rem; }
 
-.dest-layout { display: grid; gap: 48px; margin-top: 48px; }
+.dest-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; margin-top: 48px; }
 @media (min-width: 980px) {
   .dest-layout { grid-template-columns: minmax(0, 1fr) 360px; gap: 72px; align-items: start; }
 }
