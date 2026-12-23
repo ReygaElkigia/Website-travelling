@@ -77,6 +77,14 @@
     }
     // Pos yang sedang dibuka tetap terbuka saat angka dihitung ulang.
     var open = {};
+    /* Tautan langsung ke pencarian penginapan, dengan tanggal dan jumlah orang dari rencana ini. */
+    function stayLine(t) {
+      if (!d.coords) return '';
+      var s = Pesan.stayFor(d, t), all = s.hotel.concat(s.other.filter(function (x) { return x.id === 'airbnb'; }));
+      return '<p>Cari kamar ' + (s.town ? 'di ' + App.esc(s.town) + ' lewat ' : 'di ') + all.map(function (x) {
+        return '<a href="' + App.esc(x.links[0].url) + '" target="_blank" rel="noopener noreferrer">' + App.esc(x.name) + '</a>';
+      }).join(' · ') + '</p>';
+    }
     function line(key, label, detail, value, more, cls) {
       var head = '<span class="calc-lbl"><span class="calc-name">' + label + '</span>' + (detail ? '<span class="calc-sub">' + detail + '</span>' : '') + '</span><span class="calc-val">' + value + '</span>';
       if (!more) return '<li data-part="' + key + '" class="' + (cls || '') + '"><div class="calc-row">' + head + '</div></li>';
@@ -211,7 +219,7 @@
           '<p>' + it.stay + '</p>' +
           ul(['Sekitar ' + r(perDay * sp.stay) + ' per orang per malam',
             'Kamar berdua sekitar ' + r(perDay * sp.stay * 2) + ' per malam',
-            'Dihitung ' + times('malam', b.nights)])) +
+            'Dihitung ' + times('malam', b.nights)]) + stayLine(t)) +
         line('food', 'Makan', t.days + ' hari', App.rupiah(b.food),
           '<p>' + it.food + '</p>' +
           ul(['Sarapan sekitar ' + App.rupiah(meal.breakfast), 'Makan siang sekitar ' + App.rupiah(meal.lunch), 'Makan malam sekitar ' + App.rupiah(meal.dinner)]) +

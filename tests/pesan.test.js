@@ -6,7 +6,7 @@ global.window = {};
 require('../js/pesan.js');
 const P = global.window.Pesan;
 
-const trip = { from: 'SUB', to: 'VCE', depart: '2027-02-10', ret: '2027-02-17', people: 2, coords: [45.4371, 12.3326] };
+const trip = { place: 'Venesia, Italia', from: 'SUB', to: 'VCE', depart: '2027-02-10', ret: '2027-02-17', people: 2, coords: [45.4371, 12.3326] };
 const byId = (list, id) => list.find((x) => x.id === id);
 
 test('tanggal dihitung tanpa geser zona waktu', () => {
@@ -68,6 +68,28 @@ test('tautan penginapan mencari di sekitar koordinat destinasi', () => {
   assert.ok(+a.searchParams.get('sw_lat') < 45.4371 && +a.searchParams.get('ne_lat') > 45.4371);
   assert.ok(+a.searchParams.get('sw_lng') < 12.3326 && +a.searchParams.get('ne_lng') > 12.3326);
   assert.strictEqual(a.searchParams.get('adults'), '2');
+});
+
+test('Google Hotels dan Hotels.com membawa tempat, tanggal, dan jumlah orang', () => {
+  const s = P.stayLinks(trip);
+  const g = new URL(byId(s.hotel, 'google-hotels').links[0].url);
+  assert.strictEqual(g.searchParams.get('q'), 'hotel di Venesia, Italia');
+  // Pesan yang dibuka dan dicek di Google Hotels: 21–24 Januari 2027, 3 orang.
+  const ts = (t) => new URL(byId(P.stayLinks({ ...trip, ...t }).hotel, 'google-hotels').links[0].url).searchParams.get('ts');
+  assert.strictEqual(ts({ depart: '2027-01-21', ret: '2027-01-24', people: 3 }), 'CAESDgoCCAMKAggDCgIIAxAAGisKAhoAEhoSFAoHCOsPEAEYFRIHCOsPEAEYGBgDMgIIASoJCgU6A0lEUhoA');
+  assert.notStrictEqual(ts({ people: 1 }), ts({ people: 2 }));
+  const h = new URL(byId(s.hotel, 'hotels-com').links[0].url).searchParams;
+  assert.deepStrictEqual([h.get('latLong'), h.get('startDate'), h.get('endDate'), h.get('adults')], ['45.4371,12.3326', '2027-02-10', '2027-02-17', '2']);
+});
+
+test('nama pencarian hotel memakai satu tempat dan negaranya', () => {
+  const nama = (id, name, place, country) => P.stayPlace({ id, name, place, country });
+  assert.strictEqual(nama('a', 'Bajawa & Riung, Flores', 'Ngada, Nusa Tenggara Timur'), 'Bajawa, Nusa Tenggara Timur, Indonesia');
+  assert.strictEqual(nama('b', 'Laut Merah: Sharm el-Sheikh & Dahab', 'Sinai Selatan, Mesir', 'Mesir'), 'Sharm el-Sheikh, Mesir');
+  assert.strictEqual(nama('c', 'Selayar dan Taka Bonerate', 'Sulawesi Selatan'), 'Selayar, Sulawesi Selatan, Indonesia');
+  assert.strictEqual(nama('d', 'Singapura', 'Singapura', 'Singapura'), 'Singapura');
+  assert.strictEqual(new URL(P.stayFor({ id: 'antartika', name: 'Antartika', coords: [-64.8, -63.4] }, trip).hotel[0].links[0].url).searchParams.get('latitude'), '-54.8019');
+  assert.strictEqual(nama('petra', 'Petra & Wadi Rum', 'Yordania', 'Yordania'), 'Wadi Musa, Yordania');
 });
 
 test('kamar Booking.com bertambah setiap dua orang', () => {
