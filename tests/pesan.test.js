@@ -25,7 +25,7 @@ test('bandara di kota yang sama dikenali', () => {
 
 test('tautan pesawat membawa rute, tanggal, dan jumlah orang', () => {
   const links = P.flightLinks(trip);
-  assert.deepStrictEqual(links.map((l) => l.id), ['traveloka', 'tiket', 'trip', 'agoda', 'skyscanner', 'google']);
+  assert.deepStrictEqual(links.map((l) => l.id), ['traveloka', 'tiket', 'trip', 'agoda', 'booking', 'skyscanner', 'google']);
 
   const g = new URL(byId(links, 'google').links[0].url);
   assert.strictEqual(g.searchParams.get('q'), 'Flights to VCE from SUB on 2027-02-10 through 2027-02-17 for 2 adults');
@@ -40,6 +40,11 @@ test('tautan pesawat membawa rute, tanggal, dan jumlah orang', () => {
   const a = new URL(byId(links, 'agoda').links[0].url).searchParams;
   assert.deepStrictEqual(['departureFrom', 'arrivalTo', 'departDate', 'returnDate', 'adults', 'searchType', 'sort'].map((k) => a.get(k)),
     ['SUB', 'VCE', '2027-02-10', '2027-02-17', '2', '2', '1']);
+
+  const b = new URL(byId(links, 'booking').links[0].url);
+  assert.strictEqual(b.pathname, '/flights/SUB.AIRPORT-VCE.AIRPORT/');
+  assert.deepStrictEqual(['type', 'from', 'to', 'depart', 'return', 'adults', 'sort'].map((k) => b.searchParams.get(k)),
+    ['ROUNDTRIP', 'SUB.AIRPORT', 'VCE.AIRPORT', '2027-02-10', '2027-02-17', '2', 'CHEAPEST']);
 
   const [go, back] = byId(links, 'traveloka').links.map((l) => new URL(l.url));
   assert.strictEqual(go.searchParams.get('ap'), 'SUB.VCE');
