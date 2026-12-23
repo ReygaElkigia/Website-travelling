@@ -61,7 +61,8 @@
     return Object.keys(params).map(function (k) { return k + '=' + encodeURIComponent(params[k]); }).join('&');
   }
 
-  /* Tautan tiket pesawat. t = { from, to, depart, ret, people } dengan tanggal YYYY-MM-DD.
+  /* Tautan tiket pesawat. t = { from, to, depart, ret, people, abroad } dengan tanggal YYYY-MM-DD.
+   * abroad: tujuan di luar Indonesia. Rute dalam negeri yang dicoba di Expedia kosong (Des 2026), jadi Expedia hanya muncul untuk luar negeri.
    * Traveloka dan tiket.com didahulukan karena paling sering memberi harga termurah untuk pelancong dari Indonesia. */
   function flightLinks(t) {
     var from = t.from, to = t.to, n = t.people;
@@ -75,6 +76,8 @@
           qs({ d: a, a: b, date: date, adult: n, child: 0, infant: 0, 'class': 'economy', dType: 'AIRPORT', aType: 'AIRPORT' })
       };
     };
+    // Expedia Indonesia membaca tanggal sebagai hari/bulan/tahun.
+    var leg = function (a, b, date) { return 'from:' + a + ',to:' + b + ',departure:' + date.split('-').reverse().map(Number).join('/') + 'TANYT'; };
     var go = oneWay(from, to, t.depart), back = oneWay(to, from, t.ret);
     return [
       {
@@ -108,6 +111,11 @@
         }) }]
       },
       {
+        id: 'expedia', name: 'Expedia', note: 'Pulang pergi untuk rute luar negeri. Beberapa rute mungkin belum tersedia.', abroadOnly: true,
+        links: [{ label: 'Cari', url: 'https://www.expedia.co.id/Flights-Search?trip=roundtrip&leg1=' + leg(from, to, t.depart) +
+          '&leg2=' + leg(to, from, t.ret) + '&passengers=adults:' + n + '&options=cabinclass:economy&mode=search' }]
+      },
+      {
         id: 'skyscanner', name: 'Skyscanner', note: 'Pulang pergi, membandingkan banyak agen sekaligus. Bisa diurutkan dari yang termurah.',
         links: [{ label: 'Cari', url: 'https://www.skyscanner.co.id/transport/flights/' + from.toLowerCase() + '/' + to.toLowerCase() + '/' +
           yymmdd(t.depart) + '/' + yymmdd(t.ret) + '/?' + qs({ adultsv2: n, cabinclass: 'economy', rtn: 1 }) }]
@@ -119,7 +127,7 @@
           hl: 'id', curr: 'IDR'
         }) }]
       }
-    ];
+    ].filter(function (it) { return !it.abroadOnly || t.abroad; });
   }
 
   /* Kota atau desa tempat menginap, untuk taman, gunung, dan gurun yang namanya tidak dikenal situs hotel. */
@@ -651,7 +659,7 @@
       else if (byLand(t.from, d)) html += '<p class="pesan-empty">Destinasi ini dekat dari ' + esc(originName(t.from)) + ', jadi lebih praktis lewat darat (bus, travel, kereta, atau mobil) dan tidak dihitung tiket pesawatnya. Ganti kota asal di perencana biaya untuk mencari penerbangan.</p>';
       else html += '<div class="harga" id="pesan-harga" aria-live="polite"></div>' +
         (g ? '<p class="pesan-via">Penerbangan dari ' + esc(g.city) + ' masih sedikit, jadi pencarian di bawah dimulai dari ' + esc(g.viaCity) + ' (' + g.via + '). Untuk penerbangan langsung, cari dari ' + t.from + ' di situs pemesanan.</p>' : '') +
-        '<ul class="pesan-list">' + rows(flightLinks({ from: searchFrom, to: code, depart: t.depart, ret: t.ret, people: t.people })) + '</ul>';
+        '<ul class="pesan-list">' + rows(flightLinks({ from: searchFrom, to: code, depart: t.depart, ret: t.ret, people: t.people, abroad: !!d.country })) + '</ul>';
       // Kendaraan lain (kereta, bus, mobil) bila destinasi bisa dicapai lewat darat dari kota asal.
       var tv = travel(d, t.from), D = global.Darat;
       if (tv.opt) {
@@ -686,7 +694,7 @@
         var shown = q.fare || list.filter(function (f) { return f.cheapest; })[0];
         var tripDays = nights(shown.depart, shown.ret) + 1;
         var canUse = tripDays >= 1 && tripDays <= 21 && !(shown.depart === t.depart && tripDays === t.days);
-        var compare = flightLinks({ from: shown.via || t.from, to: q.code, depart: shown.depart, ret: shown.ret, people: t.people });
+        var compare = flightLinks({ from: shown.via || t.from, to: q.code, depart: shown.depart, ret: shown.ret, people: t.people, abroad: !!d.country });
         var max = Math.max.apply(null, list.map(function (f) { return f.price; }));
         var min = Math.min.apply(null, list.map(function (f) { return f.price; }));
         box.innerHTML =
