@@ -174,9 +174,16 @@
       destination: s.place, latLong: lat.toFixed(4) + ',' + lng.toFixed(4),
       startDate: s.depart, endDate: s.ret, adults: n, sort: 'PRICE_LOW_TO_HIGH'
     });
+    // Traveloka mencari di sekitar koordinat (titik desimal ditulis koma). Titik memisahkan isian, jadi dibuang dari nama.
+    var dmy = function (iso) { return iso.split('-').reverse().join('-'); };
+    var traveloka = 'https://www.traveloka.com/id-id/hotel/search?' + qs({
+      spec: [dmy(s.depart), dmy(s.ret), nights(s.depart, s.ret), Math.ceil(n / 2), 'PROVIDER_AUTOCOMPLETE',
+        (lat.toFixed(4) + '_' + lng.toFixed(4)).replace(/\./g, ','), String(s.place || '').replace(/\./g, ''), n].join('.')
+    });
     return {
       hotel: [
         { id: 'booking-hotel', name: 'Booking.com', note: 'Hotel dan resor, diurutkan dari harga termurah.', links: [{ label: 'Cari', url: booking([204]) }] },
+        { id: 'traveloka-hotel', name: 'Traveloka', note: 'Hotel dan homestay di sekitar tujuan, diurutkan dari yang paling populer.', links: [{ label: 'Cari', url: traveloka }] },
         { id: 'google-hotels', name: 'Google Hotels', note: 'Bandingkan harga kamar yang sama di banyak situs pemesanan.', links: [{ label: 'Cari', url: google }] },
         { id: 'hotels-com', name: 'Hotels.com', note: 'Hotel dan vila, diurutkan dari harga termurah.', links: [{ label: 'Cari', url: hotelsCom }] }
       ],
