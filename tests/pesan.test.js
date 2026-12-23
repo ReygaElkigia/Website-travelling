@@ -82,6 +82,13 @@ test('Google Hotels dan Hotels.com membawa tempat, tanggal, dan jumlah orang', (
   assert.deepStrictEqual([h.get('latLong'), h.get('startDate'), h.get('endDate'), h.get('adults')], ['45.4371,12.3326', '2027-02-10', '2027-02-17', '2']);
 });
 
+test('Traveloka hotel mencari di sekitar koordinat', () => {
+  const spec = (t) => new URL(byId(P.stayLinks({ ...trip, ...t }).hotel, 'traveloka-hotel').links[0].url).searchParams.get('spec');
+  assert.strictEqual(spec({}), '10-02-2027.17-02-2027.7.1.PROVIDER_AUTOCOMPLETE.45,4371_12,3326.Venesia, Italia.2');
+  // Titik di nama akan menggeser isian berikutnya.
+  assert.strictEqual(spec({ place: 'St. Moritz, Swiss', people: 3 }).split('.').length, 8);
+});
+
 test('nama pencarian hotel memakai satu tempat dan negaranya', () => {
   const nama = (id, name, place, country) => P.stayPlace({ id, name, place, country });
   assert.strictEqual(nama('a', 'Bajawa & Riung, Flores', 'Ngada, Nusa Tenggara Timur'), 'Bajawa, Nusa Tenggara Timur, Indonesia');
