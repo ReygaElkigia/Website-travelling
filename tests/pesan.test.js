@@ -89,6 +89,12 @@ test('Traveloka hotel mencari di sekitar koordinat', () => {
   assert.strictEqual(spec({ place: 'St. Moritz, Swiss', people: 3 }).split('.').length, 8);
 });
 
+test('tiket.com hotel memakai bujur lalu lintang', () => {
+  const p = new URL(byId(P.stayLinks({ ...trip, people: 3 }).hotel, 'tiket-hotel').links[0].url).searchParams;
+  assert.deepStrictEqual(['id', 'type', 'checkin', 'checkout', 'adult', 'room', 'sort'].map((k) => p.get(k)),
+    ['12.3326,45.4371', 'COORDINATE', '2027-02-10', '2027-02-17', '3', '2', 'lowest_price']);
+});
+
 test('nama pencarian hotel memakai satu tempat dan negaranya', () => {
   const nama = (id, name, place, country) => P.stayPlace({ id, name, place, country });
   assert.strictEqual(nama('a', 'Bajawa & Riung, Flores', 'Ngada, Nusa Tenggara Timur'), 'Bajawa, Nusa Tenggara Timur, Indonesia');
