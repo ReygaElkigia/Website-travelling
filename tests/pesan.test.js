@@ -102,11 +102,12 @@ test('Google Hotels dan Hotels.com membawa tempat, tanggal, dan jumlah orang', (
   assert.deepStrictEqual([h.get('latLong'), h.get('startDate'), h.get('endDate'), h.get('adults')], ['45.4371,12.3326', '2027-02-10', '2027-02-17', '2']);
 });
 
-test('Skyscanner hotel hanya muncul untuk kota yang nomornya tercatat', () => {
+test('Skyscanner hotel punya nomor tempat untuk setiap destinasi', () => {
   assert.ok(!byId(P.stayLinks(trip).hotel, 'skyscanner-hotel'));
   const q = new URL(byId(P.stayLinks({ ...trip, people: 3, skyscannerCity: 27548351 }).hotel, 'skyscanner-hotel').links[0].url).searchParams;
   assert.deepStrictEqual(['entity_id', 'checkin', 'checkout', 'adults', 'rooms'].map((k) => q.get(k)), ['27548351', '2027-02-10', '2027-02-17', '3', '2']);
   const known = require('../data/cari.json');
+  assert.deepStrictEqual(Object.keys(known).filter((id) => !P.SKYSCANNER_CITIES[id]), []);
   Object.entries(P.SKYSCANNER_CITIES).forEach(([id, city]) => {
     assert.ok(known[id], id);
     const [no, town] = [].concat(city);
