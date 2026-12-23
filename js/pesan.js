@@ -93,6 +93,14 @@
         }) }]
       },
       {
+        // Jenis tempat 1 = bandara, searchType 2 = pulang pergi, sort 1 = termurah.
+        id: 'agoda', name: 'Agoda', note: 'Pulang pergi, diurutkan dari yang termurah.',
+        links: [{ label: 'Cari', url: 'https://www.agoda.com/id-id/flights/results?' + qs({
+          departureFrom: from, departureFromType: 1, arrivalTo: to, arrivalToType: 1, departDate: t.depart, returnDate: t.ret,
+          searchType: 2, cabinType: 'Economy', adults: n, children: 0, infants: 0, sort: 1, currencyCode: 'IDR'
+        }) }]
+      },
+      {
         id: 'skyscanner', name: 'Skyscanner', note: 'Pulang pergi, membandingkan banyak agen sekaligus. Bisa diurutkan dari yang termurah.',
         links: [{ label: 'Cari', url: 'https://www.skyscanner.co.id/transport/flights/' + from.toLowerCase() + '/' + to.toLowerCase() + '/' +
           yymmdd(t.depart) + '/' + yymmdd(t.ret) + '/?' + qs({ adultsv2: n, cabinclass: 'economy', rtn: 1 }) }]
