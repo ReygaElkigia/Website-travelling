@@ -234,6 +234,12 @@
       destination: s.place, latLong: lat.toFixed(4) + ',' + lng.toFixed(4),
       startDate: s.depart, endDate: s.ret, adults: n, sort: 'PRICE_LOW_TO_HIGH'
     });
+    // Expedia membaca jumlah orang per kamar ('2,1' = dua kamar untuk tiga orang); satu angka saja dianggap satu kamar.
+    var perRoom = []; for (var left = n; left > 0; left -= 2) perRoom.push(Math.min(2, left));
+    var expedia = 'https://www.expedia.co.id/Hotel-Search?' + qs({
+      destination: s.place, latLong: lat.toFixed(4) + ',' + lng.toFixed(4),
+      startDate: s.depart, endDate: s.ret, adults: perRoom.join(','), rooms: perRoom.length, sort: 'PRICE_LOW_TO_HIGH'
+    });
     // Traveloka mencari di sekitar koordinat (titik desimal ditulis koma). Titik memisahkan isian, jadi dibuang dari nama.
     var dmy = function (iso) { return iso.split('-').reverse().join('-'); };
     var traveloka = 'https://www.traveloka.com/id-id/hotel/search?' + qs({
@@ -267,7 +273,8 @@
         { id: 'agoda', name: 'Agoda', note: 'Hotel dan homestay, diurutkan dari harga termurah.' + (s.agodaCity ? '' : ' Di HP, tujuan dan tanggalnya perlu diisi lagi di sana.'), links: [{ label: 'Cari', url: agoda }] },
         { id: 'trip-hotel', name: 'Trip.com', note: 'Hotel dan homestay di sekitar tujuan, dengan jarak ke setiap hotel.', links: [{ label: 'Cari', url: trip }] },
         { id: 'google-hotels', name: 'Google Hotels', note: 'Bandingkan harga kamar yang sama di banyak situs pemesanan.', links: [{ label: 'Cari', url: google }] },
-        { id: 'hotels-com', name: 'Hotels.com', note: 'Hotel dan vila, diurutkan dari harga termurah.', links: [{ label: 'Cari', url: hotelsCom }] }
+        { id: 'hotels-com', name: 'Hotels.com', note: 'Hotel dan vila, diurutkan dari harga termurah.', links: [{ label: 'Cari', url: hotelsCom }] },
+        { id: 'expedia-hotel', name: 'Expedia', note: 'Diurutkan dari harga termurah. Hasilnya memakai tanggalmu, walaupun kolom tanggal di sana bisa tertulis lain.', links: [{ label: 'Cari', url: expedia }] }
       ].filter(function (x) { return x.id !== 'trip-hotel' || s.tripCountry; }),
       other: [
         { id: 'booking-homestay', name: 'Guesthouse & homestay', note: 'Lewat Booking.com, diurutkan dari harga termurah.', links: [{ label: 'Cari', url: booking([216, 222]) }] },

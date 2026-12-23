@@ -102,6 +102,12 @@ test('Google Hotels dan Hotels.com membawa tempat, tanggal, dan jumlah orang', (
   assert.deepStrictEqual([h.get('latLong'), h.get('startDate'), h.get('endDate'), h.get('adults')], ['45.4371,12.3326', '2027-02-10', '2027-02-17', '2']);
 });
 
+test('Expedia hotel membagi orang per kamar', () => {
+  const q = (people) => new URL(byId(P.stayLinks({ ...trip, people }).hotel, 'expedia-hotel').links[0].url).searchParams;
+  assert.deepStrictEqual(['latLong', 'startDate', 'endDate'].map((k) => q(2).get(k)), ['45.4371,12.3326', '2027-02-10', '2027-02-17']);
+  assert.deepStrictEqual([1, 2, 3, 4].map((n) => q(n).get('adults') + '/' + q(n).get('rooms')), ['1/1', '2/1', '2,1/2', '2,2/2']);
+});
+
 test('Traveloka hotel mencari di sekitar koordinat', () => {
   const spec = (t) => new URL(byId(P.stayLinks({ ...trip, ...t }).hotel, 'traveloka-hotel').links[0].url).searchParams.get('spec');
   assert.strictEqual(spec({}), '10-02-2027.17-02-2027.7.1.PROVIDER_AUTOCOMPLETE.45,4371_12,3326.Venesia, Italia.2');
