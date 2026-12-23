@@ -180,10 +180,16 @@
       spec: [dmy(s.depart), dmy(s.ret), nights(s.depart, s.ret), Math.ceil(n / 2), 'PROVIDER_AUTOCOMPLETE',
         (lat.toFixed(4) + '_' + lng.toFixed(4)).replace(/\./g, ','), String(s.place || '').replace(/\./g, ''), n].join('.')
     });
+    // tiket.com menulis koordinat sebagai bujur lalu lintang, dan mengganti nama tujuan menjadi 'Hotel Dekat Anda'.
+    var tiket = 'https://www.tiket.com/id-id/hotel/search?' + qs({
+      room: Math.ceil(n / 2), adult: n, id: lng.toFixed(4) + ',' + lat.toFixed(4), type: 'COORDINATE', q: s.place,
+      checkin: s.depart, checkout: s.ret, sort: 'lowest_price'
+    });
     return {
       hotel: [
         { id: 'booking-hotel', name: 'Booking.com', note: 'Hotel dan resor, diurutkan dari harga termurah.', links: [{ label: 'Cari', url: booking([204]) }] },
         { id: 'traveloka-hotel', name: 'Traveloka', note: 'Hotel dan homestay di sekitar tujuan, diurutkan dari yang paling populer.', links: [{ label: 'Cari', url: traveloka }] },
+        { id: 'tiket-hotel', name: 'tiket.com', note: 'Diurutkan dari harga termurah. Di sana tujuannya tertulis “Hotel Dekat Anda”.', links: [{ label: 'Cari', url: tiket }] },
         { id: 'google-hotels', name: 'Google Hotels', note: 'Bandingkan harga kamar yang sama di banyak situs pemesanan.', links: [{ label: 'Cari', url: google }] },
         { id: 'hotels-com', name: 'Hotels.com', note: 'Hotel dan vila, diurutkan dari harga termurah.', links: [{ label: 'Cari', url: hotelsCom }] }
       ],
