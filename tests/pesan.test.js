@@ -24,8 +24,8 @@ test('bandara di kota yang sama dikenali', () => {
 });
 
 test('tautan pesawat membawa rute, tanggal, dan jumlah orang', () => {
-  const links = P.flightLinks(trip);
-  assert.deepStrictEqual(links.map((l) => l.id), ['traveloka', 'tiket', 'trip', 'agoda', 'booking', 'skyscanner', 'google']);
+  const links = P.flightLinks({ ...trip, abroad: true });
+  assert.deepStrictEqual(links.map((l) => l.id), ['traveloka', 'tiket', 'trip', 'agoda', 'booking', 'expedia', 'skyscanner', 'google']);
 
   const g = new URL(byId(links, 'google').links[0].url);
   assert.strictEqual(g.searchParams.get('q'), 'Flights to VCE from SUB on 2027-02-10 through 2027-02-17 for 2 adults');
@@ -46,6 +46,9 @@ test('tautan pesawat membawa rute, tanggal, dan jumlah orang', () => {
   assert.deepStrictEqual(['type', 'from', 'to', 'depart', 'return', 'adults', 'sort'].map((k) => b.searchParams.get(k)),
     ['ROUNDTRIP', 'SUB.AIRPORT', 'VCE.AIRPORT', '2027-02-10', '2027-02-17', '2', 'CHEAPEST']);
 
+  assert.strictEqual(byId(links, 'expedia').links[0].url,
+    'https://www.expedia.co.id/Flights-Search?trip=roundtrip&leg1=from:SUB,to:VCE,departure:10/2/2027TANYT&leg2=from:VCE,to:SUB,departure:17/2/2027TANYT&passengers=adults:2&options=cabinclass:economy&mode=search');
+
   const [go, back] = byId(links, 'traveloka').links.map((l) => new URL(l.url));
   assert.strictEqual(go.searchParams.get('ap'), 'SUB.VCE');
   assert.strictEqual(go.searchParams.get('dt'), '10-02-2027.NA');
@@ -57,6 +60,11 @@ test('tautan pesawat membawa rute, tanggal, dan jumlah orang', () => {
   assert.strictEqual(t.searchParams.get('d'), 'VCE');
   assert.strictEqual(t.searchParams.get('date'), '2027-02-17');
   assert.strictEqual(t.searchParams.get('adult'), '2');
+});
+
+test('Expedia hanya muncul untuk tujuan luar negeri', () => {
+  assert.ok(!byId(P.flightLinks({ ...trip, to: 'DPS' }), 'expedia'));
+  assert.ok(byId(P.flightLinks({ ...trip, abroad: true }), 'expedia'));
 });
 
 test('satu orang memakai kata adult tunggal', () => {
