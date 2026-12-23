@@ -51,8 +51,8 @@ Dibuat dengan HTML, CSS, dan JavaScript biasa — tanpa framework dan tanpa pros
 - Perencana biaya: pilih lama liburan, jumlah orang, dan gaya (hemat, sedang, nyaman), lalu lihat rincian lengkap:
   tiket pesawat pulang pergi termurah bulan itu dari kota asal, akomodasi per malam, makan, transport lokal, serta tiket
   masuk dan aktivitas. Di HP perencana tampil sebelum isi panduan
-- Tiket & penginapan: mengikuti rencana di perencana biaya, buka pencarian yang sudah terisi di Google Flights, Skyscanner, Traveloka, tiket.com, Trip.com, Agoda, Booking.com, dan Expedia (khusus luar negeri) untuk tiket pesawat, serta Traveloka, tiket.com, Agoda, Trip.com, Google Hotels, Hotels.com, Booking.com (hotel, guesthouse
-  dan homestay, hostel) dan Airbnb untuk penginapan di sekitar titik destinasi (Booking.com, tiket.com, Agoda, dan Hotels.com diurutkan dari harga termurah)
+- Tiket & penginapan: mengikuti rencana di perencana biaya, buka pencarian yang sudah terisi di Google Flights, Skyscanner, Traveloka, tiket.com, Trip.com, Agoda, Booking.com, dan Expedia (khusus luar negeri) untuk tiket pesawat, serta Traveloka, tiket.com, Agoda, Trip.com, Google Hotels, Hotels.com, Expedia, Booking.com (hotel, guesthouse
+  dan homestay, hostel) dan Airbnb untuk penginapan di sekitar titik destinasi (Booking.com, tiket.com, Agoda, Hotels.com, dan Expedia diurutkan dari harga termurah)
 - Harga tiket pesawat termurah (pulang pergi, per orang) untuk bulan yang dipilih, dengan maskapai, jumlah transit,
   dan grafik harga termurah per bulan. Pilih bulan atau tombol **Pakai tanggal ini** untuk memakai tanggal tarif itu.
   Tersedia dari Jakarta, Bandung, Surabaya, Denpasar, Medan, Makassar, Yogyakarta, Balikpapan, dan Batam
