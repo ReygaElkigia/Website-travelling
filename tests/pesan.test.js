@@ -95,6 +95,22 @@ test('tiket.com hotel memakai bujur lalu lintang', () => {
     ['12.3326,45.4371', 'COORDINATE', '2027-02-10', '2027-02-17', '3', '2', 'lowest_price']);
 });
 
+test('Agoda mencari di sekitar koordinat', () => {
+  const p = new URL(byId(P.stayLinks({ ...trip, people: 3 }).hotel, 'agoda').links[0].url).searchParams;
+  // 'longtitude' memang ejaan yang dibaca Agoda.
+  assert.deepStrictEqual(['searchType', 'latitude', 'longtitude', 'checkIn', 'checkOut', 'adults', 'rooms', 'sort'].map((k) => p.get(k)),
+    ['9', '45.4371', '12.3326', '2027-02-10', '2027-02-17', '3', '2', 'priceLowToHigh']);
+});
+
+test('Agoda memakai nomor kota kalau ada, dan memberi catatan kalau tidak', () => {
+  const kota = byId(P.stayLinks({ ...trip, agodaCity: 1784 }).hotel, 'agoda');
+  assert.strictEqual(new URL(kota.links[0].url).searchParams.get('city'), '1784');
+  assert.doesNotMatch(kota.note, /Di HP/);
+  const tanpa = byId(P.stayLinks(trip).hotel, 'agoda');
+  assert.ok(!new URL(tanpa.links[0].url).searchParams.has('city'));
+  assert.match(tanpa.note, /Di HP/);
+});
+
 test('nama pencarian hotel memakai satu tempat dan negaranya', () => {
   const nama = (id, name, place, country) => P.stayPlace({ id, name, place, country });
   assert.strictEqual(nama('a', 'Bajawa & Riung, Flores', 'Ngada, Nusa Tenggara Timur'), 'Bajawa, Nusa Tenggara Timur, Indonesia');

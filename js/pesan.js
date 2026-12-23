@@ -124,6 +124,17 @@
   var STAY_BASES = {
     antartika: { town: 'Ushuaia', place: 'Ushuaia, Argentina', coords: [-54.8019, -68.3030] }
   };
+  /* Nomor kota Agoda. Versi HP-nya tidak mengenal koordinat dari tautan: tanpa nomor ini pengunjung dilempar ke berandanya.
+   * Setiap nomor sudah dicocokkan dengan judul halaman hasil pencarian Agoda. */
+  var AGODA_CITIES = {
+    'ubud-bali': 17193, 'bali-selatan': 17193, 'bali-utara': 17193, 'jakarta': 8691, 'bandung': 18943, 'yogyakarta': 14018,
+    'malang-batu': 5414, 'lombok-gili': 16842, 'labuan-bajo': 669526, 'solo': 2961, 'semarang': 19359,
+    'singapura': 4064, 'kuala-lumpur': 14524, 'penang': 16087, 'bangkok': 9395, 'phuket-krabi': 16056, 'chiang-mai': 7401,
+    'pattaya': 8584, 'hua-hin': 17019, 'koh-samui': 17198, 'siem-reap': 16917, 'hanoi-halong': 2758, 'ho-chi-minh': 13170,
+    'nha-trang': 2679, 'hoi-an': 16552, 'tokyo': 5085, 'osaka': 9590, 'kyoto': 1784, 'nagoya': 13740, 'fukuoka': 16527, 'sapporo-otaru': 3435,
+    'seoul': 14690, 'busan': 17172, 'jeju': 16901, 'hong-kong': 16808, 'taipei': 4951, 'mekkah-madinah': 78591, 'dubai': 2994,
+    'istanbul': 14932, 'paris': 15470, 'london': 233, 'roma': 16594, 'sydney': 14370, 'melbourne': 10372, 'new-york': 318
+  };
   /* Nama untuk pencarian hotel: tempat pertama dari nama gabungan, lalu provinsi atau negaranya.
    * 'Bajawa & Riung, Flores' menjadi 'Bajawa, Nusa Tenggara Timur, Indonesia'. */
   function stayPlace(d) {
@@ -147,8 +158,8 @@
     return btoa(String.fromCharCode.apply(null, bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   }
 
-  /* Tautan penginapan di sekitar titik destinasi. s = { coords: [lat, lng], place, depart, ret, people };
-   * place = nama tempat untuk situs yang mencari dengan teks. */
+  /* Tautan penginapan di sekitar titik destinasi. s = { coords: [lat, lng], place, agodaCity, depart, ret, people };
+   * place = nama tempat untuk situs yang mencari dengan teks; agodaCity boleh kosong. */
   function stayLinks(s) {
     var lat = s.coords[0], lng = s.coords[1], n = s.people;
     function booking(types) {
@@ -185,11 +196,19 @@
       room: Math.ceil(n / 2), adult: n, id: lng.toFixed(4) + ',' + lat.toFixed(4), type: 'COORDINATE', q: s.place,
       checkin: s.depart, checkout: s.ret, sort: 'lowest_price'
     });
+    // Agoda membaca bujur dari 'longtitude' (salah eja di situsnya); ejaan yang benar ikut dikirim untuk jaga-jaga.
+    // Versi HP hanya membaca nomor kota; versi komputer tetap memakai koordinat walaupun nomornya ada.
+    var agoda = 'https://www.agoda.com/id-id/search?' + (s.agodaCity ? 'city=' + s.agodaCity + '&' : '') + qs({
+      searchType: 9, latitude: lat.toFixed(4), longtitude: lng.toFixed(4), longitude: lng.toFixed(4), radius: 10,
+      textToSearch: s.place, checkIn: s.depart, checkOut: s.ret, rooms: Math.ceil(n / 2), adults: n, children: 0,
+      currencyCode: 'IDR', sort: 'priceLowToHigh'
+    });
     return {
       hotel: [
         { id: 'booking-hotel', name: 'Booking.com', note: 'Hotel dan resor, diurutkan dari harga termurah.', links: [{ label: 'Cari', url: booking([204]) }] },
         { id: 'traveloka-hotel', name: 'Traveloka', note: 'Hotel dan homestay di sekitar tujuan, diurutkan dari yang paling populer.', links: [{ label: 'Cari', url: traveloka }] },
         { id: 'tiket-hotel', name: 'tiket.com', note: 'Diurutkan dari harga termurah. Di sana tujuannya tertulis “Hotel Dekat Anda”.', links: [{ label: 'Cari', url: tiket }] },
+        { id: 'agoda', name: 'Agoda', note: 'Hotel dan homestay, diurutkan dari harga termurah.' + (s.agodaCity ? '' : ' Di HP, tujuan dan tanggalnya perlu diisi lagi di sana.'), links: [{ label: 'Cari', url: agoda }] },
         { id: 'google-hotels', name: 'Google Hotels', note: 'Bandingkan harga kamar yang sama di banyak situs pemesanan.', links: [{ label: 'Cari', url: google }] },
         { id: 'hotels-com', name: 'Hotels.com', note: 'Hotel dan vila, diurutkan dari harga termurah.', links: [{ label: 'Cari', url: hotelsCom }] }
       ],
@@ -204,7 +223,7 @@
   /* Tautan penginapan untuk destinasi d mengikuti rencana t dari perencana biaya. */
   function stayFor(d, t) {
     var base = STAY_BASES[d.id];
-    var s = stayLinks({ coords: base ? base.coords : d.coords, place: base ? base.place : stayPlace(d), depart: t.depart, ret: t.ret, people: t.people });
+    var s = stayLinks({ coords: base ? base.coords : d.coords, place: base ? base.place : stayPlace(d), agodaCity: AGODA_CITIES[d.id], depart: t.depart, ret: t.ret, people: t.people });
     s.town = base ? base.town : '';
     return s;
   }
@@ -674,7 +693,7 @@
     HUBS: HUBS, airports: airports, pickRoute: pickRoute, estimate: estimate, altNote: altNote, fareSummary: fareSummary, fareNotes: fareNotes, hoursLabel: hoursLabel,
     createTrip: createTrip, breakdown: breakdown, planItinerary: planItinerary, mealSplit: mealSplit, quote: quote, airlineName: airlineName,
     priceOriginNames: priceOriginNames, originOptions: originOptions, transfersLabel: transfersLabel,
-    flightLinks: flightLinks, stayLinks: stayLinks, stayPlace: stayPlace, stayFor: stayFor, STAY_NAMES: STAY_NAMES, STAY_BASES: STAY_BASES, loadPrices: loadPrices,
+    flightLinks: flightLinks, stayLinks: stayLinks, stayPlace: stayPlace, stayFor: stayFor, STAY_NAMES: STAY_NAMES, STAY_BASES: STAY_BASES, AGODA_CITIES: AGODA_CITIES, loadPrices: loadPrices,
     priceMonths: priceMonths, fareFor: fareFor, monthLabel: monthLabel, rangeLabel: rangeLabel,
     isoDate: isoDate, addDays: addDays, nights: nights, dateLabel: dateLabel, sameCity: sameCity, byLand: byLand
   };
