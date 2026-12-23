@@ -100,7 +100,55 @@
     ];
   }
 
-  /* Tautan penginapan di sekitar titik destinasi. s = { coords: [lat, lng], depart, ret, people } */
+  /* Kota atau desa tempat menginap, untuk taman, gunung, dan gurun yang namanya tidak dikenal situs hotel. */
+  var STAY_NAMES = {
+    'anambas': 'Tarempa, Kepulauan Riau, Indonesia', 'sahara-merzouga': 'Merzouga, Maroko', 'rwanda-gorila': 'Musanze, Rwanda', 'sossusvlei': 'Sesriem, Namibia',
+    'victoria-falls': 'Victoria Falls, Zimbabwe', 'okavango': 'Maun, Botswana', 'kilimanjaro': 'Moshi, Tanzania',
+    'mozambik': 'Vilanculos, Mozambik', 'atlas-imlil': 'Imlil, Maroko', 'siwa': 'Siwa, Mesir',
+    'arches-moab': 'Moab, Utah, Amerika Serikat', 'zion-bryce': 'Springdale, Utah, Amerika Serikat', 'antelope-canyon': 'Page, Arizona, Amerika Serikat',
+    'alaska': 'Anchorage, Alaska, Amerika Serikat', 'machu-picchu': 'Cusco, Peru', 'uyuni': 'Uyuni, Bolivia',
+    'atacama': 'San Pedro de Atacama, Chile', 'iguazu': 'Puerto Iguazú, Argentina', 'lencois-maranhenses': 'Barreirinhas, Brasil',
+    'titicaca-puno': 'Puno, Peru', 'petra': 'Wadi Musa, Yordania', 'taroko-hualien': 'Hualien, Taiwan',
+    'pamir': 'Khorog, Tajikistan', 'fuji-hakone': 'Fujikawaguchiko, Jepang', 'dmz': 'Paju, Korea Selatan',
+    'seoraksan-sokcho': 'Sokcho, Korea Selatan', 'taman-negara': 'Kuala Tahan, Malaysia', 'mulu': 'Mulu, Sarawak, Malaysia',
+    'delta-mekong': 'Can Tho, Vietnam', 'hutan-hitam': 'Freiburg, Jerman', 'lembah-loire': 'Amboise, Prancis',
+    'normandia': 'Étretat, Prancis', 'transilvania': 'Brașov, Rumania', 'riviera-albania': 'Sarandë, Albania',
+    'dolomit': 'Ortisei, Italia', 'islandia': 'Reykjavik, Islandia', 'kawah-ijen': 'Banyuwangi, Jawa Timur, Indonesia',
+    'bromo': 'Cemoro Lawang, Jawa Timur, Indonesia', 'kelimutu': 'Ende, Nusa Tenggara Timur, Indonesia', 'ciletuh': 'Pelabuhan Ratu, Jawa Barat, Indonesia',
+    'lampung-way-kambas': 'Bandar Lampung, Lampung, Indonesia', 'tanjung-puting': 'Pangkalan Bun, Kalimantan Tengah, Indonesia', 'baliem': 'Wamena, Papua Pegunungan, Indonesia',
+    'teluk-cenderawasih': 'Nabire, Papua Tengah, Indonesia', 'great-barrier-reef': 'Cairns, Australia', 'uluru': 'Yulara, Australia',
+    'kimberley': 'Broome, Australia', 'milford-sound': 'Te Anau, Selandia Baru', 'chuuk': 'Chuuk, Mikronesia',
+    'marquesas': 'Nuku Hiva, Polinesia Prancis'
+  };
+  /* Destinasi tanpa hotel sama sekali: cari di kota keberangkatannya. */
+  var STAY_BASES = {
+    antartika: { town: 'Ushuaia', place: 'Ushuaia, Argentina', coords: [-54.8019, -68.3030] }
+  };
+  /* Nama untuk pencarian hotel: tempat pertama dari nama gabungan, lalu provinsi atau negaranya.
+   * 'Bajawa & Riung, Flores' menjadi 'Bajawa, Nusa Tenggara Timur, Indonesia'. */
+  function stayPlace(d) {
+    if (STAY_NAMES[d.id]) return STAY_NAMES[d.id];
+    var name = d.name.split(': ').pop().replace(/\s*\(.*$/, '');
+    if (/ & | dan /.test(name)) name = name.split(/ & | dan /)[0].split(',')[0];
+    var tail = d.country ? [d.country] : [String(d.place || '').split(', ').pop(), 'Indonesia'];
+    return [name].concat(tail.filter(function (x) { return x && x !== name; })).join(', ');
+  }
+
+  /* Google Hotels membaca tanggal dan jumlah tamu dari parameter ts: pesan protobuf dalam base64.
+   * Isinya satu entri per orang dewasa, tanggal masuk, tanggal keluar, jumlah malam, dan mata uang rupiah. */
+  function googleStayTs(depart, ret, people) {
+    var msg = function (field, bytes) { return [field << 3 | 2, bytes.length].concat(bytes); };
+    var num = function (field, v) { var out = [field << 3]; while (v > 127) { out.push(v & 127 | 128); v >>= 7; } return out.concat(v); };
+    var date = function (iso) { var p = iso.split('-'); return num(1, +p[0]).concat(num(2, +p[1]), num(3, +p[2])); };
+    var adults = []; for (var i = 0; i < people; i++) adults = adults.concat(msg(1, num(1, 3)));
+    var stay = msg(1, date(depart)).concat(msg(2, date(ret)), num(3, nights(depart, ret)));
+    var bytes = num(1, 1).concat(msg(2, adults.concat(num(2, 0))),
+      msg(3, msg(1, msg(3, [])).concat(msg(2, msg(2, stay).concat(msg(6, num(1, 1)))), msg(5, msg(1, msg(7, [73, 68, 82])).concat(msg(3, []))))));
+    return btoa(String.fromCharCode.apply(null, bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  /* Tautan penginapan di sekitar titik destinasi. s = { coords: [lat, lng], place, depart, ret, people };
+   * place = nama tempat untuk situs yang mencari dengan teks. */
   function stayLinks(s) {
     var lat = s.coords[0], lng = s.coords[1], n = s.people;
     function booking(types) {
@@ -119,9 +167,18 @@
       search_by_map: 'true', search_type: 'user_map_move',
       checkin: s.depart, checkout: s.ret, adults: n
     });
+    var google = 'https://www.google.com/travel/search?' + qs({
+      q: 'hotel di ' + s.place, ts: googleStayTs(s.depart, s.ret, n), hl: 'id', gl: 'id', curr: 'IDR'
+    });
+    var hotelsCom = 'https://id.hotels.com/Hotel-Search?' + qs({
+      destination: s.place, latLong: lat.toFixed(4) + ',' + lng.toFixed(4),
+      startDate: s.depart, endDate: s.ret, adults: n, sort: 'PRICE_LOW_TO_HIGH'
+    });
     return {
       hotel: [
-        { id: 'booking-hotel', name: 'Booking.com', note: 'Hotel dan resor, diurutkan dari harga termurah.', links: [{ label: 'Cari', url: booking([204]) }] }
+        { id: 'booking-hotel', name: 'Booking.com', note: 'Hotel dan resor, diurutkan dari harga termurah.', links: [{ label: 'Cari', url: booking([204]) }] },
+        { id: 'google-hotels', name: 'Google Hotels', note: 'Bandingkan harga kamar yang sama di banyak situs pemesanan.', links: [{ label: 'Cari', url: google }] },
+        { id: 'hotels-com', name: 'Hotels.com', note: 'Hotel dan vila, diurutkan dari harga termurah.', links: [{ label: 'Cari', url: hotelsCom }] }
       ],
       other: [
         { id: 'booking-homestay', name: 'Guesthouse & homestay', note: 'Lewat Booking.com, diurutkan dari harga termurah.', links: [{ label: 'Cari', url: booking([216, 222]) }] },
@@ -129,6 +186,14 @@
         { id: 'airbnb', name: 'Airbnb', note: 'Rumah, vila, dan apartemen untuk keluarga atau rombongan.', links: [{ label: 'Cari', url: airbnb }] }
       ]
     };
+  }
+
+  /* Tautan penginapan untuk destinasi d mengikuti rencana t dari perencana biaya. */
+  function stayFor(d, t) {
+    var base = STAY_BASES[d.id];
+    var s = stayLinks({ coords: base ? base.coords : d.coords, place: base ? base.place : stayPlace(d), depart: t.depart, ret: t.ret, people: t.people });
+    s.town = base ? base.town : '';
+    return s;
   }
 
   /* ---------- Harga dari data/harga/<ASAL>.json ---------- */
@@ -480,7 +545,7 @@
       '<h2 id="pesan-title">Tiket & penginapan</h2>' +
       '<p class="pesan-summary" id="pesan-summary" aria-live="polite"></p>' +
       '<div id="pesan-results"></div>' +
-      '<p class="pesan-note-foot">Tautan membuka pencarian yang rute, tanggal, dan jumlah orangnya sudah terisi. Harga final dan ketersediaan ada di situs pemesanan. Penginapan dicari di sekitar titik peta destinasi. Singgah tidak menerima komisi dari tautan ini.</p>' +
+      '<p class="pesan-note-foot">Tautan membuka pencarian yang rute, tanggal, dan jumlah orangnya sudah terisi. Harga final dan ketersediaan ada di situs pemesanan. Penginapan dicari di sekitar titik peta destinasi; Google Hotels mencari dari nama tempatnya. Singgah tidak menerima komisi dari tautan ini.</p>' +
     '</section>';
   }
 
@@ -517,8 +582,8 @@
         })) + '</ul><p class="pesan-via">Perkiraan kasar dari jarak sekitar ' + tv.opt.km + ' km; harga dan jadwal sebenarnya bisa berbeda. Pilih kendaraan di perencana biaya untuk memasukkannya ke total.</p>';
       }
       if (d.coords) {
-        var s = stayLinks({ coords: d.coords, depart: t.depart, ret: t.ret, people: t.people });
-        html += '<h3 class="pesan-head">Hotel</h3><ul class="pesan-list">' + rows(s.hotel) + '</ul>' +
+        var s = stayFor(d, t);
+        html += '<h3 class="pesan-head">Hotel' + (s.town ? ' di ' + esc(s.town) : '') + '</h3><ul class="pesan-list">' + rows(s.hotel) + '</ul>' +
           '<h3 class="pesan-head">Akomodasi lain</h3><ul class="pesan-list">' + rows(s.other) + '</ul>';
       }
       results.innerHTML = html;
@@ -596,7 +661,7 @@
     HUBS: HUBS, airports: airports, pickRoute: pickRoute, estimate: estimate, altNote: altNote, fareSummary: fareSummary, fareNotes: fareNotes, hoursLabel: hoursLabel,
     createTrip: createTrip, breakdown: breakdown, planItinerary: planItinerary, mealSplit: mealSplit, quote: quote, airlineName: airlineName,
     priceOriginNames: priceOriginNames, originOptions: originOptions, transfersLabel: transfersLabel,
-    flightLinks: flightLinks, stayLinks: stayLinks, loadPrices: loadPrices,
+    flightLinks: flightLinks, stayLinks: stayLinks, stayPlace: stayPlace, stayFor: stayFor, STAY_NAMES: STAY_NAMES, STAY_BASES: STAY_BASES, loadPrices: loadPrices,
     priceMonths: priceMonths, fareFor: fareFor, monthLabel: monthLabel, rangeLabel: rangeLabel,
     isoDate: isoDate, addDays: addDays, nights: nights, dateLabel: dateLabel, sameCity: sameCity, byLand: byLand
   };
