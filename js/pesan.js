@@ -86,6 +86,13 @@
         links: [{ label: 'Pergi', url: go.tiket }, { label: 'Pulang', url: back.tiket }]
       },
       {
+        id: 'trip', name: 'Trip.com', note: 'Pulang pergi, dengan pilihan tiket termurah dan harga di tanggal sekitarnya.',
+        links: [{ label: 'Cari', url: 'https://id.trip.com/flights/showfarefirst?' + qs({
+          dcity: from.toLowerCase(), acity: to.toLowerCase(), ddate: t.depart, rdate: t.ret,
+          triptype: 'rt', 'class': 'y', quantity: n, locale: 'id-ID', curr: 'IDR'
+        }) }]
+      },
+      {
         id: 'skyscanner', name: 'Skyscanner', note: 'Pulang pergi, membandingkan banyak agen sekaligus. Bisa diurutkan dari yang termurah.',
         links: [{ label: 'Cari', url: 'https://www.skyscanner.co.id/transport/flights/' + from.toLowerCase() + '/' + to.toLowerCase() + '/' +
           yymmdd(t.depart) + '/' + yymmdd(t.ret) + '/?' + qs({ adultsv2: n, cabinclass: 'economy', rtn: 1 }) }]
