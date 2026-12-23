@@ -165,6 +165,22 @@
     'seoul': 14690, 'busan': 17172, 'jeju': 16901, 'hong-kong': 16808, 'taipei': 4951, 'mekkah-madinah': 78591, 'dubai': 2994,
     'istanbul': 14932, 'paris': 15470, 'london': 233, 'roma': 16594, 'sydney': 14370, 'melbourne': 10372, 'new-york': 318
   };
+  /* Nomor kota Skyscanner, dari alamat halaman hotelnya (ci-…). Situsnya tidak menerima koordinat atau nama,
+   * jadi tautannya hanya muncul untuk destinasi di daftar ini. */
+  var SKYSCANNER_CITIES = {
+    'ubud-bali': 35051226, 'bali-selatan': 35049052, 'jakarta': 27539774, 'bandung': 27538710, 'yogyakarta': 27543011, 'malang-batu': 27544961,
+    'lombok-gili': 35075871, 'labuan-bajo': 45364654, 'solo': 35078601, 'semarang': 35049436, 'medan-berastagi': 27536187, 'makassar-bira': 35050772, 'palembang': 27545978,
+    'singapura': 27546111, 'kuala-lumpur': 27543923, 'penang': 27545932, 'langkawi': 27544046, 'melaka': 38586197,
+    'bangkok': 27536671, 'phuket-krabi': 27542069, 'chiang-mai': 27539873, 'pattaya': 27550155, 'hua-hin': 27542051, 'koh-samui': 95802918,
+    'siem-reap': 27546152, 'hanoi-halong': 27541992, 'ho-chi-minh': 27546329, 'nha-trang': 27540641, 'hoi-an': 39563535, 'da-lat': 27540754, 'phu-quoc': 39563609,
+    'manila': 27544979, 'tokyo': 27542089, 'osaka': 27542908, 'kyoto': 27548351, 'nagoya': 27545106, 'fukuoka': 27541740, 'sapporo-otaru': 27537553, 'nara': 31975808,
+    'seoul': 27538638, 'busan': 27546072, 'jeju': 39499832, 'hong-kong': 27542065, 'makau': 31451520, 'taipei': 27547236, 'shanghai': 27546079, 'beijing': 27545090,
+    'mekkah-madinah': 39670641, 'jeddah': 27542964, 'dubai': 27540839, 'abu-dhabi': 27548192, 'doha': 27540785, 'istanbul': 27542903,
+    'london': 27544008, 'paris': 27539733, 'roma': 27539793, 'venesia': 27547373, 'milan': 27544068, 'florence-toskana': 27541640, 'barcelona': 27548283, 'madrid': 27544850,
+    'amsterdam': 27536561, 'berlin': 27547053, 'praha': 27546033, 'budapest': 27539604, 'wina-hallstatt': 27547395, 'lisbon': 27544072, 'athena': 27548174, 'zurich': 27537524,
+    'sydney': 27547097, 'melbourne': 27544894, 'perth': 27545934, 'gold-coast': 34900280, 'auckland': 27536526,
+    'new-york': 27537542, 'los-angeles': 27536211, 'san-francisco': 27546320, 'las-vegas': 27542715, 'marrakech': 27546125, 'cape-town': 27539908
+  };
   /* Nomor negara Trip.com: tanpa nomor yang benar, situsnya mengabaikan koordinat dan menampilkan hotel di Hong Kong.
    * Hong Kong, Makau, dan Taiwan memakai nomor 1. Kuba tidak dijual di sana, jadi tidak ada di daftar. */
   var TRIP_COUNTRIES = {
@@ -240,6 +256,10 @@
       destination: s.place, latLong: lat.toFixed(4) + ',' + lng.toFixed(4),
       startDate: s.depart, endDate: s.ret, adults: perRoom.join(','), rooms: perRoom.length, sort: 'PRICE_LOW_TO_HIGH'
     });
+    var skyscanner = 'https://www.skyscanner.co.id/hotels/search?' + qs({
+      entity_id: s.skyscannerCity, checkin: s.depart, checkout: s.ret, adults: n, rooms: Math.ceil(n / 2),
+      sort: 'price', locale: 'id-ID', currency: 'IDR', market: 'ID'
+    });
     // Traveloka mencari di sekitar koordinat (titik desimal ditulis koma). Titik memisahkan isian, jadi dibuang dari nama.
     var dmy = function (iso) { return iso.split('-').reverse().join('-'); };
     var traveloka = 'https://www.traveloka.com/id-id/hotel/search?' + qs({
@@ -274,8 +294,9 @@
         { id: 'trip-hotel', name: 'Trip.com', note: 'Hotel dan homestay di sekitar tujuan, dengan jarak ke setiap hotel.', links: [{ label: 'Cari', url: trip }] },
         { id: 'google-hotels', name: 'Google Hotels', note: 'Bandingkan harga kamar yang sama di banyak situs pemesanan.', links: [{ label: 'Cari', url: google }] },
         { id: 'hotels-com', name: 'Hotels.com', note: 'Hotel dan vila, diurutkan dari harga termurah.', links: [{ label: 'Cari', url: hotelsCom }] },
-        { id: 'expedia-hotel', name: 'Expedia', note: 'Diurutkan dari harga termurah. Hasilnya memakai tanggalmu, walaupun kolom tanggal di sana bisa tertulis lain.', links: [{ label: 'Cari', url: expedia }] }
-      ].filter(function (x) { return x.id !== 'trip-hotel' || s.tripCountry; }),
+        { id: 'expedia-hotel', name: 'Expedia', note: 'Diurutkan dari harga termurah. Hasilnya memakai tanggalmu, walaupun kolom tanggal di sana bisa tertulis lain.', links: [{ label: 'Cari', url: expedia }] },
+        { id: 'skyscanner-hotel', name: 'Skyscanner', note: 'Membandingkan harga dari banyak situs, diurutkan dari yang termurah.', links: [{ label: 'Cari', url: skyscanner }] }
+      ].filter(function (x) { return (x.id !== 'trip-hotel' || s.tripCountry) && (x.id !== 'skyscanner-hotel' || s.skyscannerCity); }),
       other: [
         { id: 'booking-homestay', name: 'Guesthouse & homestay', note: 'Lewat Booking.com, diurutkan dari harga termurah.', links: [{ label: 'Cari', url: booking([216, 222]) }] },
         { id: 'booking-hostel', name: 'Hostel', note: 'Kasur asrama atau kamar privat, lewat Booking.com.', links: [{ label: 'Cari', url: booking([203]) }] },
@@ -287,7 +308,7 @@
   /* Tautan penginapan untuk destinasi d mengikuti rencana t dari perencana biaya. */
   function stayFor(d, t) {
     var base = STAY_BASES[d.id];
-    var s = stayLinks({ coords: base ? base.coords : d.coords, place: base ? base.place : stayPlace(d), agodaCity: AGODA_CITIES[d.id],
+    var s = stayLinks({ coords: base ? base.coords : d.coords, place: base ? base.place : stayPlace(d), agodaCity: AGODA_CITIES[d.id], skyscannerCity: SKYSCANNER_CITIES[d.id],
       tripCountry: TRIP_COUNTRIES[base ? base.country : d.country || 'Indonesia'], depart: t.depart, ret: t.ret, people: t.people });
     s.town = base ? base.town : '';
     return s;
@@ -642,7 +663,7 @@
       '<h2 id="pesan-title">Tiket & penginapan</h2>' +
       '<p class="pesan-summary" id="pesan-summary" aria-live="polite"></p>' +
       '<div id="pesan-results"></div>' +
-      '<p class="pesan-note-foot">Tautan membuka pencarian yang rute, tanggal, dan jumlah orangnya sudah terisi. Harga final dan ketersediaan ada di situs pemesanan. Penginapan dicari di sekitar titik peta destinasi; Google Hotels mencari dari nama tempatnya. Singgah tidak menerima komisi dari tautan ini.</p>' +
+      '<p class="pesan-note-foot">Tautan membuka pencarian yang rute, tanggal, dan jumlah orangnya sudah terisi. Harga final dan ketersediaan ada di situs pemesanan. Penginapan dicari di sekitar titik peta destinasi; Google Hotels dan Skyscanner mencari dari nama tempat atau kotanya. Singgah tidak menerima komisi dari tautan ini.</p>' +
     '</section>';
   }
 
@@ -758,7 +779,7 @@
     HUBS: HUBS, airports: airports, pickRoute: pickRoute, estimate: estimate, altNote: altNote, fareSummary: fareSummary, fareNotes: fareNotes, hoursLabel: hoursLabel,
     createTrip: createTrip, breakdown: breakdown, planItinerary: planItinerary, mealSplit: mealSplit, quote: quote, airlineName: airlineName,
     priceOriginNames: priceOriginNames, originOptions: originOptions, transfersLabel: transfersLabel,
-    flightLinks: flightLinks, stayLinks: stayLinks, stayPlace: stayPlace, stayFor: stayFor, STAY_NAMES: STAY_NAMES, STAY_BASES: STAY_BASES, AGODA_CITIES: AGODA_CITIES, TRIP_COUNTRIES: TRIP_COUNTRIES, loadPrices: loadPrices,
+    flightLinks: flightLinks, stayLinks: stayLinks, stayPlace: stayPlace, stayFor: stayFor, STAY_NAMES: STAY_NAMES, STAY_BASES: STAY_BASES, AGODA_CITIES: AGODA_CITIES, SKYSCANNER_CITIES: SKYSCANNER_CITIES, TRIP_COUNTRIES: TRIP_COUNTRIES, loadPrices: loadPrices,
     priceMonths: priceMonths, fareFor: fareFor, monthLabel: monthLabel, rangeLabel: rangeLabel,
     isoDate: isoDate, addDays: addDays, nights: nights, dateLabel: dateLabel, sameCity: sameCity, byLand: byLand
   };
