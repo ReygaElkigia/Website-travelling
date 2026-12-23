@@ -109,8 +109,13 @@ test('Skyscanner hotel hanya muncul untuk kota yang nomornya tercatat', () => {
   const known = require('../data/cari.json');
   Object.entries(P.SKYSCANNER_CITIES).forEach(([id, city]) => {
     assert.ok(known[id], id);
-    assert.ok(Number.isInteger(city), id);
+    const [no, town] = [].concat(city);
+    assert.ok(Number.isInteger(no), id);
+    assert.ok(town === undefined || (typeof town === 'string' && town), id);
   });
+  const note = (id, coords) => byId(P.stayFor({ id, name: id, coords }, trip).hotel, 'skyscanner-hotel').note;
+  assert.match(note('bromo', [-7.94, 112.95]), /^Hotel di Probolinggo /);
+  assert.match(note('kyoto', [35.01, 135.77]), /^Membandingkan /);
 });
 
 test('Expedia hotel membagi orang per kamar', () => {
