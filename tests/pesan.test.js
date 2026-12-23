@@ -111,6 +111,26 @@ test('Agoda memakai nomor kota kalau ada, dan memberi catatan kalau tidak', () =
   assert.match(tanpa.note, /Di HP/);
 });
 
+test('Trip.com mencari di sekitar koordinat dengan nomor negara', () => {
+  const link = (t) => byId(P.stayLinks({ ...trip, people: 3, tripCountry: 106, ...t }).hotel, 'trip-hotel');
+  const p = new URL(link({}).links[0].url).searchParams;
+  assert.deepStrictEqual(['cityId', 'countryId', 'searchType', 'searchValue', 'checkin', 'checkout', 'adult', 'crn'].map((k) => p.get(k)),
+    ['0', '106', 'LM', '131|0*131*45.4371|12.3326|Venesia|0*1', '2027-02-10', '2027-02-17', '3', '2']);
+  assert.strictEqual(link({ tripCountry: undefined }), undefined);
+  const country = (d) => { const x = byId(P.stayFor({ coords: [1, 2], name: 'X', ...d }, trip).hotel, 'trip-hotel'); return x && new URL(x.links[0].url).searchParams.get('countryId'); };
+  assert.strictEqual(country({ id: 'x', place: 'Bali' }), '108');
+  assert.strictEqual(country({ id: 'x', country: 'Jepang' }), '78');
+  assert.strictEqual(country({ id: 'antartika', country: 'Antartika' }), '8');
+  assert.strictEqual(country({ id: 'x', country: 'Kuba' }), undefined);
+});
+
+test('semua negara destinasi dikenal Trip.com, kecuali Kuba dan Antartika', () => {
+  const fs = require('node:fs'), dir = require('node:path').join(__dirname, '../js/data');
+  const names = new Set(fs.readdirSync(dir).flatMap((f) => [...fs.readFileSync(dir + '/' + f, 'utf8').matchAll(/^\s+country: '([^']+)'/gm)].map((m) => m[1])));
+  assert.ok(names.size > 100);
+  assert.deepStrictEqual([...names].filter((n) => !P.TRIP_COUNTRIES[n]).sort(), ['Antartika', 'Kuba']);
+});
+
 test('nama pencarian hotel memakai satu tempat dan negaranya', () => {
   const nama = (id, name, place, country) => P.stayPlace({ id, name, place, country });
   assert.strictEqual(nama('a', 'Bajawa & Riung, Flores', 'Ngada, Nusa Tenggara Timur'), 'Bajawa, Nusa Tenggara Timur, Indonesia');
