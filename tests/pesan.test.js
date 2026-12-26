@@ -9,6 +9,8 @@ const P = global.window.Pesan;
 const trip = { place: 'Venesia, Italia', from: 'SUB', to: 'VCE', depart: '2027-02-10', ret: '2027-02-17', people: 2, coords: [45.4371, 12.3326] };
 const byId = (list, id) => list.find((x) => x.id === id);
 
+const allNotes = (f, data) => P.fareNotes(f, data).all.join(' ');
+
 test('tanggal dihitung tanpa geser zona waktu', () => {
   assert.strictEqual(P.addDays('2027-02-27', 3), '2027-03-02');
   assert.strictEqual(P.addDays('2028-02-28', 1), '2028-02-29');
@@ -344,13 +346,13 @@ test('keterangan tarif menjelaskan transit dan tiket terpisah', () => {
   const data = { airlines: { EK: 'Emirates', QR: 'Qatar Airways' } };
   const [hub] = P.priceMonths({ '2027-03': [21000000, '2027-03-01', '2027-03-09', 'EK', 2, 1, 1500, 1200, 2, 'QR', 'DXB', ''] }, '2026-12-20');
   assert.match(P.fareSummary(hub, data), /Emirates \/ Qatar Airways · Pergi 2 transit, pulang 1 transit · lewat Dubai/);
-  const notes = P.fareNotes(hub, data).join(' ');
+  const notes = allNotes(hub, data);
   assert.match(notes, /tiket terpisah/);
   assert.match(notes, /check-in ulang/);
   assert.match(notes, /25 jam/);
   const [one] = P.priceMonths({ '2027-03': [2000000, '2027-03-01', '2027-03-05', 'JT', 0, 0, 120, 120, 1, 'QG', '', ''] }, '2026-12-20');
-  assert.match(P.fareNotes(one, {}).join(' '), /Dua tiket sekali jalan/);
-  assert.doesNotMatch(P.fareNotes(one, {}).join(' '), /Ada transit/);
+  assert.match(allNotes(one, {}), /Dua tiket sekali jalan/);
+  assert.doesNotMatch(allNotes(one, {}), /Ada transit/);
 });
 
 test('kota transit punya nama tampilan', () => {
@@ -396,12 +398,12 @@ test('gabungan dua tiket pulang pergi dijelaskan, termasuk perkiraan kasar', () 
   assert.strictEqual(f.kind, 3);
   assert.ok(f.approx);
   assert.match(P.fareSummary(f, data), /lewat Los Angeles/);
-  const notes = P.fareNotes(f, data).join(' ');
+  const notes = allNotes(f, data);
   assert.match(notes, /dua tiket pulang pergi/);
   assert.match(notes, /Alaska Airlines/);
   assert.match(notes, /Perkiraan kasar/);
   const [exact] = P.priceMonths({ '2027-01': row.slice(0, 12).concat([0, 'AS', 'AS']) }, '2026-12-20');
-  assert.doesNotMatch(P.fareNotes(exact, data).join(' '), /Perkiraan kasar/);
+  assert.doesNotMatch(allNotes(exact, data), /Perkiraan kasar/);
 });
 
 test('perkiraan dari tarif satu arah dijelaskan sesuai dasarnya', () => {
@@ -410,13 +412,13 @@ test('perkiraan dari tarif satu arah dijelaskan sesuai dasarnya', () => {
   const [f] = P.priceMonths({ '2027-01': oneWay }, '2026-12-20');
   assert.strictEqual(f.kind, 4);
   assert.strictEqual(f.basis, 2);
-  const notes = P.fareNotes(f, data).join(' ');
+  const notes = allNotes(f, data);
   assert.match(notes, /dua kali harga tiket sekali jalan dari tujuan ke kota asal dengan Citilink/);
   assert.match(notes, /Tanggal pulang hanya contoh/);
   assert.doesNotMatch(notes, /tiket terpisah/);
   const back = [3220976, '2026-12-21', '2027-01-02', 'IP', 0, 0, 105, 95, 4, 'IP', '', '', 1, '', '', 0];
   const [r] = P.priceMonths({ '2026-12': back }, '2026-12-20');
-  assert.match(P.fareNotes(r, data).join(' '), /arah sebaliknya \(dari tujuan ke kota asal\) dengan Pelita Air/);
+  assert.match(allNotes(r, data), /arah sebaliknya \(dari tujuan ke kota asal\) dengan Pelita Air/);
 });
 
 test('tanpa harga sama sekali memakai bandara terdekat yang dicatat', () => {
@@ -440,11 +442,11 @@ test('dari Bandung: tarif lewat Jakarta menyebut ongkos darat ke Soekarno-Hatta'
   const [f] = P.priceMonths({ '2027-02': via }, '2026-12-20');
   assert.strictEqual(f.via, 'CGK');
   assert.match(P.fareSummary(f, data), /^Terbang dari CGK · Indonesia AirAsia/);
-  const notes = P.fareNotes(f, data).join(' ');
+  const notes = allNotes(f, data);
   assert.match(notes, /terbang dari Jakarta \(CGK\)/);
   assert.match(notes, /Bandung–Bandara Soekarno-Hatta pulang pergi Rp360 rb/);
   const direct = [1487497, '2027-02-03', '2027-02-07', 'QZ', 0, 0, 110, 110, 0];
-  assert.doesNotMatch(P.fareNotes(P.priceMonths({ '2027-02': direct }, '2026-12-20')[0], data).join(' '), /Soekarno-Hatta/);
+  assert.doesNotMatch(allNotes(P.priceMonths({ '2027-02': direct }, '2026-12-20')[0], data), /Soekarno-Hatta/);
 });
 
 test('dari Bandung: tujuan dekat dihitung lewat darat, tanpa tiket pesawat', () => {
@@ -457,4 +459,13 @@ test('dari Bandung: tujuan dekat dihitung lewat darat, tanpa tiket pesawat', () 
   assert.ok(!P.byLand('CGK', d('pangandaran')), 'hanya untuk kota di Pesan.GROUND');
   const style = T.STYLES[0];
   assert.strictEqual(P.estimate(d('pangandaran'), style, 3, { routes: {}, near: {} }, 'BDO', '2026-12-20').status, 'same');
+});
+
+test('hal yang mengubah arti harga tidak ikut dilipat', () => {
+  const key = (f) => P.fareNotes(f, {}).key.join(' ');
+  assert.match(key({ kind: 2, hubTo: 'SIN', airline: 'QZ', airlineBack: 'MM' }), /Dengan tiket terpisah/);
+  assert.match(key({ kind: 3, hubTo: 'SIN', airline: 'QZ', airline2: 'MM', approx: true }), /Perkiraan kasar.*Dengan tiket terpisah/);
+  assert.match(key({ kind: 4, basis: 0, airline: 'QZ' }), /diperkirakan/);
+  assert.match(key({ kind: 0, via: 'CGK', airline: 'QZ' }), /Soekarno-Hatta|CGK/);
+  assert.equal(key({ kind: 0, airline: 'QZ', transfers: 1 }), '');
 });

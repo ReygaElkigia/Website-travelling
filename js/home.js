@@ -167,26 +167,24 @@
   function card(d, compact) {
     var isSaved = App.saved.has(d.id);
     var best = d.bestTime.split(',')[0];
-    var cat = App.byId(T.CATEGORIES, d.categories[0]) || { id: 'semua', name: '' };
     var st = entrySticker(d);
     var tip = d.tips && d.tips[0] ? d.tips[0] : '';
     var url = 'destinasi.html?id=' + d.id;
-    return '<article class="card' + (compact ? ' card-compact' : '') + '" data-cat="' + cat.id + '">' +
+    return '<article class="card' + (compact ? ' card-compact' : '') + '" data-cat="' + d.categories[0] + '">' +
       '<div class="card-inner">' +
       '<div class="card-face card-front">' +
         '<div class="card-media photo">' + App.photo(d, { alt: '', widths: [500, 960], sizes: compact ? '300px' : '(min-width: 960px) 400px, (min-width: 640px) 50vw, 100vw' }) +
           '<span class="card-sticker" data-kind="' + st.kind + '">' + (st.kind === 'ok' ? App.icon('paspor') : '') + esc(st.text) + '</span>' +
-          App.route(d, 'tag', plan.from) +
         '</div>' +
         '<button type="button" class="save-btn" data-id="' + d.id + '" aria-pressed="' + isSaved + '" aria-label="Simpan ' + esc(d.name) + '" title="' + (isSaved ? 'Hapus dari tersimpan' : 'Simpan') + '">' + App.SAVE_ICON + '</button>' +
         '<div class="card-body">' +
-          '<p class="card-kicker"><span class="card-cat">' + App.icon(cat.id) + esc(cat.name) + '</span><span class="card-place">' + esc(d.place) + '</span></p>' +
+          '<p class="card-place">' + esc(d.place) + '</p>' +
           '<h3 class="card-title"><a href="' + url + '">' + esc(d.name) + '</a></h3>' +
-          (compact ? '' : '<p class="card-tagline">' + esc(d.tagline) + '</p>') +
+          (compact ? '' : '<p class="card-tagline">' + esc(d.tagline) + '</p>' +
           '<ul class="card-meta">' +
             '<li>' + App.icon('kalender') + '<span class="visually-hidden">Waktu terbaik: </span>' + esc(best) + '</li>' +
             '<li>' + App.icon('jam') + '<span class="visually-hidden">Durasi ideal: </span>' + App.daysLabel(d.days) + '</li>' +
-          '</ul>' +
+          '</ul>') +
           '<div class="card-foot">' + priceBlock(d) +
             '<button type="button" class="card-flip" aria-expanded="false" aria-label="Lihat sekilas ' + esc(d.name) + '">' + App.icon('balik') + '<span>Sekilas</span></button>' +
           '</div>' +
@@ -308,7 +306,7 @@
     }).join('');
   }
 
-  /* ---- Jelajahi per negara: ubin foto untuk negara dengan destinasi terbanyak ---- */
+  /* ---- Jelajahi per negara: ubin foto untuk enam negara terbanyak, sisanya di daftar lipat ---- */
   // Foto sampul pilihan per negara; negara lain memakai destinasi pertamanya yang berfoto.
   var COVERS = { 'Indonesia': 'raja-ampat', 'Jepang': 'kyoto', 'Korea Selatan': 'seoul', 'Thailand': 'bangkok', 'Italia': 'venesia',
     'Tiongkok': 'guilin-yangshuo', 'Amerika Serikat': 'new-york', 'Prancis': 'paris', 'Vietnam': 'hanoi-halong', 'Malaysia': 'kuala-lumpur',
@@ -317,61 +315,42 @@
     var el = document.getElementById('countries'); if (!el) return;
     var by = {};
     T.DESTINATIONS.forEach(function (d) { (by[countryOf(d)] = by[countryOf(d)] || []).push(d); });
-    var list = Object.keys(by).sort(function (a, b) { return by[b].length - by[a].length || a.localeCompare(b, 'id'); }).slice(0, 14);
-    el.innerHTML = list.map(function (c, i) {
+    var list = Object.keys(by).sort(function (a, b) { return by[b].length - by[a].length || a.localeCompare(b, 'id'); });
+    el.innerHTML = list.slice(0, 6).map(function (c, i) {
       var cover = App.byId(T.DESTINATIONS, COVERS[c]) || by[c].filter(function (d) { return d.photo; })[0] || by[c][0];
       return '<button type="button" class="country' + (i < 2 ? ' is-big' : '') + '" data-negara="' + esc(c) + '">' +
         '<span class="photo">' + App.photo(cover, { alt: '', widths: [500, 960], sizes: i < 2 ? '(min-width: 960px) 40vw, 90vw' : '(min-width: 960px) 20vw, 45vw' }) + '</span>' +
         '<span class="country-text"><span class="country-name">' + esc(c) + '</span><span class="country-count num">' + by[c].length + ' destinasi</span></span>' +
       '</button>';
     }).join('');
+    var rest = list.slice(6).sort(function (a, b) { return a.localeCompare(b, 'id'); });
+    document.getElementById('semua-negara').innerHTML = '<summary>' + rest.length + ' negara lainnya</summary><div class="chips">' + rest.map(function (c) {
+      return '<button type="button" class="chip" data-negara="' + esc(c) + '">' + esc(c) + ' <span class="count">' + by[c].length + '</span></button>';
+    }).join('') + '</div>';
   }
 
-  /* ---- Deretan rekomendasi, hanya saat belum ada filter ---- */
+  /* ---- Deretan rekomendasi, hanya saat belum ada filter. Sengaja dua saja: tema dan negara lain sudah ada di
+   * pilihan suasana dan daftar negara. ---- */
   var ROWS = [
     { id: 'hemat', title: function () { return 'Paling hemat dari ' + App.originName(plan.from); },
       sub: function () { return hasPrices() ? 'Total per orang termurah, sudah termasuk tiket pesawat pulang pergi.' : 'Biaya harian termurah. Harga tiket dari kotamu belum tersedia.'; },
       list: function () { return sortList(T.DESTINATIONS.filter(function (d) { var e = est(d); return !e || e.status !== 'none'; }), 'biaya'); },
       more: { urut: 'biaya' } },
-    { id: 'singkat', title: function () { return 'Cukup 2–3 hari'; },
-      sub: function () { return 'Pas untuk akhir pekan panjang atau cuti singkat.'; },
-      list: function () { return sortList(T.DESTINATIONS.filter(function (d) { var e = est(d); return d.days[0] <= 3 && d.days[0] >= 2 && (!e || e.status !== 'none'); }), 'biaya'); },
-      more: { urut: 'durasi' } },
-    { id: 'indonesia', title: function () { return 'Keliling Indonesia'; },
-      sub: function () { return 'Tanpa paspor dan visa, dari pantai sampai pegunungan.'; },
-      list: function () { return T.DESTINATIONS.filter(function (d) { return T.areaOf(d) === 'indonesia'; }); },
-      more: { wilayah: 'indonesia' } },
-    { id: 'jepang', title: function () { return 'Pesona Jepang'; },
-      sub: function () { return 'Kuil kuno, kota neon, onsen, dan salju. ' + countIn(function (d) { return d.country === 'Jepang'; }) + ' tempat dari Hokkaido sampai Okinawa.'; },
-      list: function () { return T.DESTINATIONS.filter(function (d) { return d.country === 'Jepang'; }); },
-      more: { negara: 'Jepang' } },
-    { id: 'korea', title: function () { return 'Korea Selatan'; },
-      sub: function () { return 'Istana Seoul, pantai Busan, dan pulau vulkanik Jeju.'; },
-      list: function () { return T.DESTINATIONS.filter(function (d) { return d.country === 'Korea Selatan'; }); },
-      more: { negara: 'Korea Selatan' } },
-    { id: 'eropa', title: function () { return 'Jelajah Eropa'; },
-      sub: function () { return 'Kota tua, pegunungan Alpen, dan pantai Mediterania.'; },
-      list: function () { return T.DESTINATIONS.filter(function (d) { return T.areaOf(d) === 'eropa'; }); },
-      more: { wilayah: 'eropa' } },
     { id: 'terpencil', title: function () { return 'Jauh dari keramaian'; },
       sub: function () { return 'Pulau terpencil, lembah tinggi, dan ujung dunia yang jarang dikunjungi.'; },
       list: function () { return TERPENCIL.map(function (id) { return App.byId(T.DESTINATIONS, id); }).filter(Boolean); },
-      more: null },
-    { id: 'pantai', title: function () { return 'Pantai dan pulau impian'; },
-      sub: function () { return 'Pasir putih dan air jernih, di dalam dan luar negeri.'; },
-      list: function () { return T.DESTINATIONS.filter(function (d) { return d.categories.indexOf('pantai') !== -1; }); },
-      more: { jenis: 'pantai' } }
+      more: null }
   ];
   // Pilihan tempat terpencil, bergantian antara Indonesia dan luar negeri.
   var TERPENCIL = ['teluk-cenderawasih', 'svalbard', 'asmat', 'kepulauan-faroe', 'tanimbar', 'antartika', 'rote', 'mustang', 'seram-ora', 'lord-howe'];
-  // Urutan tampil: biaya dulu, lalu negara populer berselang-seling dengan tema.
-  var ROW_ORDER = ['hemat', 'jepang', 'singkat', 'korea', 'indonesia', 'terpencil', 'eropa', 'pantai'];
 
   function renderRows() {
     var show = !activeFilters() && state.urut === 'pilihan';
     els.rows.hidden = !show;
+    // Saat menyaring, hasilnya langsung di bawah pilihan suasana.
+    document.getElementById('negara').hidden = !show;
     if (!show) return;
-    els.rows.innerHTML = ROW_ORDER.map(function (id) { return ROWS.filter(function (r) { return r.id === id; })[0]; }).map(function (r) {
+    els.rows.innerHTML = ROWS.map(function (r) {
       var list = r.list().slice(0, 10);
       if (!list.length) return '';
       return '<section class="row" aria-labelledby="row-' + r.id + '">' +
@@ -401,7 +380,7 @@
     els.active.innerHTML = items.length ? items.map(function (it) {
       return '<button type="button" class="filter-pill" data-clear="' + it[0] + '" aria-label="Hapus filter ' + esc(it[1]) + '">' + esc(it[1]) + App.icon('tutup') + '</button>';
     }).join('') + (items.length > 1 ? '<button type="button" class="link-btn" data-clear="all">Hapus semua</button>' : '') :
-      '<p class="active-hint">Biaya dihitung dari ' + esc(App.originName(plan.from)) + ', gaya ' + App.byId(T.STYLES, plan.style).name.toLowerCase() + '.</p>';
+      '<p class="active-hint">Biaya dihitung dari ' + esc(App.originName(plan.from)) + '.</p>';
   }
 
   function chipsHtml(items, allLabel, counter) {
@@ -447,9 +426,9 @@
         '<span>Tidak ada yang cocok. Coba nama tempat, negara, atau jenis wisata lain.</span>';
   }
 
-  /* Kartu digambar bertahap, 24 sekali, dan ditambah otomatis saat daftar digeser mendekati ujungnya.
-   * Menggambar ratusan kartu sekaligus membuat halaman berat dan tersendat di ponsel. */
-  var PAGE = 24, shown = PAGE, gridKey = '', gridList = [], moreNear = false;
+  /* Kartu digambar bertahap: 12 dulu, lalu 24 tiap tombol ditekan. Tidak ditambah otomatis, supaya halaman punya
+   * ujung dan bagian di bawah daftar tetap terjangkau. */
+  var PAGE = 12, STEP = 24, shown = PAGE, gridKey = '', gridList = [];
   function renderGrid(list) {
     var key = list.map(function (d) { return d.id; }).join(',');
     // Daftar yang sama (misalnya setelah menyimpan) tetap sepanjang yang sudah dibuka.
@@ -461,14 +440,14 @@
   }
   function showMore() {
     var from = els.grid.children.length;
-    shown = Math.min(gridList.length, from + PAGE);
+    shown = Math.min(gridList.length, from + STEP);
     els.grid.insertAdjacentHTML('beforeend', gridList.slice(from, shown).map(function (d) { return card(d, false); }).join(''));
     updateMore();
   }
   function updateMore() {
     var left = gridList.length - shown;
     els.more.hidden = left <= 0;
-    if (left > 0) els.moreBtn.textContent = 'Tampilkan ' + Math.min(PAGE, left) + ' lagi (sisa ' + left + ')';
+    if (left > 0) els.moreBtn.textContent = 'Tampilkan ' + Math.min(STEP, left) + ' lagi';
   }
   function bindMore() {
     els.more = document.getElementById('gridMore');
@@ -479,17 +458,6 @@
       var c = els.grid.children[first];
       if (c) c.querySelector('.card-title a').focus({ preventScroll: true });
     });
-    if (!('IntersectionObserver' in window)) return;
-    function fill() {
-      if (!moreNear || els.more.hidden) return;
-      showMore();
-      // Layar lebar bisa masih dekat ujung setelah menambah; cek lagi di bingkai berikutnya.
-      requestAnimationFrame(function () {
-        moreNear = els.more.getBoundingClientRect().top < window.innerHeight + 1200;
-        fill();
-      });
-    }
-    new IntersectionObserver(function (en) { moreNear = en[0].isIntersecting; fill(); }, { rootMargin: '1200px 0px' }).observe(els.more);
   }
 
   // Saat mengetik, daftar panjang di bawah menyusul sesaat kemudian supaya huruf dan saran muncul tanpa jeda.
@@ -551,7 +519,6 @@
     syncBudgetSelect();
     els.style.value = plan.style;
     els.sort.value = state.urut;
-    els.savedOnly.setAttribute('aria-pressed', String(state.simpan));
     if (els.q.value !== state.q) els.q.value = state.q;
     writeUrl();
     render();
@@ -776,20 +743,11 @@
     });
     var sec = document.getElementById('jangkauan');
     if (!('IntersectionObserver' in window)) return loadGlobe();
-    // Di HP bagian ini tepat di bawah hero. Supaya halaman terbuka secepat mungkin, bola dimuat setelah pengunjung mulai
-    // bergerak, atau langsung bila memang sudah tampak di layar.
-    var target = sec, done = false, MOVES = ['scroll', 'pointerdown', 'keydown'];
-    var watch = function (margin) {
-      var io = new IntersectionObserver(function (en) {
-        if (!en[en.length - 1].isIntersecting) return;
-        io.disconnect();
-        if (!done) { done = true; loadGlobe(); }
-      }, { rootMargin: margin });
-      io.observe(target);
-    };
-    var moved = function () { MOVES.forEach(function (e) { window.removeEventListener(e, moved); }); watch('500px 0px'); };
-    MOVES.forEach(function (e) { window.addEventListener(e, moved, { passive: true }); });
-    watch('0px');
+    var near = new IntersectionObserver(function (en) {
+      if (!en[en.length - 1].isIntersecting) return;
+      near.disconnect(); loadGlobe();
+    }, { rootMargin: '500px 0px' });
+    near.observe(sec);
   }
 
   function clear(key) {
@@ -819,7 +777,7 @@
       return '<option value="' + b + '">Sampai Rp' + b + ' juta</option>';
     }).join('');
     els.style.innerHTML = T.STYLES.map(function (s) {
-      return '<option value="' + s.id + '" title="' + esc(s.note) + '">' + esc(s.name) + '</option>';
+      return '<option value="' + s.id + '" title="' + esc(s.note) + '">Gaya ' + esc(s.name.toLowerCase()) + '</option>';
     }).join('');
 
     els.from.addEventListener('change', function () { plan.from = els.from.value; App.store.set('origin', plan.from); loadPlanPrices(); });
@@ -828,13 +786,13 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    ['q', 'areas', 'regions', 'cats', 'sort', 'grid', 'count', 'empty', 'savedOnly', 'rows', 'from', 'budget', 'style'].forEach(function (id) {
+    ['q', 'areas', 'regions', 'cats', 'sort', 'grid', 'count', 'empty', 'rows', 'from', 'budget', 'style'].forEach(function (id) {
       els[id] = document.getElementById(id);
     });
     els.emptyTitle = els.empty.querySelector('h3');
     bindMore();
     renderCountries();
-    document.getElementById('countries').addEventListener('click', function (e) {
+    document.getElementById('negara').addEventListener('click', function (e) {
       var b = e.target.closest('[data-negara]'); if (!b) return;
       state.negara = b.getAttribute('data-negara'); state.wilayah = ''; state.daerah = ''; renderRegions();
       update(); showResults();
@@ -878,7 +836,6 @@
     els.q.addEventListener('focus', loadSearch);
     if (state.q) loadSearch();
     els.sort.addEventListener('change', function () { state.urut = els.sort.value; update(); });
-    els.savedOnly.addEventListener('click', function () { state.simpan = !state.simpan; update(); });
     els.emptyBtn.addEventListener('click', function () {
       if (els.emptyBtn.getAttribute('data-action') === 'widen') widenSearch(); else clear('all');
     });
@@ -908,10 +865,7 @@
       var more = e.target.closest('.link-more');
       if (more) {
         var r = ROWS.filter(function (x) { return x.id === more.getAttribute('data-row'); })[0];
-        if (r.more.urut) state.urut = r.more.urut;
-        if (r.more.wilayah) { state.wilayah = r.more.wilayah; state.daerah = ''; renderRegions(); }
-        if (r.more.negara) state.negara = r.more.negara;
-        if (r.more.jenis) state.jenis = r.more.jenis;
+        state.urut = r.more.urut;
         update();
         showResults();
       }
