@@ -10,14 +10,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://upload.wikimedia.org">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=63">
+  <link rel="stylesheet" href="css/style.css?v=64">
   <script>try{var t=JSON.parse(localStorage.getItem("sg:theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-  <script defer src="js/data.js?v=63"></script>
-  <script defer src="js/ringkas.js?v=63"></script>
-  <script defer src="js/common.js?v=63"></script>
-  <script defer src="js/darat.js?v=63"></script>
-  <script defer src="js/pesan.js?v=63"></script>
-  <script defer src="js/home.js?v=63"></script>
+  <script defer src="js/data.js?v=64"></script>
+  <script defer src="js/ringkas.js?v=64"></script>
+  <script defer src="js/common.js?v=64"></script>
+  <script defer src="js/darat.js?v=64"></script>
+  <script defer src="js/pesan.js?v=64"></script>
+  <script defer src="js/home.js?v=64"></script>
 </head>
 <body class="home">
   <a class="skip" href="#daftar">Langsung ke daftar destinasi</a>
@@ -47,7 +47,7 @@
         <div class="hero-text">
           <p class="hero-kicker">Panduan liburan untuk pelancong dari Indonesia</p>
           <h1 id="hero-title">Liburan sesuai budget, dihitung dari kotamu</h1>
-          <p class="lede">Isi kota asal dan budget. Singgah menunjukkan tempat yang terjangkau, lengkap dengan perkiraan tiket pesawat, penginapan, makan, dan rencana per hari.</p>
+          <p class="lede">Isi kota asal dan budget, lalu lihat tempat yang terjangkau beserta perkiraan total biayanya.</p>
         </div>
         <form class="finder" id="search-form" role="search" aria-label="Cari destinasi">
           <div class="finder-field finder-q">
@@ -72,13 +72,6 @@
               <select id="budget"></select>
             </div>
           </div>
-          <div class="finder-field">
-            <label for="style">Gaya liburan</label>
-            <div class="input-box">
-              <span class="input-icon" data-icon="semua"></span>
-              <select id="style"></select>
-            </div>
-          </div>
           <button class="finder-go" type="submit"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Cari</span></button>
         </form>
         <p class="search-status" id="search-status" aria-live="polite" hidden></p>
@@ -86,11 +79,63 @@
       </div>
     </section>
 
+    <div class="wrap">
+      <section class="moods" aria-labelledby="mood-title">
+        <h2 id="mood-title" class="section-title">Mau suasana apa?</h2>
+        <div class="mood-list" id="cats" role="group" aria-labelledby="mood-title"></div>
+      </section>
+
+      <div id="rows"></div>
+
+      <section class="countries-sec" id="negara" aria-labelledby="country-title">
+        <h2 id="country-title" class="section-title">Jelajahi per negara</h2>
+        <div class="country-grid" id="countries"></div>
+        <details class="lipat" id="semua-negara"></details>
+      </section>
+
+      <section class="catalog" aria-labelledby="daftar-title">
+        <div class="catalog-head" id="daftar" tabindex="-1">
+          <h2 id="daftar-title" class="section-title">Semua destinasi</h2>
+          <p class="result-count" aria-live="polite" id="count"></p>
+        </div>
+        <div class="tabs" id="areas" role="group" aria-label="Wilayah"></div>
+        <div class="region-row" id="region-row" hidden>
+          <div class="chips" id="regions" role="group" aria-label="Daerah"></div>
+        </div>
+        <div class="list-bar">
+          <div class="active-filters" id="active-filters"></div>
+          <div class="list-tools">
+            <label class="sort"><span class="sort-label">Biaya</span>
+              <select id="style" aria-label="Gaya liburan untuk menghitung biaya"></select>
+            </label>
+            <label class="sort"><span class="sort-label">Urutkan</span>
+              <select id="sort" aria-label="Urutkan">
+                <option value="pilihan">Pilihan kami</option>
+                <option value="biaya">Biaya termurah</option>
+                <option value="durasi">Durasi tersingkat</option>
+                <option value="nama">Nama A–Z</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="grid" id="grid"></div>
+        <div class="grid-more" id="gridMore" hidden><button type="button" class="btn-more" id="gridMoreBtn">Tampilkan lebih banyak</button></div>
+
+        <div class="empty" id="empty" hidden>
+          <span class="empty-maskot" data-maskot="is-lively"></span>
+          <h3></h3>
+          <p></p>
+          <button type="button" class="btn"></button>
+        </div>
+      </section>
+    </div>
+
     <section class="reach" id="jangkauan" aria-labelledby="reach-title">
       <div class="wrap reach-inner">
         <div class="reach-head">
           <h2 id="reach-title" class="reach-title">Sejauh mana budgetmu?</h2>
-          <p class="reach-lede">Geser budget dan lihat tempat yang terjangkau menyala di peta. Putar bola dunianya, lalu ketuk satu titik untuk terbang ke sana.</p>
+          <p class="reach-lede">Geser budget, dan tempat yang terjangkau menyala di peta. Ketuk satu titik untuk melihatnya.</p>
         </div>
         <div class="reach-globe">
           <div class="globe" id="globe"></div>
@@ -149,58 +194,6 @@
             <p>Ubah lama liburan dan jumlah orang, cek rincian biayanya, lalu buka situs tiket dan hotel yang sudah terisi.</p>
           </li>
         </ol>
-      </section>
-
-      <section class="moods" aria-labelledby="mood-title">
-        <h2 id="mood-title" class="section-title">Mau suasana apa?</h2>
-        <div class="mood-list" id="cats" role="group" aria-labelledby="mood-title"></div>
-      </section>
-
-      <section class="countries-sec" aria-labelledby="country-title">
-        <div class="row-head">
-          <div><h2 id="country-title" class="section-title">Jelajahi per negara</h2><p class="row-sub">Pilih negara untuk melihat semua destinasinya, lengkap dengan perkiraan biaya.</p></div>
-        </div>
-        <div class="country-grid" id="countries"></div>
-      </section>
-
-      <div id="rows"></div>
-
-      <section class="catalog" aria-labelledby="daftar-title">
-        <div class="catalog-head" id="daftar" tabindex="-1">
-          <h2 id="daftar-title" class="section-title">Semua destinasi</h2>
-          <p class="result-count" aria-live="polite" id="count"></p>
-        </div>
-        <div class="tabs" id="areas" role="group" aria-label="Wilayah"></div>
-        <div class="region-row" id="region-row" hidden>
-          <div class="chips" id="regions" role="group" aria-label="Daerah"></div>
-        </div>
-        <div class="list-bar">
-          <div class="active-filters" id="active-filters"></div>
-          <div class="list-tools">
-            <button type="button" class="chip chip-saved" id="savedOnly" aria-pressed="false">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.5L5 21V4.5a1 1 0 0 1 1-1z"/></svg>
-              Tersimpan saja
-            </button>
-            <label class="sort"><span class="sort-label">Urutkan</span>
-              <select id="sort">
-                <option value="pilihan">Pilihan kami</option>
-                <option value="biaya">Biaya termurah</option>
-                <option value="durasi">Durasi tersingkat</option>
-                <option value="nama">Nama A–Z</option>
-              </select>
-            </label>
-          </div>
-        </div>
-
-        <div class="grid" id="grid"></div>
-        <div class="grid-more" id="gridMore" hidden><button type="button" class="btn-more" id="gridMoreBtn">Tampilkan lebih banyak</button></div>
-
-        <div class="empty" id="empty" hidden>
-          <span class="empty-maskot" data-maskot="is-lively"></span>
-          <h3></h3>
-          <p></p>
-          <button type="button" class="btn"></button>
-        </div>
       </section>
     </div>
   </main>

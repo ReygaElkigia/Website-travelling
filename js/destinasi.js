@@ -190,7 +190,7 @@
           '<p>Harga termurah yang tercatat untuk berangkat di ' + Pesan.monthLabel(fare.month, true) + ': ' + Pesan.rangeLabel(fare.depart, fare.ret) +
             ' (' + fd + ' hari), ' + App.rupiah(fare.price) + ' per orang pulang pergi' + (t.people > 1 ? ' × ' + t.people + ' orang' : '') + ', kelas ekonomi.</p>' +
           (q.alt ? '<p class="calc-tip">' + App.esc(Pesan.altNote(q)) + '</p>' : '') +
-          ul(Pesan.fareNotes(fare, q.data).map(App.esc).concat(['Tanggal lain bisa berbeda harga. Bagasi dan kursi mengikuti aturan tarif maskapai.'])) +
+          ul(Pesan.fareNotes(fare, q.data).all.map(App.esc).concat(['Tanggal lain bisa berbeda harga. Bagasi dan kursi mengikuti aturan tarif maskapai.'])) +
           '<p><a href="#pesan">Lihat harga per bulan dan pesan</a></p>');
       } else {
         var why = q.kind === 'missing'
@@ -411,13 +411,18 @@
     return sameRegion.concat(sameArea, elsewhere).slice(0, 3);
   }
 
+  /* Bagian yang dilipat: judulnya selalu terlihat, isinya dibuka saat perlu. */
+  function lipat(id, title, body) {
+    return '<details class="lipat"' + (id ? ' id="' + id + '"' : '') + '><summary>' + esc(title) + '</summary><div class="lipat-isi">' + body + '</div></details>';
+  }
+
   function prep(d) {
     if (!d.visa) return '';
-    return '<section id="persiapan"><h2>Sebelum berangkat</h2><dl class="prep">' +
+    return lipat('persiapan', 'Visa, mata uang, dan penerbangan', '<dl class="prep">' +
       '<div><dt>Visa (paspor Indonesia)</dt><dd>' + esc(d.visa) + '</dd></div>' +
       '<div><dt>Mata uang</dt><dd>' + esc(d.currency) + '</dd></div>' +
       '<div><dt>Penerbangan dari Jakarta</dt><dd>' + esc(d.flight) + '</dd></div>' +
-      '</dl><p class="prep-note">Aturan visa dan masuk negara bisa berubah sewaktu-waktu. Pastikan lagi di situs kedutaan atau imigrasi negara tujuan sebelum memesan tiket.</p></section>';
+      '</dl><p class="prep-note">Aturan visa dan masuk negara bisa berubah sewaktu-waktu. Pastikan lagi di situs kedutaan atau imigrasi negara tujuan sebelum memesan tiket.</p>');
   }
 
   function render(main, d) {
@@ -465,9 +470,8 @@
         '<div class="kapan-foot"><p class="kapan-key"><span class="is-best">Waktu terbaik</span><span>Bulan lain</span><span class="kapan-tall" hidden>Makin tinggi, tiket makin mahal</span></p>' +
           '<button type="button" class="link-btn" id="kapan-best" hidden></button></div></section>' +
       '<nav class="toc" aria-label="Isi halaman"><div class="toc-inner">' +
-        '<a href="#tentang">Ringkasan</a>' + (d.photo ? '<a href="#galeri">Foto & video</a>' : '') + '<a href="#rencana">Rencana harian</a><a href="#calc">Biaya</a>' +
-        '<a href="#pesan">Tiket & hotel</a>' + (window.Peta && d.coords ? '<a href="#peta">Peta</a>' : '') +
-        (d.visa ? '<a href="#persiapan">Persiapan</a>' : '') + '<a href="#tips">Tips</a>' +
+        '<a href="#tentang">Ringkasan</a><a href="#rencana">Rencana</a><a href="#calc">Biaya</a><a href="#pesan">Tiket & hotel</a>' +
+        (d.photo ? '<a href="#galeri">Foto</a>' : '') + '<a href="#info">Info lain</a>' +
       '</div></nav>' +
       '<div class="dest-layout">' +
         '<div class="dest-main">' +
@@ -475,21 +479,25 @@
           '<section><h2>Yang jangan dilewatkan</h2><ul class="highlights">' +
             d.highlights.map(function (h, i) { return '<li><span class="hl-num" aria-hidden="true">' + (i + 1) + '</span><div><h3>' + esc(h.title) + '</h3><p>' + esc(h.text) + '</p></div></li>'; }).join('') +
           '</ul></section>' +
-          (d.photo ? '<section id="galeri" class="galeri" aria-labelledby="galeri-title"><div class="galeri-head"><h2 id="galeri-title">Foto & video</h2><span class="galeri-count num"></span></div>' +
-            '<ul class="galeri-grid" id="galeri-grid"></ul>' +
-            '<h3 class="video-head">Video</h3><div class="video" id="video"></div></section>' : '') +
           '<section id="rencana" aria-labelledby="rencana-title"><h2 id="rencana-title"></h2>' +
             '<p class="itin-intro">Mengikuti lama liburan di <a href="#calc">perencana biaya</a>.</p>' +
             '<ol class="itinerary" id="itinerary"></ol><div id="itinerary-more"></div></section>' +
-          '<section id="cara"><h2>Cara ke sana</h2><p>' + esc(d.access) + '</p></section>' +
-          Pesan.section() +
-          (window.Peta && d.coords ? Peta.section() : '') +
-          prep(d) +
-          '<section id="tips"><h2>Tips</h2><ul class="tips">' +
-            d.tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') +
-          '</ul></section>' +
         '</div>' +
+        // Di HP perencana biaya berada di antara rencana harian dan tiket; di layar lebar menjadi kolom samping.
         '<aside class="dest-aside">' + calculator(d, trip.get()) + '</aside>' +
+        '<div class="dest-main dest-rest">' +
+          Pesan.section() +
+          (d.photo ? '<section id="galeri" class="galeri" aria-labelledby="galeri-title"><h2 id="galeri-title">Foto & video</h2>' +
+            '<ul class="galeri-grid" id="galeri-grid"></ul>' +
+            '<button type="button" class="btn btn-quiet" id="galeri-semua" hidden></button>' +
+            lipat('', 'Video', '<div class="video" id="video"></div>') + '</section>' : '') +
+          '<section id="info"><h2>Info lain</h2>' +
+            lipat('cara', 'Cara ke sana', '<p>' + esc(d.access) + '</p>') +
+            prep(d) +
+            lipat('tips', 'Tips', '<ul class="tips">' + d.tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>') +
+            (window.Peta && d.coords ? lipat('peta', 'Peta dan fasilitas terdekat', Peta.section()) : '') +
+          '</section>' +
+        '</div>' +
       '</div>' +
       (more ? '<section class="more"><h2>Destinasi lain yang mirip</h2><ul class="mini-list">' + more + '</ul></section>' : '') +
       '<div class="cost-bar" id="cost-bar" hidden><div class="cost-bar-text"><span class="cost-bar-label">Perkiraan total</span>' +
@@ -781,7 +789,14 @@
           '<span class="photo">' + App.photo(x, { alt: '', widths: [500, 960], sizes: i === 0 ? '(min-width: 980px) 480px, 100vw' : '(min-width: 980px) 240px, 50vw' }) + '</span>' +
           '<span class="galeri-cap">' + esc(x.caption) + '</span></button></li>';
       }).join('');
-      grid.parentNode.querySelector('.galeri-count').textContent = slides.length + ' foto';
+      // Tiga foto dulu; sisanya dibuka lewat tombol.
+      var all = document.getElementById('galeri-semua');
+      all.hidden = slides.length <= 3 || grid.classList.contains('is-all');
+      all.textContent = 'Lihat semua ' + slides.length + ' foto';
+      all.onclick = function () {
+        grid.classList.add('is-all'); all.hidden = true;
+        grid.children[3].querySelector('button').focus({ preventScroll: true });
+      };
       grid.onclick = function (e) { var b = e.target.closest('button[data-i]'); if (b) view.open(+b.getAttribute('data-i'), b.querySelector('.photo')); };
     }
     function toSlides(list) {
@@ -900,6 +915,15 @@
       requestAnimationFrame(function () { ticking = false; mark(); });
     }, { passive: true });
     mark();
+
+    // Tautan ke bagian yang dilipat (misalnya #tips) langsung membukanya.
+    var openHash = function () {
+      var el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+      if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView(); }
+    };
+    window.addEventListener('hashchange', openHash);
+    openHash();
+    window.addEventListener('beforeprint', function () { document.querySelectorAll('#info details').forEach(function (x) { x.open = true; }); });
 
     var bar = document.getElementById('cost-bar'), calc = document.getElementById('calc');
     if (bar && calc && 'IntersectionObserver' in window) {

@@ -26,8 +26,8 @@ Dibuat dengan HTML, CSS, dan JavaScript biasa — tanpa framework dan tanpa pros
   pemula (animasi mati otomatis bila pengguna memilih gerakan dikurangi)
 - Bola dunia "Sejauh mana budgetmu?" di beranda: geser budget dan tempat yang terjangkau dari kota asal menyala di peta.
   Bola bisa diputar, diperbesar, dan dikendalikan dengan keyboard; ketuk satu titik dan Lala terbang ke sana. Sisi malam
-  mengikuti waktu sebenarnya. Digambar sendiri dengan WebGL2 (tanpa pustaka), baru dimuat setelah pengunjung mulai
-  menggulir, dan hanya menggambar saat ada yang bergerak
+  mengikuti waktu sebenarnya. Digambar sendiri dengan WebGL2 (tanpa pustaka), baru dimuat saat bagiannya
+  hampir terlihat, dan hanya menggambar saat ada yang bergerak
 - Saran pencarian langsung dengan foto dan perkiraan harga (panah atas/bawah dan Enter, tekan / untuk mulai mengetik),
   serta daftar destinasi yang terakhir dibuka
 - Foto kartu membesar menjadi foto utama saat destinasi dibuka (View Transitions; browser lama membuka halaman biasa)
@@ -39,18 +39,18 @@ Dibuat dengan HTML, CSS, dan JavaScript biasa — tanpa framework dan tanpa pros
 - Simpan destinasi incaran (disimpan di browser) dan lihat daftarnya lewat menu **Tersimpan**
 - Latar beranda berupa slideshow foto 14 destinasi yang berganti tiap 7 detik (bisa dipilih lewat titik di bawahnya),
   berhenti saat pengguna mengisi kotak pencarian
-- Beranda untuk pemula: kotak pencarian berlabel (mau ke mana, berangkat dari, budget per orang, gaya liburan),
-  panduan tiga langkah, pilihan suasana berikon, ubin foto "Jelajahi per negara" untuk 14 negara dengan destinasi
-  terbanyak, dan deretan rekomendasi (paling hemat, Jepang, cukup 2–3 hari, Korea Selatan, Indonesia, Eropa, pantai).
+- Beranda untuk pemula: kotak pencarian berlabel (mau ke mana, berangkat dari, budget per orang),
+  pilihan suasana berikon, dua deretan rekomendasi (paling hemat dan jauh dari keramaian), ubin foto enam negara dengan
+  destinasi terbanyak (negara lain di daftar yang dilipat), lalu semua destinasi, 12 kartu dulu dan sisanya lewat tombol.
   Tiap kartu menampilkan perkiraan total per orang termasuk tiket pesawat termurah, dan filter yang aktif tampil
   sebagai label yang bisa dihapus satu per satu
-- Halaman detail punya navigasi isi yang menempel di atas (Ringkasan, Rencana harian, Biaya, Tiket & hotel, Peta,
-  Persiapan, Tips) dan ringkasan total biaya di bawah layar yang membuka rincian perencana biaya
+- Halaman detail punya navigasi isi yang menempel di atas (Ringkasan, Rencana, Biaya, Tiket & hotel, Foto,
+  Info lain) dan ringkasan total biaya di bawah layar yang membuka rincian perencana biaya
 - Bila bandara utama belum punya harga, harga ke bandara alternatif di teks gateway dipakai (misalnya Kualanamu
   untuk Danau Toba) dengan keterangan bahwa perjalanan lanjutan belum termasuk
 - Perencana biaya: pilih lama liburan, jumlah orang, dan gaya (hemat, sedang, nyaman), lalu lihat rincian lengkap:
   tiket pesawat pulang pergi termurah bulan itu dari kota asal, akomodasi per malam, makan, transport lokal, serta tiket
-  masuk dan aktivitas. Di HP perencana tampil sebelum isi panduan
+  masuk dan aktivitas. Di HP perencana tampil setelah rencana harian
 - Tiket & penginapan: mengikuti rencana di perencana biaya, buka pencarian yang sudah terisi di Google Flights, Skyscanner, Traveloka, tiket.com, Trip.com, Agoda, Booking.com, dan Expedia (khusus luar negeri) untuk tiket pesawat, serta Traveloka, tiket.com, Agoda, Trip.com, Google Hotels, Hotels.com, Expedia, Skyscanner, Booking.com (hotel, guesthouse
   dan homestay, hostel) dan Airbnb untuk penginapan di sekitar titik destinasi (Booking.com, tiket.com, Agoda, Hotels.com, Expedia, dan Skyscanner diurutkan dari harga termurah)
 - Harga tiket pesawat termurah (pulang pergi, per orang) untuk bulan yang dipilih, dengan maskapai, jumlah transit,
@@ -59,6 +59,8 @@ Dibuat dengan HTML, CSS, dan JavaScript biasa — tanpa framework dan tanpa pros
 - Perkiraan kendaraan lain untuk destinasi di Indonesia yang bisa dicapai lewat darat: kereta api (di Jawa), bus atau travel,
   dan mobil pribadi (bensin, tol, kapal penyeberangan Merak–Bakauheni, Ketapang–Gilimanuk, Padangbai–Lembar). Pilih
   kendaraannya di perencana biaya; kereta atau bus dipakai otomatis bila sekali jalan paling lama 8 jam (misalnya Jakarta ke Bandung)
+- Yang jarang dibutuhkan dilipat dan dibuka dengan satu ketukan: situs pemesanan selain tiga teratas, detail penerbangan
+  dan harga tiap bulan, video, cara ke sana, visa, tips, dan peta
 - Peta interaktif di setiap halaman destinasi (Leaflet dan ubin OpenStreetMap) yang bisa digeser dan diperbesar,
   dengan fasilitas terdekat dari data OpenStreetMap: toilet, air minum, masjid dan musala, ATM dan tukar uang, apotek,
   rumah sakit dan klinik, polisi, serta kantor informasi wisata. Daftar diurutkan dari yang terdekat dengan tengah peta
