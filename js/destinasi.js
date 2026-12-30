@@ -778,7 +778,7 @@
     } };
   }
 
-  /* Slideshow foto di hero dan galeri Foto & video. Slideshow berganti sendiri tiap 6 detik sampai pengguna
+  /* Slideshow foto di hero dan galeri Foto & video. Di layar lebar slideshow berganti sendiri tiap 6 detik sampai pengguna
    * menyentuhnya; bisa digeser, diklik panahnya, atau dengan tombol panah keyboard. Ketuk foto untuk layar penuh. */
   function bindSlides(d) {
     var grid = document.getElementById('galeri-grid');
@@ -809,20 +809,18 @@
     var early = toSlides(fixedPhotos(d)), earlyView = viewer(d, early);
     renderGrid(early, earlyView);
     dressHighlights(d, early, earlyView);
-    loadGallery(d).then(function (list) {
-      if (!list || !list.length) return;
-      var slides = toSlides(list);
-      var view = viewer(d, slides);
-      renderGrid(slides, view);
-      dressHighlights(d, slides, view);
+    /* Slideshow di foto utama. Tiap foto baru dimuat menjelang gilirannya, bukan semuanya sekaligus. */
+    var started = false;
+    function slideshow(slides, view) {
+      if (started || slides.length < 2) return;
+      started = true;
       var hero = document.querySelector('.dest-hero'), box = document.getElementById('slides');
       var credit = document.getElementById('slide-credit');
-      slides.slice(1).forEach(function (x) {
-        var el = document.createElement('div');
-        el.className = 'slide';
-        el.innerHTML = '<div class="photo">' + App.photo(x, { alt: 'Foto ' + x.caption + ', ' + d.name, widths: [960, 1280, 1920], sizes: '(min-width: 1240px) 1180px, 100vw' }) + '</div>';
-        box.appendChild(el);
-      });
+      slides.slice(1).forEach(function () { box.insertAdjacentHTML('beforeend', '<div class="slide"></div>'); });
+      function fill(i) {
+        var x = slides[i], el = box.children[i];
+        if (!el.firstChild) el.innerHTML = '<div class="photo">' + App.photo(x, { alt: 'Foto ' + x.caption + ', ' + d.name, widths: [960, 1280, 1920], sizes: '(min-width: 1240px) 1180px, 100vw', eager: true }) + '</div>';
+      }
       hero.classList.add('has-slides');
       hero.setAttribute('aria-roledescription', 'slideshow');
       hero.insertAdjacentHTML('beforeend',
@@ -832,13 +830,13 @@
       var els = box.children, count = hero.querySelector('.slide-count'), at = 0, timer = null, stopped = false;
       function show(i) {
         at = (i + slides.length) % slides.length;
+        fill(at);
         [].forEach.call(els, function (el, j) { el.classList.toggle('is-active', j === at); });
         var x = slides[at];
         credit.innerHTML = (at ? '<span class="slide-caption">' + esc(x.caption) + '</span> · ' : '') + 'Foto: ' + App.photoCredit(x);
         count.innerHTML = (at + 1) + ' / ' + slides.length + '<span class="visually-hidden"> foto, lihat semua</span>';
-        // Muat foto berikutnya lebih dulu agar pergantian mulus.
-        var next = els[(at + 1) % slides.length].querySelector('img');
-        if (next) next.loading = 'eager';
+        // Muat foto berikutnya lebih dulu agar pergantian mulus. Di HP menunggu sampai pengguna mulai menggeser foto.
+        if (!App.PHONE || stopped) fill((at + 1) % slides.length);
       }
       function stop() { stopped = true; clearInterval(timer); }
       function go(step) { stop(); show(at + step); }
@@ -861,9 +859,24 @@
       box.style.cursor = 'zoom-in';
       var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       function tick() { if (!stopped && !document.hidden && !hero.matches(':hover, :focus-within')) show(at + 1); }
-      if (!calm) timer = setInterval(tick, 6000);
+      if (!calm && !App.PHONE) timer = setInterval(tick, 6000);
       show(0);
-    });
+    }
+    function more() {
+      loadGallery(d).then(function (list) {
+        if (!list || !list.length) return;
+        var slides = toSlides(list), view = viewer(d, slides);
+        renderGrid(slides, view);
+        dressHighlights(d, slides, view);
+        slideshow(slides, view);
+      });
+    }
+    // Di HP slideshow memakai foto dari data situs, dan foto tambahan baru dicari saat galeri hampir terlihat.
+    if (App.PHONE && 'IntersectionObserver' in window) {
+      slideshow(early, earlyView);
+      var near = new IntersectionObserver(function (en) { if (en[en.length - 1].isIntersecting) { near.disconnect(); more(); } }, { rootMargin: '600px' });
+      near.observe(grid);
+    } else more();
   }
 
   /* Tempat unggulan yang fotonya ketemu mendapat foto, dan bisa diketuk untuk melihatnya layar penuh. */

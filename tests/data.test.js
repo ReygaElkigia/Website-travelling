@@ -142,3 +142,25 @@ test('koordinat Indonesia berada di wilayah Indonesia', () => {
     assert.ok(lat > -11.5 && lat < 6.5 && lng > 94.5 && lng < 141.5, `${d.id}: ${lat}, ${lng}`);
   });
 });
+
+test('foto latar beranda di index.html sama dengan data destinasi', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  const hero = JSON.parse(html.match(/window\.HERO=(\[\[.*?\]\]);/)[1]);
+  assert.ok(hero.length >= 10);
+  hero.forEach(([id, p]) => {
+    const d = DESTINATIONS.find((x) => x.id === id);
+    assert.ok(d && d.photo, id);
+    assert.strictEqual(p, d.photo.path, id);
+    assert.ok(d.photo.w > 1920, `${id}: foto latar harus lebih lebar dari 1920 piksel`);
+  });
+});
+
+test('rupiah disusun dengan pemisah Indonesia', () => {
+  const el = { setAttribute() {}, removeAttribute() {} };
+  const page = { window: { matchMedia: () => ({ matches: false }) }, document: { addEventListener() {}, documentElement: el, currentScript: null }, addEventListener() {} };
+  require('vm').runInNewContext(fs.readFileSync(path.join(__dirname, '../js/common.js'), 'utf8'), page);
+  const App = page.App;
+  [0, 999, 1000, 45500, 999999, 1000000, 14695000, 1234567890].forEach((v) => assert.strictEqual(App.rupiah(v), 'Rp' + v.toLocaleString('id-ID')));
+  [1000000, 1049999, 1050000, 14100000, 9960000, 123456789].forEach((v) =>
+    assert.strictEqual(App.rupiahShort(v), 'Rp' + (Math.round(v / 100000) / 10).toLocaleString('id-ID') + ' jt'));
+});

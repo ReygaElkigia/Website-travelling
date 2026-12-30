@@ -53,13 +53,14 @@
     });
   }
 
-  /* ---- Format ---- */
+  /* ---- Format ----
+   * Disusun sendiri, bukan lewat toLocaleString, karena dipanggil ribuan kali dan toLocaleString lambat di HP. */
   function rupiah(v) {
-    return 'Rp' + Math.round(v).toLocaleString('id-ID');
+    return 'Rp' + String(Math.round(v)).replace(/\B(?=(\d{3})+$)/g, '.');
   }
 
   function rupiahShort(v) {
-    if (v >= 1000000) return 'Rp' + (Math.round(v / 100000) / 10).toLocaleString('id-ID') + ' jt';
+    if (v >= 1000000) return rupiah(Math.floor(Math.round(v / 100000) / 10)) + (Math.round(v / 100000) % 10 ? ',' + Math.round(v / 100000) % 10 : '') + ' jt';
     return 'Rp' + Math.round(v / 1000) + ' rb';
   }
 
@@ -145,6 +146,10 @@
     return '<a href="' + photoPage(d) + '">' + esc(d.photo.by || 'Wikimedia Commons') + '</a> · ' + lic;
   }
 
+  /* Di HP cukup satu ukuran: 500 piksel untuk kartu dan galeri, atau ukuran terkecil yang diminta untuk foto besar.
+   * Layar HP yang rapat piksel akan memilih 960 untuk setiap kartu, padahal beratnya tiga kali lipat. */
+  var PHONE = !!(window.matchMedia && window.matchMedia('(max-width: 639px)').matches);
+
   function photo(d, opts) {
     opts = opts || {};
     var alt = opts.alt != null ? opts.alt : 'Foto ' + d.name;
@@ -153,7 +158,8 @@
     // Foto kecil (600 sampai 960 piksel) memakai berkas aslinya sebagai ukuran terbesar.
     var max = d.photo.w || 1280;
     var widths = (opts.widths || [500, 960]).filter(function (w) { return w < max; });
-    if (max <= 960) widths.push(max);
+    if (PHONE && widths.length) widths = widths.slice(0, 1);
+    else if (max <= 960) widths.push(max);
     else if (!widths.length) widths = [960];
     var srcset = widths.map(function (w) { return photoUrl(d, w) + ' ' + w + 'w'; }).join(', ');
     return '<img src="' + photoUrl(d, widths[widths.length - 1]) + '" srcset="' + srcset + '" sizes="' + (opts.sizes || '100vw') + '"' +
@@ -347,7 +353,7 @@
   global.App = {
     store: store, saved: saved, rupiah: rupiah, rupiahShort: rupiahShort, daysLabel: daysLabel,
     esc: esc, normalize: normalize, byId: byId, SAVE_ICON: SAVE_ICON,
-    photo: photo, photoUrl: photoUrl, photoPage: photoPage, photoCredit: photoCredit, route: route, airport: airport,
+    PHONE: PHONE, photo: photo, photoUrl: photoUrl, photoPage: photoPage, photoCredit: photoCredit, route: route, airport: airport,
     gatewayCity: gatewayCity, originName: originName, icon: icon, maskot: maskot, asset: asset, getJson: getJson, goTo: goTo, tween: tween
   };
   document.addEventListener('DOMContentLoaded', initShell);

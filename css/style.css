@@ -2,6 +2,10 @@
  * Arah: buku panduan cetak dan tiket pesawat. Kertas hangat, tinta gelap, foto tempat sebagai warna utama.
  * Satu aksen (hijau tinta) untuk aksi utama, pilihan aktif, dan tautan. Grid 4px. */
 
+/* Huruf bawaan yang lebarnya disamakan dengan huruf situs, supaya tata letak tidak bergeser saat huruf situs selesai dimuat. */
+@font-face { font-family: "Serif sementara"; src: local("Georgia"), local("Noto Serif"); size-adjust: 93.2%; ascent-override: 79%; descent-override: 29%; line-gap-override: 0%; }
+@font-face { font-family: "Sans sementara"; src: local("Arial"), local("Roboto"); size-adjust: 101.9%; ascent-override: 95%; descent-override: 24.5%; line-gap-override: 0%; }
+
 :root {
   --bg: #f7f4ee;
   --surface: #fdfbf7;
@@ -23,8 +27,8 @@
   --r-card: 12px;
   --r-lg: 16px;
 
-  --font: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --font: "Instrument Sans", "Sans sementara", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Newsreader", "Serif sementara", "Iowan Old Style", Georgia, serif;
   --ease: cubic-bezier(.22, 1, .36, 1);
 
   color-scheme: light;
@@ -83,7 +87,7 @@ body {
 }
 main { flex: 1; }
 h1, h2, h3 { margin: 0; font-weight: 500; line-height: 1.2; }
-h1, h2 { font-family: var(--font-display); }
+h1, h2 { font-family: var(--font-display); font-weight: 400; }
 p { margin: 0; }
 a { color: var(--accent); text-underline-offset: 3px; }
 a:hover { color: var(--accent-hover); }
@@ -113,7 +117,7 @@ button, input, select { font: inherit; color: inherit; }
 .header-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
 .brand {
   display: inline-flex; align-items: center; gap: 10px;
-  font-family: var(--font-display); font-weight: 500; font-size: 1.375rem; line-height: 1;
+  font-family: var(--font-display); font-weight: 400; font-size: 1.375rem; line-height: 1;
   color: var(--ink); text-decoration: none;
 }
 .brand:hover { color: var(--ink); }
@@ -206,6 +210,10 @@ button, input, select { font: inherit; color: inherit; }
 /* ============ Beranda ============ */
 .ic { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 
+/* Tempat untuk isi yang dipasang JavaScript, supaya bagian di bawahnya tidak melompat. */
+#cats:empty { min-height: 120px; }
+#rows:empty { min-height: 960px; }
+
 /* Hero: foto destinasi selebar layar, judul di bagian atas, kotak pencarian berlabel di bawahnya */
 .hero { position: relative; z-index: 2; isolation: isolate; color: #fff; background: #1d2a26; }
 .hero-media { position: absolute; inset: 0; z-index: -1; background: #1d2a26; overflow: hidden; }
@@ -291,7 +299,7 @@ button, input, select { font: inherit; color: inherit; }
 .hero-credit:hover { color: #fff; text-decoration: underline; }
 .hero-credit .ic { width: 14px; height: 14px; }
 .hero-credit-label { color: rgba(255, 255, 255, .62); }
-.hero-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 8px; }
+.hero-foot { min-height: 44px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 8px; }
 .hero-foot .hero-credit { margin-top: 0; }
 .hero-dots { display: flex; gap: 2px; margin-right: -10px; }
 .hero-dots button { display: grid; place-items: center; width: 24px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
@@ -301,7 +309,8 @@ button, input, select { font: inherit; color: inherit; }
 .hero-dots button[aria-current="true"] { width: 36px; }
 .hero-dots button:focus-visible { outline: none; }
 .hero-dots button:focus-visible span { outline: 2px solid #fff; outline-offset: 3px; }
-@media (max-width: 639px) { .hero-dots button { width: 18px; } .hero-dots button[aria-current="true"] { width: 30px; } }
+/* Di HP latarnya satu foto diam: tidak ada unduhan berulang dan tidak ada gerak saat halaman digeser. */
+@media (max-width: 639px) { .hero-dots { display: none; } .hero-foot { min-height: 24px; } .hero-slide.is-active img { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .hero-slide.is-active img { animation: none; } .hero-slide { transition: none; } }
 
 /* Judul bagian */
@@ -556,6 +565,7 @@ button, input, select { font: inherit; color: inherit; }
 }
 .card-unflip:hover { background: var(--raised); color: var(--ink); }
 .card-back-label { font-size: .75rem; font-weight: 600; color: color-mix(in srgb, var(--cat) 70%, var(--ink)); }
+.card-back-wait { font-size: .875rem; color: var(--ink-2); }
 .card-back-list { margin: -4px 0 0; padding: 0; list-style: none; counter-reset: hl; display: grid; gap: 6px; }
 .card-back-list li { counter-increment: hl; display: flex; gap: 10px; align-items: baseline; font-size: .9375rem; line-height: 1.35; }
 .card-back-list li::before {
@@ -1064,6 +1074,7 @@ input.input::-webkit-calendar-picker-indicator { cursor: pointer; opacity: .6; }
   backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px);
   border-bottom: 1px solid var(--line);
 }
+@media (hover: none) { .toc { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 .toc-inner { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding: 8px 0; }
 .toc-inner::-webkit-scrollbar { display: none; }
 .toc a {
@@ -1419,9 +1430,9 @@ input.input::-webkit-calendar-picker-indicator { cursor: pointer; opacity: .6; }
 /* ============ Gerak mengikuti gulir (tanpa JavaScript, hanya di browser yang mendukung) ============ */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .dest-hero .slides { animation: hero-lepas linear both; animation-timeline: scroll(); animation-range: 0 640px; }
-    @keyframes hero-lepas { to { transform: translateY(48px) scale(1.06); } }
     @media (hover: hover) {
+      .dest-hero .slides { animation: hero-lepas linear both; animation-timeline: scroll(); animation-range: 0 640px; }
+      @keyframes hero-lepas { to { transform: translateY(48px) scale(1.06); } }
       .country .photo img { animation: geser-foto linear both; animation-timeline: view(); }
       @keyframes geser-foto { from { translate: 0 -4%; scale: 1.1; } to { translate: 0 4%; scale: 1.1; } }
     }
