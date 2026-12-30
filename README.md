@@ -37,7 +37,8 @@ Dibuat dengan HTML, CSS, dan JavaScript biasa — tanpa framework dan tanpa pros
 - Urutkan menurut pilihan, nama, biaya termurah, atau durasi tersingkat
 - Filter dan pencarian tersimpan di alamat halaman, jadi hasilnya bisa dibagikan
 - Simpan destinasi incaran (disimpan di browser) dan lihat daftarnya lewat menu **Tersimpan**
-- Latar beranda berupa slideshow foto 14 destinasi yang berganti tiap 7 detik (bisa dipilih lewat titik di bawahnya),
+- Latar beranda berupa foto destinasi yang berbeda setiap hari. Di layar lebar menjadi slideshow 14 foto yang berganti
+  tiap 7 detik (bisa dipilih lewat titik di bawahnya),
   berhenti saat pengguna mengisi kotak pencarian
 - Beranda untuk pemula: kotak pencarian berlabel (mau ke mana, berangkat dari, budget per orang),
   pilihan suasana berikon, dua deretan rekomendasi (paling hemat dan jauh dari keramaian), ubin foto enam negara dengan
@@ -65,6 +66,8 @@ Dibuat dengan HTML, CSS, dan JavaScript biasa — tanpa framework dan tanpa pros
   dengan fasilitas terdekat dari data OpenStreetMap: toilet, air minum, masjid dan musala, ATM dan tukar uang, apotek,
   rumah sakit dan klinik, polisi, serta kantor informasi wisata. Daftar diurutkan dari yang terdekat dengan tengah peta
   atau dengan lokasi pengunjung (tombol **Lokasi saya**), dan tiap tempat punya tautan rute jalan kaki di OpenStreetMap
+- Hemat data di HP: foto kartu 500 piksel, latar beranda satu foto diam, foto slideshow dan foto tambahan baru diunduh
+  saat dibutuhkan, dan sisi belakang kartu baru dimuat saat kartu dibalik
 - Tema terang dan gelap, nyaman di HP maupun komputer, bisa dicetak
 
 ## Menjalankan di komputer
@@ -142,7 +145,7 @@ node tools/ringkas.js
 ```
 
 Perintah ini membuat `js/ringkas.js` (data kartu semua destinasi, dimuat setiap halaman), `data/detail/<id>.json`
-(isi lengkap satu destinasi, dimuat halaman destinasi), `data/cari.json` (ringkasan untuk pencarian, dimuat saat kotak cari dipakai),
+(isi lengkap satu destinasi, dimuat halaman destinasi), `data/cari.json` (ringkasan dan tempat unggulan untuk pencarian, dimuat saat kotak cari dipakai),
 dan `data/scene.json` (warna ilustrasi cadangan). Tes gagal bila berkas ini belum dibuat ulang.
 
 Foto tempat unggulan ada di `data/unggulan.json`: `{ "id-destinasi": { "Judul tempat": { path, w, by, license, licenseUrl } } }`,

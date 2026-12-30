@@ -73,19 +73,18 @@
   function haystack(d) {
     var region = App.byId(T.REGIONS, d.region), area = App.byId(T.AREAS, T.areaOf(d));
     return App.normalize([
-      d.name, d.place, d.country || '', d.tagline, d.summary || '', region ? region.name : '', area ? area.name : '',
-      d.categories.map(function (c) { var x = App.byId(T.CATEGORIES, c); return x ? x.name : ''; }).join(' '),
-      d.highlights.map(function (h) { return h.title; }).join(' ')
+      d.name, d.place, d.country || '', d.tagline, d.cari || '', region ? region.name : '', area ? area.name : '',
+      d.categories.map(function (c) { var x = App.byId(T.CATEGORIES, c); return x ? x.name : ''; }).join(' ')
     ].join(' '));
   }
   function queryWords() { return App.normalize(state.q).split(/\s+/).filter(Boolean); }
-  /* Ringkasan tiap destinasi (data/cari.json) hanya dimuat saat kotak cari dipakai, supaya beranda lebih ringan.
-   * Sebelum selesai dimuat, pencarian memakai nama, tempat, tagline, dan tempat unggulan. */
+  /* Ringkasan dan tempat unggulan tiap destinasi (data/cari.json) hanya dimuat saat kotak cari dipakai, supaya beranda lebih ringan.
+   * Sebelum selesai dimuat, pencarian memakai nama, tempat, dan tagline. */
   var searchData = null;
   function loadSearch() {
     if (searchData) return;
     searchData = App.getJson('data/cari.json').then(function (m) {
-      T.DESTINATIONS.forEach(function (d) { if (!d.summary && m[d.id]) d.summary = m[d.id]; });
+      T.DESTINATIONS.forEach(function (d) { d.cari = m[d.id]; });
       if (queryWords().length) { render(); if (document.activeElement === els.q && !els.saran.hidden && saran.at === -1) suggest(); }
     }, function () { searchData = null; });
   }
@@ -164,13 +163,34 @@
     return { kind: 'need', text: 'Perlu visa' };
   }
 
+  /* Sisi belakang kartu baru dibuat saat kartu dibalik; isinya diambil dari data/detail/<id>.json. */
+  function loadBack(c) {
+    if (!c.sekilas) c.sekilas = App.getJson('data/detail/' + c.getAttribute('data-id') + '.json');
+    return c.sekilas;
+  }
+  function fillBack(c) {
+    var back = c.querySelector('.card-back'); if (back.firstChild) return;
+    var d = App.byId(T.DESTINATIONS, c.getAttribute('data-id')), compact = c.classList.contains('card-compact');
+    back.innerHTML = '<div class="card-back-head"><p class="card-back-title">' + esc(d.name) + '</p>' +
+        '<button type="button" class="card-unflip" aria-label="Kembali ke depan kartu">' + App.icon('tutup') + '</button></div>' +
+      '<p class="card-back-label">Jangan dilewatkan</p><p class="card-back-wait" role="status">Memuat…</p>' +
+      (compact ? '' : '<dl class="card-facts"><div><dt>Waktu terbaik</dt><dd>' + esc(d.bestTime) + '</dd></div>' +
+        '<div><dt>Biaya di tempat</dt><dd class="num">' + App.rupiahShort(d.cost.hemat) + ' /hari</dd></div></dl>') +
+      '<a class="card-back-go" href="destinasi.html?id=' + d.id + '">Lihat rencana lengkap' + App.icon('panah') + '</a>';
+    var wait = back.querySelector('.card-back-wait');
+    loadBack(c).then(function (full) {
+      wait.outerHTML = '<ol class="card-back-list">' + full.highlights.slice(0, 3).map(function (h) { return '<li>' + esc(h.title) + '</li>'; }).join('') + '</ol>';
+      back.querySelector('.card-back-go').insertAdjacentHTML('beforebegin',
+        '<div class="card-tip"><span class="card-tip-maskot">' + App.maskot('is-lively') + '</span><p><strong>Tips dari Lala</strong>' + esc(full.tips[0]) + '</p></div>');
+    }, function () { c.sekilas = null; wait.textContent = 'Belum bisa dimuat. Periksa koneksi internet.'; });
+  }
+
   function card(d, compact) {
     var isSaved = App.saved.has(d.id);
     var best = d.bestTime.split(',')[0];
     var st = entrySticker(d);
-    var tip = d.tips && d.tips[0] ? d.tips[0] : '';
     var url = 'destinasi.html?id=' + d.id;
-    return '<article class="card' + (compact ? ' card-compact' : '') + '" data-cat="' + d.categories[0] + '">' +
+    return '<article class="card' + (compact ? ' card-compact' : '') + '" data-cat="' + d.categories[0] + '" data-id="' + d.id + '">' +
       '<div class="card-inner">' +
       '<div class="card-face card-front">' +
         '<div class="card-media photo">' + App.photo(d, { alt: '', widths: [500, 960], sizes: compact ? '300px' : '(min-width: 960px) 400px, (min-width: 640px) 50vw, 100vw' }) +
@@ -190,16 +210,7 @@
           '</div>' +
         '</div>' +
       '</div>' +
-      '<div class="card-face card-back" aria-hidden="true" inert>' +
-        '<div class="card-back-head"><p class="card-back-title">' + esc(d.name) + '</p>' +
-          '<button type="button" class="card-unflip" aria-label="Kembali ke depan kartu">' + App.icon('tutup') + '</button></div>' +
-        '<p class="card-back-label">Jangan dilewatkan</p>' +
-        '<ol class="card-back-list">' + d.highlights.slice(0, 3).map(function (h) { return '<li>' + esc(h.title) + '</li>'; }).join('') + '</ol>' +
-        (compact ? '' : '<dl class="card-facts"><div><dt>Waktu terbaik</dt><dd>' + esc(d.bestTime) + '</dd></div>' +
-          '<div><dt>Biaya di tempat</dt><dd class="num">' + App.rupiahShort(d.cost.hemat) + ' /hari</dd></div></dl>') +
-        (tip ? '<div class="card-tip"><span class="card-tip-maskot"></span><p><strong>Tips dari Lala</strong>' + esc(tip) + '</p></div>' : '') +
-        '<a class="card-back-go" href="' + url + '">Lihat rencana lengkap' + App.icon('panah') + '</a>' +
-      '</div>' +
+      '<div class="card-face card-back" aria-hidden="true" inert></div>' +
       '</div>' +
     '</article>';
   }
@@ -208,14 +219,13 @@
   // Efek 3D hanya dipasang selama kartu dibalik: ratusan kartu 3D sekaligus membuat layar ponsel berat saat digeser.
   function flipCard(c, on) {
     if (!c) return;
+    if (on) fillBack(c);
     if (on) c.classList.add('is-3d');
     else setTimeout(function () { if (!c.classList.contains('is-flipped')) c.classList.remove('is-3d'); }, 700);
     c.classList.toggle('is-flipped', on);
     var front = c.querySelector('.card-front'), back = c.querySelector('.card-back');
     c.querySelector('.card-flip').setAttribute('aria-expanded', String(on));
     back.setAttribute('aria-hidden', String(!on));
-    var slot = back.querySelector('.card-tip-maskot:empty');
-    if (on && slot) slot.innerHTML = App.maskot('is-lively');
     if (on) { back.removeAttribute('inert'); front.setAttribute('inert', ''); }
     else { back.setAttribute('inert', ''); front.removeAttribute('inert'); }
     (on ? back.querySelector('.card-unflip') : c.querySelector('.card-flip')).focus({ preventScroll: true });
@@ -237,46 +247,38 @@
   }
 
   /* ---- Hero: slideshow foto destinasi sebagai latar ----
-   * Berganti tiap 7 detik dengan transisi memudar, mulai dari foto yang berbeda setiap hari. Foto berikutnya
-   * baru dimuat tepat sebelum tampil, jadi beranda tetap ringan. Berhenti saat hero tidak terlihat, tab
+   * Foto pertama, yang berbeda setiap hari, dipasang skrip kecil di index.html (window.HERO). Di HP cukup satu foto
+   * itu. Di layar lebar foto berganti tiap 7 detik, dan foto berikutnya baru dimuat tepat sebelum tampil. Berhenti saat hero tidak terlihat, tab
    * disembunyikan, atau pengguna sedang mengisi kotak pencarian; tidak berganti sendiri bila gerakan dikurangi. */
-  // Foto lanskap yang tenang agar judul dan kotak pencarian tetap terbaca.
-  var HERO_IDS = ['raja-ampat', 'kyoto', 'cappadocia', 'labuan-bajo', 'santorini', 'danau-toba', 'queenstown', 'bromo',
-    'dolomit', 'sapporo-otaru', 'belitung', 'machu-picchu', 'kelimutu', 'maladewa'];
   var HERO_MS = 7000;
   function renderHero() {
-    var list = HERO_IDS.map(function (id) { return App.byId(T.DESTINATIONS, id); }).filter(function (d) { return d && d.photo; });
-    if (!list.length) return;
+    var list = window.HERO.map(function (h) { return App.byId(T.DESTINATIONS, h[0]); });
     var media = document.getElementById('hero-media'), credit = document.getElementById('hero-credit');
     var hero = media.parentNode;
-    var day = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 864e5);
-    var at = day % list.length, timer = null, visible = true;
-    media.innerHTML = list.map(function () { return '<div class="hero-slide"></div>'; }).join('');
-    var slides = media.children;
+    var at = window.HERO.at, timer = null, visible = true;
+    function caption(d) {
+      credit.href = 'destinasi.html?id=' + d.id;
+      credit.innerHTML = '<span class="hero-credit-label">Di foto</span> ' + esc(d.name) + ', ' + esc(d.place) + App.icon('panah');
+    }
+    caption(list[at]);
+    if (App.PHONE) return;
+    var slides = media.children, blank = function (n) { return new Array(n + 1).join('<div class="hero-slide"></div>'); };
+    media.insertAdjacentHTML('afterbegin', blank(at));
+    media.insertAdjacentHTML('beforeend', blank(list.length - 1 - at));
     function fill(i) {
       var el = slides[i];
       if (!el.firstChild) el.innerHTML = App.photo(list[i], { alt: '', widths: [1280, 1920], sizes: '100vw', eager: true });
     }
-    var dots = document.createElement('div');
-    dots.className = 'hero-dots';
-    dots.setAttribute('role', 'group');
-    dots.setAttribute('aria-label', 'Pilih foto latar');
+    var dots = document.getElementById('hero-dots');
     dots.innerHTML = list.map(function (d, i) {
       return '<button type="button" data-i="' + i + '" aria-label="Foto ' + (i + 1) + ': ' + esc(d.name) + '"><span></span></button>';
     }).join('');
-    var foot = document.createElement('div');
-    foot.className = 'hero-foot';
-    credit.parentNode.insertBefore(foot, credit);
-    foot.appendChild(credit);
-    foot.appendChild(dots);
     function show(i) {
       at = (i + list.length) % list.length;
       fill(at);
       [].forEach.call(slides, function (el, j) { el.classList.toggle('is-active', j === at); });
       [].forEach.call(dots.children, function (el, j) { el.setAttribute('aria-current', j === at ? 'true' : 'false'); });
-      var d = list[at];
-      credit.href = 'destinasi.html?id=' + d.id;
-      credit.innerHTML = '<span class="hero-credit-label">Di foto</span> ' + esc(d.name) + ', ' + esc(d.place) + App.icon('panah');
+      caption(list[at]);
       // Siapkan foto berikutnya di latar agar pergantian tidak berkedip.
       setTimeout(function () { fill((at + 1) % list.length); }, 1500);
       restart();

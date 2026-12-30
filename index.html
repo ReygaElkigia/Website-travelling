@@ -9,15 +9,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://upload.wikimedia.org">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=64">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@36,400&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@36,400&display=swap"></noscript>
+  <link rel="stylesheet" href="css/style.css?v=65">
   <script>try{var t=JSON.parse(localStorage.getItem("sg:theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-  <script defer src="js/data.js?v=64"></script>
-  <script defer src="js/ringkas.js?v=64"></script>
-  <script defer src="js/common.js?v=64"></script>
-  <script defer src="js/darat.js?v=64"></script>
-  <script defer src="js/pesan.js?v=64"></script>
-  <script defer src="js/home.js?v=64"></script>
+  <script defer src="js/data.js?v=65"></script>
+  <script defer src="js/ringkas.js?v=65"></script>
+  <script defer src="js/common.js?v=65"></script>
+  <script defer src="js/darat.js?v=65"></script>
+  <script defer src="js/pesan.js?v=65"></script>
+  <script defer src="js/home.js?v=65"></script>
 </head>
 <body class="home">
   <a class="skip" href="#daftar">Langsung ke daftar destinasi</a>
@@ -43,6 +44,11 @@
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-media photo" id="hero-media"></div>
+      <script>/* Foto latar hari ini dipasang di sini supaya tampil tanpa menunggu berkas lain. Jalur foto harus sama dengan data destinasi (dicek tes). */
+      (function(){var H=window.HERO=[["raja-ampat","5/5e/Piaynemo%2C_Raja_Ampat_%2839660320633%29.jpg"],["kyoto","7/79/Orange_hallway_leading_to_Kyoto_Prefecture_%28Unsplash%29.jpg"],["cappadocia","1/1a/Cappadocia%2C_Turkey%2C_2015-06-09_%28Unsplash%29.jpg"],["labuan-bajo","e/e3/Padar_Island_%28Unsplash%29.jpg"],["santorini","9/95/Blue_and_white_Greek_rooftops_%28Unsplash%29.jpg"],["danau-toba","d/d4/Lake_Toba%2C_Indonesia_%28Unsplash%29.jpg"],["queenstown","4/47/Queenstown%2C_New_Zealand_%28Unsplash_D9q8pFooJ-g%29.jpg"],["bromo","a/a9/Mt._Bromo%2C_Indonesia.jpg"],["dolomit","c/c1/Dolomites%2C_Monte_Piana%2C_Italy_%28Unsplash%29.jpg"],["sapporo-otaru","0/0d/Otaru_-_Otaru181.jpg"],["belitung","4/40/Rocks%2C_Aerial_View_Lengkuas.jpg"],["machu-picchu","a/a2/Nad_Hemnani_2015_%28Unsplash%29.jpg"],["kelimutu","8/83/Kelimutu_sunrise.jpg"],["maladewa","5/5a/Maldives_tropical_island_%28Unsplash%29.jpg"]];
+        H.at=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5)%H.length;
+        var p=H[H.at][1],u=function(w){return "https://upload.wikimedia.org/wikipedia/commons/thumb/"+p+"/"+w+"px-"+p.split("/").pop()},hp=matchMedia("(max-width: 639px)").matches;
+        document.getElementById("hero-media").innerHTML='<div class="hero-slide is-active"><img src="'+u(hp?960:1280)+'"'+(hp?"":' srcset="'+u(1280)+" 1280w, "+u(1920)+' 1920w" sizes="100vw"')+' alt="" data-fallback="'+H[H.at][0]+'" fetchpriority="high" decoding="async"></div>'})()</script>
       <div class="wrap hero-inner">
         <div class="hero-text">
           <p class="hero-kicker">Panduan liburan untuk pelancong dari Indonesia</p>
@@ -75,7 +81,10 @@
           <button class="finder-go" type="submit"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Cari</span></button>
         </form>
         <p class="search-status" id="search-status" aria-live="polite" hidden></p>
-        <a class="hero-credit" id="hero-credit" href="#daftar"></a>
+        <div class="hero-foot">
+          <a class="hero-credit" id="hero-credit" href="#daftar"></a>
+          <div class="hero-dots" id="hero-dots" role="group" aria-label="Pilih foto latar"></div>
+        </div>
       </div>
     </section>
 

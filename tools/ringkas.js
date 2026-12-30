@@ -6,7 +6,7 @@
  * Hasilnya (jangan diubah langsung, selalu buat ulang dengan perintah di atas):
  *   js/ringkas.js            Data kartu semua destinasi: cukup untuk beranda, kredit, dan daftar "destinasi lain".
  *   data/detail/<id>.json    Isi lengkap satu destinasi, dimuat halaman destinasi.
- *   data/cari.json           Ringkasan tiap destinasi untuk pencarian, dimuat saat kotak cari dipakai.
+ *   data/cari.json           Ringkasan dan tempat unggulan untuk pencarian, dimuat saat kotak cari dipakai.
  *   data/scene.json          Warna ilustrasi pengganti, dimuat hanya bila sebuah foto gagal tampil.
  *
  * Foto tiap tempat unggulan ada di data/unggulan.json ({ id destinasi: { judul tempat: foto } }) dan ikut masuk ke
@@ -41,9 +41,7 @@ function load() {
 function card(d) {
   const out = {};
   Object.keys(d).forEach((k) => { if (k !== 'scene' && DETAIL.indexOf(k) === -1) out[k] = d[k]; });
-  // Yang dipakai kartu dari bidang panjang: judul tempat unggulan, tips pertama, dan kalimat pertama visa (untuk stiker).
-  out.highlights = d.highlights.map((h) => ({ title: h.title }));
-  out.tips = d.tips.slice(0, 1);
+  // Yang dipakai kartu dari bidang panjang: kalimat pertama visa (untuk stiker). Sisi belakang kartu mengambil detailnya.
   if (d.visa) out.visa = d.visa.split(/\.\s/)[0];
   return out;
 }
@@ -64,7 +62,7 @@ function build() {
   const cari = {}, scene = {};
   list.forEach((d) => {
     out['data/detail/' + d.id + '.json'] = JSON.stringify(detail(d)) + '\n';
-    cari[d.id] = d.summary;
+    cari[d.id] = d.summary + ' ' + d.highlights.map((h) => h.title).join(', ');
     scene[d.id] = d.scene;
   });
   out['data/cari.json'] = JSON.stringify(cari) + '\n';
